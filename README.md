@@ -1,0 +1,154 @@
+# Dalga — live radio
+
+A radio website styled after Turkish 45 rpm record labels, with the ease of a modern app.
+Turkish stations, hand-picked world stations, 50,000+ more from 224 countries, live program guides,
+the song that's playing now, and nothing you don't need.
+
+## Run it
+
+You need Python 3.10 or newer, which you already have. Nothing else to install.
+
+- **Windows:** double-click `start.bat`, or run:
+
+  ```powershell
+  python server.py --open
+  ```
+
+- Then open <http://127.0.0.1:8080>.
+
+To use another port: `$env:PORT=9000; python server.py`.
+To reach it from your phone on the same Wi-Fi: `$env:HOST="0.0.0.0"; python server.py`, then open `http://<your-pc-ip>:8080`.
+
+## What's inside
+
+| | |
+|---|---|
+| **Stations** | Hand-picked Turkish and world stations (`data/stations.json`), and every working station in the open [Radio Browser](https://www.radio-browser.info/) directory: 50,000+ stations from 224 countries. |
+| **World tab** | Starts on *Dalga picks* (the hand-picked stations, with guides and song titles). Next to it: *Popular worldwide*, your country, the biggest countries, and *All countries* for the full list with search. Countries show their flags (SVGs from the open [flag-icons](https://github.com/lipis/flag-icons) set, loaded from jsDelivr, because Windows can't draw flag emoji). A country shows its hand-picked stations first, then its most listened directory stations, 200 at a time with *Load more*. The Türkiye tab links to all Turkish stations the same way. |
+| **Search** | An always-visible search box beside the tabs (press `/` to jump to it) finds stations in your lists and across the whole directory, by name or genre. |
+| **Program guide** | Real schedules from the stations' own public feeds: all TRT channels (7 days ahead), NTV Radyo, BBC World Service, Radio 3 and 6 Music, NTS 1 & 2, KEXP, WNYC, WQXR, triple j, Double J, ABC Jazz, ABC Classic, France Culture, France Musique and dublab. The current program is highlighted with a progress bar and time left. |
+| **Now playing** | The current song for most music stations (from the stream's own metadata, or the station's API for KEXP, SomaFM, FIP and dublab), plus a *Recently played* list. |
+| **Design** | One player card, then stations sorted onto record-shop shelves by category (Pop, News & talk, Turkish music, Arabesk, Jazz & classical, Rock, Hip-hop & R&B, Oldies, Chill, World music, Latin, Folk & country, Faith, Other), with a color-coded category bar to jump between them. Empty categories are hidden. Each record's label shows its genre glyph: a bağlama for türkü, an ud for Türk sanat, maracas for Latin, and so on. The guide shows what's on now and what's next. The on-air antenna follows the real audio level. |
+| **Controls** | Play/pause, previous/next station, volume with mute, favorites, a sleep timer that fades out, and a link to the station's website. |
+| **Comfort** | A paper day theme and a gazino-dark night theme, English and Türkçe, keyboard shortcuts (`?` shows them), media keys and lock-screen controls, and a layout that works on phones, upright or turned sideways. |
+
+There are no tuning sounds, no static and no fake dial: you click a station and it plays.
+
+## The pixel version
+
+Open <http://127.0.0.1:8080/pixel> for the same radio drawn in pixels. Everything works the same (the stations, search, guides, favorites and settings are shared), but the player card opens with a little pixel radio on a journey that follows what you're listening to.
+
+**Every song is a new chapter.** When the song changes (or the programme, on stations that don't send song titles), the picture closes to a circle and opens somewhere new:
+
+- **Words in the title** pick a matching place, in Turkish or English and many other names: "yağmur" or "rain" leads to a rainy street, "deniz" to the sea, "İstanbul" to a Bosphorus ferry, "maç" to the stadium, "kar" to the snow, "yıldız" to space, "düğün" to a village *halay*, "Tokyo" or "neon" to a neon alley, "Sahara" or "deve" to the desert, "safari" to the savanna, "cowboy" to the canyons, "Venezia" to the canals, "kahve" or "Paris" to a café boulevard, "çarşı" or "bazaar" to a covered market, "retro" to a synthwave road, "tren" or "train" to a steam train. A small card in the corner says what's playing and, when a word picked the place, which one.
+- **Love songs** fill the scene with hearts. "Gece" makes it night, and "güneş" brings out the sun.
+- **Otherwise, songs take turns between the station's country and its genre.** Every other song goes somewhere that looks like where the station is:
+  - Japan and Korea: neon alleys in the rain, the city, a synthwave road.
+  - Kenya, Nigeria, Ghana, Senegal, South Africa: a safari, a tropical beach, a market.
+  - Egypt, Morocco and the Gulf: the desert by camel (with pyramids for Egypt), a covered market.
+  - The USA and Mexico: red canyons and the open road. Australia: canyons with kangaroos, and the beach.
+  - Norway, Sweden, Finland, New Zealand: a fjord by kayak, the forest, the snow.
+  - France, Spain, Portugal, Argentina: a café boulevard by bicycle (a lattice tower on the Paris skyline). The Netherlands, Belgium, Denmark and Italy: canals.
+  - Brazil, Colombia, Jamaica, the Philippines: the beach and the fair. Germany, Switzerland, the UK, India: the steam train.
+  - Türkiye: the Bosphorus, the covered market, the Anatolian hills, the sea.
+
+  The songs in between follow the genre, each through several places: pop (city, fair, beach, highway, Bosphorus, boulevard), jazz (jazz street, rain, boulevard, canals), rock (festival, highway, canyons, city), chill (sea, synthwave, underwater, beach, space, forest), world music (market, savanna, desert, steppe, halay), oldies (the old tram, the steam train, the boulevard, the sea), news (a radio studio and radio towers), and so on.
+
+**There are 29 places, each with its own way to travel:** a sailboat, an Istanbul ferry with gulls, a skateboard, a convertible, a paper hat, a kite, an umbrella, a fedora, crowd-surfing, the old tram, leading the halay with a red *mendil*, a microphone in the studio, a football in the stadium, a sled, a rocket, a submarine, a scooter through neon rain, a little painted canal boat, a safari jeep, a camel, a convertible past the mesas, a kayak, a bicycle with a flower basket, a straw hat on the beach, a lantern in the forest, a steam locomotive (the radio's face in the cab window), a balloon at the fair, a neon-lit car on a synthwave grid, and a shopping basket in the market. Passers-by walk the streets, beaches and markets (with umbrellas when it rains, sometimes a dog); tap one and they wave.
+
+**Stories happen on the way.** About 20 seconds after arriving somewhere, and every half minute or so after that, something happens that fits the place and the time of day. The corner card says what's going on ("Meanwhile…"), and most stories want a tap:
+- Anywhere outdoors: a storm rolls in (umbrella up, lightning, then a rainbow by day), a meteor shower (tap a falling star to make a wish), sky lanterns rising at night, a hot-air balloon festival, another little radio that walks along for a while.
+- Streets and markets: a parade (a marching band carrying the station's flag; a dragon dance in the neon alley; samba dancers on the beach), a street musician (tap the hat to tip), a snack stop (noodles, tea, ice cream, cotton candy or crêpes), a tourist who takes the radio's photo, a puddle to jump in.
+- On the water: fishing (tap when it bites: a fish, or an old boot), a message in a bottle (it reads the song title), a gondolier singing in Venice or a boat full of flowers.
+- Deserts, savannas and plains: a camel caravan, a sandstorm, animals at a waterhole, the great migration, wild horses, a flock of sheep crossing the road.
+- The north: the northern lights, forest animals gathering at a campfire, building a snowman one tap at a time.
+- Roads and rails: a hitchhiker (tap to give them a ride), a bike race, the train stopping at a station named after the station's city.
+- Special places: a wedding joining the halay (tap to pin gold on the couple), lighters at the concert, a couple dancing to the jazz, a listener calling the studio, a guest musician, a penalty kick, planting the station's flag on a tiny planet, a shipwreck with treasure, a flying carpet over the market, and a can toss at the fair that wins a teddy bear the radio carries.
+
+**It relates to the station:**
+- Switching stations sends a big pixel wave (a *dalga*) over the screen.
+- The radio then passes a road sign with the station's city and flag.
+- The corner card says where it's broadcasting from.
+
+**Your controls show up in the scene:**
+- **Volume:** sound rings come out of the radio, wider the louder it plays. At full volume the picture jumps on the beat; turning it down makes the radio go "shh". A small meter shows while you change it.
+- **Mute:** the colour drains out of the world.
+- **Sleep timer:** the radio puts on a nightcap, and the last five minutes slowly get darker.
+- **Favorites:** adding one floats a heart balloon.
+- **Pause:** the radio sits down and naps.
+
+**The world moves on:** day, dusk and night follow your clock; the moon shows its real phase; clouds and showers come and go (a rainbow after rain); the real season adds falling leaves, snow, petals or fireflies; and things happen on the way (balloons, dolphins, a whale, fireworks, lightning, a cat, a UFO, pyro, a crowd wave).
+
+**Tap the scene:**
+- Tap the radio to make it react; tap anywhere else to make it jump (some notes float high and can only be caught in the air).
+- Tap things to make them react: pop balloons, scatter birds and fish, feed a gull a *simit*, open a treasure chest, pick up the studio phone, kick the ball.
+- **Notes** collected on the way unlock 34 things for the radio, from 10 notes to 100,000: a scarf, sneakers, a cap, a cape, a crown, wings, a top hat, a fez, a nazar bead, a wizard hat and more, plus coat colours, antenna tips, pets that come along (a bird, a cat, a puppy), trails (sparkles, notes, a rainbow, a comet) and auras. At about 20 notes a minute that's an hour for the first ten things, and many weeks for all of them. When something unlocks, it gets a moment of its own: the scene dims, the new thing appears big on a card ("NEW!") and flies onto a magnified radio, which cheers; then the real radio blinks an outline around it for a few seconds, and the corner card shows its picture. Tap to skip ahead. The counter over the scene opens the **wardrobe**, which shows every item, what's next, and lets you choose what the radio wears. Everything is saved in your browser.
+
+**Easy to read and see.** The pixel look stays in the scene, the records, the icons and the big titles; everything you read is in a readable font at 13px or more.
+- **The little radio speaks:** what's going on (the song, where the station is, a story, a new item) appears in a speech bubble beside the radio, so the rest of the scene stays clear. On a narrow screen the bubble sits above the radio. Long lines stay up longer, and tapping the bubble moves on.
+- **Next and previous say where they go:** the station names appear under the buttons.
+- **The Aa menu** in the header sets how the page looks, and remembers it: light or dark; Readable or Pixel text (Readable, the default, uses a plain font for everything but the logo and titles; Pixel uses pixel type throughout); three text sizes; motion (Full; Calm, with no shaking or flashes and a slower scene; Still, a still picture that changes with each song; Still is also the default when the system asks for less motion); high contrast (black, white and yellow); and whether screen readers announce song changes and new items.
+
+The pixel page lives in `public/pixel.html`, `public/css/pixel.css` and `public/js/pixel/`:
+- `journey.js`: how places are chosen (title words, the station's country, the genre), and the journey itself.
+- `lands.js` and `lands2.js`: the places.
+- `stories.js`: the stories, with their captions in `public/js/i18n.js` (`story_*`).
+- `events.js`: smaller things that happen on the way.
+- `reveal.js`: the moment a new item is unlocked.
+- `pixkit.js`: drawing, the font, the radio character and flags.
+
+The classic page doesn't load any of it.
+
+## How it works
+
+`server.py` (Python standard library only) serves the site and does the work a browser can't:
+
+- reads program guides and song titles from station APIs (cached so stations aren't hammered)
+- reads the song title embedded in Icecast/Shoutcast streams
+- relays streams that block browsers (no CORS, or plain `http://` on an `https://` site); the player tries the direct stream first and only falls back to the relay when needed
+- proxies Radio Browser: search, the country list, and each country's most listened stations (cached, with stream-quality duplicates such as "128k MP3" / "AAC 192k" merged)
+
+The front end is plain HTML, CSS and JavaScript in `public/`, with no build step. HLS streams use [hls.js](https://github.com/video-dev/hls.js), loaded from a CDN only when needed.
+
+Directory stations carry free-text tags in every language ("noticias", "regional mexicana", "80er", "türkü"). `public/js/icons.js` maps them onto the shelves above (`TAG_RULES`); a station with no usable tags is placed by its name, and otherwise lands on *Other*.
+
+## Adding or changing stations
+
+Edit `data/stations.json`. The server picks up changes without a restart. A station looks like this:
+
+```json
+{ "id": "my-station", "name": "My Station", "region": "tr", "country": "TR", "city": "İzmir",
+  "genres": ["pop"], "tagline": "Short description", "mono": "MS",
+  "stream": "https://example.com/stream.mp3", "homepage": "https://example.com" }
+```
+
+- `region`: `tr` or `world` (which tab it appears in)
+- `mono`: up to 4 letters for the station badge
+- `schedule` (optional): `trt:<path>`, `ntv`, `bbc:<service>`, `nts:<1|2>`, `kexp`, `wnyc:<slug>`, `abc:<service>`, `radiofrance:<id>` or `dublab`
+- `track` (optional): where the song title comes from. The default reads it from the stream. Other values are `kexp`, `somafm:<channel>`, `radiofrance:<id>`, `dublab`, or `none` for talk stations.
+
+Stream URLs change from time to time. If a station stops playing, search for it to find a current URL in the directory.
+
+## Putting it on GitHub Pages
+
+GitHub Pages only serves files, so there Dalga runs without `server.py`. The page notices and does the work itself:
+
+- the station directory, countries and search come straight from Radio Browser. Only stations with https streams are listed, because browsers block `http://` audio on `https://` pages. All hand-picked stations stream over https.
+- program guides for TRT, NTV, BBC, WNYC, NTS and KEXP, whose feeds don't allow browsers, are fetched by a GitHub Action every 3 hours (`.github/workflows/pages.yml` runs `tools/build_static.py`) and published as `data/guides/*.json`
+- live guides and song titles from ABC, Radio France, dublab, KEXP and SomaFM come straight from their feeds
+- not available without the server: song titles sent inside streams (most other music stations), and the relay. The on-air antenna shows a steady signal instead of the live level.
+
+To publish it:
+
+1. Create a new repository on GitHub, for example `radio`. It will be at `https://<your-name>.github.io/radio/` (or `<your-domain>/radio/` if your main GitHub site has a custom domain), next to your existing site.
+2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**. Do this before uploading, so the first run can publish.
+3. Upload everything in this folder, including the `.github` folder (**Add file → Upload files**, then drag the files and folders in).
+4. Open the **Actions** tab. The *Publish to GitHub Pages* run takes about a minute; then the site is live. If it failed because Pages wasn't switched on yet, click **Run workflow**.
+
+To change stations, edit `data/stations.json` and push; the site rebuilds by itself. GitHub pauses scheduled workflows in repositories with no activity for 60 days, so if guides stop updating, open **Actions** and click **Run workflow** (or push any change).
+
+Other static hosts: run `python tools/build_static.py` and upload the `site` folder it makes. Guides then won't refresh by themselves; run it again to update them.
+
+## Putting it on a Python host
+
+Any host that can run a Python process gives you everything, including song titles from the streams: a small VPS, Render, Railway or Fly.io. Run with `HOST=0.0.0.0` and the platform's `PORT`. On a public server, stream relaying uses your server's bandwidth (about 1 MB per minute per listener) for the few stations that need it.

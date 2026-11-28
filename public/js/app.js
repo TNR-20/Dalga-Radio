@@ -1,0 +1,1146 @@
+import { t, getLang, setLang, applyI18n, has } from './i18n.js';
+import { Player } from './player.js';
+import * as backend from './backend.js';
+import { icon, discSVG, catDisc, genreOf, LABELS } from './icons.js';
+
+// ------------------------------------------------------------------ helpers
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nowSec = () => Date.now() / 1000;
+
+const store = {
+  get(key, fallback) {
+    try { const v = localStorage.getItem('dalga:' + key); return v == null ? fallback : JSON.parse(v); } catch { return fallback; }
+  },
+  set(key, value) { try { localStorage.setItem('dalga:' + key, JSON.stringify(value)); } catch {} },
+};
+
+const fmtTime = sec => new Intl.DateTimeFormat(getLang(), { hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(sec * 1000));
+const dayKey = sec => { const d = new Date(sec * 1000); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
+const startOfDay = (offset = 0) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + offset); return d.getTime() / 1000; };
+function dayLabel(sec) {
+  const k = dayKey(sec);
+  if (k === dayKey(startOfDay(0))) return t('today');
+  if (k === dayKey(startOfDay(1))) return t('tomorrow');
+  if (k === dayKey(startOfDay(-1))) return t('yesterday');
+  return new Intl.DateTimeFormat(getLang(), { weekday: 'long' }).format(new Date(sec * 1000));
+}
+function leftText(endSec) {
+  const mins = Math.max(1, Math.round((endSec - nowSec()) / 60));
+  return mins < 60 ? t('leftMin', { m: mins }) : t('leftH', { h: Math.floor(mins / 60), m: mins % 60 });
+}
+const genreLabel = g => (has('g_' + g) ? t('g_' + g) : g);
+
+// ------------------------------------------------------------------ categories
+// Station genres folded into the categories people actually think in.
+// Empty categories are hidden, so Arabesk only shows up where there is arabesk.
+
+const CATS = [
+  { id: 'pop', genres: ['pop'], label: 'cat_pop', title: 'cat_pop', disc: 'pop' },
+  { id: 'news', genres: ['news', 'talk'], label: 'cat_news', title: 'cat_news_long', disc: 'news' },
+  { id: 'turkish', genres: ['folk', 'turkish-classical'], label: 'cat_turkish', title: 'cat_turkish', disc: 'folk' },
+  { id: 'arabesk', genres: ['arabesk'], label: 'cat_arabesk', title: 'cat_arabesk', disc: 'arabesk' },
+  { id: 'jazz', genres: ['jazz', 'classical'], label: 'cat_jazz', title: 'cat_jazz', disc: 'jazz' },
+  { id: 'rock', genres: ['rock', 'eclectic'], label: 'cat_rock', title: 'cat_rock_long', disc: 'rock' },
+  { id: 'urban', genres: ['hiphop'], label: 'cat_urban', title: 'cat_urban', disc: 'hiphop' },
+  { id: 'oldies', genres: ['oldies'], label: 'cat_oldies', title: 'cat_oldies', disc: 'oldies' },
+  { id: 'chill', genres: ['chill', 'electronic', 'dance'], label: 'cat_chill', title: 'cat_chill_long', disc: 'chill' },
+  { id: 'worldmusic', genres: ['world'], label: 'cat_world', title: 'cat_world', disc: 'world' },
+  { id: 'latin', genres: ['latin'], label: 'cat_latin', title: 'cat_latin', disc: 'latin' },
+  { id: 'roots', genres: ['roots'], label: 'cat_roots', title: 'cat_roots', disc: 'roots' },
+  { id: 'faith', genres: ['faith'], label: 'cat_faith', title: 'cat_faith_long', disc: 'faith' },
+  { id: 'other', genres: [], label: 'cat_other', title: 'cat_other_long', disc: 'other' },
+];
+const CAT_OF_GENRE = Object.fromEntries(CATS.flatMap(c => c.genres.map(g => [g, c.id])));
+const categoryOf = st => CAT_OF_GENRE[genreOf(st)] || 'other';
+
+// ------------------------------------------------------------------ countries
+
+let regionNames = null;
+let regionLang = '';
+function countryName(code) {
+  if (regionLang !== getLang()) {
+    regionLang = getLang();
+    try { regionNames = new Intl.DisplayNames([regionLang], { type: 'region' }); } catch { regionNames = null; }
+  }
+  try { const n = regionNames?.of(code); if (n && n !== code) return n; } catch {}
+  return state.countries?.find(c => c.code === code)?.name || code;
+}
+
+// a language without a region ("tr", "de") still says where someone probably is
+const LANG_COUNTRY = { tr: 'TR', de: 'DE', fr: 'FR', it: 'IT', es: 'ES', pt: 'PT', nl: 'NL', pl: 'PL', ru: 'RU', uk: 'UA',
+  ja: 'JP', ko: 'KR', zh: 'CN', sv: 'SE', nb: 'NO', no: 'NO', da: 'DK', fi: 'FI', el: 'GR', cs: 'CZ', hu: 'HU', ro: 'RO',
+  bg: 'BG', sr: 'RS', hr: 'HR', he: 'IL', fa: 'IR', hi: 'IN', id: 'ID', th: 'TH', vi: 'VN', az: 'AZ', ka: 'GE' };
+function guessHomeCountry() {
+  for (const tag of navigator.languages?.length ? navigator.languages : [navigator.language || '']) {
+    const m = /^([a-z]{2,3})(?:-[a-z]{4})?(?:-([a-z]{2}))?\b/i.exec(tag);
+    if (m?.[2]) return m[2].toUpperCase();
+    if (m && LANG_COUNTRY[m[1].toLowerCase()]) return LANG_COUNTRY[m[1].toLowerCase()];
+  }
+  return null;
+}
+const HOME = guessHomeCountry();
+
+// Flags are SVGs from the open flag-icons set (MIT): Windows can't draw flag emoji.
+// If one fails to load, the two-letter code badge takes its place.
+const FLAG_CDN = 'https://cdn.jsdelivr.net/npm/flag-icons@7.6.0/flags/4x3/';
+const flagHtml = code =>
+  `<img class="flag" src="${FLAG_CDN}${code.toLowerCase()}.svg" alt="" width="22" height="16" loading="lazy" decoding="async" data-cc="${code}">`;
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || !img.classList.contains('flag')) return;
+  const badge = document.createElement('span');
+  badge.className = 'cc';
+  badge.textContent = img.dataset.cc;
+  img.replaceWith(badge);
+}, true);
+const isCountry = place => /^[A-Z]{2}$/.test(place || '');
+const fmtNum = n => new Intl.NumberFormat(getLang()).format(n);
+const countryCount = code => state.countries?.find(c => c.code === code)?.count || 0;
+
+// ------------------------------------------------------------------ state
+
+const state = {
+  stations: [],
+  byId: new Map(),
+  tab: store.get('tab', 'tr'),
+  cat: 'all',
+  current: null,
+  now: null,
+  onair: {},
+  schedule: null,
+  guideView: null,
+  guideDay: null,
+  showAll: false,
+  view: 'list',
+  favs: new Set(store.get('favs', [])),
+  extra: store.get('extraStations', {}),
+  recent: store.get('recent', []),
+  place: store.get('place', 'picks'),      // World tab: 'picks' (hand-picked), 'top' (worldwide) or a country code
+  pinnedPlaces: store.get('pinnedPlaces', []),
+  countries: null,                         // [{code, name, count}] from the directory
+  atlas: new Map(),                        // place -> {stations, next, loading, error}
+  search: { open: false, q: '', results: null, loading: false, seq: 0 },
+  sleep: null,
+};
+
+const audio = $('#audio');
+const player = new Player(audio);
+const playerEl = $('#player');
+const mini = $('#mini');
+const phone = matchMedia('(max-width: 760px)');
+const compact = matchMedia('(max-width: 960px)');
+
+// ------------------------------------------------------------------ stations
+
+const stationById = id => state.byId.get(id) || state.extra[id] || state.search.results?.find(s => s.id === id) ||
+  state.atlas.get(state.place)?.stations?.find(s => s.id === id) || null;
+
+/** Directory stations have no tagline: describe them by genre and place instead. */
+function describe(st) {
+  const g = genreOf(st);
+  const where = [st.city, st.country && countryName(st.country)].filter(Boolean);
+  return [g ? genreLabel(g) : '', ...where].filter(Boolean).join(' · ');
+}
+const tagline = st => (getLang() === 'tr' && st.tagline_tr) || st.tagline || describe(st);
+
+function keepExtra(st) {
+  if (state.byId.has(st.id)) return;
+  state.extra[st.id] = st;
+  const used = new Set([...state.favs, ...state.recent]);
+  for (const id of Object.keys(state.extra)) if (!used.has(id) && id !== st.id) delete state.extra[id];
+  store.set('extraStations', state.extra);
+}
+
+function listFor(tab) {
+  if (tab === 'tr') return state.stations.filter(s => s.region === 'tr');
+  if (tab === 'world') return placeList(state.place);
+  if (tab === 'favs') return [...state.favs].map(stationById).filter(Boolean);
+  return [];
+}
+
+const normName = s => String(s || '').toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, '');
+
+/** A country's hand-picked stations first, then the directory's, without listing a station twice. */
+function placeList(place) {
+  if (place === 'picks') return state.stations.filter(s => s.region === 'world');
+  const own = isCountry(place) ? state.stations.filter(s => s.country === place) : [];
+  const found = state.atlas.get(place)?.stations || [];
+  const names = own.map(s => normName(s.name)).filter(n => n.length >= 4);
+  const streams = new Set(own.map(s => s.stream));
+  const dupe = st => {
+    const n = normName(st.name);
+    return streams.has(st.stream) || (n.length >= 4 && names.some(m => n.startsWith(m) || m.startsWith(n)));
+  };
+  return [...own, ...found.filter(st => !dupe(st))];
+}
+
+function onAirFor(st) {
+  if (state.current?.id === st.id && state.now?.program) return { program: state.now.program, next: state.now.next };
+  return state.onair[st.id] || null;
+}
+function currentProgram(info) {
+  if (!info) return null;
+  const n = nowSec();
+  if (info.program && info.program.end > n) return info.program;
+  if (info.next && info.next.start <= n && info.next.end > n) return info.next;
+  return null;
+}
+function nextProgram(info, prog) {
+  if (!info?.next || info.next === prog) return null;
+  return info.next.start >= prog.end - 60 ? info.next : null;
+}
+const currentTrack = st => (st && state.current?.id === st.id && state.now?.id === st.id ? state.now.track : null);
+const trackText = tr => (tr.artist ? `${tr.artist} — ${tr.title}` : tr.title);
+
+// ------------------------------------------------------------------ records & shelves
+
+function badgeHtml(st) {
+  if (state.current?.id === st.id) {
+    if (player.state === 'playing') return icon('pause', 13);
+    if (player.state === 'loading') return '<span class="spinner"></span>';
+  }
+  return icon('play', 13);
+}
+
+const favMark = () => `<span class="rec-fav" title="${esc(t('favOn'))}">${icon('starFill', 12)}</span>`;
+
+function recHtml(st) {
+  return `<button type="button" class="rec" data-id="${esc(st.id)}" aria-current="${state.current?.id === st.id}" aria-label="${esc(t('playStation', { name: st.name }))}" title="${esc(st.name)}">
+    <span class="rec-disc">${discSVG(st)}<span class="rec-badge">${badgeHtml(st)}</span>${state.favs.has(st.id) ? favMark() : ''}</span>
+    <span class="rec-name">${esc(st.name)}</span>
+  </button>`;
+}
+
+function shelfDot(labelKey) {
+  const s = LABELS[labelKey] || LABELS.pop;
+  return `<span class="shelf-dot" aria-hidden="true"><i style="--lb:${s.bg}${s.ring ? `;--lr:${s.ring}` : ''}"></i></span>`;
+}
+
+function shelfCols() {
+  const w = $('#list').clientWidth || 700;
+  return Math.max(2, Math.floor((w + 14) / (124 + 14)));
+}
+
+/** One labelled shelf of records. Truncated shelves get a "see all" that opens the category. */
+function shelfHtml({ title, dot, catId }, items, { truncate = false } = {}) {
+  const cols = shelfCols();
+  const limit = truncate && !phone.matches ? cols : Infinity;
+  const showAll = truncate && catId && items.length > (phone.matches ? 3 : cols);
+  return `<section class="shelf">
+    <div class="shelf-head">
+      ${shelfDot(dot)}
+      <h3 class="shelf-title">${esc(title)}</h3>
+      <span class="shelf-count">${esc(t('stationsN', { n: items.length }))}</span>
+      ${showAll ? `<button type="button" class="see-all" data-cat="${catId}">${esc(t('seeAll'))}${icon('arrow', 15)}</button>` : ''}
+    </div>
+    <div class="shelf-grid${truncate ? '' : ' wrap'}">${items.slice(0, limit).map(recHtml).join('')}</div>
+    <div class="plank" aria-hidden="true"></div>
+  </section>`;
+}
+
+function renderTabs() {
+  for (const btn of $$('#tabs .tab')) btn.setAttribute('aria-selected', String(btn.dataset.tab === state.tab));
+  const count = $('#favCount');
+  count.textContent = state.favs.size ? fmtNum(state.favs.size) : '';
+  count.hidden = !state.favs.size;
+}
+
+function renderCats() {
+  const bar = $('#cats');
+  const base = listFor(state.tab);
+  const counts = {};
+  for (const s of base) counts[categoryOf(s)] = (counts[categoryOf(s)] || 0) + 1;
+  if (state.cat !== 'all' && !counts[state.cat]) state.cat = 'all';
+  const cats = CATS.filter(c => counts[c.id]);
+  bar.hidden = cats.length < 2 || (state.search.open && !!state.search.q.trim());
+  if (bar.hidden) return;
+  bar.innerHTML =
+    `<button type="button" class="cat" data-cat="all" aria-pressed="${state.cat === 'all'}" title="${base.length}"><span class="cat-all">${icon('grid', 16)}</span>${esc(t('all'))}</button>` +
+    cats.map(c => `<button type="button" class="cat" data-cat="${c.id}" aria-pressed="${state.cat === c.id}" title="${esc(t('stationsN', { n: counts[c.id] }))}">${catDisc(c.disc)}${esc(t(c.label))}</button>`).join('');
+}
+
+let lastCols = 0;
+function renderList() {
+  const list = $('#list');
+  lastCols = shelfCols();
+  if (state.search.open && state.search.q.trim()) { renderSearch(); return; }
+  const base = listFor(state.tab);
+  const atlas = state.tab === 'world' && state.place !== 'picks' ? state.atlas.get(state.place) || { loading: true } : null;
+  let html = base.length ? shelvesHtml(base) : '';
+  if (atlas) html += atlasFootHtml(atlas, base.length);
+  else if (state.tab === 'tr' && base.length) {
+    const n = countryCount('TR');
+    html += `<button type="button" class="pillbtn goto-place" data-goto-place="TR">${esc(t('moreFromTr'))}${n ? `<span class="pill-n">${esc(fmtNum(n))}</span>` : ''}${icon('arrow', 15)}</button>`;
+  }
+  list.innerHTML = html || `<p class="empty">${esc(state.tab === 'favs' ? t('favsEmpty') : t('noMatch'))}</p>`;
+}
+
+function shelvesHtml(base) {
+  if (state.cat === 'all') {
+    return CATS
+      .map(c => ({ c, items: base.filter(s => categoryOf(s) === c.id) }))
+      .filter(g => g.items.length)
+      .map(g => shelfHtml({ title: t(g.c.title), dot: g.c.disc, catId: g.c.id }, g.items, { truncate: true }))
+      .join('');
+  }
+  const c = CATS.find(x => x.id === state.cat);
+  return shelfHtml({ title: t(c.title), dot: c.disc }, base.filter(s => categoryOf(s) === c.id));
+}
+
+/** Under a country's shelves: loading, an error with retry, or how many there are and "load more". */
+function atlasFootHtml(atlas, shown) {
+  if (atlas.loading) return `<p class="loading-row">${esc(t('loadingStations'))}…</p>`;
+  if (atlas.error && !atlas.stations) {
+    return `<p class="empty">${esc(t('placeError'))} <button type="button" class="linkbtn" data-retry>${esc(t('retry'))}</button></p>`;
+  }
+  if (!atlas.stations) return '';
+  if (!shown) return `<p class="empty">${esc(t('placeEmpty'))}</p>`;
+  const total = isCountry(state.place) ? countryCount(state.place) : (state.countries || []).reduce((n, c) => n + c.count, 0);
+  const where = isCountry(state.place) ? countryName(state.place) : t('placeWorld');
+  // on GitHub Pages only https streams are listed, so the directory's totals don't apply
+  const note = backend.isStatic() ? t('showingSome', { n: fmtNum(shown), where })
+    : total > shown ? t('showingOf', { n: fmtNum(shown), total: fmtNum(total), where })
+    : t('showingAll', { n: fmtNum(shown), where });
+  return `<div class="atlas-foot">
+    <p>${esc(note)}</p>
+    ${atlas.next != null ? `<button type="button" class="pillbtn" data-more-stations${atlas.busy ? ' disabled' : ''}>${esc(atlas.busy ? t('loadingStations') + '…' : t('moreStations'))}</button>` : ''}
+    ${atlas.error ? `<p class="atlas-err">${esc(t('placeError'))}</p>` : ''}
+  </div>`;
+}
+
+// ------------------------------------------------------------------ the World tab's country bar
+
+/** Chips: hand-picked, worldwide, then the listener's country, countries picked from the full list, and the biggest ones. */
+function placeChips() {
+  const codes = [];
+  const add = c => { if (isCountry(c) && !codes.includes(c)) codes.push(c); };
+  add(HOME);
+  state.pinnedPlaces.forEach(add);
+  if (isCountry(state.place)) add(state.place);
+  for (const c of state.countries || []) { if (codes.length >= 6) break; add(c.code); }
+  return codes;
+}
+
+function renderPlaces() {
+  const bar = $('#places');
+  bar.hidden = state.tab !== 'world' || (state.search.open && !!state.search.q.trim());
+  if (bar.hidden) return;
+  const chip = (place, inner, title = '') =>
+    `<button type="button" class="place" data-place="${place}" aria-pressed="${state.place === place}"${title ? ` title="${esc(title)}"` : ''}>${inner}</button>`;
+  bar.innerHTML =
+    chip('picks', `${icon('record', 17)}${esc(t('placePicks'))}`, t('placePicksHint')) +
+    chip('top', `${icon('globe', 17)}${esc(t('placeTop'))}`) +
+    placeChips().map(c => chip(c, `${flagHtml(c)}${esc(countryName(c))}`,
+      countryCount(c) ? t('stationsN', { n: fmtNum(countryCount(c)) }) : '')).join('') +
+    `<button type="button" class="place place-all" data-place-dialog aria-haspopup="dialog">${esc(t('allCountries'))}${state.countries ? `<span class="pill-n">${state.countries.length}</span>` : ''}${icon('chevron', 14)}</button>`;
+  // on phones the bar scrolls sideways: keep the chosen place in view
+  const on = bar.querySelector('[aria-pressed="true"]');
+  if (on && bar.scrollWidth > bar.clientWidth) {
+    const r = on.getBoundingClientRect();
+    const b = bar.getBoundingClientRect();
+    if (r.left < b.left || r.right > b.right) bar.scrollLeft += r.left - b.left - 16;
+  }
+}
+
+function choosePlace(place, { pin = false } = {}) {
+  if (pin && isCountry(place) && !placeChips().includes(place)) {
+    state.pinnedPlaces = [place, ...state.pinnedPlaces.filter(c => c !== place)].slice(0, 3);
+    store.set('pinnedPlaces', state.pinnedPlaces);
+  }
+  state.place = place;
+  state.cat = 'all';
+  store.set('place', place);
+  renderPlaces();
+  renderCats();
+  renderList();
+  loadPlace(place);
+}
+
+/** Fetch a country's (or the world's) most listened stations; `more` fetches the next page. */
+async function loadPlace(place, more = false) {
+  if (place === 'picks') return;
+  let atlas = state.atlas.get(place);
+  if (atlas?.loading || (atlas?.stations && !more) || (more && atlas?.next == null)) return;
+  atlas ??= { stations: null, next: 0 };
+  atlas.loading = !atlas.stations;   // a first load replaces the list; "more" keeps it on screen
+  atlas.busy = true;
+  atlas.error = false;
+  state.atlas.set(place, atlas);
+  const refresh = () => { if (state.tab === 'world' && state.place === place) { renderCats(); renderList(); } };
+  refresh();
+  try {
+    const params = { offset: String(atlas.next || 0), limit: '200' };
+    if (isCountry(place)) params.country = place;
+    const data = await backend.browse(params);
+    const seen = new Set((atlas.stations || []).map(s => s.id));
+    atlas.stations = [...(atlas.stations || []), ...data.stations.filter(s => !seen.has(s.id))];
+    atlas.next = data.next;
+  } catch (err) {
+    console.warn(err);
+    atlas.error = true;
+  }
+  atlas.loading = atlas.busy = false;
+  refresh();
+}
+
+async function loadCountries() {
+  if (state.countries) return;
+  try {
+    state.countries = (await backend.countries()).countries;
+    renderPlaces();
+    if (state.tab !== 'favs') renderList();   // counts in the footers
+    if ($('#placeDialog').open) renderPlaceList();
+  } catch (err) { console.warn(err); }
+}
+
+// ---- the full country list
+function renderPlaceList() {
+  const q = normName($('#placeInput').value);
+  const lang = getLang();
+  const collator = new Intl.Collator(lang);
+  const rows = (state.countries || [])
+    .map(c => ({ ...c, local: countryName(c.code) }))
+    .filter(c => !q || normName(c.local).includes(q) || normName(c.name).includes(q) || c.code.toLowerCase() === q)
+    .sort((a, b) => collator.compare(a.local, b.local));
+  const row = c => `<button type="button" class="place-row" data-place="${c.code}" aria-current="${state.place === c.code}">
+      ${flagHtml(c.code)}<span class="place-row-name">${esc(c.local)}</span><span class="place-row-n">${esc(fmtNum(c.count))}</span>
+    </button>`;
+  const home = !q && HOME ? rows.find(c => c.code === HOME) : null;
+  let html = '';
+  if (!state.countries) html = `<p class="loading-row">${esc(t('loadingStations'))}…</p>`;
+  else if (!rows.length) html = `<p class="empty">${esc(t('searchNone'))}</p>`;
+  else {
+    if (home) html += `<p class="place-group">${esc(t('nearYou'))}</p>${row(home)}<p class="place-group">${esc(t('allCountries'))}</p>`;
+    html += rows.map(row).join('');
+  }
+  $('#placeList').innerHTML = html;
+}
+
+function openPlaceDialog() {
+  const dlg = $('#placeDialog');
+  $('#placeInput').value = '';
+  renderPlaceList();
+  dlg.showModal();
+  loadCountries();
+  if (!phone.matches) $('#placeInput').focus();
+  $('#placeList [aria-current="true"]')?.scrollIntoView({ block: 'center' });
+}
+
+function renderSearch() {
+  const list = $('#list');
+  const q = state.search.q.trim().toLocaleLowerCase(getLang());
+  const pool = [...state.stations, ...Object.values(state.extra).filter(s => !state.byId.has(s.id))];
+  const local = pool.filter(s => [s.name, s.city, s.tagline, s.tagline_tr, t(CATS.find(c => c.id === categoryOf(s))?.label || ''), ...(s.genres || []).map(genreLabel)]
+    .join(' ').toLocaleLowerCase(getLang()).includes(q));
+  const localIds = new Set(local.map(s => s.id));
+  const world = (state.search.results || []).filter(s => !localIds.has(s.id));
+  let html = local.length ? shelfHtml({ title: t('searchLocal'), dot: 'eclectic' }, local) : '';
+  if (state.search.loading) html += `<p class="loading-row">${esc(t('searching'))}…</p>`;
+  else if (world.length) html += shelfHtml({ title: t('searchWorld'), dot: 'world' }, world);
+  if (!html) html = `<p class="empty">${esc(state.search.results ? t('searchNone') : t('searchHint'))}</p>`;
+  list.innerHTML = html;
+}
+
+/** Update the playing ring and badges without rebuilding the shelves. */
+function refreshCards() {
+  for (const el of $$('#list .rec')) {
+    const st = stationById(el.dataset.id);
+    if (!st) continue;
+    el.setAttribute('aria-current', String(state.current?.id === st.id));
+    el.querySelector('.rec-badge').innerHTML = badgeHtml(st);
+    const mark = el.querySelector('.rec-fav');
+    if (state.favs.has(st.id) && !mark) el.querySelector('.rec-disc').insertAdjacentHTML('beforeend', favMark());
+    else if (!state.favs.has(st.id) && mark) mark.remove();
+  }
+}
+
+function renderBrowse() { renderTabs(); renderPlaces(); renderCats(); renderList(); }
+
+// ------------------------------------------------------------------ player card
+
+let discKey = '';
+function renderPlayer() {
+  const st = state.current;
+  const ps = player.state;
+  playerEl.dataset.state = ps;
+  mini.dataset.state = ps;
+
+  if (discKey !== (st?.id || '-')) { discKey = st?.id || '-'; $('#playerDisc').innerHTML = discSVG(st); }
+
+  $('#tagText').textContent = !st ? t('tagWelcome') : ({ playing: t('tagOnAir'), loading: t('tagConnecting'), error: t('tagOffline') }[ps] || t('tagStandby'));
+  $('#stationName').textContent = st ? st.name : t('pickRecord');
+
+  const fav = $('#favBtn');
+  fav.hidden = !st;
+  if (st) {
+    const on = state.favs.has(st.id);
+    fav.setAttribute('aria-pressed', String(on));
+    fav.setAttribute('aria-label', t(on ? 'favRemove' : 'favAdd', { name: st.name }));
+    fav.title = t(on ? 'favRemove' : 'favAdd', { name: st.name });
+    $('#favIcon').innerHTML = icon(on ? 'starFill' : 'star', 18);
+    $('#favText').textContent = t(on ? 'favOn' : 'favOff');
+  }
+
+  const track = currentTrack(st);
+  const info = st ? onAirFor(st) : null;
+  const prog = currentProgram(info);
+  const line = $('#line');
+  line.textContent = !st ? t('pickHint') : track ? trackText(track) : prog ? prog.title : tagline(st);
+  line.title = line.textContent;
+
+  const bar = $('#bar');
+  bar.hidden = !prog;
+  if (prog) $('#barFill').style.width = Math.max(0, Math.min(100, (nowSec() - prog.start) / (prog.end - prog.start) * 100)) + '%';
+
+  let small = '';
+  if (prog && track) small = `${prog.title} · ${leftText(prog.end)}`;
+  else if (prog) {
+    const next = nextProgram(info, prog);
+    small = leftText(prog.end) + (next ? ' · ' + t('nextColon', { title: next.title }) : '');
+  } else if (st && state.now?.id === st.id && state.now.recent?.[0]) {
+    small = `${t('before')}: ${trackText(state.now.recent[0])}`;
+  }
+  $('#small').textContent = small;
+
+  $('#prevBtn').disabled = $('#nextBtn').disabled = !st;
+  const site = $('#siteBtn');
+  site.hidden = !st?.homepage;
+  if (st?.homepage) site.href = st.homepage;
+
+  renderSleepLabel();
+  renderMini();
+  updateTitle();
+}
+
+function updateTitle() {
+  const st = state.current;
+  const track = currentTrack(st);
+  document.title = st && player.state === 'playing' ? `${track ? trackText(track) + ' · ' : ''}${st.name} — Dalga` : 'Dalga — live radio';
+}
+
+// the antenna in the status line follows the real signal level
+let lvlRaf = 0;
+let lvlSmooth = -60;
+function levelTick() {
+  const tag = $('#tag');
+  const db = player.level();
+  if (db == null) { tag.dataset.lvl = '0'; lvlRaf = 0; return; }
+  lvlSmooth = lvlSmooth * 0.75 + db * 0.25;
+  tag.dataset.lvl = lvlSmooth > -17 ? '2' : lvlSmooth > -30 ? '1' : '0';
+  lvlRaf = requestAnimationFrame(levelTick);
+}
+function startLevel() {
+  if (!player.canMeasure) { $('#tag').dataset.lvl = player.state === 'playing' ? '2' : '0'; return; }
+  if (!lvlRaf) lvlRaf = requestAnimationFrame(levelTick);
+}
+
+// ------------------------------------------------------------------ guide: now and next
+
+function renderGuide() {
+  const st = state.current;
+  const body = $('#guideBody');
+  const seg = $('#guideSeg');
+  if (!st) {
+    seg.hidden = true;
+    $('#dayPick').hidden = true;
+    body.innerHTML = `<p class="guide-empty">${esc(t('noStation'))}</p>`;
+    $('#guideFoot').innerHTML = '';
+    return;
+  }
+  const hasSchedule = !!st.schedule;
+  const hasTracks = backend.hasSongTitles(st);
+  const view = hasSchedule ? (state.guideView || 'schedule') : 'recent';
+  seg.hidden = !(hasSchedule && hasTracks);
+  for (const b of $$('.seg-btn', seg)) b.setAttribute('aria-selected', String(b.dataset.gview === view));
+
+  if (view === 'schedule') renderSchedule(st);
+  else { $('#dayPick').hidden = true; renderRecent(st, hasSchedule, hasTracks); }
+
+  const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').replace(/_/g, ' ');
+  $('#guideFoot').innerHTML = esc(t('tzNote', { tz })) +
+    (st.homepage ? ` · <a href="${esc(st.homepage)}" target="_blank" rel="noopener">${esc(t('website'))}</a>` : '');
+}
+
+const rowHtml = (time, title, past = false) =>
+  `<li class="row${past ? ' past' : ''}"><span class="row-time">${esc(time)}</span><span class="row-title">${esc(title)}</span></li>`;
+
+function nowBoxHtml(title, { sub = '', pct = null, left = '' } = {}) {
+  return `<div class="now-box" data-now>
+    <span class="now-tag">${esc(t('nowTag'))}</span>
+    <span class="now-title">${esc(title)}</span>
+    ${sub ? `<span class="now-sub">${esc(sub)}</span>` : ''}
+    ${pct != null ? `<div class="now-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>` : ''}
+    ${left ? `<span class="now-left">${esc(left)}</span>` : ''}
+  </div>`;
+}
+
+function renderSchedule(st) {
+  const body = $('#guideBody');
+  const pick = $('#dayPick');
+  const sched = state.schedule?.id === st.id ? state.schedule : null;
+  if (!sched) { pick.hidden = true; body.innerHTML = '<p class="loading-row">…</p>'; return; }
+  if (sched.error || !sched.items.length) { pick.hidden = true; body.innerHTML = `<p class="guide-empty">${esc(t('guideUnavailable'))}</p>`; return; }
+
+  const n = nowSec();
+  const today0 = startOfDay(0);
+  const items = sched.items.filter(p => p.end > today0);
+  const keyOf = p => dayKey(Math.max(p.start, today0));
+  const keys = [...new Set(items.map(keyOf))];
+  if (!state.guideDay || !keys.includes(state.guideDay)) state.guideDay = keys.includes(dayKey(n)) ? dayKey(n) : keys[0];
+  pick.hidden = keys.length < 2;
+  $('#daySelect').innerHTML = keys.map(k => {
+    const sample = items.find(p => keyOf(p) === k);
+    return `<option value="${k}"${k === state.guideDay ? ' selected' : ''}>${esc(dayLabel(Math.max(sample.start, today0)))}</option>`;
+  }).join('');
+
+  const dayItems = items.filter(p => keyOf(p) === state.guideDay);
+  if (state.guideDay !== dayKey(n)) {
+    body.innerHTML = `<ol class="rows">${dayItems.map(p => rowHtml(fmtTime(p.start), p.title)).join('')}</ol>`;
+    return;
+  }
+  const live = dayItems.find(p => p.start <= n && n < p.end);
+  const past = dayItems.filter(p => p.end <= n);
+  const upcoming = dayItems.filter(p => p.start > n && p !== live);
+  const shown = state.showAll ? upcoming : upcoming.slice(0, 6);
+  let html = '';
+  if (state.showAll && past.length) html += `<ol class="rows">${past.map(p => rowHtml(fmtTime(p.start), p.title, true)).join('')}</ol>`;
+  if (live) {
+    html += nowBoxHtml(live.title, {
+      sub: [live.host, live.subtitle].filter(Boolean).join(' · '),
+      pct: Math.round((n - live.start) / (live.end - live.start) * 100),
+      left: `${fmtTime(live.start)}–${fmtTime(live.end)} · ${leftText(live.end)}`,
+    });
+  }
+  if (shown.length) html += `<ol class="rows">${shown.map(p => rowHtml(fmtTime(p.start), p.title)).join('')}</ol>`;
+  if (past.length || upcoming.length > 6) {
+    html += `<button type="button" class="more" data-more>${esc(state.showAll ? t('lessDay') : t('wholeDay'))}${icon(state.showAll ? 'chevron' : 'arrow', 15)}</button>`;
+  }
+  body.innerHTML = html;
+  if (state.showAll) requestAnimationFrame(() => body.querySelector('[data-now]')?.scrollIntoView({ block: 'nearest' }));
+}
+
+function renderRecent(st, hasSchedule, hasTracks) {
+  const body = $('#guideBody');
+  const now = state.now?.id === st.id ? state.now : null;
+  const intro = !hasSchedule
+    ? `<p class="guide-empty"><b>${esc(t('noGuideTitle'))}</b>${esc(hasTracks ? t('noGuide', { name: st.name }) : t(backend.isStatic() ? 'noGuideStatic' : 'noGuideNoSongs', { name: st.name }))}</p>`
+    : '';
+  if (!now?.track && !now?.recent?.length) {
+    body.innerHTML = intro || `<p class="guide-empty">${esc(t('noSongsYet'))}</p>`;
+    return;
+  }
+  body.innerHTML = intro +
+    (now.track ? nowBoxHtml(trackText(now.track)) : '') +
+    (now.recent?.length ? `<ol class="rows">${now.recent.map(s => rowHtml(fmtTime(s.at), trackText(s))).join('')}</ol>` : '');
+}
+
+// ------------------------------------------------------------------ mini player
+
+let playerVisible = true;
+let miniKey = '';
+function renderMini() {
+  const st = state.current;
+  mini.hidden = !st || playerVisible || !compact.matches;
+  if (mini.hidden) return;
+  if (miniKey !== st.id) { $('#miniDisc').innerHTML = discSVG(st); miniKey = st.id; }
+  $('#miniName').textContent = st.name;
+  const track = currentTrack(st);
+  const prog = currentProgram(onAirFor(st));
+  $('#miniLine').textContent = track ? trackText(track) : (prog?.title || tagline(st));
+}
+new IntersectionObserver(([e]) => { playerVisible = e.isIntersecting; renderMini(); }, { threshold: 0.1 }).observe(playerEl);
+compact.addEventListener('change', renderMini);
+phone.addEventListener('change', renderList);
+new ResizeObserver(() => { if (!phone.matches && shelfCols() !== lastCols) renderList(); }).observe($('#list'));
+
+// ------------------------------------------------------------------ data
+
+let nowSeq = 0;
+async function fetchNow() {
+  const st = state.current;
+  if (!st) return;
+  const seq = ++nowSeq;
+  try {
+    const data = await backend.nowPlaying(st, !state.byId.has(st.id));
+    if (seq !== nowSeq || state.current?.id !== st.id) return;
+    const before = JSON.stringify(state.now?.track);
+    state.now = { ...data, id: st.id };
+    if (data.program) state.onair[st.id] = { program: data.program, next: data.next };
+    renderPlayer();
+    renderGuide();
+    if (JSON.stringify(data.track) !== before) updateMediaSession();
+  } catch (err) { console.warn(err); }
+}
+
+async function fetchSchedule() {
+  const st = state.current;
+  if (!st?.schedule) return;
+  try {
+    const data = await backend.schedule(st);
+    if (state.current?.id !== st.id) return;
+    state.schedule = { id: st.id, items: data.items || [], error: data.error };
+  } catch {
+    if (state.current?.id === st.id) state.schedule = { id: st.id, items: [], error: true };
+  }
+  renderGuide();
+}
+
+async function fetchOnAir() {
+  try {
+    Object.assign(state.onair, await backend.onAirAll());
+    renderPlayer();
+  } catch (err) { console.warn(err); }
+}
+
+/** Search the open directory by name and by genre tag at once. */
+let searchTimer;
+async function runWorldSearch() {
+  const s = state.search;
+  const q = s.q.trim();
+  const seq = ++s.seq;
+  if (q.length < 2) { s.results = null; s.loading = false; renderList(); return; }
+  s.loading = true;
+  renderList();
+  const [byName, byTag] = await Promise.allSettled([
+    backend.search({ name: q, limit: '30' }),
+    backend.search({ tag: q, limit: '30' }),
+  ]);
+  if (seq !== s.seq) return;
+  const seen = new Set();
+  s.results = [byName, byTag]
+    .flatMap(r => (r.status === 'fulfilled' ? r.value.stations || [] : []))
+    .filter(st => !seen.has(st.id) && seen.add(st.id))
+    .slice(0, 40);
+  s.loading = false;
+  renderList();
+}
+
+/** The search field is always on screen: "open" focuses it, closing clears it. */
+function openSearch(open) {
+  const s = state.search;
+  if (open) { $('#searchInput').focus(); return; }
+  s.open = false;
+  s.q = ''; s.results = null; s.loading = false; s.seq++;
+  $('#searchInput').value = '';
+  $('#searchClose').hidden = true;
+  renderPlaces();
+  renderCats();
+  renderList();
+}
+
+// ------------------------------------------------------------------ actions
+
+function selectStation(st, { play = true } = {}) {
+  if (!st) return;
+  const changed = state.current?.id !== st.id;
+  state.current = st;
+  keepExtra(st);
+  state.recent = [st.id, ...state.recent.filter(id => id !== st.id)].slice(0, 12);
+  store.set('recent', state.recent);
+  store.set('last', st.id);
+  if (changed) {
+    state.now = null;
+    state.schedule = null;
+    state.guideDay = null;
+    state.guideView = null;
+    state.showAll = false;
+  }
+  if (play) player.play(st);
+  renderPlayer();
+  refreshCards();
+  renderGuide();
+  updateMediaSession();
+  if (changed || !state.now) { fetchNow(); fetchSchedule(); }
+}
+
+function togglePlay() {
+  if (player.state === 'playing' || player.state === 'loading') player.pause();
+  else if (state.current) player.play(state.current);
+}
+
+function step(dir) {
+  const st = state.current;
+  if (!st) return;
+  const visible = $$('#list .rec').map(el => stationById(el.dataset.id)).filter(Boolean);
+  let list = visible.some(s => s.id === st.id) ? visible : null;
+  list ??= st.region === 'search' ? (state.search.results || [])
+    : st.region === 'atlas' ? listFor('world')
+    : state.stations.filter(s => s.region === st.region);
+  if (!list.length) return;
+  const i = list.findIndex(s => s.id === st.id);
+  selectStation(list[(i + dir + list.length) % list.length]);
+}
+
+function toggleFav(st) {
+  if (!st) return;
+  const adding = !state.favs.has(st.id);
+  if (adding) { state.favs.add(st.id); keepExtra(st); toast(t('favAdded', { name: st.name }), 4500); }
+  else { state.favs.delete(st.id); toast(t('favRemoved', { name: st.name })); }
+  store.set('favs', [...state.favs]);
+  renderPlayer();
+  renderTabs();
+  refreshCards();
+  if (state.tab === 'favs') { renderCats(); renderList(); }
+  // a little pop on the star and the tab count, so it's clear where the station went
+  if (adding) for (const el of [$('#favIcon'), $('#favCount')]) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+}
+
+let toastTimer;
+function toast(msg, ms = 3200) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.hidden = true; }, ms);
+}
+
+// ---- volume
+const volInput = $('#vol');
+function renderVolume() {
+  const v = Math.round(player.volume * 100);
+  volInput.value = String(v);
+  volInput.style.setProperty('--pct', v + '%');
+  $('#muteBtn').setAttribute('aria-pressed', String(player.muted));
+  $('#muteIcon').innerHTML = icon(player.muted || v === 0 ? 'speakerMute' : 'speaker', 20);
+}
+function setVolume(v) {
+  player.setVolume(v);
+  if (player.muted && v > 0) player.setMuted(false);
+  store.set('volume', player.volume);
+  store.set('muted', player.muted);
+  renderVolume();
+}
+function toggleMute() {
+  player.setMuted(!player.muted);
+  store.set('muted', player.muted);
+  renderVolume();
+}
+
+// ---- sleep timer
+const SLEEP_OPTIONS = [0, 15, 30, 45, 60, 90];
+let sleepTick = null;
+function setSleep(minutes) {
+  clearInterval(sleepTick);
+  player.setFade(1);
+  if (!minutes) {
+    if (state.sleep) toast(t('sleepCancel'));
+    state.sleep = null;
+  } else {
+    state.sleep = { until: Date.now() + minutes * 60000 };
+    sleepTick = setInterval(onSleepTick, 1000);
+    toast(t('sleepSet', { m: minutes }));
+  }
+  renderSleepMenu();
+  renderSleepLabel();
+}
+function onSleepTick() {
+  if (!state.sleep) return;
+  const left = (state.sleep.until - Date.now()) / 1000;
+  if (left <= 0) {
+    clearInterval(sleepTick);
+    state.sleep = null;
+    player.pause();
+    player.setFade(1);
+    toast(t('sleepDone'), 6000);
+  } else if (left < 30) {
+    player.setFade(left / 30);   // gentle fade over the last 30 seconds
+  }
+  renderSleepLabel();
+}
+function renderSleepLabel() {
+  $('#sleepBtn').setAttribute('aria-pressed', String(!!state.sleep));
+  if (!state.sleep) { $('#sleepLabel').textContent = ''; return; }
+  const left = Math.max(0, Math.round((state.sleep.until - Date.now()) / 1000));
+  $('#sleepLabel').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+}
+function renderSleepMenu() {
+  $('#sleepMenu').innerHTML = SLEEP_OPTIONS.map(m =>
+    `<button type="button" role="menuitemradio" data-min="${m}" aria-checked="${m === 0 && !state.sleep}">${esc(m ? t('minutes', { m }) : t('sleepOff'))}</button>`
+  ).join('');
+}
+function openSleepMenu(open) {
+  const menu = $('#sleepMenu');
+  menu.hidden = !open;
+  $('#sleepBtn').setAttribute('aria-expanded', String(open));
+  if (open) { renderSleepMenu(); menu.querySelector('button')?.focus(); }
+}
+
+// ---- media session (lock screen, media keys)
+function updateMediaSession() {
+  if (!('mediaSession' in navigator)) return;
+  const st = state.current;
+  if (!st) return;
+  const track = currentTrack(st);
+  const prog = currentProgram(onAirFor(st));
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: track ? track.title : (prog?.title || st.name),
+      artist: track ? (track.artist || st.name) : st.name,
+      album: track || prog ? st.name : 'Dalga',
+      artwork: [{ src: new URL('favicon.svg', location.href).href, sizes: '512x512', type: 'image/svg+xml' }],
+    });
+  } catch {}
+}
+if ('mediaSession' in navigator) {
+  const set = (a, fn) => { try { navigator.mediaSession.setActionHandler(a, fn); } catch {} };
+  set('play', () => state.current && player.play(state.current));
+  set('pause', () => player.pause());
+  set('stop', () => player.pause());
+  set('nexttrack', () => step(1));
+  set('previoustrack', () => step(-1));
+}
+
+// ------------------------------------------------------------------ player events
+
+player.addEventListener('state', e => {
+  renderPlayer();
+  refreshCards();
+  if (e.detail.state === 'playing') { startLevel(); fetchNow(); }
+  else if (!player.canMeasure) $('#tag').dataset.lvl = '0';
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.playbackState = e.detail.state === 'playing' || e.detail.state === 'loading' ? 'playing' : 'paused';
+  }
+});
+player.addEventListener('failed', () => toast(t('errStation', { name: state.current?.name || '' }), 5000));
+player.addEventListener('reconnecting', () => toast(t('reconnecting')));
+player.addEventListener('autoplay-blocked', () => toast(t('autoplayBlocked')));
+
+// ------------------------------------------------------------------ UI wiring
+
+$('#playBtn').addEventListener('click', () => {
+  if (!state.current) { const first = $('#list .rec'); if (first) selectStation(stationById(first.dataset.id)); return; }
+  togglePlay();
+});
+$('#miniPlay').addEventListener('click', togglePlay);
+$('#miniInfo').addEventListener('click', () => playerEl.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+$('#prevBtn').addEventListener('click', () => step(-1));
+$('#nextBtn').addEventListener('click', () => step(1));
+$('#favBtn').addEventListener('click', () => toggleFav(state.current));
+$('#muteBtn').addEventListener('click', toggleMute);
+volInput.addEventListener('input', () => setVolume(volInput.value / 100));
+volInput.addEventListener('wheel', e => { e.preventDefault(); setVolume(player.volume + (e.deltaY < 0 ? 0.04 : -0.04)); }, { passive: false });
+
+$('#sleepBtn').addEventListener('click', () => openSleepMenu($('#sleepMenu').hidden));
+$('#sleepMenu').addEventListener('click', e => {
+  const b = e.target.closest('button[data-min]');
+  if (!b) return;
+  setSleep(Number(b.dataset.min));
+  openSleepMenu(false);
+});
+document.addEventListener('click', e => { if (!e.target.closest('.sleep-wrap')) openSleepMenu(false); });
+
+$('#list').addEventListener('click', e => {
+  if (e.target.closest('[data-more-stations]')) { loadPlace(state.place, true); return; }
+  if (e.target.closest('[data-retry]')) { state.atlas.delete(state.place); loadPlace(state.place); return; }
+  const goto = e.target.closest('[data-goto-place]');
+  if (goto) {
+    state.tab = 'world';
+    store.set('tab', 'world');
+    renderTabs();
+    choosePlace(goto.dataset.gotoPlace, { pin: true });
+    $('#tabs').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return;
+  }
+  const more = e.target.closest('.see-all');
+  if (more) {
+    state.cat = more.dataset.cat;
+    renderCats();
+    renderList();
+    $('#cats').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return;
+  }
+  const rec = e.target.closest('.rec');
+  if (!rec) return;
+  const st = stationById(rec.dataset.id);
+  if (!st) return;
+  if (state.current?.id === st.id && player.state !== 'error') { togglePlay(); return; }
+  selectStation(st);
+});
+
+$('#tabs').addEventListener('click', e => {
+  const tab = e.target.closest('.tab')?.dataset.tab;
+  if (!tab || tab === state.tab) return;
+  state.tab = tab;
+  state.cat = 'all';
+  store.set('tab', tab);
+  if (state.search.open) openSearch(false);
+  renderBrowse();
+  if (tab === 'world') { loadCountries(); loadPlace(state.place); }
+});
+
+$('#places').addEventListener('click', e => {
+  if (e.target.closest('[data-place-dialog]')) { openPlaceDialog(); return; }
+  const place = e.target.closest('.place')?.dataset.place;
+  if (place && place !== state.place) choosePlace(place);
+});
+$('#placeInput').addEventListener('input', renderPlaceList);
+$('#placeInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); $('#placeList .place-row')?.click(); }
+});
+$('#placeList').addEventListener('click', e => {
+  const place = e.target.closest('.place-row')?.dataset.place;
+  if (!place) return;
+  $('#placeDialog').close();
+  choosePlace(place, { pin: true });
+});
+$('#cats').addEventListener('click', e => {
+  const c = e.target.closest('.cat')?.dataset.cat;
+  if (!c) return;
+  state.cat = c;
+  renderCats();
+  renderList();
+});
+
+$('#searchbar').addEventListener('click', e => { if (!e.target.closest('button')) $('#searchInput').focus(); });
+$('#searchClose').addEventListener('click', () => { openSearch(false); $('#searchInput').focus(); });
+$('#searchInput').addEventListener('input', e => {
+  state.search.q = e.target.value;
+  state.search.open = !!e.target.value.trim();
+  $('#searchClose').hidden = !e.target.value;
+  renderPlaces();
+  renderCats();
+  renderList();
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(runWorldSearch, 400);
+});
+
+$('#guideBtn').addEventListener('click', () => {
+  state.view = state.view === 'guide' ? 'list' : 'guide';
+  $('.content').dataset.view = state.view;
+  $('#guideBtn').setAttribute('aria-pressed', String(state.view === 'guide'));
+  renderGuide();
+});
+$('#guideSeg').addEventListener('click', e => {
+  const v = e.target.closest('.seg-btn')?.dataset.gview;
+  if (!v) return;
+  state.guideView = v;
+  renderGuide();
+});
+$('#daySelect').addEventListener('change', e => { state.guideDay = e.target.value; state.showAll = false; renderGuide(); });
+$('#guideBody').addEventListener('click', e => {
+  if (!e.target.closest('[data-more]')) return;
+  state.showAll = !state.showAll;
+  renderGuide();
+});
+
+function renderThemeBtn() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  $('#themeIcon').innerHTML = icon(dark ? 'sun' : 'moon', 18);
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#23120E' : '#EFE3C9';
+}
+$('#themeBtn').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('dalga:theme', next);
+  renderThemeBtn();
+});
+$('#langBtn').addEventListener('click', () => {
+  setLang(getLang() === 'tr' ? 'en' : 'tr');
+  renderAll();
+  if ($('#placeDialog').open) renderPlaceList();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const typing = e.target.closest('input, select, textarea, [contenteditable]');
+  if (e.key === 'Escape') {
+    openSleepMenu(false);
+    if (e.target.id === 'searchInput') { openSearch(false); e.target.blur(); }
+    else if (typing) e.target.blur();
+    return;
+  }
+  if (typing && e.target.type !== 'range') return;
+  if (e.target.type === 'range' && e.key.startsWith('Arrow')) return;
+  switch (e.key) {
+    case ' ': case 'k':
+      if (e.key === ' ' && e.target.closest('button, a')) return;
+      e.preventDefault(); $('#playBtn').click(); break;
+    case 'ArrowUp': e.preventDefault(); setVolume(player.volume + 0.05); break;
+    case 'ArrowDown': e.preventDefault(); setVolume(player.volume - 0.05); break;
+    case 'm': case 'M': toggleMute(); break;
+    case 'n': case 'N': step(1); break;
+    case 'p': case 'P': step(-1); break;
+    case 'f': case 'F': toggleFav(state.current); break;
+    case '/': e.preventDefault(); openSearch(true); break;
+    case '?': $('#helpDialog').showModal(); break;
+  }
+});
+
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { fetchNow(); fetchOnAir(); } });
+
+// ------------------------------------------------------------------ clocks
+
+setInterval(() => {   // every 15 s: move the progress bars, roll over finished programs
+  renderPlayer();
+  if (state.current?.schedule && (!state.guideView || state.guideView === 'schedule')) renderGuide();
+  const prog = state.current && currentProgram(onAirFor(state.current));
+  if (prog && prog.end - nowSec() < 15) setTimeout(fetchNow, 16000);
+}, 15000);
+setInterval(() => { if (player.state === 'playing' || player.state === 'loading') fetchNow(); }, 20000);
+setInterval(() => { if (!document.hidden) fetchOnAir(); }, 60000);
+
+// ------------------------------------------------------------------ boot
+
+function fillIcons(root = document) {
+  for (const el of root.querySelectorAll('[data-icon]')) el.innerHTML = icon(el.dataset.icon, Number(el.dataset.size) || 18);
+}
+
+function renderAll() {
+  applyI18n();
+  $('#langLabel').textContent = getLang().toUpperCase();
+  renderThemeBtn();
+  renderBrowse();
+  renderPlayer();
+  renderGuide();
+  renderSleepMenu();
+  renderVolume();
+}
+
+async function boot() {
+  fillIcons();
+  setLang(getLang());
+  player.setVolume(store.get('volume', 0.8));
+  player.setMuted(store.get('muted', false));
+  try {
+    state.stations = await backend.loadStations();
+    state.byId = new Map(state.stations.map(s => [s.id, s]));
+  } catch (err) {
+    console.error(err);
+  }
+  // Without server.py (e.g. on GitHub Pages) there is no relay, and streams without CORS
+  // would play silent through Web Audio, so play them plainly. The antenna then shows a
+  // steady signal instead of following the level.
+  if (backend.isStatic()) { player.useGraph = false; player.directOnly = true; }
+  if (!['tr', 'world', 'favs'].includes(state.tab)) state.tab = 'tr';
+  if (state.place !== 'picks' && state.place !== 'top' && !isCountry(state.place)) state.place = 'picks';
+  const last = stationById(store.get('last', null));
+  if (last) selectStation(last, { play: false });
+  renderAll();
+  fetchOnAir();
+  loadCountries();
+  if (state.tab === 'world') loadPlace(state.place);
+}
+
+boot();
+
+// A read-only view for alternative skins: the pixel page draws its scene from this.
+export const dalga = {
+  player,
+  now() {
+    const st = state.current;
+    const info = st ? onAirFor(st) : null;
+    return {
+      station: st,
+      state: player.state,
+      track: currentTrack(st),
+      program: currentProgram(info),
+      category: st ? categoryOf(st) : null,
+      genre: genreOf(st),
+      fav: st ? state.favs.has(st.id) : false,
+      sleep: state.sleep ? state.sleep.until : null,
+    };
+  },
+};

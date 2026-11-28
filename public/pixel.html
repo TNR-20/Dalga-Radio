@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-skin="pixel">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dalga — live radio, in pixels</title>
+  <meta name="description" content="Live radio from Türkiye and 200+ countries, drawn in pixels, with a little world that moves with the music.">
+  <meta name="theme-color" content="#EFE3C9">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400;500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pixel.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem('dalga:theme');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+      document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#23120E' : '#EFE3C9';
+      try {
+        var d = JSON.parse(localStorage.getItem('dalga:display') || '{}'), h = document.documentElement;
+        if (d.text !== 'pixel') h.dataset.text = 'readable';   // readable text unless Pixel was chosen
+        if (d.size === 'l' || d.size === 'xl') h.dataset.size = d.size;
+        if (d.contrast) h.dataset.contrast = 'high';
+        if (d.motion) h.dataset.motion = d.motion;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <a class="brand" href="pixel.html">
+      <span class="logo" id="pxLogo" role="img" aria-label="Dalga"></span>
+      <span class="brand-tag"><span data-i18n="brandTag1">global</span> <span data-i18n="brandTag2">radio</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Settings">
+      <button type="button" class="round round-text aa-btn" id="displayBtn" aria-haspopup="dialog" data-i18n-aria="displayBtn"><span class="aa" aria-hidden="true">Aa</span></button>
+      <button type="button" class="round round-text" id="langBtn" data-i18n-aria="language"><span data-icon="globe" data-size="17"></span><span id="langLabel">TR</span></button>
+      <button type="button" class="round" id="themeBtn" data-i18n-aria="theme"><span id="themeIcon"></span></button>
+    </nav>
+  </header>
+
+  <!-- ============ the player: a scene that listens, then the record and controls ============ -->
+  <section class="player" id="player" data-state="idle" aria-label="Player">
+    <div class="scene-wrap" id="sceneWrap">
+      <canvas class="scene" id="scene" role="img" aria-label=""></canvas>
+      <button type="button" class="scene-notes" id="notesBtn" aria-haspopup="dialog" data-i18n-aria="notesBtn"><span id="notesIcon"></span><span id="notesCount">0</span></button>
+      <div class="scene-cap" id="sceneCap" aria-hidden="true" hidden>
+        <span class="cap-icon" id="capIcon"></span>
+        <span class="cap-body"><span class="cap-label" id="capLabel"></span><span class="cap-text" id="capText"></span><span class="cap-why" id="capWhy"></span></span>
+      </div>
+    </div>
+
+    <div class="disc" id="playerDisc" hidden></div>
+    <canvas class="disc px-disc" id="discCanvas" aria-hidden="true"></canvas>
+
+    <div class="player-info">
+      <span class="tag" id="tag" data-lvl="0"><span data-icon="antenna" data-size="15"></span><span id="tagText"></span></span>
+      <div class="station-row">
+        <h1 class="station" id="stationName">Dalga</h1>
+        <button type="button" class="fav-btn" id="favBtn" aria-pressed="false" hidden><span id="favIcon"></span><span id="favText"></span></button>
+      </div>
+      <p class="line" id="line"></p>
+      <div class="bar" id="bar" hidden><span id="barFill"></span></div>
+      <p class="small" id="small"></p>
+
+      <div class="controls">
+        <div class="transport-wrap">
+        <div class="transport">
+          <button type="button" class="round round-lg" id="prevBtn" data-i18n-aria="prev"><span data-icon="prev" data-size="24"></span></button>
+          <button type="button" class="play" id="playBtn" data-i18n-aria="playPause">
+            <span class="pp pp-play" data-icon="play" data-size="26"></span>
+            <span class="pp pp-pause" data-icon="pause" data-size="26"></span>
+            <span class="pp spinner"></span>
+          </button>
+          <button type="button" class="round round-lg" id="nextBtn" data-i18n-aria="nextStation"><span data-icon="next" data-size="24"></span></button>
+        </div>
+        <div class="peek" id="peek" aria-hidden="true" hidden><span id="prevName"></span><span id="nextName"></span></div>
+        </div>
+        <div class="volume">
+          <button type="button" class="ghost" id="muteBtn" aria-pressed="false" data-i18n-aria="mute"><span id="muteIcon"></span></button>
+          <input type="range" id="vol" min="0" max="100" step="1" value="80" data-i18n-aria="volume">
+        </div>
+        <div class="extras">
+          <div class="sleep-wrap">
+            <button type="button" class="ghost ghost-text" id="sleepBtn" aria-haspopup="menu" aria-expanded="false" aria-pressed="false" data-i18n-aria="sleepTimer"><span data-icon="timer" data-size="24"></span><span class="sleep-word" data-i18n="sleep">Sleep</span><span id="sleepLabel"></span></button>
+            <div class="menu" id="sleepMenu" role="menu" hidden></div>
+          </div>
+          <a class="ghost" id="siteBtn" target="_blank" rel="noopener" data-i18n-aria="website" hidden><span data-icon="external" data-size="24"></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ browse ============ -->
+  <div class="browse-head">
+    <div class="tabs" role="tablist" id="tabs">
+      <button type="button" role="tab" class="tab" data-tab="tr" data-i18n="tabTr">Türkiye</button>
+      <button type="button" role="tab" class="tab" data-tab="world" data-i18n="tabWorld">World</button>
+      <button type="button" role="tab" class="tab" data-tab="favs"><span data-icon="star" data-size="16"></span><span class="tab-label" data-i18n="tabFavs">Favorites</span><span class="tab-count" id="favCount" hidden></span></button>
+    </div>
+    <div class="searchbar browse-search" id="searchbar" role="search">
+      <span data-icon="search" data-size="20"></span>
+      <input type="search" id="searchInput" autocomplete="off" enterkeyhint="search" data-i18n-ph="searchPh" data-i18n-aria="search" placeholder="Search 50,000+ stations or genres…">
+      <kbd class="search-key" aria-hidden="true">/</kbd>
+      <button type="button" class="ghost" id="searchClose" data-i18n-aria="closeSearch" hidden><span data-icon="close" data-size="18"></span></button>
+    </div>
+    <div class="head-actions">
+      <button type="button" class="round round-lg guide-btn" id="guideBtn" aria-pressed="false" data-i18n-aria="guide"><span data-icon="calendar" data-size="19"></span></button>
+    </div>
+  </div>
+
+  <div class="places" id="places" role="group" aria-label="Countries" hidden></div>
+
+  <div class="cats" id="cats" role="group" aria-label="Categories"></div>
+
+  <div class="content" data-view="list">
+    <section class="list" id="list" aria-live="polite"></section>
+
+    <aside class="guide" id="guide" aria-labelledby="guideTitle">
+      <div class="guide-head">
+        <h2 class="guide-title" id="guideTitle" data-i18n="guide">Program guide</h2>
+        <label class="daypick" id="dayPick" hidden>
+          <select id="daySelect" data-i18n-aria="day"></select>
+          <span data-icon="chevron" data-size="13"></span>
+        </label>
+      </div>
+      <div class="seg" id="guideSeg" role="tablist" hidden>
+        <button type="button" role="tab" class="seg-btn" data-gview="schedule" data-i18n="schedule">Schedule</button>
+        <button type="button" role="tab" class="seg-btn" data-gview="recent" data-i18n="recentlyPlayed">Recently played</button>
+      </div>
+      <div class="guide-body" id="guideBody"></div>
+      <p class="guide-foot" id="guideFoot"></p>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <span data-i18n="footDir">Station directory:</span> <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">Radio Browser</a> · <span data-i18n="footData">Program guides and song titles come from each station's public feeds.</span>
+    · <a href="./" data-i18n="classicLook">Classic look</a>
+  </footer>
+</div>
+
+<!-- compact player for phones, shown once the big player scrolls away -->
+<div class="mini" id="mini" hidden>
+  <span class="mini-disc" id="miniDisc"></span>
+  <button type="button" class="mini-info" id="miniInfo">
+    <span class="mini-name" id="miniName"></span>
+    <span class="mini-line" id="miniLine"></span>
+  </button>
+  <button type="button" class="play mini-play" id="miniPlay" data-i18n-aria="playPause">
+    <span class="pp pp-play" data-icon="play" data-size="20"></span>
+    <span class="pp pp-pause" data-icon="pause" data-size="20"></span>
+    <span class="pp spinner"></span>
+  </button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<div class="px-sr" id="capLive" aria-live="polite" aria-atomic="true"></div>
+
+<dialog class="dialog display-dialog" id="displayDialog" aria-labelledby="displayTitle">
+  <div class="wardrobe-head">
+    <h3 id="displayTitle" data-i18n="displayTitle">Display</h3>
+    <form method="dialog"><button class="ghost" data-i18n-aria="close"><span data-icon="close" data-size="20"></span></button></form>
+  </div>
+  <div class="disp-group" role="group" aria-labelledby="dispThemeLabel">
+    <span class="disp-label" id="dispThemeLabel" data-i18n="dispTheme">Theme</span>
+    <div class="disp-seg" data-setting="theme">
+      <button type="button" data-value="light" data-i18n="dispLight">Light</button>
+      <button type="button" data-value="dark" data-i18n="dispDark">Dark</button>
+    </div>
+  </div>
+  <div class="disp-group" role="group" aria-labelledby="dispTextLabel">
+    <span class="disp-label" id="dispTextLabel" data-i18n="dispText">Text</span>
+    <div class="disp-seg" data-setting="text">
+      <button type="button" data-value="pixel" class="disp-pixel" data-i18n="dispPixel">Pixel</button>
+      <button type="button" data-value="readable" class="disp-readable" data-i18n="dispReadable">Readable</button>
+    </div>
+  </div>
+  <div class="disp-group" role="group" aria-labelledby="dispSizeLabel">
+    <span class="disp-label" id="dispSizeLabel" data-i18n="dispSize">Text size</span>
+    <div class="disp-seg" data-setting="size">
+      <button type="button" data-value="m" class="disp-a1" data-i18n-aria="dispSizeM">A</button>
+      <button type="button" data-value="l" class="disp-a2" data-i18n-aria="dispSizeL">A</button>
+      <button type="button" data-value="xl" class="disp-a3" data-i18n-aria="dispSizeXL">A</button>
+    </div>
+  </div>
+  <div class="disp-group" role="group" aria-labelledby="dispMotionLabel">
+    <span class="disp-label" id="dispMotionLabel" data-i18n="dispMotion">Motion</span>
+    <div class="disp-seg" data-setting="motion">
+      <button type="button" data-value="full" data-i18n="dispFull">Full</button>
+      <button type="button" data-value="calm" data-i18n="dispCalm">Calm</button>
+      <button type="button" data-value="still" data-i18n="dispStill">Still</button>
+    </div>
+    <p class="disp-hint" id="motionHint"></p>
+  </div>
+  <div class="disp-switches">
+    <label class="disp-switch"><span class="disp-sw-text"><span data-i18n="dispContrast">High contrast</span><small data-i18n="dispContrastSub">Black, white and yellow</small></span><input type="checkbox" role="switch" data-setting="contrast"><span class="disp-knob" aria-hidden="true"></span></label>
+    <label class="disp-switch"><span class="disp-sw-text"><span data-i18n="dispSpeak">Read captions aloud</span><small data-i18n="dispSpeakSub">Song changes and new items, for screen readers</small></span><input type="checkbox" role="switch" data-setting="speak"><span class="disp-knob" aria-hidden="true"></span></label>
+  </div>
+</dialog>
+
+<dialog class="dialog place-dialog" id="placeDialog" aria-labelledby="placeDialogTitle">
+  <div class="place-dialog-head">
+    <h3 id="placeDialogTitle" data-i18n="countryTitle">Choose a country</h3>
+    <form method="dialog"><button class="ghost" data-i18n-aria="close"><span data-icon="close" data-size="20"></span></button></form>
+  </div>
+  <label class="searchbar place-search">
+    <span data-icon="search" data-size="18"></span>
+    <input type="search" id="placeInput" autocomplete="off" data-i18n-ph="countryPh" placeholder="Find a country…">
+  </label>
+  <div class="place-list" id="placeList"></div>
+</dialog>
+
+<dialog class="dialog wardrobe" id="wardrobe" aria-labelledby="wardrobeTitle">
+  <div class="wardrobe-head">
+    <h3 id="wardrobeTitle" data-i18n="wardrobe">Wardrobe</h3>
+    <form method="dialog"><button class="ghost" data-i18n-aria="close"><span data-icon="close" data-size="20"></span></button></form>
+  </div>
+  <p class="wardrobe-intro" data-i18n="wardrobeIntro"></p>
+  <div class="wardrobe-progress">
+    <p id="wardrobeStatus"></p>
+    <div class="bar wardrobe-bar" aria-hidden="true"><span id="wardrobeFill"></span></div>
+  </div>
+  <ul class="wardrobe-grid" id="wardrobeGrid"></ul>
+</dialog>
+
+<dialog class="dialog" id="helpDialog">
+  <h3 data-i18n="shortcutsTitle">Keyboard shortcuts</h3>
+  <dl class="keys-help">
+    <dt><kbd>Space</kbd></dt><dd data-i18n="kPlay">Play / stop</dd>
+    <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd data-i18n="kVol">Volume up / down</dd>
+    <dt><kbd>M</kbd></dt><dd data-i18n="kMute">Mute</dd>
+    <dt><kbd>N</kbd> <kbd>P</kbd></dt><dd data-i18n="kNext">Next / previous station</dd>
+    <dt><kbd>F</kbd></dt><dd data-i18n="kFav">Add to favorites</dd>
+    <dt><kbd>/</kbd></dt><dd data-i18n="kSearch">Search stations</dd>
+  </dl>
+  <form method="dialog"><button class="pillbtn" data-i18n="close">Close</button></form>
+</dialog>
+
+<audio id="audio" preload="none"></audio>
+<script type="module" src="js/pixel/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""
+Build Dalga as a static site, for GitHub Pages or any host that only serves files.
+
+    python tools/build_static.py            -> ./site
+    python tools/build_static.py <folder>   -> that folder
+
+The site gets the front end (public/), the hand-picked stations, and the program
+guides of stations whose feeds browsers can't read directly (TRT, NTV, BBC, WNYC,
+NTS, KEXP) as data/guides/<station>.json. Everything else (the station directory,
+live guides and song titles from ABC, Radio France, dublab, KEXP, SomaFM) the page
+fetches itself; see public/js/backend.js.
+
+Guides look a few days ahead at most, so run this again to refresh them. The GitHub
+Action in .github/workflows/pages.yml does that every 3 hours.
+"""
+
+import json
+import os
+import shutil
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+import server  # noqa: E402  (reuses its schedule adapters)
+
+# Must match FILE_KINDS in public/js/backend.js.
+FILE_KINDS = {"trt", "ntv", "bbc", "wnyc", "nts", "kexp"}
+MARKER = ".dalga-build"
+
+
+def prepare(out):
+    """Empty the output folder, but only if it is one this script made."""
+    if os.path.exists(out):
+        if not os.path.isfile(os.path.join(out, MARKER)) and os.listdir(out):
+            sys.exit(f"{out} exists and wasn't made by this script; pick another folder.")
+        shutil.rmtree(out)
+    shutil.copytree(server.PUBLIC, out)
+    marker = '<meta name="dalga-static" content="1">'   # tells backend.js there is no server
+    for name in ("index.html", "pixel.html"):   # the classic page and the pixel version
+        path = os.path.join(out, name)
+        with open(path, encoding="utf-8") as fh:
+            page = fh.read()
+        page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + marker, 1)
+        assert marker in page, f"{name} has no <meta charset> to put the static marker after"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(page)
+    os.makedirs(os.path.join(out, "data", "guides"))
+    shutil.copy(server.STATIONS_FILE, os.path.join(out, "data", "stations.json"))
+    open(os.path.join(out, ".nojekyll"), "w").close()   # serve files as they are, no Jekyll
+    open(os.path.join(out, MARKER), "w").close()
+
+
+def fetch_guide(station):
+    try:
+        cutoff = time.time() - 36 * 3600
+        items = [p for p in server.schedule_for(station) if p["end"] > cutoff]
+        return station, items, None
+    except Exception as exc:  # one broken feed shouldn't stop the build
+        return station, None, exc
+
+
+def main():
+    out = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "site"))
+    prepare(out)
+    stations = server.stations()["list"]
+    targets = [s for s in stations if (s.get("schedule") or "").split(":")[0] in FILE_KINDS]
+    written, failed = 0, []
+    with ThreadPoolExecutor(8) as pool:
+        for station, items, error in pool.map(fetch_guide, targets):
+            if error is not None or not items:
+                failed.append(f"{station['id']} ({error!r}"[:90] + ")" if error else f"{station['id']} (empty)")
+                continue
+            path = os.path.join(out, "data", "guides", station["id"] + ".json")
+            with open(path, "w", encoding="utf-8") as fh:
+                json.dump({"station": station["id"], "updated": int(time.time()), "items": items},
+                          fh, ensure_ascii=False, separators=(",", ":"))
+            written += 1
+    print(f"Built {out}: {len(stations)} stations, {written}/{len(targets)} program guides.")
+    for line in failed:
+        print("  no guide:", line)
+
+
+if __name__ == "__main__":
+    main()

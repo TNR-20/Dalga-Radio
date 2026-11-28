@@ -1,0 +1,7 @@
+# built by tools/build_static.py (GitHub Pages builds its own copy)
+site/
+# the zip made for uploading
+export/
+__pycache__/
+# local editor/assistant settings
+.claude/
