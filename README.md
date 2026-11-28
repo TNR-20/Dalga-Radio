@@ -134,8 +134,8 @@ Stream URLs change from time to time. If a station stops playing, search for it 
 GitHub Pages only serves files, so there Dalga runs without `server.py`. The page notices and does the work itself:
 
 - the station directory, countries and search come straight from Radio Browser. Only stations with https streams are listed, because browsers block `http://` audio on `https://` pages. All hand-picked stations stream over https.
-- program guides for TRT, NTV, BBC, WNYC, NTS and KEXP, whose feeds don't allow browsers, are fetched by a GitHub Action (`.github/workflows/pages.yml` runs `tools/build_static.py`) and published as `data/guides/*.json`
-- live guides and song titles from ABC, Radio France, dublab, KEXP and SomaFM come straight from their feeds
+- program guides for TRT, NTV, BBC and WNYC, whose sites don't let web pages read them, come live from the Dalga relay (below) if you set one up. Otherwise, and whenever the relay can't be reached, they come from `data/guides/*.json`, saved by `tools/build_static.py` (the GitHub Action can rerun it every 3 hours).
+- live guides and song titles from ABC, Radio France, dublab, NTS, KEXP and SomaFM come straight from their feeds: each listener's device reads them itself
 - not available without the server: song titles sent inside streams (most other music stations), and the relay. The on-air antenna shows a steady signal instead of the live level.
 
 The workflow only runs when started by hand for now, because the project's own repository is private, and on a free GitHub plan Pages can't publish from a private repository. In a repository that can use Pages (a public one, or any on a paid plan), open `.github/workflows/pages.yml` and uncomment the `push` and `schedule` triggers: it then rebuilds on every push and refreshes the guides every 3 hours.
@@ -149,7 +149,21 @@ To publish it:
 
 To change stations, edit `data/stations.json` and push; with the triggers on, the site rebuilds by itself. GitHub pauses scheduled workflows in repositories with no activity for 60 days, so if guides stop updating, open **Actions** and click **Run workflow** (or push any change).
 
-Other static hosts: run `python tools/build_static.py` and upload the `site` folder it makes. Guides then won't refresh by themselves; run it again to update them.
+Other static hosts: run `python tools/build_static.py` and upload the `site` folder it makes. Without the relay, the saved guides won't refresh by themselves; run it again to update them.
+
+## The relay for program guides
+
+TRT, NTV Radyo, BBC and WNYC don't let web pages read their program guides, so the online version can't get them by itself. `relay/worker.js` is a small Cloudflare Worker that reads those four guides when asked, keeps them for 10 minutes, and hands them to Dalga in the same format as the saved guides. It only serves those four guides (it can't fetch anything else). The free Cloudflare plan allows 100,000 requests a day.
+
+To set it up:
+
+1. Make a free account at [dash.cloudflare.com](https://dash.cloudflare.com/sign-up).
+2. Open **Workers & Pages** and choose **Create** → **Create Worker** (start from "Hello World"). Name it, for example `dalga-relay`, and click **Deploy**.
+3. Click **Edit code**, replace everything in `worker.js` with the contents of `relay/worker.js`, and click **Deploy** again.
+4. Your relay's address is shown at the top, like `https://dalga-relay.your-name.workers.dev`. To check it, open `https://dalga-relay.your-name.workers.dev/guide/bbc?arg=bbc_radio_three`: you should see BBC Radio 3's schedule.
+5. Put that address in `public/js/config.js` (`RELAY_URL`), and rebuild or redeploy the site.
+
+If the relay is ever down, Dalga quietly falls back to the saved guides. With `server.py` running, the relay isn't used.
 
 ## Putting it on a Python host
 

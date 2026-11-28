@@ -6,10 +6,12 @@ Build Dalga as a static site, for GitHub Pages or any host that only serves file
     python tools/build_static.py <folder>   -> that folder
 
 The site gets the front end (public/), the hand-picked stations, and the program
-guides of stations whose feeds browsers can't read directly (TRT, NTV, BBC, WNYC,
-NTS, KEXP) as data/guides/<station>.json. Everything else (the station directory,
-live guides and song titles from ABC, Radio France, dublab, KEXP, SomaFM) the page
-fetches itself; see public/js/backend.js.
+guides of stations whose feeds browsers can't read directly (TRT, NTV, BBC, WNYC)
+as data/guides/<station>.json. Everything else (the station directory, live guides
+and song titles from ABC, Radio France, dublab, NTS, KEXP, SomaFM) the page fetches
+itself; see public/js/backend.js. If the Dalga relay is set up (relay/worker.js and
+public/js/config.js), the page reads those four guides live from it and these files
+are only a fallback.
 
 Guides look a few days ahead at most, so run this again to refresh them. The GitHub
 Action in .github/workflows/pages.yml can do that every 3 hours (see its triggers).
@@ -28,7 +30,7 @@ sys.path.insert(0, ROOT)
 import server  # noqa: E402  (reuses its schedule adapters)
 
 # Must match FILE_KINDS in public/js/backend.js.
-FILE_KINDS = {"trt", "ntv", "bbc", "wnyc", "nts", "kexp"}
+FILE_KINDS = {"trt", "ntv", "bbc", "wnyc"}   # NTS and KEXP allow browsers: the page reads those live
 MARKER = ".dalga-build"
 
 

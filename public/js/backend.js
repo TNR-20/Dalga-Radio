@@ -8,18 +8,22 @@
 // what it can by itself:
 //   * hand-picked stations: data/stations.json
 //   * the station directory: Radio Browser, which allows browser requests
-//   * program guides from feeds that block browsers (TRT, NTV, BBC, WNYC, NTS, KEXP):
-//     data/guides/<station>.json, written by tools/build_static.py, which the
-//     GitHub Action runs every 3 hours
+//   * program guides from feeds that block browsers (TRT, NTV, BBC, WNYC): live through
+//     the Dalga relay (relay/worker.js, a small Cloudflare Worker) when one is set in
+//     js/config.js; otherwise, or if it can't be reached, data/guides/<station>.json,
+//     written by tools/build_static.py
 //   * live guides and song titles from feeds that allow browsers: ABC, Radio France,
-//     dublab, KEXP and SomaFM
+//     dublab, NTS, KEXP and SomaFM
 // Song titles sent inside the streams themselves (ICY) can only be read by the server.
+
+import { RELAY_URL } from './config.js';
 
 let mode = 'server';
 export const isStatic = () => mode === 'static';
 
 // Guides that tools/build_static.py writes to data/guides/. Keep in sync with FILE_KINDS there.
-const FILE_KINDS = new Set(['trt', 'ntv', 'bbc', 'wnyc', 'nts', 'kexp']);
+// The relay serves the same ones live.
+const FILE_KINDS = new Set(['trt', 'ntv', 'bbc', 'wnyc']);
 const STATIC_TRACKS = new Set(['kexp', 'somafm', 'radiofrance', 'dublab']);
 
 async function getJSON(url) {
@@ -159,6 +163,13 @@ const abcLive = service => cached('abc:' + service, 300, () =>
 const rfLive = id => cached('rf:' + id, 20, () => getJSON(`https://api.radiofrance.fr/livemeta/pull/${encodeURIComponent(id)}`));
 const dublabLive = () => cached('dublab', 20, () => getJSON('https://dublab.airtime.pro/api/live-info-v2?days=2&shows=16'));
 
+/** The date (YYYY-MM-DD) and ISO weekday (Monday = 1) of a moment on the wall clock in `timeZone`. */
+function zonedDay(ts, timeZone) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' })
+    .formatToParts(new Date(ts * 1000)).map(x => [x.type, x.value]));
+  return { date: `${p.year}-${p.month}-${p.day}`, weekday: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(p.weekday) + 1 };
+}
+
 const LIVE_SCHEDULES = {
   async abc(service) {
     const data = await abcLive(service);
@@ -180,13 +191,43 @@ const LIVE_SCHEDULES = {
     return [shows.current, ...(shows.next || [])].filter(s => s?.starts && s?.ends).map(s =>
       program(s.name, zonedToTs(s.starts, 'America/Los_Angeles'), zonedToTs(s.ends, 'America/Los_Angeles'), '', s.description));
   },
+  // NTS and KEXP let browsers read their guides, so each listener's device fetches them itself (as server.py does)
+  async nts(channel) {
+    const data = await cached('nts:' + channel, 600, () => getJSON(`https://www.nts.live/api/v2/radio/schedule/${encodeURIComponent(channel)}`));
+    return (data.results || []).flatMap(day => (day.broadcasts || []).filter(b => b.start_timestamp && b.end_timestamp).map(b =>
+      program(b.broadcast_title, parseTime(b.start_timestamp), parseTime(b.end_timestamp), '', b.embeds?.details?.description)));
+  },
+  async kexp() {
+    // weekly timeslots, laid out on the days from yesterday to a week ahead, on Seattle's clock
+    const slots = (await cached('kexp:slots', 3600, () => getJSON('https://api.kexp.org/v2/timeslots/?limit=200'))).results || [];
+    const tz = 'America/Los_Angeles', items = [];
+    for (let d = -1; d < 7; d++) {
+      const { date, weekday } = zonedDay(nowSec() + d * 86400, tz);
+      for (const slot of slots) {
+        if (slot.weekday !== weekday || (slot.start_date && slot.start_date > date) || (slot.end_date && slot.end_date < date)) continue;
+        const start = zonedToTs(`${date} ${slot.start_time}`, tz);
+        let end = zonedToTs(`${date} ${slot.end_time}`, tz);
+        if (end <= start) end += 86400;
+        const hosts = (slot.host_names || []).filter(Boolean).join(', ');
+        items.push(program(slot.program_name, start, end, hosts !== 'Guest DJ' ? hosts : ''));
+      }
+    }
+    return items;
+  },
 };
+
+/** Guides the relay serves live (when js/config.js names one): the same ones tools/build_static.py writes to files. */
+const relayGuide = (kind, arg) => cached(`relay:${kind}:${arg}`, 600, async () =>
+  (await getJSON(`${RELAY_URL.replace(/\/+$/, '')}/guide/${kind}?arg=${encodeURIComponent(arg)}`)).items || []);
 
 async function scheduleItems(st) {
   const [kind, arg] = splitSpec(st.schedule);
   let items = [];
   if (FILE_KINDS.has(kind)) {
-    items = (await cached('guide:' + st.id, 600, () => getJSON(`data/guides/${encodeURIComponent(st.id)}.json`))).items || [];
+    const fromFile = async () => (await cached('guide:' + st.id, 600, () => getJSON(`data/guides/${encodeURIComponent(st.id)}.json`))).items || [];
+    if (RELAY_URL) {
+      try { items = await relayGuide(kind, arg); } catch { items = await fromFile(); }   // the relay is down: the saved guide still helps
+    } else items = await fromFile();
   } else if (LIVE_SCHEDULES[kind]) {
     items = await LIVE_SCHEDULES[kind](arg);
   }
