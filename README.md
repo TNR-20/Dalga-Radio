@@ -146,16 +146,16 @@ GitHub Pages only serves files, so there Dalga runs without `server.py`. The pag
 - live guides and song titles from ABC, Radio France, dublab, NTS, KEXP and SomaFM come straight from their feeds: each listener's device reads them itself
 - not available without the server: song titles sent inside streams (most other music stations), and the relay. The on-air antenna shows a steady signal instead of the live level.
 
-The workflow only runs when started by hand for now, because the project's own repository is private, and on a free GitHub plan Pages can't publish from a private repository. In a repository that can use Pages (a public one, or any on a paid plan), open `.github/workflows/pages.yml` and uncomment the `push` and `schedule` triggers: it then rebuilds on every push and refreshes the guides every 3 hours.
+Dalga itself is live at <https://dalgaradio.com>, published from this repository by `.github/workflows/pages.yml`: it rebuilds on every push to `main` and refreshes the saved guides every 3 hours. The domain is registered at Hostinger, whose DNS points it at GitHub Pages.
 
-To publish it:
+To publish your own copy:
 
-1. Create a new repository on GitHub, for example `radio`. It will be at `https://<your-name>.github.io/radio/` (or `<your-domain>/radio/` if your main GitHub site has a custom domain), next to your existing site.
-2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**. Do this before uploading, so the first run can publish.
-3. Upload everything in this folder, including the `.github` folder (**Add file → Upload files**, then drag the files and folders in), with the two triggers in `pages.yml` uncommented.
-4. Open the **Actions** tab. The *Publish to GitHub Pages* run takes about a minute; then the site is live. If it failed because Pages wasn't switched on yet, click **Run workflow**.
+1. Put this folder in a public GitHub repository (Pages can't publish from a private one on the free plan), for example `radio`. It will be at `https://<your-name>.github.io/radio/`.
+2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+3. Open the **Actions** tab and run *Publish to GitHub Pages* (**Run workflow**). It takes about a minute; then the site is live.
+4. For your own domain, add these records at your domain's DNS provider: four `A` records for `@` pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`, and a `CNAME` for `www` pointing to `<your-name>.github.io`. Delete any other `A` record for `@`. Then type the domain under **Settings → Pages → Custom domain**, and tick **Enforce HTTPS** once GitHub has issued the certificate.
 
-To change stations, edit `data/stations.json` and push; with the triggers on, the site rebuilds by itself. GitHub pauses scheduled workflows in repositories with no activity for 60 days, so if guides stop updating, open **Actions** and click **Run workflow** (or push any change).
+To change stations, edit `data/stations.json` and push; the site rebuilds by itself. GitHub pauses scheduled workflows in repositories with no activity for 60 days, so if guides stop updating, open **Actions** and click **Run workflow** (or push any change).
 
 Other static hosts: run `python tools/build_static.py` and upload the `site` folder it makes. Without the relay, the saved guides won't refresh by themselves; run it again to update them.
 
