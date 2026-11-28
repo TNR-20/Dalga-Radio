@@ -145,7 +145,7 @@ export default {
     const cache = typeof caches !== 'undefined' ? caches.default : null;   // Cloudflare's cache (on a custom domain)
     const cacheKey = new Request(`https://dalga-relay.cache/guide/${match[1]}?arg=${encodeURIComponent(arg)}`);
     const hit = cache && await cache.match(cacheKey);
-    if (hit) return new Response(hit.body, { headers: { ...Object.fromEntries(hit.headers), ...CORS } });
+    if (hit) { const res = new Response(hit.body, hit); for (const [k, v] of Object.entries(CORS)) res.headers.set(k, v); return res; }
 
     try {
       const items = (await guide.read(arg)).sort((a, b) => a.start - b.start);

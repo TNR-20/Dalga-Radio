@@ -163,6 +163,8 @@ To set it up:
 4. Your relay's address is shown at the top, like `https://dalga-relay.your-name.workers.dev`. To check it, open `https://dalga-relay.your-name.workers.dev/guide/bbc?arg=bbc_radio_three`: you should see BBC Radio 3's schedule.
 5. Put that address in `public/js/config.js` (`RELAY_URL`), and rebuild or redeploy the site.
 
+Dalga's own relay runs at `https://dalga-relay.h-tnr20.workers.dev` (set in `public/js/config.js`). Cloudflare doesn't read this repository: when you change `relay/worker.js`, paste it into the Worker's **Edit code** page again and click **Deploy**.
+
 If the relay is ever down, Dalga quietly falls back to the saved guides. With `server.py` running, the relay isn't used.
 
 ## Putting it on a Python host
