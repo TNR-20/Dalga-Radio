@@ -24,13 +24,14 @@ To reach it from your phone on the same Wi-Fi: `$env:HOST="0.0.0.0"; python serv
 | | |
 |---|---|
 | **Stations** | Hand-picked Turkish and world stations (`data/stations.json`), and every working station in the open [Radio Browser](https://www.radio-browser.info/) directory: 50,000+ stations from 224 countries. |
-| **World tab** | Starts on *Dalga picks* (the hand-picked stations, with guides and song titles). Next to it: *Popular worldwide*, your country, the biggest countries, and *All countries* for the full list with search. Countries show their flags (SVGs from the open [flag-icons](https://github.com/lipis/flag-icons) set, loaded from jsDelivr, because Windows can't draw flag emoji). A country shows its hand-picked stations first, then its most listened directory stations, 200 at a time with *Load more*. The Türkiye tab links to all Turkish stations the same way. |
+| **Your country** | The first tab is the country of the page's language: *Türkiye* in Türkçe, *Deutschland* in Deutsch, *España* in Español, and so on. Where a language has several countries, the one the device's time zone is in wins (German in Vienna gives Austria), then the region of the browser language ("en-GB"). *Change country* picks another one, kept until the language changes. The tab shows the country's hand-picked stations first, then its most listened directory stations. |
+| **World tab** | Starts on *Dalga picks* (the hand-picked stations from outside your country, with guides and song titles). Next to it: *Popular worldwide*, the biggest countries, and *All countries* for the full list with search. Countries show their flags (SVGs from the open [flag-icons](https://github.com/lipis/flag-icons) set, loaded from jsDelivr, because Windows can't draw flag emoji). A country shows its hand-picked stations first, then its most listened directory stations, 200 at a time with *Load more*. |
 | **Search** | An always-visible search box beside the tabs (press `/` to jump to it) finds stations in your lists and across the whole directory, by name or genre. |
 | **Program guide** | Real schedules from the stations' own public feeds: all TRT channels (7 days ahead), NTV Radyo, BBC World Service, Radio 3 and 6 Music, NTS 1 & 2, KEXP, WNYC, WQXR, triple j, Double J, ABC Jazz, ABC Classic, France Culture, France Musique and dublab. The current program is highlighted with a progress bar and time left. |
 | **Now playing** | The current song for most music stations (from the stream's own metadata, or the station's API for KEXP, SomaFM, FIP and dublab), plus a *Recently played* list. |
 | **Design** | One player card, then stations sorted onto record-shop shelves by category (Pop, News & talk, Turkish music, Arabesk, Jazz & classical, Rock, Hip-hop & R&B, Oldies, Chill, World music, Latin, Folk & country, Faith, Other), with a color-coded category bar to jump between them. Empty categories are hidden. Each record's label shows its genre glyph: a bağlama for türkü, an ud for Türk sanat, maracas for Latin, and so on. The guide shows what's on now and what's next. The on-air antenna follows the real audio level. |
 | **Controls** | Play/pause, previous/next station, volume with mute, favorites, a sleep timer that fades out, and a link to the station's website. |
-| **Comfort** | A paper day theme and a gazino-dark night theme, English and Türkçe, keyboard shortcuts (`?` shows them), media keys and lock-screen controls, and a layout that works on phones, upright or turned sideways. |
+| **Comfort** | A paper day theme and a gazino-dark night theme, 22 languages (see below), keyboard shortcuts (`?` shows them), media keys and lock-screen controls, and a layout that works on phones, upright or turned sideways. |
 
 There are no tuning sounds, no static and no fake dial: you click a station and it plays.
 
@@ -92,7 +93,7 @@ Open <http://127.0.0.1:8080/pixel> for the same radio drawn in pixels. Everythin
 The pixel page lives in `public/pixel.html`, `public/css/pixel.css` and `public/js/pixel/`:
 - `journey.js`: how places are chosen (title words, the station's country, the genre), and the journey itself.
 - `lands.js` and `lands2.js`: the places.
-- `stories.js`: the stories, with their captions in `public/js/i18n.js` (`story_*`).
+- `stories.js`: the stories, with their captions in `public/js/i18n.js` and `public/js/lang/` (`story_*`).
 - `events.js`: smaller things that happen on the way.
 - `reveal.js`: the moment a new item is unlocked.
 - `pixkit.js`: drawing, the font, the radio character and flags.
@@ -112,6 +113,12 @@ The front end is plain HTML, CSS and JavaScript in `public/`, with no build step
 
 Directory stations carry free-text tags in every language ("noticias", "regional mexicana", "80er", "türkü"). `public/js/icons.js` maps them onto the shelves above (`TAG_RULES`); a station with no usable tags is placed by its name, and otherwise lands on *Other*.
 
+## Languages
+
+The page speaks English, Türkçe, Deutsch, Français, Español, Português, Italiano, Nederlands, Polski, Svenska, Ελληνικά, Русский, Українська, Azərbaycanca, العربية, فارسی, हिन्दी, Bahasa Indonesia, Tiếng Việt, 日本語, 한국어 and 中文. It starts in the first browser language it knows (else English); the globe button in the header picks another, and that choice is remembered. Arabic and Persian turn the page right-to-left. Country and language names come from the browser (`Intl.DisplayNames`), so they are always in the page's language.
+
+English lives in `public/js/i18n.js` and fills any gap; every other language is one file in `public/js/lang/` that loads only when chosen. To add one: copy a file there, translate it, add the language to `LANGS` in `i18n.js`, and run `python tools/check_lang.py` to catch missing keys and broken placeholders. A string with `{n}` can have plural forms (`stationsN_one`, `_few`, `_many`…), picked with `Intl.PluralRules`. Hand-picked stations have an English and a Turkish tagline; other languages describe them by genre and place.
+
 ## Adding or changing stations
 
 Edit `data/stations.json`. The server picks up changes without a restart. A station looks like this:
@@ -122,7 +129,8 @@ Edit `data/stations.json`. The server picks up changes without a restart. A stat
   "stream": "https://example.com/stream.mp3", "homepage": "https://example.com" }
 ```
 
-- `region`: `tr` or `world` (which tab it appears in)
+- `country`: where it shows up: on the first tab for listeners in that country, among *Dalga picks* for everyone else
+- `region`: `tr` or `world`; `tr` stations come last among *Dalga picks*
 - `mono`: up to 4 letters for the station badge
 - `schedule` (optional): `trt:<path>`, `ntv`, `bbc:<service>`, `nts:<1|2>`, `kexp`, `wnyc:<slug>`, `abc:<service>`, `radiofrance:<id>` or `dublab`
 - `track` (optional): where the song title comes from. The default reads it from the stream. Other values are `kexp`, `somafm:<channel>`, `radiofrance:<id>`, `dublab`, or `none` for talk stations.

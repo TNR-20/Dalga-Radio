@@ -358,7 +358,7 @@ svg { display: block; flex: none; }
   border: 0;
   border-radius: 8px;
   background: none;
-  text-align: left;
+  text-align: start;
   font-size: 14px;
   font-weight: 500;
 }
@@ -485,6 +485,9 @@ svg { display: block; flex: none; }
 .place:hover { background: var(--card-2); }
 .place[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .place-all { border-style: dashed; padding-right: 10px; }
+.place-here { cursor: default; }   /* the first tab's country: a label, not a button */
+.place-here:hover { background: none; }
+.tab-home { max-width: 13em; overflow: hidden; text-overflow: ellipsis; }
 .cc {
   display: inline-flex;
   align-items: center;
@@ -526,12 +529,15 @@ svg { display: block; flex: none; }
 .place-dialog h3 { margin: 0; }
 .place-search { flex: none; height: 46px; margin-top: 0; }
 .place-list { min-height: 180px; margin: 0 -8px; padding: 0 8px 8px; overflow-y: auto; scrollbar-width: thin; display: flex; flex-direction: column; }
-.place-row { flex: none; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 10px; border: 0; border-radius: 10px; background: none; text-align: left; font-size: 15px; }
+.place-row { flex: none; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 10px; border: 0; border-radius: 10px; background: none; text-align: start; font-size: 15px; }
 .place-row:hover, .place-row:focus-visible { background: var(--card-2); outline: none; }
 .place-row[aria-current="true"] { font-weight: 700; color: var(--tomato-ink); }
 .place-row-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .place-row-n { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .place-group { margin: 8px 10px 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+.lang-dialog { height: auto; max-height: min(700px, 88vh); }
+.lang-row .cc { min-width: 30px; }
+.lang-row[aria-current="true"] .cc { background: var(--tomato-ink); }
 
 /* ---------------------------------------------------------------- shelves */
 
@@ -736,7 +742,7 @@ svg { display: block; flex: none; }
 .dialog::backdrop { background: rgba(20, 12, 6, 0.5); }
 .dialog h3 { margin: 0 0 14px; font: 400 22px var(--f-display); }
 .keys-help { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; margin: 0 0 18px; }
-.keys-help dt { text-align: right; }
+.keys-help dt { text-align: end; }
 .keys-help dd { margin: 0; color: var(--ink-2); }
 kbd { display: inline-block; min-width: 26px; padding: 2px 7px; border: 2px solid var(--line); border-radius: 6px; background: var(--paper); font: 600 12px var(--f-ui); text-align: center; }
 
@@ -755,7 +761,7 @@ kbd { display: inline-block; min-width: 26px; padding: 2px 7px; border: 2px soli
   box-shadow: 4px 4px 0 var(--shadow);
 }
 .mini-disc { width: 46px; height: 46px; flex: none; }
-.mini-info { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; border: 0; background: none; padding: 0; text-align: left; }
+.mini-info { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; border: 0; background: none; padding: 0; text-align: start; }
 .mini-name { font: 400 16px/1.2 var(--f-display); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mini-line { font-size: 12.5px; color: var(--ink-2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mini-play { width: 52px; height: 52px; box-shadow: 2px 2px 0 var(--shadow); }
@@ -883,3 +889,14 @@ kbd { display: inline-block; min-width: 26px; padding: 2px 7px; border: 2px soli
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   .player .disc-label { animation: none; }
 }
+
+/* ---------------------------------------------------------------- right to left (Arabic, Persian)
+   The layout mirrors by itself. Media controls keep their direction (play, next and the volume fill
+   don't flip), counts like "0 / 10" keep their order, and arrows point the way the text reads. */
+[dir="rtl"] :is(.transport-wrap, .volume, .scene-notes) { direction: ltr; }
+/* names and titles take their own direction (dir="auto"): a long Latin name in an Arabic page is cut at its own end */
+:is(.station, .line, .small, .mini-name, .mini-line) { text-align: left; }
+[dir="rtl"] :is(.station, .line, .small, .mini-name, .mini-line) { text-align: right; }
+[dir="rtl"] :is(.see-all, .goto-place) svg { transform: scaleX(-1); }
+/* joined scripts break apart when letter-spaced (Arabic, Persian, and Hindi's headline) */
+:is(:lang(ar), :lang(fa), :lang(hi)) * { letter-spacing: 0 !important; }

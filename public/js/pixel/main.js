@@ -5,7 +5,7 @@ import { dalga } from '../app.js';
 import { labelOf } from '../icons.js';
 import { t, getLang } from '../i18n.js';
 import { startScene, ITEMS, previewItem } from './journey.js';
-import { outfitFor } from './pixkit.js';
+import { outfitFor, canRender } from './pixkit.js';
 import { icon } from './sprites.js';
 
 const $ = id => document.getElementById(id);
@@ -251,11 +251,13 @@ $('notesBtn').addEventListener('click', () => {
 });
 
 let regions = null;
+// words painted into the scene: the tiny pixel font only has Latin letters, so other scripts paint the English word
+const painted = (key, en) => { const s = t(key); return canRender(s) ? s : en; };
 const words = {
-  get onAir() { return t('pxOnAir'); },
-  get live() { return t('pxLive'); },
-  get goal() { return t('pxGoal'); },
-  get newTag() { return t('pxNewTag'); },
+  get onAir() { return painted('pxOnAir', 'ON AIR'); },
+  get live() { return painted('pxLive', 'LIVE'); },
+  get goal() { return painted('pxGoal', 'GOAL!'); },
+  get newTag() { return painted('pxNewTag', 'NEW!'); },
   unlocked: id => t('pxNew', { item: itemName(id) }),
   story: (key, vars) => t('story_' + key, vars),
   country(code) {
@@ -279,5 +281,5 @@ const scene = startScene({
   },
 });
 renderNotes(store.get());
-document.getElementById('langBtn').addEventListener('click', () => { renderNotes(store.get()); renderDisplay(); setTimeout(stationNames, 50); });
+document.addEventListener('dalga:lang', () => { renderNotes(store.get()); renderDisplay(); setTimeout(stationNames, 50); });
 stationNames();

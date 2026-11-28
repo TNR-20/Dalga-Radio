@@ -1,4 +1,5 @@
-import { t, getLang, setLang, applyI18n, has } from './i18n.js';
+import { t, getLang, setLang, applyI18n, has, LANGS } from './i18n.js';
+import { countryOfZone } from './tzcountry.js';
 import { Player } from './player.js';
 import * as backend from './backend.js';
 import { icon, discSVG, catDisc, genreOf, LABELS } from './icons.js';
@@ -29,7 +30,7 @@ function dayLabel(sec) {
 }
 function leftText(endSec) {
   const mins = Math.max(1, Math.round((endSec - nowSec()) / 60));
-  return mins < 60 ? t('leftMin', { m: mins }) : t('leftH', { h: Math.floor(mins / 60), m: mins % 60 });
+  return mins < 60 ? t('leftMin', { m: fmtNum(mins) }) : t('leftH', { h: fmtNum(Math.floor(mins / 60)), m: fmtNum(mins % 60) });
 }
 const genreLabel = g => (has('g_' + g) ? t('g_' + g) : g);
 
@@ -69,19 +70,31 @@ function countryName(code) {
   return state.countries?.find(c => c.code === code)?.name || code;
 }
 
-// a language without a region ("tr", "de") still says where someone probably is
-const LANG_COUNTRY = { tr: 'TR', de: 'DE', fr: 'FR', it: 'IT', es: 'ES', pt: 'PT', nl: 'NL', pl: 'PL', ru: 'RU', uk: 'UA',
-  ja: 'JP', ko: 'KR', zh: 'CN', sv: 'SE', nb: 'NO', no: 'NO', da: 'DK', fi: 'FI', el: 'GR', cs: 'CZ', hu: 'HU', ro: 'RO',
-  bg: 'BG', sr: 'RS', hr: 'HR', he: 'IL', fa: 'IR', hi: 'IN', id: 'ID', th: 'TH', vi: 'VN', az: 'AZ', ka: 'GE' };
-function guessHomeCountry() {
-  for (const tag of navigator.languages?.length ? navigator.languages : [navigator.language || '']) {
-    const m = /^([a-z]{2,3})(?:-[a-z]{4})?(?:-([a-z]{2}))?\b/i.exec(tag);
-    if (m?.[2]) return m[2].toUpperCase();
-    if (m && LANG_COUNTRY[m[1].toLowerCase()]) return LANG_COUNTRY[m[1].toLowerCase()];
-  }
-  return null;
+// The first tab is the country of the page's language: Türkçe → Türkiye, Deutsch → Germany.
+// Where a language has several countries, the one the listener is in wins (German in Vienna → Austria),
+// then the region of a matching browser language ("en-GB", "es-US"), then the first one listed.
+const LANG_HOMES = {
+  en: 'US GB IE CA AU NZ ZA SG PH NG KE GH JM MT', tr: 'TR CY', de: 'DE AT CH LI LU',
+  fr: 'FR BE CH CA LU MC SN CI CM MA DZ TN HT', es: 'ES MX AR CO CL PE VE EC GT CU BO DO HN PY SV NI CR PA UY PR',
+  pt: 'BR PT AO MZ CV', it: 'IT CH SM', nl: 'NL BE SR', pl: 'PL', sv: 'SE FI', el: 'GR CY', ru: 'RU BY KZ KG',
+  uk: 'UA', az: 'AZ', ar: 'EG SA AE MA DZ TN IQ JO LB SY KW QA BH OM YE LY SD PS', fa: 'IR AF TJ', hi: 'IN',
+  id: 'ID', vi: 'VN', ja: 'JP', ko: 'KR', zh: 'CN TW HK SG MO',
+};
+const BROWSER_TAGS = (navigator.languages?.length ? navigator.languages : [navigator.language || ''])
+  .map(tag => /^([a-z]{2,3})(?:-[a-z]{4})?(?:-([a-z]{2}))?\b/i.exec(tag))
+  .filter(Boolean)
+  .map(m => ({ lang: m[1].toLowerCase(), region: m[2]?.toUpperCase() || null }));
+let ZONE_COUNTRY = null;
+try { ZONE_COUNTRY = countryOfZone(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch {}
+/** Where the listener probably is, for "Near you" in the country list: the time zone, else a browser region. */
+const NEAR = ZONE_COUNTRY || BROWSER_TAGS.find(t => t.region)?.region || null;
+
+function homeFor(lang) {
+  const homes = (LANG_HOMES[lang] || 'US').split(' ');
+  if (homes.includes(ZONE_COUNTRY)) return ZONE_COUNTRY;
+  const tagged = BROWSER_TAGS.find(t => t.lang === lang && t.region);
+  return tagged ? tagged.region : homes[0];
 }
-const HOME = guessHomeCountry();
 
 // Flags are SVGs from the open flag-icons set (MIT): Windows can't draw flag emoji.
 // If one fails to load, the two-letter code badge takes its place.
@@ -105,7 +118,8 @@ const countryCount = code => state.countries?.find(c => c.code === code)?.count 
 const state = {
   stations: [],
   byId: new Map(),
-  tab: store.get('tab', 'tr'),
+  tab: store.get('tab', 'home'),
+  home: isCountry(store.get('home', null)) ? store.get('home', null) : homeFor(getLang()),   // the first tab's country
   cat: 'all',
   current: null,
   now: null,
@@ -135,8 +149,15 @@ const compact = matchMedia('(max-width: 960px)');
 
 // ------------------------------------------------------------------ stations
 
-const stationById = id => state.byId.get(id) || state.extra[id] || state.search.results?.find(s => s.id === id) ||
-  state.atlas.get(state.place)?.stations?.find(s => s.id === id) || null;
+function stationById(id) {
+  const st = state.byId.get(id) || state.extra[id] || state.search.results?.find(s => s.id === id);
+  if (st) return st;
+  for (const atlas of state.atlas.values()) {
+    const found = atlas.stations?.find(s => s.id === id);
+    if (found) return found;
+  }
+  return null;
+}
 
 /** Directory stations have no tagline: describe them by genre and place instead. */
 function describe(st) {
@@ -144,7 +165,8 @@ function describe(st) {
   const where = [st.city, st.country && countryName(st.country)].filter(Boolean);
   return [g ? genreLabel(g) : '', ...where].filter(Boolean).join(' · ');
 }
-const tagline = st => (getLang() === 'tr' && st.tagline_tr) || st.tagline || describe(st);
+// hand-picked stations carry an English and a Turkish line; other languages describe the station in their own words
+const tagline = st => st['tagline_' + getLang()] || (getLang() === 'en' && st.tagline) || describe(st);
 
 function keepExtra(st) {
   if (state.byId.has(st.id)) return;
@@ -154,8 +176,11 @@ function keepExtra(st) {
   store.set('extraStations', state.extra);
 }
 
+/** The place a tab shows: the listener's country, the World tab's choice, or none (favorites). */
+const activePlace = () => (state.tab === 'home' ? state.home : state.tab === 'world' ? state.place : null);
+
 function listFor(tab) {
-  if (tab === 'tr') return state.stations.filter(s => s.region === 'tr');
+  if (tab === 'home') return placeList(state.home);
   if (tab === 'world') return placeList(state.place);
   if (tab === 'favs') return [...state.favs].map(stationById).filter(Boolean);
   return [];
@@ -165,7 +190,10 @@ const normName = s => String(s || '').toLowerCase().normalize('NFD').replace(/\p
 
 /** A country's hand-picked stations first, then the directory's, without listing a station twice. */
 function placeList(place) {
-  if (place === 'picks') return state.stations.filter(s => s.region === 'world');
+  if (place === 'picks') {   // every hand-picked station from outside the listener's country, the Turkish set last
+    const picks = state.stations.filter(s => s.country !== state.home);
+    return [...picks.filter(s => s.region !== 'tr'), ...picks.filter(s => s.region === 'tr')];
+  }
   const own = isCountry(place) ? state.stations.filter(s => s.country === place) : [];
   const found = state.atlas.get(place)?.stations || [];
   const names = own.map(s => normName(s.name)).filter(n => n.length >= 4);
@@ -210,7 +238,7 @@ const favMark = () => `<span class="rec-fav" title="${esc(t('favOn'))}">${icon('
 function recHtml(st) {
   return `<button type="button" class="rec" data-id="${esc(st.id)}" aria-current="${state.current?.id === st.id}" aria-label="${esc(t('playStation', { name: st.name }))}" title="${esc(st.name)}">
     <span class="rec-disc">${discSVG(st)}<span class="rec-badge">${badgeHtml(st)}</span>${state.favs.has(st.id) ? favMark() : ''}</span>
-    <span class="rec-name">${esc(st.name)}</span>
+    <span class="rec-name" dir="auto">${esc(st.name)}</span>
   </button>`;
 }
 
@@ -233,7 +261,7 @@ function shelfHtml({ title, dot, catId }, items, { truncate = false } = {}) {
     <div class="shelf-head">
       ${shelfDot(dot)}
       <h3 class="shelf-title">${esc(title)}</h3>
-      <span class="shelf-count">${esc(t('stationsN', { n: items.length }))}</span>
+      <span class="shelf-count">${esc(t('stationsN', { n: fmtNum(items.length) }))}</span>
       ${showAll ? `<button type="button" class="see-all" data-cat="${catId}">${esc(t('seeAll'))}${icon('arrow', 15)}</button>` : ''}
     </div>
     <div class="shelf-grid${truncate ? '' : ' wrap'}">${items.slice(0, limit).map(recHtml).join('')}</div>
@@ -243,6 +271,9 @@ function shelfHtml({ title, dot, catId }, items, { truncate = false } = {}) {
 
 function renderTabs() {
   for (const btn of $$('#tabs .tab')) btn.setAttribute('aria-selected', String(btn.dataset.tab === state.tab));
+  const home = countryName(state.home);
+  $('#homeName').textContent = home;
+  $('#tabs [data-tab="home"]').title = home;
   const count = $('#favCount');
   count.textContent = state.favs.size ? fmtNum(state.favs.size) : '';
   count.hidden = !state.favs.size;
@@ -259,7 +290,7 @@ function renderCats() {
   if (bar.hidden) return;
   bar.innerHTML =
     `<button type="button" class="cat" data-cat="all" aria-pressed="${state.cat === 'all'}" title="${base.length}"><span class="cat-all">${icon('grid', 16)}</span>${esc(t('all'))}</button>` +
-    cats.map(c => `<button type="button" class="cat" data-cat="${c.id}" aria-pressed="${state.cat === c.id}" title="${esc(t('stationsN', { n: counts[c.id] }))}">${catDisc(c.disc)}${esc(t(c.label))}</button>`).join('');
+    cats.map(c => `<button type="button" class="cat" data-cat="${c.id}" aria-pressed="${state.cat === c.id}" title="${esc(t('stationsN', { n: fmtNum(counts[c.id]) }))}">${catDisc(c.disc)}${esc(t(c.label))}</button>`).join('');
 }
 
 let lastCols = 0;
@@ -268,13 +299,10 @@ function renderList() {
   lastCols = shelfCols();
   if (state.search.open && state.search.q.trim()) { renderSearch(); return; }
   const base = listFor(state.tab);
-  const atlas = state.tab === 'world' && state.place !== 'picks' ? state.atlas.get(state.place) || { loading: true } : null;
+  const place = activePlace();
+  const atlas = place && place !== 'picks' ? state.atlas.get(place) || { loading: true } : null;
   let html = base.length ? shelvesHtml(base) : '';
-  if (atlas) html += atlasFootHtml(atlas, base.length);
-  else if (state.tab === 'tr' && base.length) {
-    const n = countryCount('TR');
-    html += `<button type="button" class="pillbtn goto-place" data-goto-place="TR">${esc(t('moreFromTr'))}${n ? `<span class="pill-n">${esc(fmtNum(n))}</span>` : ''}${icon('arrow', 15)}</button>`;
-  }
+  if (atlas) html += atlasFootHtml(atlas, base.length, place);
   list.innerHTML = html || `<p class="empty">${esc(state.tab === 'favs' ? t('favsEmpty') : t('noMatch'))}</p>`;
 }
 
@@ -291,15 +319,15 @@ function shelvesHtml(base) {
 }
 
 /** Under a country's shelves: loading, an error with retry, or how many there are and "load more". */
-function atlasFootHtml(atlas, shown) {
+function atlasFootHtml(atlas, shown, place) {
   if (atlas.loading) return `<p class="loading-row">${esc(t('loadingStations'))}…</p>`;
   if (atlas.error && !atlas.stations) {
     return `<p class="empty">${esc(t('placeError'))} <button type="button" class="linkbtn" data-retry>${esc(t('retry'))}</button></p>`;
   }
   if (!atlas.stations) return '';
   if (!shown) return `<p class="empty">${esc(t('placeEmpty'))}</p>`;
-  const total = isCountry(state.place) ? countryCount(state.place) : (state.countries || []).reduce((n, c) => n + c.count, 0);
-  const where = isCountry(state.place) ? countryName(state.place) : t('placeWorld');
+  const total = isCountry(place) ? countryCount(place) : (state.countries || []).reduce((n, c) => n + c.count, 0);
+  const where = isCountry(place) ? countryName(place) : t('placeWorld');
   // on GitHub Pages only https streams are listed, so the directory's totals don't apply
   const note = backend.isStatic() ? t('showingSome', { n: fmtNum(shown), where })
     : total > shown ? t('showingOf', { n: fmtNum(shown), total: fmtNum(total), where })
@@ -311,23 +339,30 @@ function atlasFootHtml(atlas, shown) {
   </div>`;
 }
 
-// ------------------------------------------------------------------ the World tab's country bar
+// ------------------------------------------------------------------ the country bar
 
-/** Chips: hand-picked, worldwide, then the listener's country, countries picked from the full list, and the biggest ones. */
+/** World tab chips: hand-picked, worldwide, countries picked from the full list, then the biggest ones
+ *  (the listener's own country has the first tab, so it only shows up here when picked). */
 function placeChips() {
   const codes = [];
   const add = c => { if (isCountry(c) && !codes.includes(c)) codes.push(c); };
-  add(HOME);
   state.pinnedPlaces.forEach(add);
   if (isCountry(state.place)) add(state.place);
-  for (const c of state.countries || []) { if (codes.length >= 6) break; add(c.code); }
+  for (const c of state.countries || []) { if (codes.length >= 6) break; if (c.code !== state.home) add(c.code); }
   return codes;
 }
 
 function renderPlaces() {
   const bar = $('#places');
-  bar.hidden = state.tab !== 'world' || (state.search.open && !!state.search.q.trim());
+  bar.hidden = state.tab === 'favs' || (state.search.open && !!state.search.q.trim());
   if (bar.hidden) return;
+  if (state.tab === 'home') {   // the first tab: which country it is, and a way to pick another
+    const n = countryCount(state.home);
+    bar.innerHTML =
+      `<span class="place place-here">${flagHtml(state.home)}${esc(countryName(state.home))}${n ? `<span class="pill-n">${esc(fmtNum(n))}</span>` : ''}</span>` +
+      `<button type="button" class="place place-all" data-home-dialog aria-haspopup="dialog">${esc(t('homeChange'))}${icon('chevron', 14)}</button>`;
+    return;
+  }
   const chip = (place, inner, title = '') =>
     `<button type="button" class="place" data-place="${place}" aria-pressed="${state.place === place}"${title ? ` title="${esc(title)}"` : ''}>${inner}</button>`;
   bar.innerHTML =
@@ -369,7 +404,7 @@ async function loadPlace(place, more = false) {
   atlas.busy = true;
   atlas.error = false;
   state.atlas.set(place, atlas);
-  const refresh = () => { if (state.tab === 'world' && state.place === place) { renderCats(); renderList(); } };
+  const refresh = () => { if (activePlace() === place) { renderCats(); renderList(); } };
   refresh();
   try {
     const params = { offset: String(atlas.next || 0), limit: '200' };
@@ -396,7 +431,19 @@ async function loadCountries() {
   } catch (err) { console.warn(err); }
 }
 
-// ---- the full country list
+/** The listener picked another country for the first tab (kept until they pick another language). */
+function setHome(code) {
+  if (!isCountry(code) || code === state.home) return;
+  state.home = code;
+  store.set('home', code);
+  state.cat = 'all';
+  renderBrowse();
+  loadPlace(code);
+  toast(t('homeSet', { country: countryName(code) }));
+}
+
+// ---- the full country list: for the World tab, or ('home') for the first tab's country
+let placeMode = 'world';
 function renderPlaceList() {
   const q = normName($('#placeInput').value);
   const lang = getLang();
@@ -405,10 +452,11 @@ function renderPlaceList() {
     .map(c => ({ ...c, local: countryName(c.code) }))
     .filter(c => !q || normName(c.local).includes(q) || normName(c.name).includes(q) || c.code.toLowerCase() === q)
     .sort((a, b) => collator.compare(a.local, b.local));
-  const row = c => `<button type="button" class="place-row" data-place="${c.code}" aria-current="${state.place === c.code}">
+  const chosen = placeMode === 'home' ? state.home : state.place;
+  const row = c => `<button type="button" class="place-row" data-place="${c.code}" aria-current="${chosen === c.code}">
       ${flagHtml(c.code)}<span class="place-row-name">${esc(c.local)}</span><span class="place-row-n">${esc(fmtNum(c.count))}</span>
     </button>`;
-  const home = !q && HOME ? rows.find(c => c.code === HOME) : null;
+  const home = !q && NEAR ? rows.find(c => c.code === NEAR) : null;
   let html = '';
   if (!state.countries) html = `<p class="loading-row">${esc(t('loadingStations'))}…</p>`;
   else if (!rows.length) html = `<p class="empty">${esc(t('searchNone'))}</p>`;
@@ -419,8 +467,12 @@ function renderPlaceList() {
   $('#placeList').innerHTML = html;
 }
 
-function openPlaceDialog() {
+function openPlaceDialog(mode = 'world') {
   const dlg = $('#placeDialog');
+  placeMode = mode;
+  const title = $('#placeDialogTitle');
+  title.dataset.i18n = mode === 'home' ? 'homeTitle' : 'countryTitle';
+  title.textContent = t(title.dataset.i18n);
   $('#placeInput').value = '';
   renderPlaceList();
   dlg.showModal();
@@ -767,8 +819,8 @@ function step(dir) {
   const visible = $$('#list .rec').map(el => stationById(el.dataset.id)).filter(Boolean);
   let list = visible.some(s => s.id === st.id) ? visible : null;
   list ??= st.region === 'search' ? (state.search.results || [])
-    : st.region === 'atlas' ? listFor('world')
-    : state.stations.filter(s => s.region === st.region);
+    : st.country === state.home ? listFor('home')
+    : st.region === 'atlas' ? placeList(state.place) : placeList('picks');
   if (!list.length) return;
   const i = list.findIndex(s => s.id === st.id);
   selectStation(list[(i + dir + list.length) % list.length]);
@@ -831,7 +883,7 @@ function setSleep(minutes) {
   } else {
     state.sleep = { until: Date.now() + minutes * 60000 };
     sleepTick = setInterval(onSleepTick, 1000);
-    toast(t('sleepSet', { m: minutes }));
+    toast(t('sleepSet', { m: fmtNum(minutes) }));
   }
   renderSleepMenu();
   renderSleepLabel();
@@ -858,7 +910,7 @@ function renderSleepLabel() {
 }
 function renderSleepMenu() {
   $('#sleepMenu').innerHTML = SLEEP_OPTIONS.map(m =>
-    `<button type="button" role="menuitemradio" data-min="${m}" aria-checked="${m === 0 && !state.sleep}">${esc(m ? t('minutes', { m }) : t('sleepOff'))}</button>`
+    `<button type="button" role="menuitemradio" data-min="${m}" aria-checked="${m === 0 && !state.sleep}">${esc(m ? t('minutes', { m: fmtNum(m) }) : t('sleepOff'))}</button>`
   ).join('');
 }
 function openSleepMenu(open) {
@@ -933,17 +985,8 @@ $('#sleepMenu').addEventListener('click', e => {
 document.addEventListener('click', e => { if (!e.target.closest('.sleep-wrap')) openSleepMenu(false); });
 
 $('#list').addEventListener('click', e => {
-  if (e.target.closest('[data-more-stations]')) { loadPlace(state.place, true); return; }
-  if (e.target.closest('[data-retry]')) { state.atlas.delete(state.place); loadPlace(state.place); return; }
-  const goto = e.target.closest('[data-goto-place]');
-  if (goto) {
-    state.tab = 'world';
-    store.set('tab', 'world');
-    renderTabs();
-    choosePlace(goto.dataset.gotoPlace, { pin: true });
-    $('#tabs').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    return;
-  }
+  if (e.target.closest('[data-more-stations]')) { loadPlace(activePlace(), true); return; }
+  if (e.target.closest('[data-retry]')) { state.atlas.delete(activePlace()); loadPlace(activePlace()); return; }
   const more = e.target.closest('.see-all');
   if (more) {
     state.cat = more.dataset.cat;
@@ -969,11 +1012,13 @@ $('#tabs').addEventListener('click', e => {
   if (state.search.open) openSearch(false);
   renderBrowse();
   if (tab === 'world') { loadCountries(); loadPlace(state.place); }
+  if (tab === 'home') loadPlace(state.home);
 });
 
 $('#places').addEventListener('click', e => {
-  if (e.target.closest('[data-place-dialog]')) { openPlaceDialog(); return; }
-  const place = e.target.closest('.place')?.dataset.place;
+  if (e.target.closest('[data-home-dialog]')) { openPlaceDialog('home'); return; }
+  if (e.target.closest('[data-place-dialog]')) { openPlaceDialog('world'); return; }
+  const place = e.target.closest('button.place')?.dataset.place;
   if (place && place !== state.place) choosePlace(place);
 });
 $('#placeInput').addEventListener('input', renderPlaceList);
@@ -984,7 +1029,8 @@ $('#placeList').addEventListener('click', e => {
   const place = e.target.closest('.place-row')?.dataset.place;
   if (!place) return;
   $('#placeDialog').close();
-  choosePlace(place, { pin: true });
+  if (placeMode === 'home') setHome(place);
+  else choosePlace(place, { pin: true });
 });
 $('#cats').addEventListener('click', e => {
   const c = e.target.closest('.cat')?.dataset.cat;
@@ -1037,9 +1083,38 @@ $('#themeBtn').addEventListener('click', () => {
   localStorage.setItem('dalga:theme', next);
   renderThemeBtn();
 });
+// ---- language: every language by its own name, and by its name in the current one
+function renderLangList() {
+  let names = null;
+  try { names = new Intl.DisplayNames([getLang()], { type: 'language' }); } catch {}
+  $('#langList').innerHTML = LANGS.map(([code, own]) => {
+    let here = '';
+    try { here = names?.of(code) || ''; } catch {}
+    if (here.toLocaleLowerCase(getLang()) === own.toLocaleLowerCase(code)) here = '';
+    return `<button type="button" class="place-row lang-row" data-lang="${code}" aria-current="${getLang() === code}">
+      <span class="cc">${code.toUpperCase()}</span><span class="place-row-name" lang="${code}">${esc(own)}</span><span class="place-row-n">${esc(here)}</span>
+    </button>`;
+  }).join('');
+}
 $('#langBtn').addEventListener('click', () => {
-  setLang(getLang() === 'tr' ? 'en' : 'tr');
+  renderLangList();
+  $('#langDialog').showModal();
+  $('#langList [aria-current="true"]')?.focus();
+});
+$('#langList').addEventListener('click', e => {
+  const code = e.target.closest('[data-lang]')?.dataset.lang;
+  if (!code) return;
+  $('#langDialog').close();
+  if (code !== getLang()) store.set('home', null);   // a new language brings its own country to the first tab
+  setLang(code, { save: true });
+});
+document.addEventListener('dalga:lang', () => {
+  if (!booted) return;   // boot draws everything once the stations are in
+  const home = isCountry(store.get('home', null)) ? store.get('home', null) : homeFor(getLang());
+  const moved = home !== state.home;
+  if (moved) { state.home = home; if (state.tab === 'home') state.cat = 'all'; }
   renderAll();
+  if (moved && state.tab === 'home') loadPlace(home);
   if ($('#placeDialog').open) renderPlaceList();
 });
 
@@ -1099,9 +1174,11 @@ function renderAll() {
   renderVolume();
 }
 
+let booted = false;
 async function boot() {
   fillIcons();
-  setLang(getLang());
+  renderTabs();   // the first tab's country name needs no strings, only Intl
+  await setLang(getLang());
   player.setVolume(store.get('volume', 0.8));
   player.setMuted(store.get('muted', false));
   try {
@@ -1114,14 +1191,16 @@ async function boot() {
   // would play silent through Web Audio, so play them plainly. The antenna then shows a
   // steady signal instead of following the level.
   if (backend.isStatic()) { player.useGraph = false; player.directOnly = true; }
-  if (!['tr', 'world', 'favs'].includes(state.tab)) state.tab = 'tr';
+  if (!['home', 'world', 'favs'].includes(state.tab)) state.tab = 'home';   // 'tr' from before the first tab followed the listener
   if (state.place !== 'picks' && state.place !== 'top' && !isCountry(state.place)) state.place = 'picks';
   const last = stationById(store.get('last', null));
   if (last) selectStation(last, { play: false });
+  booted = true;
   renderAll();
   fetchOnAir();
   loadCountries();
   if (state.tab === 'world') loadPlace(state.place);
+  if (state.tab === 'home') loadPlace(state.home);
 }
 
 boot();

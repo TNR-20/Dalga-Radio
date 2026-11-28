@@ -9,7 +9,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400;500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Jersey+10&family=Pixelify+Sans:wght@400;500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pixel.css">
   <script>
@@ -38,7 +38,7 @@
     </a>
     <nav class="top-nav" aria-label="Settings">
       <button type="button" class="round round-text aa-btn" id="displayBtn" aria-haspopup="dialog" data-i18n-aria="displayBtn"><span class="aa" aria-hidden="true">Aa</span></button>
-      <button type="button" class="round round-text" id="langBtn" data-i18n-aria="language"><span data-icon="globe" data-size="17"></span><span id="langLabel">TR</span></button>
+      <button type="button" class="round round-text" id="langBtn" aria-haspopup="dialog" data-i18n-aria="language"><span data-icon="globe" data-size="17"></span><span id="langLabel">EN</span></button>
       <button type="button" class="round" id="themeBtn" data-i18n-aria="theme"><span id="themeIcon"></span></button>
     </nav>
   </header>
@@ -60,12 +60,12 @@
     <div class="player-info">
       <span class="tag" id="tag" data-lvl="0"><span data-icon="antenna" data-size="15"></span><span id="tagText"></span></span>
       <div class="station-row">
-        <h1 class="station" id="stationName">Dalga</h1>
+        <h1 class="station" id="stationName" dir="auto">Dalga</h1>
         <button type="button" class="fav-btn" id="favBtn" aria-pressed="false" hidden><span id="favIcon"></span><span id="favText"></span></button>
       </div>
-      <p class="line" id="line"></p>
+      <p class="line" id="line" dir="auto"></p>
       <div class="bar" id="bar" hidden><span id="barFill"></span></div>
-      <p class="small" id="small"></p>
+      <p class="small" id="small" dir="auto"></p>
 
       <div class="controls">
         <div class="transport-wrap">
@@ -78,7 +78,7 @@
           </button>
           <button type="button" class="round round-lg" id="nextBtn" data-i18n-aria="nextStation"><span data-icon="next" data-size="24"></span></button>
         </div>
-        <div class="peek" id="peek" aria-hidden="true" hidden><span id="prevName"></span><span id="nextName"></span></div>
+        <div class="peek" id="peek" aria-hidden="true" hidden><span id="prevName" dir="auto"></span><span id="nextName" dir="auto"></span></div>
         </div>
         <div class="volume">
           <button type="button" class="ghost" id="muteBtn" aria-pressed="false" data-i18n-aria="mute"><span id="muteIcon"></span></button>
@@ -98,7 +98,7 @@
   <!-- ============ browse ============ -->
   <div class="browse-head">
     <div class="tabs" role="tablist" id="tabs">
-      <button type="button" role="tab" class="tab" data-tab="tr" data-i18n="tabTr">Türkiye</button>
+      <button type="button" role="tab" class="tab" data-tab="home"><span class="tab-home" id="homeName"></span></button>
       <button type="button" role="tab" class="tab" data-tab="world" data-i18n="tabWorld">World</button>
       <button type="button" role="tab" class="tab" data-tab="favs"><span data-icon="star" data-size="16"></span><span class="tab-label" data-i18n="tabFavs">Favorites</span><span class="tab-count" id="favCount" hidden></span></button>
     </div>
@@ -147,8 +147,8 @@
 <div class="mini" id="mini" hidden>
   <span class="mini-disc" id="miniDisc"></span>
   <button type="button" class="mini-info" id="miniInfo">
-    <span class="mini-name" id="miniName"></span>
-    <span class="mini-line" id="miniLine"></span>
+    <span class="mini-name" id="miniName" dir="auto"></span>
+    <span class="mini-line" id="miniLine" dir="auto"></span>
   </button>
   <button type="button" class="play mini-play" id="miniPlay" data-i18n-aria="playPause">
     <span class="pp pp-play" data-icon="play" data-size="20"></span>
@@ -200,6 +200,14 @@
     <label class="disp-switch"><span class="disp-sw-text"><span data-i18n="dispContrast">High contrast</span><small data-i18n="dispContrastSub">Black, white and yellow</small></span><input type="checkbox" role="switch" data-setting="contrast"><span class="disp-knob" aria-hidden="true"></span></label>
     <label class="disp-switch"><span class="disp-sw-text"><span data-i18n="dispSpeak">Read captions aloud</span><small data-i18n="dispSpeakSub">Song changes and new items, for screen readers</small></span><input type="checkbox" role="switch" data-setting="speak"><span class="disp-knob" aria-hidden="true"></span></label>
   </div>
+</dialog>
+
+<dialog class="dialog place-dialog lang-dialog" id="langDialog" aria-labelledby="langDialogTitle">
+  <div class="place-dialog-head">
+    <h3 id="langDialogTitle" data-i18n="languageTitle">Choose a language</h3>
+    <form method="dialog"><button class="ghost" data-i18n-aria="close"><span data-icon="close" data-size="20"></span></button></form>
+  </div>
+  <div class="place-list" id="langList"></div>
 </dialog>
 
 <dialog class="dialog place-dialog" id="placeDialog" aria-labelledby="placeDialogTitle">

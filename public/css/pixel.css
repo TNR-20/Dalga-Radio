@@ -364,6 +364,17 @@
 [data-skin="pixel"] .disp-switch input:checked + .disp-knob::after { left: auto; right: 4px; }
 [data-skin="pixel"] .disp-switch input:focus-visible + .disp-knob { outline: 3px solid var(--ink); outline-offset: 5px; }
 
+/* Scripts the pixel fonts can't draw (Pixelify Sans has Latin and Cyrillic, Jersey 10 only Latin):
+   Japanese gets a dot-matrix face, the others the system's own, never a typewriter fallback. */
+[data-skin="pixel"]:is(:lang(el), :lang(ar), :lang(fa), :lang(hi), :lang(ko), :lang(zh)) {
+  --f-display: "Jersey 10", "Pixelify Sans", system-ui, sans-serif;
+}
+[data-skin="pixel"]:lang(ja) {
+  --f-display: "Jersey 10", "DotGothic16", system-ui, sans-serif;
+  --f-ui: "Pixelify Sans", "DotGothic16", system-ui, sans-serif;
+  --f-tag: "Pixelify Sans", "DotGothic16", system-ui, sans-serif;
+}
+
 /* Readable text: everything but the logo and the big titles in a plain font */
 [data-skin="pixel"][data-text="readable"] { --f-ui: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif; --f-tag: "Rubik", system-ui, sans-serif; }
 
