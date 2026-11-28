@@ -1045,6 +1045,8 @@ $('#searchClose').addEventListener('click', () => { openSearch(false); $('#searc
 $('#searchInput').addEventListener('input', e => {
   state.search.q = e.target.value;
   state.search.open = !!e.target.value.trim();
+  // on narrow screens the guide and the list take turns: a search shows its results, not the guide
+  if (state.search.open && state.view === 'guide') setView('list');
   $('#searchClose').hidden = !e.target.value;
   renderPlaces();
   renderCats();
@@ -1053,12 +1055,14 @@ $('#searchInput').addEventListener('input', e => {
   searchTimer = setTimeout(runWorldSearch, 400);
 });
 
-$('#guideBtn').addEventListener('click', () => {
-  state.view = state.view === 'guide' ? 'list' : 'guide';
-  $('.content').dataset.view = state.view;
-  $('#guideBtn').setAttribute('aria-pressed', String(state.view === 'guide'));
+/** Narrow screens show either the stations ('list') or the program guide ('guide'). */
+function setView(view) {
+  state.view = view;
+  $('.content').dataset.view = view;
+  $('#guideBtn').setAttribute('aria-pressed', String(view === 'guide'));
   renderGuide();
-});
+}
+$('#guideBtn').addEventListener('click', () => setView(state.view === 'guide' ? 'list' : 'guide'));
 $('#guideSeg').addEventListener('click', e => {
   const v = e.target.closest('.seg-btn')?.dataset.gview;
   if (!v) return;
