@@ -134,18 +134,20 @@ Stream URLs change from time to time. If a station stops playing, search for it 
 GitHub Pages only serves files, so there Dalga runs without `server.py`. The page notices and does the work itself:
 
 - the station directory, countries and search come straight from Radio Browser. Only stations with https streams are listed, because browsers block `http://` audio on `https://` pages. All hand-picked stations stream over https.
-- program guides for TRT, NTV, BBC, WNYC, NTS and KEXP, whose feeds don't allow browsers, are fetched by a GitHub Action every 3 hours (`.github/workflows/pages.yml` runs `tools/build_static.py`) and published as `data/guides/*.json`
+- program guides for TRT, NTV, BBC, WNYC, NTS and KEXP, whose feeds don't allow browsers, are fetched by a GitHub Action (`.github/workflows/pages.yml` runs `tools/build_static.py`) and published as `data/guides/*.json`
 - live guides and song titles from ABC, Radio France, dublab, KEXP and SomaFM come straight from their feeds
 - not available without the server: song titles sent inside streams (most other music stations), and the relay. The on-air antenna shows a steady signal instead of the live level.
+
+The workflow only runs when started by hand for now, because the project's own repository is private, and on a free GitHub plan Pages can't publish from a private repository. In a repository that can use Pages (a public one, or any on a paid plan), open `.github/workflows/pages.yml` and uncomment the `push` and `schedule` triggers: it then rebuilds on every push and refreshes the guides every 3 hours.
 
 To publish it:
 
 1. Create a new repository on GitHub, for example `radio`. It will be at `https://<your-name>.github.io/radio/` (or `<your-domain>/radio/` if your main GitHub site has a custom domain), next to your existing site.
 2. In the repository, open **Settings → Pages** and set **Source** to **GitHub Actions**. Do this before uploading, so the first run can publish.
-3. Upload everything in this folder, including the `.github` folder (**Add file → Upload files**, then drag the files and folders in).
+3. Upload everything in this folder, including the `.github` folder (**Add file → Upload files**, then drag the files and folders in), with the two triggers in `pages.yml` uncommented.
 4. Open the **Actions** tab. The *Publish to GitHub Pages* run takes about a minute; then the site is live. If it failed because Pages wasn't switched on yet, click **Run workflow**.
 
-To change stations, edit `data/stations.json` and push; the site rebuilds by itself. GitHub pauses scheduled workflows in repositories with no activity for 60 days, so if guides stop updating, open **Actions** and click **Run workflow** (or push any change).
+To change stations, edit `data/stations.json` and push; with the triggers on, the site rebuilds by itself. GitHub pauses scheduled workflows in repositories with no activity for 60 days, so if guides stop updating, open **Actions** and click **Run workflow** (or push any change).
 
 Other static hosts: run `python tools/build_static.py` and upload the `site` folder it makes. Guides then won't refresh by themselves; run it again to update them.
 

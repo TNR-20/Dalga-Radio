@@ -1,13 +1,18 @@
-# Publishes Dalga to GitHub Pages and refreshes its program guides every 3 hours.
+# Publishes Dalga to GitHub Pages and refreshes its program guides.
 # One-time setup: repository Settings -> Pages -> Source: "GitHub Actions".
+#
+# For now it only runs when started by hand ("Run workflow" on the Actions tab): this repository is
+# private, and on a free GitHub plan Pages can't publish from a private repository, so automatic
+# runs would only fail. To publish from a repository that can use Pages, uncomment the two triggers
+# below: then it runs on every push to main and every 3 hours (to keep the program guides fresh).
 name: Publish to GitHub Pages
 
 on:
-  push:
-    branches: [main]
-  schedule:
-    - cron: "23 */3 * * *"   # guides look a few days ahead; keep them fresh
   workflow_dispatch:          # "Run workflow" button on the Actions tab
+  # push:
+  #   branches: [main]
+  # schedule:
+  #   - cron: "23 */3 * * *"   # guides look a few days ahead; keep them fresh
 
 permissions:
   contents: read

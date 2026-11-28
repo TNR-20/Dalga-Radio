@@ -12,7 +12,7 @@ live guides and song titles from ABC, Radio France, dublab, KEXP, SomaFM) the pa
 fetches itself; see public/js/backend.js.
 
 Guides look a few days ahead at most, so run this again to refresh them. The GitHub
-Action in .github/workflows/pages.yml does that every 3 hours.
+Action in .github/workflows/pages.yml can do that every 3 hours (see its triggers).
 """
 
 import json
