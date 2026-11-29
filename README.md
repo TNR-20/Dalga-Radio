@@ -146,7 +146,12 @@ GitHub Pages only serves files, so there Dalga runs without `server.py`. The pag
 - live guides and song titles from ABC, Radio France, dublab, NTS, KEXP and SomaFM come straight from their feeds: each listener's device reads them itself
 - not available without the server: song titles sent inside streams (most other music stations), and the relay. The on-air antenna shows a steady signal instead of the live level.
 
-Dalga itself is live at <https://dalgaradio.com>, published from this repository by `.github/workflows/pages.yml`: it rebuilds on every push to `main` and refreshes the saved guides every 3 hours. The domain is registered at Hostinger, whose DNS points it at GitHub Pages.
+Dalga itself is live at <https://dalgaradio.com>, with the pixel version as its front page (the classic look is at `/classic`). It is hosted on Cloudflare Pages (project `dalgaradio`, also at <https://dalgaradio.pages.dev>); the domain is registered at Hostinger and uses Cloudflare's nameservers. To publish a new version:
+
+1. Run `python tools/build_static.py site --home pixel`.
+2. In the Cloudflare dashboard, open **Workers & Pages → dalgaradio → Create deployment**, drag in the `site` folder, and click **Save and deploy**.
+
+The saved guides only refresh when you do this, but the relay serves the live ones anyway. `.github/workflows/pages.yml` can do the same on GitHub Pages: it rebuilds on every push to `main` and refreshes the saved guides every 3 hours.
 
 To publish your own copy:
 

@@ -4,6 +4,7 @@ Build Dalga as a static site, for GitHub Pages or any host that only serves file
 
     python tools/build_static.py            -> ./site
     python tools/build_static.py <folder>   -> that folder
+    add --home pixel                         -> the pixel version is the front page (dalgaradio.com)
 
 The site gets the front end (public/), the hand-picked stations, and the program
 guides of stations whose feeds browsers can't read directly (TRT, NTV, BBC, WNYC)
@@ -17,6 +18,7 @@ Guides look a few days ahead at most, so run this again to refresh them. The Git
 Action in .github/workflows/pages.yml can do that every 3 hours (see its triggers).
 """
 
+import argparse
 import json
 import os
 import shutil
@@ -65,9 +67,35 @@ def fetch_guide(station):
         return station, None, exc
 
 
+def swap(path, old, new):
+    with open(path, encoding="utf-8") as fh:
+        page = fh.read()
+    assert old in page, f"{os.path.basename(path)} has no {old!r} to change"
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(page.replace(old, new, 1))
+
+
+def pixel_home(out):
+    """Make the pixel version the front page: pixel.html -> index.html, the classic page -> classic.html."""
+    os.replace(os.path.join(out, "index.html"), os.path.join(out, "classic.html"))
+    os.replace(os.path.join(out, "pixel.html"), os.path.join(out, "index.html"))
+    swap(os.path.join(out, "index.html"), '<a class="brand" href="pixel.html">', '<a class="brand" href="./">')
+    swap(os.path.join(out, "index.html"), '<a href="./" data-i18n="classicLook">', '<a href="classic.html" data-i18n="classicLook">')
+    swap(os.path.join(out, "classic.html"), '<a class="brand" href="./">', '<a class="brand" href="classic.html">')
+    with open(os.path.join(out, "_redirects"), "w", encoding="utf-8") as fh:   # Cloudflare Pages / Netlify
+        fh.write("/pixel.html / 301\n/pixel / 301\n")
+
+
 def main():
-    out = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "site"))
+    parser = argparse.ArgumentParser(description="Build Dalga as a static site.")
+    parser.add_argument("out", nargs="?", default=os.path.join(ROOT, "site"), help="output folder (default: ./site)")
+    parser.add_argument("--home", choices=("classic", "pixel"), default="classic",
+                        help="which version the front page shows (pixel: the classic page moves to classic.html)")
+    args = parser.parse_args()
+    out = os.path.abspath(args.out)
     prepare(out)
+    if args.home == "pixel":
+        pixel_home(out)
     stations = server.stations()["list"]
     targets = [s for s in stations if (s.get("schedule") or "").split(":")[0] in FILE_KINDS]
     written, failed = 0, []
