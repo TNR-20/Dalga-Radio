@@ -89,8 +89,9 @@ Open <http://127.0.0.1:8080/pixel> for the same radio drawn in pixels. Everythin
 **The world moves on:** day, dusk and night follow your clock; the moon shows its real phase; clouds and showers come and go (a rainbow after rain); the real season adds falling leaves, snow, petals or fireflies; and things happen on the way (balloons, dolphins, a whale, fireworks, lightning, a cat, a UFO, pyro, a crowd wave).
 
 **Tap the scene:**
-- Tap the radio to make it react; tap anywhere else to make it jump (some notes float high and can only be caught in the air).
-- Tap things to make them react: pop balloons, scatter birds and fish, feed a gull a *simit*, open a treasure chest, pick up the studio phone, kick the ball.
+- Tap the radio and it reacts, a different way each time: a spin jump, a little dance, a song, a wave, a giggle, a glow, a surprised hop, or a trick that fits what it's riding (a horn, the train's whistle, the balloon's burner, a loop in the paper plane, the camel or llama calling out, the conductor's flourish, a scratch on the decks).
+- Tap anywhere else to make it jump (some notes float high and can only be caught in the air), and the spot answers back: the night sky makes a shooting star or a constellation, the day sky a little cloud, a few birds or a small rainbow, water a splash or a leaping fish, grass sprouts flowers that stay a while, snow gets a snowball, sand a puff of dust (and a shell on the beach), streets pigeons or confetti; in the concert hall the audience applauds, in the club the lasers flash.
+- Tap things to make them react: pop balloons, scatter birds and fish, feed a gull a *simit*, open a treasure chest, pick up the studio phone, kick the ball, and all over the scenery: shake a tree (petals, leaves or snow drift down), knock a coconut off a palm, switch on the lighthouse or a stone lantern or a cabin window, spin a windmill or the Ferris wheel faster, make an owl hoot, a kangaroo bound off, a toucan fly away, reindeer run, a jellyfish shoot up, a neon sign go rainbow, a street musician play a solo, marigolds shower down from a garland, a cloud burst into wisps, and people and animals notice you. The first tap on something now and then gives a note (a few per song at most); a note under your finger always comes first.
 - **Notes** collected on the way unlock 34 things for the radio, from 10 notes to 100,000: a scarf, sneakers, a cap, a cape, a crown, wings, a top hat, a fez, a nazar bead, a wizard hat and more, plus coat colours, antenna tips, pets that come along (a bird, a cat, a puppy), trails (sparkles, notes, a rainbow, a comet) and auras. At about 20 notes a minute that's an hour for the first ten things, and many weeks for all of them. When something unlocks, it gets a moment of its own: the scene dims, the new thing appears big on a card ("NEW!") and flies onto a magnified radio, which cheers; then the real radio blinks an outline around it for a few seconds, and the corner card shows its picture. Tap to skip ahead. The counter over the scene opens the **wardrobe**, which shows every item, what's next, and lets you choose what the radio wears. Everything is saved in your browser.
 
 **Easy to read and see.** The pixel look stays in the scene, the records, the icons and the big titles; everything you read is in a readable font at 13px or more.
@@ -104,6 +105,7 @@ The pixel page lives in `public/pixel.html`, `public/css/pixel.css` and `public/
 - `lands.js`, `lands2.js` and `lands3.js`: the places (`lands3.js` also draws its rides).
 - `stories.js` and `stories2.js`: the stories, with their captions in `public/js/i18n.js` and `public/js/lang/` (`story_*`).
 - `events.js`: smaller things that happen on the way.
+- `taps.js`: what happens when you tap the radio, empty space, or the scenery.
 - `reveal.js`: the moment a new item is unlocked.
 - `pixkit.js`: drawing, the font, the radio character and flags.
 

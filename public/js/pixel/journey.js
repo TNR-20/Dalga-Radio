@@ -14,6 +14,7 @@ import { FPS, H, PAR, col, rng, bayer, noise, clamp, pick, rand, hash, Px, drawT
 import { LANDS } from './lands.js';
 import './lands2.js';
 import { RIDES, EXTRAS } from './lands3.js';
+import { heroReact, actPose, tapPlace, SHARED, POKES, gift } from './taps.js';
 import { REGIONS, ZONES, belongs, placeTraits, fold } from './geo.js';
 import { STORIES } from './stories.js';
 import './stories2.js';
@@ -217,6 +218,7 @@ class Journey {
     this.cars = []; this.walkers = []; this.carry = null; this.coins = []; this.cat = null; this.crowdWave = 0; this.rainbow = 0; this.signs = []; this.fish = []; this.goal = 0;
     this.events = this.events.filter(ev => !ev.land);
     this.ball = { dx: 13, y: 0, vx: 0, vy: 0, flying: false };
+    this.gifts = 0;   // notes given for tapping scenery, this song
   }
 
   // ---- the layered, endless world
@@ -241,7 +243,11 @@ class Journey {
       const ch = this.chunk(slot, ci), sx = Math.round(ci * 64 - off);
       px.blit(ch.px, sx);
       const props = LANDS[ch.land].props || {};
-      for (const p of ch.props) props[p.type]?.(px, sx + p.x, p, this, this.ctx, e, t, this.f);
+      for (const p of ch.props) {
+        (props[p.type] || SHARED[p.type])?.(px, sx + p.x, p, this, this.ctx, e, t, this.f);
+        const poke = POKES[`${ch.land}.${p.type}`];   // the props that react to a tap (taps.js)
+        if (poke) { const [x, y, w, h] = poke[0](p, sx + p.x), cx = x + w / 2, cy = y + h / 2; this.hits.push({ x, y, w, h, scenery: true, tap: () => { poke[1](p, this, cx, cy); gift(this, cx, cy, p); } }); }
+      }
     }
   }
 
@@ -326,27 +332,21 @@ class Journey {
     }
   }
 
-  /** A tap: something tappable reacts, a note is caught, the radio reacts, or it jumps (and the land adds its own touch). */
+  /** A tap: something tappable reacts, a note is caught, the radio reacts (taps.js), or it jumps and the spot answers back. */
   tap(x, y) {
     if (this.reveal) { skipReveal(this.reveal, this.t); return; }
-    for (let i = this.hits.length - 1; i >= 0; i--) { const h = this.hits[i]; if (x >= h.x && x < h.x + h.w && y >= h.y && y < h.y + h.h) { h.tap(); return; } }
-    const note = this.coins.find(n => Math.abs(n.x + 2 - x) < 6 && Math.abs((n.yy ?? n.y) + 2 - y) < 6);
+    const note = this.coins.find(n => Math.abs(n.x + 2 - x) < 6 && Math.abs((n.yy ?? n.y) + 2 - y) < 6);   // a note under the finger comes first
     if (note) { note.got = true; this.collect({ ...note, y: note.yy ?? note.y }); return; }
-    const hb = this.heroBox;
-    if (hb && x > hb.x - 6 && x < hb.x + hb.w + 6 && y > hb.y - 10 && y < hb.y + hb.h + 4) {
-      this.cheer = 16; this.hop = this.hopMax = 10; this.hopH = 7;
-      this.say(Math.random() < 0.5 ? 'heart' : 'note', 36);
-      this.burst(hb.x + hb.w / 2, hb.y - 4, 'heart', 6);
-      return;
+    for (let i = this.hits.length - 1; i >= 0; i--) {
+      const h = this.hits[i];
+      if (x >= h.x && x < h.x + h.w && y >= h.y && y < h.y + h.h) { h.tap(); if (h.scenery) { this.hop = this.hopMax = 12; this.hopH = 12; } return; }
     }
+    const hb = this.heroBox;
+    if (hb && x > hb.x - 6 && x < hb.x + hb.w + 6 && y > hb.y - 10 && y < hb.y + hb.h + 4) { this.cheer = 12; heroReact(this); return; }
     this.hop = this.hopMax = 12; this.hopH = 12;   // jump: high notes can only be caught in the air
     if (this.L.tap?.(this, x, y)) return;
-    const L = this.land;
-    if (L === 'stadium') this.kick();
-    else if (L === 'space') { this.speed += 30; this.burst(x, y, 'sparkle', 10); }
-    else if (L === 'underwater') this.burst(x, y, 'bubbles', 12);
-    else if ((L === 'sea' || L === 'bosphorus') && y > 50) this.burst(x, y, 'splash', 14);
-    else this.burst(x, y, this.night || L === 'rock' ? 'fw' : 'confetti', 22);
+    if (this.land === 'rock') this.burst(x, y, 'fw', 22);
+    else tapPlace(this, x, y);
   }
   kick() { if (!this.ball.flying) { this.ball = { ...this.ball, flying: true, vx: 2.4, vy: -2.6 }; this.say('!', 20); } }
 
@@ -421,7 +421,7 @@ class Journey {
       if (this.ctx.mood?.love && f % 30 === 0) this.parts.push({ x: rand(this.W), y: H, vx: rand(-0.2, 0.2), vy: -0.4, g: 0, life: 0, max: 120, c: '#FF8AA8', heart: true });
     } else if (t > this.nextEvent - 4) this.nextEvent = t + 4;
 
-    for (const k of ['hop', 'cheer', 'mouth', 'shh', 'volFlash', 'rainbow', 'crowdWave', 'goal', 'shake']) if (this[k] > 0) this[k]--;
+    for (const k of ['hop', 'cheer', 'mouth', 'shh', 'volFlash', 'rainbow', 'crowdWave', 'goal', 'shake', 'flare', 'boom', 'applause']) if (this[k] > 0) this[k]--;
     if (this.bubble && --this.bubble.life <= 0) this.bubble = null;
     this.blink = this.blink > 0 ? this.blink - 1 : (Math.random() < 0.012 ? 3 : 0);
     if (f % 40 === 0) this.look = Math.random() < 0.3 ? (Math.random() < 0.5 ? -1 : 1) : 0;
@@ -583,7 +583,7 @@ class Journey {
 
   drawHero(px, e, t) {
     const L = this.L, G = L.G, mx = this.mx, f = this.f;
-    const o = this.heroOpts(e);
+    const pose = actPose(this, this.heroOpts(e)), o = pose.o;   // a reaction to a tap can change it for a moment
     this.lastO = o;
     const mode = this.mode;
     const hopY = this.hop > 0 ? -Math.round(Math.sin(Math.PI * (1 - this.hop / this.hopMax)) * this.hopH) : 0;
@@ -591,8 +591,8 @@ class Journey {
     const spot = this.spot && t < this.spot.until && this.wear[this.spot.slot] === this.spot.id && !this.reveal ? this.spot : null;
     const blitHero = (x, top, extra = {}) => {
       const opts = { ...o, ...extra };
-      px.blit(heroSprite(opts), x - MOX, top - MOY);
-      if (spot) outlineItem(px, opts, spot.slot, x - MOX, top - MOY, t);
+      px.blit(heroSprite(opts), x - MOX + pose.dx, top - MOY, pose.mirror ? 1 : 0);
+      if (spot) outlineItem(px, opts, spot.slot, x - MOX + pose.dx, top - MOY, t);
     };
     let top = G - 11, box = null;
     if (this.trans > 0 && this.transKind === 'wave') { this.heroBox = { x: mx, y: 40, w: 11, h: 11 }; return; }
@@ -792,6 +792,8 @@ class Journey {
     else if (icon === 'heart') px.sprite(HEART3, x + 3, y + 2, { X: '#E2553A' });
     else if (icon === '!' || icon === '?') drawText(px, icon, x + 3, y + 1, '#B23A22');
     else if (icon === 'z') drawText(px, 'Z', x + 3, y + 1, '#3A5AA8');
+    else if (icon === 'star') { px.set(x + 4, y + 1, '#F2B23E'); px.rect(x + 2, y + 3, 5, 1, '#F2B23E'); px.rect(x + 3, y + 2, 3, 3, '#F2B23E'); px.set(x + 3, y + 5, '#F2B23E'); px.set(x + 5, y + 5, '#F2B23E'); px.set(x + 4, y + 3, '#FFF6D8'); }
+    else if (icon === 'notes') { px.sprite(['.X', 'X.'], x + 2, y + 3, { X: '#B23A22' }); px.sprite(['.XX', '.X.', 'XX.'], x + 5, y + 1, { X: '#3A5AA8' }); }
     else if (icon === 'shh') { px.rect(x + 4, y + 1, 1, 5, '#5A5047'); px.rect(x + 2, y + 3, 5, 1, '#5A5047'); }
     else { px.set(x + 2, y + 3, '#5A5047'); px.set(x + 4, y + 3, '#5A5047'); px.set(x + 6, y + 3, '#5A5047'); }
   }
@@ -1199,6 +1201,7 @@ export function renderStill(canvas, land, o = {}) {
       if (o.reveal) { const it = ITEMS.find(i => i.id === o.reveal); const before = { ...J.wear }; delete before[it.slot]; J.reveals = [{ item: it, before, after: { ...before, [it.slot]: it.id } }]; }
     }
     if (o.story && o.taps?.includes(fr)) J.story?.poke?.(J);
+    for (const [at, tx, ty] of o.tapAt || []) if (at === fr) J.tap(tx === 'hero' ? J.heroBox.x + 5 : tx, ty === 'hero' ? J.heroBox.y + 5 : ty);   // (tests: taps at given frames)
     if (transition && fr === frames - 9) { J.trans = TRANS; J.transKind = transition; J.pending = null; }
     J.draw(px, e, t);
   }

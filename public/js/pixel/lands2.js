@@ -43,7 +43,8 @@ LANDS.neon = {
   props: {
     vsign(px, sx, p, J, c, e, t) {   // a vertical neon sign: abstract glyphs, a flicker, a reflection in the wet street
       const on = noise(p.seed, Math.floor(t * 2), 5) > 0.05;
-      const color = on ? (e.beatAge < 2 ? '#FFFFFF' : p.c) : '#3A2A3A';
+      if (p.rainbow > 0) p.rainbow--;
+      const color = p.rainbow > 0 ? NEON[Math.floor(p.rainbow / 3) % NEON.length] : on ? (e.beatAge < 2 ? '#FFFFFF' : p.c) : '#3A2A3A';
       px.rect(sx, p.y, 5, p.h, '#0E0C16'); px.rect(sx, p.y, 5, 1, color); px.rect(sx, p.y + p.h - 1, 5, 1, color);
       for (let j = 2; j < p.h - 2; j += 3) for (let i = 1; i < 4; i++) if (noise(p.seed + i, j, 9) < 0.6) px.set(sx + i, p.y + j, color);
       if (on) for (let y = 73; y < 80; y++) px.dither(sx, y, 5, 1, p.c, 0.25 - (y - 73) * 0.03);
@@ -73,8 +74,8 @@ LANDS.canal = {
     px.rect(0, 60, CW, 2, '#6A4A3A');
     if (((ci % 4) + 4) % 4 === 2) props.push({ type: 'bridge', x: 6 });
   },
-  near(px, ci, r, c) {
-    if (r() < 0.6) { const x = Math.floor(r() * 56); px.rect(x + 2, 50, 1, 10, '#3A2A1E'); px.disc(x + 2.5, 46, 5, c.night ? '#1E2E26' : '#3E6A42'); }
+  near(px, ci, r, c, props) {
+    if (r() < 0.6) { const x = Math.floor(r() * 56); px.rect(x + 2, 50, 1, 10, '#3A2A1E'); px.disc(x + 2.5, 46, 5, c.night ? '#1E2E26' : '#3E6A42'); props.push({ type: 'shake', x: x - 2, y: 41, w: 10, h: 10, c: c.night ? ['#1E2E26', '#2A3E30'] : ['#3E6A42', '#5A8A4A', '#7AAA5A'] }); }
     if (r() < 0.5) {   // a bicycle against the railing
       const x = 4 + Math.floor(r() * 50), col = pick(r, ['#1A1A1A', '#B5302A', '#2A4A8A']);
       px.arc(x + 2, 58, 2, 0, Math.PI * 2, col); px.arc(x + 9, 58, 2, 0, Math.PI * 2, col); px.line(x + 2, 58, x + 5, 55, col); px.line(x + 5, 55, x + 9, 58, col); px.line(x + 4, 55, x + 7, 55, col);
@@ -120,6 +121,7 @@ LANDS.savanna = {
     else if (a < 0.5) props.push({ type: 'elephant', x: 10 + Math.floor(r() * 36), ph: r() * 6 });
     else if (a < 0.7) for (let k = 0; k < 3; k++) {   // a few zebras
       const zx = 8 + k * 11 + Math.floor(r() * 4), zy = 56;
+      props.push({ type: 'critter', x: zx - 2, y: zy - 2, w: 9, h: 8 });
       for (let i = 0; i < 7; i++) px.rect(zx + i, zy, 1, 3, i % 2 ? '#F4F4F4' : '#1A1A1A');
       px.rect(zx - 2, zy - 2, 3, 2, '#F4F4F4'); px.set(zx - 2, zy - 1, '#1A1A1A');
       for (const lx of [0, 2, 4, 6]) px.rect(zx + lx, zy + 3, 1, 3, lx % 4 ? '#1A1A1A' : '#F4F4F4');
@@ -205,7 +207,11 @@ LANDS.canyon = {
     px.rect(0, 70, CW, 10, '#2A2628'); for (let x = 0; x < CW; x += 12) px.rect(x, 74, 6, 1, '#F2C83A');
   },
   props: {
-    roo(px, sx, p, J, c, e, t) { const hop = Math.abs(Math.sin(t * 3 + p.ph)) * 4; px.sprite(ROO[hop > 2 ? 1 : 0], sx, 60 - hop, { E: '#B07A4A' }); },
+    roo(px, sx, p, J, c, e, t) {   // tapped, it bounds away
+      if (p.away > 0) p.away += 1.6;
+      const hop = Math.abs(Math.sin(t * (p.away ? 6 : 3) + p.ph)) * (p.away ? 8 : 4);
+      px.sprite(ROO[hop > 2 ? 1 : 0], sx + (p.away || 0), 60 - hop, { E: '#B07A4A' });
+    },
     sign(px, sx, p, J, c, e, t) {
       const label = canRender(c.place) ? c.place : '';
       const w = Math.max(24, label.length * 4 + 14);
@@ -231,9 +237,10 @@ LANDS.fjord = {
     if (r() < 0.4) props.push({ type: 'fall', x: 10 + Math.floor(r() * 44), top: 56 - Math.round(terrain(ci * CW + 20, 91, [[26, 34], [8, 6]])) });
   },
   afterFar(px, J, c, e, t) { drawWater(px, J, c, e, t, 56); },
-  mid(px, ci, r, c) {
+  mid(px, ci, r, c, props) {
     if (r() < 0.5) {
       const x = 6 + Math.floor(r() * 46);
+      props.push({ type: 'lit', x: x + 3, y: 51, w: 2, h: 2 });
       px.rect(x - 2, 54, 14, 2, c.night ? '#1E2420' : '#4A6A3A');
       px.rect(x, 49, 7, 5, '#A8302A'); for (let k = 0; k < 4; k++) px.rect(x - 1 + k, 48 - k, 9 - k * 2, 1, '#3A2A2A');
       px.rect(x, 54 - 5, 1, 5, '#F4F4F4'); px.rect(x + 6, 49, 1, 5, '#F4F4F4'); px.rect(x + 3, 51, 2, 2, c.night ? '#F2C25E' : '#2A3A4A');
@@ -282,11 +289,11 @@ LANDS.boulevard = {
       x += bw;
     }
   },
-  near(px, ci, r, c) {
+  near(px, ci, r, c, props) {
     for (let k = 0; k < 2; k++) {   // café tables on the pavement, with someone sitting at one
       const x = 6 + k * 28 + Math.floor(r() * 10);
       px.rect(x, 66, 5, 1, '#2A2A30'); px.rect(x + 2, 67, 1, 4, '#2A2A30');
-      if (r() < 0.6) drawPerson(px, x + 6, 61, { ...personLook(ci * 7 + k), sit: true });
+      if (r() < 0.6) { drawPerson(px, x + 6, 61, { ...personLook(ci * 7 + k), sit: true }); props.push({ type: 'critter', x: x + 5, y: 61, w: 7, h: 10, say: '♪' }); }
       px.rect(x + 1, 65, 1, 1, '#F4F4F4');
     }
     if (r() < 0.5) { const x = 2 + Math.floor(r() * 58); px.rect(x, 52, 1, 18, '#1A1A22'); px.rect(x - 1, 49, 3, 3, '#1A1A22'); px.set(x, 50, c.phase === 'day' ? '#C8C0B0' : '#FFE08A'); }
@@ -343,6 +350,7 @@ LANDS.forest = {
       const x = Math.floor(r() * CW), h = 26 + Math.floor(r() * 16);
       px.rect(x, 70 - 8, 2, 8, '#2A1E16');
       for (let tier = 0; tier < 3; tier++) { const ty = 70 - h + tier * (h / 4); for (let j = 0; j < h / 3; j++) { const w = Math.floor(j / 1.6) + 1; px.rect(x - w + 1, ty + j, w * 2, 1, dark); px.set(x - w + 1, ty + j, hi); } }
+      props.push({ type: 'shake', x: x - 6, y: 70 - h, w: 14, h: h - 8, c: c.night ? ['#14241C', '#1E3428', '#3A2A1A'] : ['#2E5A3A', '#4A7A3A', '#8A5A2A'] });
     }
     if (r() < 0.3) props.push({ type: 'owl', x: 10 + Math.floor(r() * 44), y: 40 + Math.floor(r() * 10) });
   },
@@ -376,7 +384,11 @@ LANDS.forest = {
       if (Math.random() < 0.2 + e.level * 0.3) J.parts.push({ x: sx, y: p.y - h, vx: Math.random() - 0.5, vy: -0.6 - Math.random() * 0.6, g: 0, life: 0, max: 18, c: '#FFB86A' });
       if (c.phase !== 'day') for (let j = -8; j <= 4; j++) px.dither(sx - 12, p.y + j, 24, 1, '#5A3A1A', 0.12);
     },
-    owl(px, sx, p, J, c, e, t) { px.rect(sx - 4, p.y + 5, 12, 1, '#2A1E16'); px.sprite(['O..O', 'OOOO', 'YOOY', 'OBBO', '.OO.'], sx, p.y, { O: '#8A6A4A', Y: Math.floor(t * 0.7) % 6 === 0 ? '#8A6A4A' : '#F2D23E', B: '#C8A880' }); },
+    owl(px, sx, p, J, c, e, t) {   // tapped, it opens its eyes wide and hoots
+      if (p.hoot > 0) p.hoot--;
+      px.rect(sx - 4, p.y + 5, 12, 1, '#2A1E16'); px.sprite(['O..O', 'OOOO', 'YOOY', 'OBBO', '.OO.'], sx, p.y - (p.hoot > 20 ? 1 : 0), { O: '#8A6A4A', Y: p.hoot > 0 ? '#FFF6A0' : Math.floor(t * 0.7) % 6 === 0 ? '#8A6A4A' : '#F2D23E', B: '#C8A880' });
+      if (p.hoot > 0) drawText(px, '!', sx + 1, p.y - 8, '#F4F4F4', '#1F1A16');
+    },
   },
 };
 
@@ -388,7 +400,7 @@ LANDS.train = {
   mid(px, ci, r, c, props) {
     hills(px, ci, c, true, r, props);
     if (r() < 0.35) props.push({ type: 'mill', x: 10 + Math.floor(r() * 44), y: 50 });
-    if (r() < 0.4) for (let k = 0; k < 3; k++) { const x = 8 + k * 9 + Math.floor(r() * 4), y = 62; px.rect(x, y, 4, 2, '#F4F4F4'); px.set(x + 1, y, '#1A1A1A'); px.set(x + 3, y + 1, '#1A1A1A'); px.rect(x - 1, y - 1, 2, 2, '#1A1A1A'); px.set(x, y + 2, '#1A1A1A'); px.set(x + 3, y + 2, '#1A1A1A'); }
+    if (r() < 0.4) for (let k = 0; k < 3; k++) { const x = 8 + k * 9 + Math.floor(r() * 4), y = 62; props.push({ type: 'critter', x: x - 1, y: y - 1, w: 6, h: 5 }); px.rect(x, y, 4, 2, '#F4F4F4'); px.set(x + 1, y, '#1A1A1A'); px.set(x + 3, y + 1, '#1A1A1A'); px.rect(x - 1, y - 1, 2, 2, '#1A1A1A'); px.set(x, y + 2, '#1A1A1A'); px.set(x + 3, y + 2, '#1A1A1A'); }
   },
   near(px, ci, r, c) {
     px.rect(32, 38, 1, 28, '#3A2A20'); px.rect(29, 39, 7, 1, '#3A2A20');
@@ -410,7 +422,8 @@ LANDS.train = {
   props: {
     mill(px, sx, p, J, c, e, t) {
       px.rect(sx - 1, p.y, 3, 14, c.night ? '#6A6A78' : '#E8E0D0');
-      const a = t * (0.8 + e.level * 2);
+      if (p.boost > 0) { p.boost--; p.spin = (p.spin || 0) + 0.3; }
+      const a = t * (0.8 + e.level * 2) + (p.spin || 0);
       for (let k = 0; k < 4; k++) { const ang = a + k * Math.PI / 2; px.line(sx, p.y, sx + Math.round(Math.cos(ang) * 8), p.y + Math.round(Math.sin(ang) * 8), c.night ? '#8A8A9A' : '#F4F4F4'); }
     },
   },
@@ -436,7 +449,8 @@ LANDS.fair = {
   ground(px, ci) { px.rect(0, 70, CW, 10, '#4A4450'); for (let x = 0; x < CW; x++) if (noise(ci * CW + x, 1, 121) < 0.06) px.set(x, 71 + Math.floor(noise(ci * CW + x, 2, 121) * 8), pick(Math.random, ['#E2553A', '#F2B23E', '#3AA197', '#5A8AE0'])); },
   props: {
     wheel(px, sx, p, J, c, e, t) {   // a Ferris wheel turning, its lights chasing on the beat
-      const R = 20, a0 = t * 0.25, pal = ['#E2553A', '#F2B23E', '#3AA197', '#5A8AE0', '#C04AA0'];
+      if (p.boost > 0) { p.boost--; p.spin = (p.spin || 0) + 0.05; }
+      const R = 20, a0 = t * 0.25 + (p.spin || 0), pal = ['#E2553A', '#F2B23E', '#3AA197', '#5A8AE0', '#C04AA0'];
       px.arc(sx, p.y, R, 0, Math.PI * 2, '#8A8A9A');
       for (let k = 0; k < 8; k++) {
         const a = a0 + k * Math.PI / 4, x = Math.round(sx + Math.cos(a) * R), y = Math.round(p.y + Math.sin(a) * R);
@@ -502,7 +516,7 @@ LANDS.market = {
       else if (kind === 2) for (let k = 0; k < 3; k++) props.push({ type: 'lamp', x: x + 5 + k * 5, y: 28 + (k % 2) * 4, c: pick(r, ['#F2B23E', '#3AA197', '#E2553A', '#5A8AE0']), ph: r() * 6, short: true });
       else for (let k = 0; k < 6; k++) px.disc(x + 4 + (k % 3) * 5, 34 + Math.floor(k / 3) * 7, 2, pick(r, ['#2A5AA8', '#3AA197', '#E8D8B8', '#B5302A']));
       px.rect(x + 2, 66, bw - 4, 1, '#8A5A3A');
-      if (r() < 0.5) drawPerson(px, x + bw - 7, 56, { ...personLook(ci * 5 + x), arm: r() < 0.2 ? 'up' : null });
+      if (r() < 0.5) { drawPerson(px, x + bw - 7, 56, { ...personLook(ci * 5 + x), arm: r() < 0.2 ? 'up' : null }); props.push({ type: 'critter', x: x + bw - 8, y: 56, w: 7, h: 10 }); }
       x += bw;
     }
   },
@@ -510,10 +524,11 @@ LANDS.market = {
   ground(px, ci) { for (let y = 72; y < 80; y++) for (let x = 0; x < CW; x++) px.set(x, y, ((ci * CW + x) % 8 === 0 || y % 4 === 0) ? '#6A5444' : '#8A7058'); },
   props: {
     lamp(px, sx, p, J, c, e, t) {   // a hanging mosaic lamp, swinging gently, glowing
-      const sway = Math.round(Math.sin(t * 0.8 + p.ph) * 1.5);
+      if (p.glow > 0) p.glow--;
+      const sway = Math.round(Math.sin(t * 0.8 + p.ph) * (p.glow > 0 ? 4 : 1.5));
       if (!p.short) px.line(sx, 0, sx + sway, p.y, '#3A2A1A');
       const x = sx + sway, y = p.y;
-      px.dither(x - 5, y - 2, 11, 10, p.c, 0.15 + (e.beatAge < 2 ? 0.08 : 0));
+      px.dither(x - 5, y - 2, 11, 10, p.c, 0.15 + (e.beatAge < 2 ? 0.08 : 0) + (p.glow > 0 ? 0.25 : 0));
       px.rect(x - 2, y, 5, 4, p.c); px.set(x - 1, y + 1, '#FFF1B0'); px.set(x + 1, y + 2, '#FFF1B0'); px.rect(x - 1, y + 4, 3, 1, p.c); px.set(x, y - 1, '#C9A04A');
     },
   },

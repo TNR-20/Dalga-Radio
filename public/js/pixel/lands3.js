@@ -85,11 +85,11 @@ LANDS.blossom = {
     ridge(px, ci, 141, [[44, 16], [12, 4]], 58, 70, tone);
     if (mod(ci, 5) === 2) pagoda(px, 32, Math.round(58 - terrain(ci * CW + 32, 141, [[44, 16], [12, 4]])) + 2, tod(c, { day: '#7E7094', dawn: '#4A3A5E', dusk: '#3E3054', night: '#16142A' }), c.phase !== 'day');
   },
-  mid(px, ci, r, c) {
+  mid(px, ci, r, c, props) {
     const grass = tod(c, { day: '#7A9A5A', dawn: '#4A5048', dusk: '#3E4440', night: '#1A2220' });
     px.rect(0, 64, CW, 6, grass);
     if (mod(ci, 6) === 4) hall(px, 14, 66, c);
-    for (let k = 0; k < 2; k++) cherry(px, 6 + k * 30 + Math.floor(r() * 14), 66, 12 + Math.floor(r() * 7), r, c);
+    for (let k = 0; k < 2; k++) { const x = 6 + k * 30 + Math.floor(r() * 14), h = 12 + Math.floor(r() * 7); cherry(px, x, 66, h, r, c); props.push({ type: 'shake', x: x - 7, y: 66 - h - 6, w: 17, h: 12, c: PETALS }); }
   },
   near(px, ci, r, c, props) {
     if (mod(ci, 3) === 1) { (c.flag === 'JP' ? torii : paifang)(px, 20, 70, c); return; }
@@ -132,7 +132,7 @@ LANDS.blossom = {
     }
   },
   props: {
-    toro(px, sx, p, J, c, e) { if (c.phase === 'day') return; px.rect(sx - 1, p.y, 3, 2, e.beatAge < 2 ? '#FFF1B0' : '#F2C25E'); px.dither(sx - 5, p.y - 4, 11, 10, '#8A6A3A', 0.18); },
+    toro(px, sx, p, J, c, e) { if (c.phase === 'day' && !p.lit) return; px.rect(sx - 1, p.y, 3, 2, e.beatAge < 2 ? '#FFF1B0' : '#F2C25E'); px.dither(sx - 5, p.y - 4, 11, 10, '#8A6A3A', 0.18); },
   },
 };
 EXTRAS.parasol = (px, J, x, top, t, e, o) => {   // a red paper parasol with a pale centre
@@ -266,6 +266,7 @@ LANDS.jungle = {
       for (const [dx, dy, rr] of [[-8, 2, 6], [8, 1, 6], [0, -3, 7], [-14, 5, 4], [14, 5, 4]]) px.disc(x + 1 + dx, crown + dy, rr, dark);
       for (const [dx, dy, rr] of [[-7, -1, 2.5], [6, -2, 3], [1, -6, 3], [-12, 4, 2]]) px.disc(x + 1 + dx, crown + dy, rr, leaf);
       props.push({ type: 'liana', x: x + 7, y: crown + 5, len: 14 + Math.floor(r() * 16), ph: r() * 6 });
+      props.push({ type: 'shake', x: x - 12, y: crown - 8, w: 26, h: 14, c: c.night ? ['#10201A', '#1A2E22'] : ['#3A8044', '#5AA04A', '#F2D23E'] });
     }
   },
   near(px, ci, r, c, props) {   // leaves hanging in from above
@@ -285,10 +286,12 @@ LANDS.jungle = {
   props: {
     liana(px, sx, p, J, c, e, t) {
       const col = c.night ? '#14261A' : '#3A6A2A', lf = c.night ? '#1E3A24' : '#5AA040';
-      for (let j = 0; j < p.len; j++) { const x = sx + Math.round(Math.sin(t * 0.9 + p.ph + j * 0.15) * (j / p.len) * 2); px.set(x, p.y + j, col); if (j % 4 === 2) px.set(x + 1, p.y + j, lf); }
+      if (p.swing > 0) p.swing--;
+      for (let j = 0; j < p.len; j++) { const x = sx + Math.round(Math.sin(t * (p.swing > 0 ? 2.4 : 0.9) + p.ph + j * 0.15) * (j / p.len) * (2 + (p.swing || 0) / 8)); px.set(x, p.y + j, col); if (j % 4 === 2) px.set(x + 1, p.y + j, lf); }
     },
     toucan(px, sx, p, J, c, e, t) {   // a toucan in the Americas, a hornbill in Africa and Asia
       const am = c.zone === 'latam' || c.zone === 'northam';
+      if (p.gone > 0) { p.gone++; if (p.gone < 80) px.sprite([['K.K', '.K.'], ['.K.', 'K.K']][Math.floor(t * 8) % 2], sx + p.gone * 1.4, p.y - p.gone * 0.6, { K: am ? '#F28A2A' : '#F2D23E' }); return; }
       px.sprite(TOUCAN, sx, p.y + (e.beatAge < 2 ? -1 : 0), am ? { K: '#141414', W: '#F4F0E0', O: '#F28A2A', Y: '#F2D23E' } : { K: '#1E1E22', W: '#F4F0E0', O: '#F2D23E', Y: '#E2302A' });
       if (am && Math.floor(t * 0.5 + sx) % 7 === 0) px.set(sx + 1, p.y + 1, '#3AA0E8');
     },
@@ -352,6 +355,7 @@ LANDS.andes = {
     if (r() < 0.5) for (let k = 0; k < 2 + Math.floor(r() * 2); k++) {   // alpacas grazing
       const x = 6 + Math.floor(r() * 52), y = topAt(x) + 3 + k, wool = pick(r, ['#F4ECDC', '#8A5A3A', '#E8D8B8', '#3A2A22']);
       if (y > 69) continue;
+      props.push({ type: 'critter', x: x - 1, y: y - 7, w: 7, h: 8 });
       px.rect(x, y - 3, 4, 2, wool); px.rect(x + 3, y - 6, 1, 3, wool); px.set(x + 4, y - 6, wool); px.set(x, y - 1, wool); px.set(x + 3, y - 1, wool);
     }
   },
@@ -420,10 +424,10 @@ LANDS.tuktuk = {
     for (let k = 0; k < 2; k++) { const y = 24 + k * 9 + Math.floor(r() * 4); for (let x2 = 0; x2 < CW; x2++) px.set(x2, y + Math.round(Math.sin(x2 / 10 + k) * 2), night ? '#0E0C14' : '#4A4250'); }
     props.push({ type: 'garland', x: 0, y: 52 + Math.floor(r() * 3) });
   },
-  near(px, ci, r, c) {
+  near(px, ci, r, c, props) {
     if (r() < 0.3) {   // a cow resting at the side of the road
       const x = 8 + Math.floor(r() * 44), w = c.night ? '#8A8A98' : '#F0ECE4', s = c.night ? '#6A6A78' : '#D8D0C4';
-      px.rect(x, 69, 10, 4, w); px.rect(x + 2, 68, 4, 1, w); px.rect(x + 9, 67, 3, 3, w); px.set(x + 11, 69, s); px.set(x + 10, 66, '#C8A060'); px.set(x + 12, 66, '#C8A060'); px.rect(x, 72, 10, 1, s); px.set(x + 10, 68, '#1A1A1A');
+      px.rect(x, 69, 10, 4, w); px.rect(x + 2, 68, 4, 1, w); px.rect(x + 9, 67, 3, 3, w); px.set(x + 11, 69, s); px.set(x + 10, 66, '#C8A060'); px.set(x + 12, 66, '#C8A060'); px.rect(x, 72, 10, 1, s); px.set(x + 10, 68, '#1A1A1A'); props.push({ type: 'critter', x: x - 1, y: 65, w: 14, h: 8 });
     } else if (r() < 0.4) {   // a fruit cart
       const x = 6 + Math.floor(r() * 44);
       px.rect(x, 66, 14, 2, '#8A5A2A'); px.rect(x + 1, 68, 1, 4, '#5A3A22'); px.rect(x + 12, 68, 1, 4, '#5A3A22'); px.disc(x + 7, 72, 2, '#3A2A1A');
@@ -508,11 +512,11 @@ LANDS.cappadocia = {
     for (let x = 1; x < CW; x += 3) { px.set(x, 77, vine); px.set(x + 1, 79, vine); }
   },
   props: {
-    hab(px, sx, p, J, c, e, t) { const y = Math.round(p.y + Math.sin(t * 0.5 + p.ph) * 2); const pal = ENVELOPES[p.pal]; px.sprite(BALLOON, sx, y, { A: pal[0], B: pal[1], l: '#5A4A3A', k: '#8A5A2A' }); if (Math.floor(t * 2 + p.ph) % 4 === 0) px.set(sx + 4, y + 8, '#FFD27A'); },
+    hab(px, sx, p, J, c, e, t) { if (p.fire > 0) { p.fire--; p.rise = (p.rise || 0) + 0.15; } const y = Math.round(p.y + Math.sin(t * 0.5 + p.ph) * 2 - (p.rise || 0)); if (p.fire > 0) { px.set(sx + 4, y + 8, '#FFF1B0'); px.set(sx + 4, y + 7, '#F2A23E'); } const pal = ENVELOPES[p.pal]; px.sprite(BALLOON, sx, y, { A: pal[0], B: pal[1], l: '#5A4A3A', k: '#8A5A2A' }); if (Math.floor(t * 2 + p.ph) % 4 === 0) px.set(sx + 4, y + 8, '#FFD27A'); },
   },
 };
 RIDES.balloon = (px, J, { mx, G, e, t, hopY, blitHero }) => {   // in the basket under a big striped balloon; the burner roars on the beat
-  const st = J.story, lift = st?.lift ?? 0, fire = (st?.fire ?? 0) > 0 || (e.beatAge < 2 && e.bass > 0.55);
+  const st = J.story, lift = st?.lift ?? 0, fire = (st?.fire ?? 0) > 0 || J.flare > 0 || (e.beatAge < 2 && e.bass > 0.55);
   const bt = Math.round(G + Math.sin(t * 0.8) * 2.5 - lift * 22 + hopY * 0.3), cx = mx + 5;
   envelope(px, cx, bt - 27, 12, 13, ENVELOPES[0]);
   px.line(cx - 4, bt - 13, mx - 1, bt, '#5A4A3A'); px.line(cx + 4, bt - 13, mx + 11, bt, '#5A4A3A');
@@ -564,7 +568,10 @@ LANDS.clouds = {
       else { px.rect(sx + w * 0.5, y - 4, 5, 3, c.night ? '#6A6A88' : '#F4ECDC'); px.rect(sx + w * 0.5 - 1, y - 5, 7, 1, '#B5302A'); px.set(sx + w * 0.5 + 2, y - 3, c.night ? '#F2C25E' : '#3A4A5A'); }
       for (let k = y + 2; k < 62; k++) if (noise(sx >> 0, k - Math.floor(t * 18), 7) < 0.6) px.set(sx + w - 3, k, c.night ? '#8AA0C8' : '#CFE8FF');
     },
-    puff(px, sx, p, J, c) { puff(px, sx, p.y, p.w, CLOUD[c.phase]); },
+    puff(px, sx, p, J, c) {   // tapped, it bursts into wisps and is gone
+      if (p.poof > 0) { p.poof++; if (p.poof < 24) px.dither(sx, p.y - 2, p.w, 8, CLOUD[c.phase][0], 0.6 - p.poof / 40); return; }
+      puff(px, sx, p.y, p.w, CLOUD[c.phase]);
+    },
     wisp(px, sx, p, J, c) { const pal = CLOUD[c.phase]; px.dither(sx, p.y, p.w, 1, pal[0], 0.6); px.dither(sx + 5, p.y + 1, p.w - 10, 1, pal[1], 0.5); },
   },
 };
@@ -631,7 +638,7 @@ LANDS.arctic = {
   props: {
     bear(px, sx, p, J, c, e, t) { const fr = Math.floor(t * 2 + p.ph) % 2; px.sprite(BEAR[fr], sx + Math.round((t * 2 + p.ph * 10) % 30) - 15, 59, { W: c.night ? '#C8C4C0' : '#F4F0E0', S: c.night ? '#9A96A0' : '#D8D0BC', K: '#1A1A1A', E: '#1A1A1A' }); },
     glow(px, sx, p) { px.dither(sx - 8, p.y - 6, 16, 10, '#8A6A3A', 0.16); },
-    reindeer(px, sx, p, J, c, e, t) { for (let k = 0; k < 2; k++) px.sprite(DEER[Math.floor(t * 2 + p.ph + k) % 2], sx + k * 12, 60 + k, { A: c.night ? '#4A4038' : '#8A6A4A', H: c.night ? '#6A6068' : '#9A8A7A', E: '#1A1A1A', T: '#F4F4F4' }); },
+    reindeer(px, sx, p, J, c, e, t) { if (p.run > 0) p.run += 1.4; for (let k = 0; k < 2; k++) px.sprite(DEER[Math.floor(t * (p.run ? 8 : 2) + p.ph + k) % 2], sx + k * 12 + (p.run || 0), 60 + k, { A: c.night ? '#4A4038' : '#8A6A4A', H: c.night ? '#6A6068' : '#9A8A7A', E: '#1A1A1A', T: '#F4F4F4' }); },
   },
 };
 RIDES.dogsled = (px, J, { mx, G, f, hopY, blitHero }) => {   // a wooden sled and a team of four huskies in pairs
@@ -683,7 +690,7 @@ LANDS.concert = {
     px.rect(0, 63, W, 1, '#4A2A14');
   },
   overlay(px, J, c, e, t) {   // the audience, in rows; on their feet for a bravo
-    const W = px.w, up = J.story?.key === 'bravo';
+    const W = px.w, up = J.story?.key === 'bravo' || J.applause > 0;
     px.rect(0, 64, W, 16, '#1E060A');
     for (let row = 0; row < 3; row++) for (let x = (row % 2) * 3 + 1; x < W; x += 6) {
       const n = noise(x, row, 201), y = 67 + row * 4 - (up ? 3 : 0) - (e.beatAge < 2 && n < 0.3 ? 1 : 0);
@@ -726,7 +733,7 @@ LANDS.club = {
     for (let k = 0; k < W / 6; k++) { const x = ((noise(k, 1, 211) * W + spin * 30 * (k % 2 ? 1 : -1)) % W + W) % W, y = 8 + noise(k, 2, 211) * 52; px.set(x, y, k % 5 ? '#E8E8FF' : NEON[k % NEON.length]); }
   },
   overlay(px, J, c, e, t) {
-    const W = px.w, boom = (J.story?.boom ?? 0) > 0;
+    const W = px.w, boom = (J.story?.boom ?? 0) > 0 || J.boom > 0;
     for (let k = 0; k < 4; k++) {   // lasers from the ceiling, sweeping over the crowd
       const x0 = W * (0.12 + k * 0.25), a = Math.sin(t * (0.7 + k * 0.2) + k) * 0.8, color = boom || e.beatAge < 2 ? '#FFFFFF' : k % 2 ? '#3AFF8A' : '#FF3AC8';
       for (let s = 0; s < 70; s++) { const x = Math.round(x0 + Math.sin(a) * s), y = Math.round(s * Math.cos(a)); if (y > 79) break; if (bayer(x, y) < 0.35 + e.level * 0.4) px.set(x, y, color); }
@@ -742,7 +749,7 @@ LANDS.club = {
 };
 RIDES.dj = (px, J, { mx, G, e, t, hopY, blitHero }) => {   // behind the decks: two turntables, a mixer, a strip of lights
   const top = G - 16 + Math.round(hopY * 0.4) + (e.beatAge < 2 ? 1 : 0);
-  blitHero(mx, top, { pose: 'stand', cheer: J.cheer > 0 || (J.story?.boom ?? 0) > 0 });
+  blitHero(mx, top, { pose: 'stand', cheer: J.cheer > 0 || (J.story?.boom ?? 0) > 0 || J.boom > 0 });
   const bx = mx - 10, bw = 32, by = G - 8;
   px.rect(bx, by, bw, 8, '#16141E'); px.rect(bx, by, bw, 1, '#3A3648');
   for (let i = 1; i < bw - 1; i += 2) px.set(bx + i, by + 4, NEON[(Math.floor(i / 2) + e.beats) % NEON.length]);
@@ -802,7 +809,8 @@ LANDS.island = {
       const white = c.night ? '#6A6A88' : '#F8F6F0', thatch = c.night ? '#3A3028' : '#8A6A3A';
       px.rect(sx - 3, p.y - 12, 7, 12, white); px.rect(sx - 1, p.y - 4, 2, 4, c.night ? '#F2C25E' : '#2A5AB8');
       for (let j = 0; j < 4; j++) px.rect(sx - 3 + j, p.y - 13 - j, 7 - j * 2, 1, thatch);
-      const a = t * (0.6 + e.level * 1.6);
+      if (p.boost > 0) { p.boost--; p.spin = (p.spin || 0) + 0.3; }
+      const a = t * (0.6 + e.level * 1.6) + (p.spin || 0);
       for (let k = 0; k < 6; k++) { const ang = a + k * Math.PI / 3, ex = sx + 4 + Math.round(Math.cos(ang) * 9), ey = p.y - 12 + Math.round(Math.sin(ang) * 9); px.line(sx + 4, p.y - 12, ex, ey, '#5A4A3A'); px.set(ex, ey, white); }
     },
   },
@@ -850,7 +858,7 @@ LANDS.fields = {
       y += h + 1; k++;
     }
     if (kind === 'tulip' || c.flag === 'NL') { if (mod(ci, 4) === 2) props.push({ type: 'mill', x: 30, y: 50 }); }
-    else if (r() < 0.4) { const x = 8 + Math.floor(r() * 46); px.rect(x, 44, 2, 10, c.night ? '#1E1612' : '#5A4030'); px.disc(x + 1, 42, 6, tod(c, { day: '#3E7A3A', night: '#10201A', dusk: '#2A4030' })); }
+    else if (r() < 0.4) { const x = 8 + Math.floor(r() * 46); px.rect(x, 44, 2, 10, c.night ? '#1E1612' : '#5A4030'); px.disc(x + 1, 42, 6, tod(c, { day: '#3E7A3A', night: '#10201A', dusk: '#2A4030' })); props.push({ type: 'shake', x: x - 5, y: 36, w: 12, h: 12, c: c.night ? ['#10201A', '#1A2E22'] : ['#3E7A3A', '#5A9A4A', '#E2302A'] }); }
     if (kind === 'wheat' && r() < 0.5) { const x = 6 + Math.floor(r() * 50); px.disc(x, 64, 3.5, night ? '#4A4030' : '#D8B060'); px.rect(x - 3, 64, 7, 3, night ? '#4A4030' : '#D8B060'); px.rect(x - 3, 65, 7, 1, night ? '#3A3226' : '#B89040'); }
   },
   near(px, ci, r, c) {
@@ -877,7 +885,8 @@ LANDS.fields = {
       const body = c.night ? '#2A2430' : '#5A4A44', sail = c.night ? '#4A4A5A' : '#E8E0D0';
       for (let j = 0; j < 18; j++) px.rect(sx - 3 - Math.floor(j / 6), p.y - 18 + j, 7 + Math.floor(j / 6) * 2, 1, body);
       px.rect(sx - 2, p.y - 21, 5, 3, body); px.set(sx, p.y - 4, c.night ? '#F2C25E' : '#2A2A2A');
-      const a = t * (0.5 + e.level * 1.5);
+      if (p.boost > 0) { p.boost--; p.spin = (p.spin || 0) + 0.3; }
+      const a = t * (0.5 + e.level * 1.5) + (p.spin || 0);
       for (let k = 0; k < 4; k++) { const ang = a + k * Math.PI / 2, ex = sx + Math.round(Math.cos(ang) * 12), ey = p.y - 19 + Math.round(Math.sin(ang) * 12); px.line(sx, p.y - 19, ex, ey, sail); px.line(sx + Math.round(Math.cos(ang + 0.25) * 4), p.y - 19 + Math.round(Math.sin(ang + 0.25) * 4), ex + Math.round(Math.cos(ang + 1.6) * 2), ey + Math.round(Math.sin(ang + 1.6) * 2), sail); }
     },
   },

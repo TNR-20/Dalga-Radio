@@ -81,7 +81,8 @@ LANDS.sea = {
   ground(px, ci, r, c, props) { if (r() < 0.3) props.push({ type: 'buoy', x: Math.floor(r() * CW) }); },
   props: {
     beam(px, sx, p, J, c, e, t) {
-      const on = c.phase !== 'day';
+      if (p.flash > 0) p.flash--;
+      const on = c.phase !== 'day' || p.flash > 0;
       px.set(sx, p.y, on ? '#FFF1B0' : '#F2C25E');
       if (!on) return;
       const dir = Math.cos(t * 1.1), len = 46 * Math.abs(dir);
@@ -181,7 +182,7 @@ LANDS.city = {
     let x = 4 + Math.floor(r() * 10);
     while (x < CW - 4) {
       if (r() < 0.5) { px.rect(x, 52, 1, 18, '#2A2632'); px.rect(x, 52, 3, 1, '#2A2632'); px.set(x + 2, 53, night ? '#FFE8A0' : '#C9C2B0'); if (night) props.push({ type: 'glow', x: x + 2, y: 54 }); }
-      else { px.rect(x + 1, 63, 1, 7, '#3A2A1E'); px.disc(x + 1.5, 60, 3.4, night ? '#1E2E26' : '#3E6A42'); px.disc(x + 0.5, 59, 1.6, night ? '#25372E' : '#4E7E50'); }
+      else { px.rect(x + 1, 63, 1, 7, '#3A2A1E'); px.disc(x + 1.5, 60, 3.4, night ? '#1E2E26' : '#3E6A42'); px.disc(x + 0.5, 59, 1.6, night ? '#25372E' : '#4E7E50'); props.push({ type: 'shake', x: x - 2, y: 56, w: 8, h: 8, c: night ? ['#1E2E26', '#25372E'] : ['#3E6A42', '#4E7E50', '#7AAA5A'] }); }
       x += 16 + Math.floor(r() * 14);
     }
   },
@@ -205,7 +206,8 @@ LANDS.city = {
     },
     neon(px, sx, p, J, c, e, t) {
       const on = e.beatAge < 3 ? '#FF7A5C' : (noise(Math.floor(t * 2), 9) < 0.04 ? '#5A1E18' : '#E2553A');
-      drawText(px, p.text, sx, p.y, c.phase === 'day' ? '#B23A22' : on);
+      if (p.rainbow > 0) p.rainbow--;
+      drawText(px, p.text, sx, p.y, p.rainbow > 0 ? ['#FF6A5C', '#F2D23E', '#3AE8FF', '#C04AFF'][Math.floor(p.rainbow / 3) % 4] : c.phase === 'day' ? '#B23A22' : on);
     },
     glow(px, sx, p) { glowDown(px, sx, p.y, 70, '#4A4436'); },
   },
@@ -533,7 +535,8 @@ LANDS.rain = {
   props: {
     heart(px, sx, p, J, c, e, t) { px.sprite(HEART, sx, p.y, { X: e.beatAge < 4 ? '#FF6A8E' : noise(Math.floor(t * 3), 21) < 0.05 ? '#3A1420' : '#D0405F' }); },
     cone(px, sx, p, J, c, e, t) {
-      glowDown(px, sx, p.y, 70, '#4A4436', noise(Math.floor(t * 6), 7) < 0.04 ? 0.05 : 0.22, 0.32);
+      if (p.off > 0) p.off--;
+      glowDown(px, sx, p.y, 70, '#4A4436', p.off > 0 && p.off % 6 < 4 ? 0 : noise(Math.floor(t * 6), 7) < 0.04 ? 0.05 : 0.22, 0.32);
       for (let y = 71; y < 80; y++) px.dither(sx - 2, y, 4, 1, '#5A5040', 0.35 - (y - 70) * 0.03);
     },
   },
@@ -673,16 +676,16 @@ LANDS.snow = {
   far(px, ci, r, c) { mountains(px, ci, c, 10, true); },
   mid(px, ci, r, c, props) {
     const tone = c.night ? '#14241E' : '#1E3A2E';
-    for (let k = 0; k < 6; k++) { const x = Math.floor(r() * CW), h = 7 + Math.floor(r() * 7), base = 66; for (let j = 0; j < h; j++) { const w = Math.floor(j / 2); px.rect(x - w, base - h + j, w * 2 + 1, 1, j < 2 ? '#F4F6FA' : tone); } }
+    for (let k = 0; k < 6; k++) { const x = Math.floor(r() * CW), h = 7 + Math.floor(r() * 7), base = 66; for (let j = 0; j < h; j++) { const w = Math.floor(j / 2); px.rect(x - w, base - h + j, w * 2 + 1, 1, j < 2 ? '#F4F6FA' : tone); } props.push({ type: 'shake', x: x - 3, y: base - h, w: 7, h, c: ['#FFFFFF', '#E8F0FF', '#F4F6FA'] }); }
     if (r() < 0.45) { const x = 8 + Math.floor(r() * 40); px.rect(x, 60, 9, 6, '#6A3A22'); for (let k = 0; k < 5; k++) px.rect(x - 1 + k, 59 - k, 11 - k * 2, 1, '#F4F6FA'); px.rect(x + 3, 62, 2, 2, c.phase === 'day' ? '#3A4A5A' : '#F2C25E'); props.push({ type: 'smoke', x: x + 7, y: 54 }); }
     px.rect(0, 66, CW, 4, c.night ? '#8A94B4' : '#E4EAF6');
   },
-  near(px, ci, r, c) {
-    for (let k = 0; k < 2; k++) { const x = Math.floor(r() * CW), h = 14 + Math.floor(r() * 8), base = 70; for (let j = 0; j < h; j++) { const w = Math.floor(j / 2.2); px.rect(x - w, base - h + j, w * 2 + 1, 1, j % 4 === 0 ? '#F4F6FA' : (c.night ? '#14241E' : '#24463A')); } }
+  near(px, ci, r, c, props) {
+    for (let k = 0; k < 2; k++) { const x = Math.floor(r() * CW), h = 14 + Math.floor(r() * 8), base = 70; for (let j = 0; j < h; j++) { const w = Math.floor(j / 2.2); px.rect(x - w, base - h + j, w * 2 + 1, 1, j % 4 === 0 ? '#F4F6FA' : (c.night ? '#14241E' : '#24463A')); } props.push({ type: 'shake', x: x - 5, y: base - h, w: 11, h, c: ['#FFFFFF', '#E8F0FF', '#F4F6FA'] }); }
   },
   ground(px, ci, r, c, props) {
     for (let y = 70; y < 80; y++) for (let x = 0; x < CW; x++) px.set(x, y, bayer(x, y) < (y - 70) * 0.04 ? '#C8D4EA' : c.night ? '#B8C4DE' : '#F4F6FA');
-    if (r() < 0.25) { const x = 10 + Math.floor(r() * 40); px.disc(x, 66, 3.2, '#F8FAFF'); px.disc(x, 61, 2.4, '#F8FAFF'); px.set(x + 2, 61, '#F08A2A'); px.set(x - 1, 60, '#1A1A1A'); px.set(x + 1, 60, '#1A1A1A'); px.rect(x - 2, 63, 5, 1, '#E2553A'); }
+    if (r() < 0.25) { const x = 10 + Math.floor(r() * 40); px.disc(x, 66, 3.2, '#F8FAFF'); px.disc(x, 61, 2.4, '#F8FAFF'); px.set(x + 2, 61, '#F08A2A'); px.set(x - 1, 60, '#1A1A1A'); px.set(x + 1, 60, '#1A1A1A'); px.rect(x - 2, 63, 5, 1, '#E2553A'); props.push({ type: 'critter', x: x - 3, y: 58, w: 7, h: 11, say: '♪' }); }
   },
   overlay(px, J, c, e, t) { J.snowfall(px, e, t, 0.6 + e.level); },
   props: { smoke: smokeProp },
@@ -736,7 +739,8 @@ LANDS.underwater = {
   props: {
     weed(px, sx, p, J, c, e, t) { for (let j = 0; j < p.h; j++) px.set(sx + Math.round(Math.sin(t * 1.5 + p.ph + j * 0.4) * (0.6 + e.level) * (j / p.h) * 2), 74 - j, p.c); },
     jelly(px, sx, p, J, c, e, t) {
-      const pulse = e.bass > 0.6 ? 1 : 0, y = p.y + Math.sin(t * 0.8 + p.ph) * 3;
+      if (p.zip > 0) { p.zip--; p.lift = (p.lift || 0) + 0.6; } else if (p.lift > 0) p.lift -= 0.1;
+      const pulse = e.bass > 0.6 || p.zip > 0 ? 1 : 0, y = p.y + Math.sin(t * 0.8 + p.ph) * 3 - (p.lift || 0);
       px.disc(sx, y, 3 + pulse, '#E8A0D8', 0.7); px.disc(sx, y, 1.5, '#FFD8F0');
       for (let i = -2; i <= 2; i += 2) for (let j = 1; j < 5; j++) px.set(sx + i + Math.round(Math.sin(t * 3 + j + i)), y + 3 + j, '#C88AC0');
     },
