@@ -822,6 +822,39 @@ function togglePlay() {
   else if (state.current) player.play(state.current);
 }
 
+// The pixel page picks up where the listener left off: the station from last time plays as soon as it opens.
+const resumes = document.documentElement.dataset.skin === 'pixel';
+
+/** Plays the current station on opening the page. Browsers let a page start sound by itself only once it has
+ *  been used for listening a few times; until then the listener's first click, tap or key starts it, unless
+ *  that already played something (a station, the play button). */
+function resumeOnOpen() {
+  if (!state.current || (player.state === 'playing' && !audio.paused)) return;
+  const events = ['click', 'keydown', 'touchstart', 'touchmove', 'touchend'];
+  let moved = false;
+  const go = e => {
+    if (e.type === 'touchstart') { moved = false; return; }
+    if (e.type === 'touchmove') { moved = true; return; }
+    // controls and fields have their own click (Enter and Space on a button too), so they're left to that
+    if (e.type !== 'click' && e.target.closest?.('button, a, input, select, textarea, label, [role="button"], [contenteditable]')) return;
+    if (e.type === 'touchend' && moved) return;   // a scroll isn't a go-ahead
+    if (e.type === 'keydown' && (e.key === 'Escape' || e.key === 'Tab' || e.ctrlKey || e.metaKey || e.altKey || ['Shift', 'Control', 'Alt', 'Meta'].includes(e.key))) return;
+    disarm();
+    if (player.state === 'paused' || player.state === 'idle') player.play();
+  };
+  const arm = () => { for (const type of events) document.addEventListener(type, go, { passive: true }); };
+  const disarm = () => { for (const type of events) document.removeEventListener(type, go, { passive: true }); };
+  const settled = e => {
+    if (e.detail.state !== 'playing' && e.detail.state !== 'error') return;
+    disarm();
+    player.removeEventListener('autoplay-blocked', arm);
+    player.removeEventListener('state', settled);
+  };
+  player.addEventListener('autoplay-blocked', arm);
+  player.addEventListener('state', settled);
+  player.play(state.current);
+}
+
 function step(dir) {
   const st = state.current;
   if (!st) return;
@@ -1185,6 +1218,8 @@ document.addEventListener('keydown', e => {
 });
 
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { fetchNow(); fetchOnAir(); } });
+// back to the page with the Back button: browsers that kept it silenced it on the way out, so it plays again
+window.addEventListener('pageshow', e => { if (e.persisted && booted && resumes) resumeOnOpen(); });
 
 // ------------------------------------------------------------------ clocks
 
@@ -1239,6 +1274,7 @@ async function boot() {
   if (last) selectStation(last, { play: false });
   booted = true;
   renderAll();
+  if (last && resumes) resumeOnOpen();
   fetchOnAir();
   loadCountries();
   if (state.tab === 'world') loadPlace(state.place);
