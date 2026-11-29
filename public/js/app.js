@@ -921,6 +921,9 @@ function openSleepMenu(open) {
 }
 
 // ---- media session (lock screen, media keys)
+// iOS shows no SVG artwork and drops metadata set before the sound starts,
+// so the cover is a PNG and the metadata is set again on every 'playing'.
+const COVER = new URL('cover.png', location.href).href;
 function updateMediaSession() {
   if (!('mediaSession' in navigator)) return;
   const st = state.current;
@@ -930,9 +933,9 @@ function updateMediaSession() {
   try {
     navigator.mediaSession.metadata = new MediaMetadata({
       title: track ? track.title : (prog?.title || st.name),
-      artist: track ? (track.artist || st.name) : st.name,
+      artist: track ? (track.artist || st.name) : (prog ? st.name : tagline(st)),
       album: track || prog ? st.name : 'Dalga',
-      artwork: [{ src: new URL('favicon.svg', location.href).href, sizes: '512x512', type: 'image/svg+xml' }],
+      artwork: [{ src: COVER, sizes: '512x512', type: 'image/png' }],
     });
   } catch {}
 }
@@ -943,6 +946,8 @@ if ('mediaSession' in navigator) {
   set('stop', () => player.pause());
   set('nexttrack', () => step(1));
   set('previoustrack', () => step(-1));
+  // live radio can't be skipped through: ask for station buttons instead of ±10 s
+  for (const a of ['seekbackward', 'seekforward', 'seekto']) set(a, null);
 }
 
 // ------------------------------------------------------------------ player events
@@ -950,7 +955,7 @@ if ('mediaSession' in navigator) {
 player.addEventListener('state', e => {
   renderPlayer();
   refreshCards();
-  if (e.detail.state === 'playing') { startLevel(); fetchNow(); }
+  if (e.detail.state === 'playing') { startLevel(); fetchNow(); updateMediaSession(); }
   else if (!player.canMeasure) $('#tag').dataset.lvl = '0';
   if ('mediaSession' in navigator) {
     navigator.mediaSession.playbackState = e.detail.state === 'playing' || e.detail.state === 'loading' ? 'playing' : 'paused';
