@@ -2,9 +2,10 @@
 # One-time setup: repository Settings -> Pages -> Source: "GitHub Actions", and a custom domain
 # set there if you have one (the domain lives in Pages settings, so the site needs no CNAME file).
 #
-# dalgaradio.com is hosted on Cloudflare Pages instead (see the README), and GitHub Pages is off for
-# this repository, so this only runs by hand ("Run workflow" on the Actions tab). To publish to
-# GitHub Pages on every push and every 3 hours, turn Pages on and uncomment the two triggers below.
+# dalgaradio.com is hosted on Cloudflare Pages instead, which builds it from this repository on every
+# push (see the README). GitHub Pages is off for this repository, so this only runs by hand
+# ("Run workflow" on the Actions tab). To publish to GitHub Pages on every push and every 3 hours,
+# turn Pages on and uncomment the two triggers below.
 name: Publish to GitHub Pages
 
 on:

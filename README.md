@@ -146,12 +146,11 @@ GitHub Pages only serves files, so there Dalga runs without `server.py`. The pag
 - live guides and song titles from ABC, Radio France, dublab, NTS, KEXP and SomaFM come straight from their feeds: each listener's device reads them itself
 - not available without the server: song titles sent inside streams (most other music stations), and the relay. The on-air antenna shows a steady signal instead of the live level.
 
-Dalga itself is live at <https://dalgaradio.com>, with the pixel version as its front page (the classic look is at `/classic`). It is hosted on Cloudflare Pages (project `dalgaradio`, also at <https://dalgaradio.pages.dev>); the domain is registered at Hostinger and uses Cloudflare's nameservers. To publish a new version:
+Dalga itself is live at <https://dalgaradio.com>, with the pixel version as its front page (the classic look is at `/classic`). It is hosted on Cloudflare Pages (project `dalgaradio`, also at <https://dalgaradio.pages.dev>); the domain is registered at Hostinger and uses Cloudflare's nameservers.
 
-1. Run `python tools/build_static.py site --home pixel`.
-2. In the Cloudflare dashboard, open **Workers & Pages → dalgaradio → Create deployment**, drag in the `site` folder, and click **Save and deploy**.
+The Cloudflare project is connected to this repository, so publishing is automatic: on every push to `main`, Cloudflare runs `python tools/build_static.py site --home pixel` and puts the `site` folder online, usually within a minute. Build logs are under **Workers & Pages → dalgaradio → Deployments**, where **Retry deployment** rebuilds the latest commit. Cloudflare's GitHub app can only see this repository (GitHub **Settings → Applications → Cloudflare Workers and Pages**).
 
-The saved guides only refresh when you do this, but the relay serves the live ones anyway. `.github/workflows/pages.yml` can do the same on GitHub Pages instead. In this repository it only runs by hand, because GitHub Pages is off here; its comments say how to make it run on every push and every 3 hours.
+The saved guides refresh with every push; in between, the relay serves the live ones anyway. `.github/workflows/pages.yml` can publish to GitHub Pages instead. In this repository it only runs by hand, because GitHub Pages is off here; its comments say how to make it run on every push and every 3 hours.
 
 To publish your own copy:
 
