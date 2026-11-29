@@ -5,6 +5,8 @@ Build Dalga as a static site, for GitHub Pages or any host that only serves file
     python tools/build_static.py            -> ./site
     python tools/build_static.py <folder>   -> that folder
     add --home pixel                         -> the pixel version is the front page (dalgaradio.com)
+    add --site-url https://dalgaradio.com    -> plus the pages for search engines (tools/seo.py);
+                                                on Cloudflare Pages this is automatic
 
 The site gets the front end (public/), the hand-picked stations, and the program
 guides of stations whose feeds browsers can't read directly (TRT, NTV, BBC, WNYC)
@@ -87,11 +89,23 @@ def pixel_home(out):
         fh.write("/pixel.html / 301\n/pixel / 301\n")
 
 
+def default_site_url():
+    """dalgaradio.com's builds run on Cloudflare Pages (CF_PAGES=1); local and export builds stay relative."""
+    if os.environ.get("DALGA_SITE_URL"):
+        return os.environ["DALGA_SITE_URL"]
+    return "https://dalgaradio.com" if os.environ.get("CF_PAGES") == "1" else None
+
+
 def main():
     parser = argparse.ArgumentParser(description="Build Dalga as a static site.")
     parser.add_argument("out", nargs="?", default=os.path.join(ROOT, "site"), help="output folder (default: ./site)")
     parser.add_argument("--home", choices=("classic", "pixel"), default="classic",
                         help="which version the front page shows (pixel: the classic page moves to classic.html)")
+    parser.add_argument("--site-url", default=default_site_url(),
+                        help="the site's public address, e.g. https://dalgaradio.com: adds the pages for search engines "
+                             "(tools/seo.py; needs --home pixel). Default: $DALGA_SITE_URL, or https://dalgaradio.com "
+                             "on Cloudflare Pages, else none")
+    parser.add_argument("--seo-limit", type=int, default=None, help="only the N biggest countries (quick local tries)")
     args = parser.parse_args()
     out = os.path.abspath(args.out)
     prepare(out)
@@ -113,6 +127,11 @@ def main():
     print(f"Built {out}: {len(stations)} stations, {written}/{len(targets)} program guides.")
     for line in failed:
         print("  no guide:", line)
+    if args.site_url and args.home == "pixel":
+        import seo
+        seo.write(out, args.site_url, stations, limit=args.seo_limit)
+    elif args.site_url:
+        print("No search pages: they are built on the pixel page, so add --home pixel.")
 
 
 if __name__ == "__main__":

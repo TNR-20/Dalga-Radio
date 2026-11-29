@@ -332,7 +332,7 @@ renderNotes(store.get());
 // ---- the lock-screen picture: the little radio in what it wears, by the station's flag, with notes while a song plays.
 // It's drawn here, so it goes as a data URL; the plain radio in a file comes second, in case a phone won't take one.
 const covers = new Map();
-const PLAIN_COVER = { src: new URL('pixel-cover.png', location.href).href, sizes: '512x512', type: 'image/png' };
+const PLAIN_COVER = { src: new URL('pixel-cover.png', document.baseURI).href, sizes: '512x512', type: 'image/png' };
 dalga.setArtwork((st, { track }) => {
   const o = { wear: outfitFor(store.get(), store.outfit()), flag: st.country || '', notes: track ? labelOf(st).bg : null };
   const key = JSON.stringify([o, new Date().getHours()]);

@@ -337,6 +337,8 @@ function pickLang() {
   let saved = null;
   try { saved = localStorage.getItem('dalga:language'); localStorage.removeItem('dalga:lang'); } catch {}
   if (CODES.has(saved)) return saved;
+  const page = document.documentElement.dataset.pageLang;   // a page written in one language (tools/seo.py)
+  if (CODES.has(page)) return page;
   for (const tag of navigator.languages?.length ? navigator.languages : [navigator.language || 'en']) {
     const base = String(tag).toLowerCase().split(/[-_]/)[0];
     if (CODES.has(base)) return base;

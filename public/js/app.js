@@ -149,6 +149,12 @@ const phone = matchMedia('(max-width: 760px)');
 const compact = matchMedia('(max-width: 960px)');
 const pixelSkin = document.documentElement.dataset.skin === 'pixel';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const PAGE_TITLE = document.title;   // what the tab says while nothing plays (each search page has its own)
+
+/** A page made for one station or country (tools/seo.py) says which: {station}, {country} or {world}. */
+const ROUTE = (() => {
+  try { return JSON.parse(document.getElementById('dalga-route')?.textContent || 'null') || {}; } catch { return {}; }
+})();
 
 // ------------------------------------------------------------------ stations
 
@@ -663,7 +669,7 @@ function renderPlayer() {
 function updateTitle() {
   const st = state.current;
   const track = currentTrack(st);
-  document.title = st && player.state === 'playing' ? `${track ? trackText(track) + ' · ' : ''}${st.name} — Dalga` : 'Dalga Playful Radio';
+  document.title = st && player.state === 'playing' ? `${track ? trackText(track) + ' · ' : ''}${st.name} — Dalga` : PAGE_TITLE;
 }
 
 // the antenna in the status line follows the real signal level
@@ -1092,7 +1098,7 @@ function openSleepMenu(open) {
 // so the cover is a PNG and the metadata is set again on every 'playing'.
 // The station's name on top, then "singer — song" (or the show on air), and a picture:
 // the Dalga logo, or whatever a skin draws instead (the pixel page draws its little radio).
-const COVER = new URL('cover.png', location.href).href;
+const COVER = new URL('cover.png', document.baseURI).href;
 let artworkFor = null;
 function updateMediaSession() {
   if (!('mediaSession' in navigator)) return;
@@ -1410,7 +1416,18 @@ async function boot() {
   document.documentElement.toggleAttribute('data-fixed-volume', !player.canSetVolume);
   if (!['home', 'world', 'favs'].includes(state.tab)) state.tab = 'home';   // 'tr' from before the first tab followed the listener
   if (state.place !== 'picks' && state.place !== 'top' && !isCountry(state.place)) state.place = 'picks';
-  const last = stationById(store.get('last', null));
+  let last = stationById(store.get('last', null));
+  // a station's own page opens on that station, and the shelves on its country
+  const routed = ROUTE.station && (state.byId.get(ROUTE.station.id) || (ROUTE.station.stream ? ROUTE.station : null));
+  if (routed) last = routed;
+  const routeCountry = isCountry(ROUTE.country) ? ROUTE.country : routed && isCountry(routed.country) ? routed.country : null;
+  if (routeCountry) {
+    if (routeCountry === state.home) state.tab = 'home';
+    else { state.tab = 'world'; state.place = routeCountry; }
+  } else if (ROUTE.world) {
+    state.tab = 'world';
+    if (!isCountry(state.place)) state.place = 'top';
+  }
   if (last) selectStation(last, { play: false });
   booted = true;
   renderAll();
