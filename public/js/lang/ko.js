@@ -218,6 +218,7 @@ export default {
   playPause: '재생 / 정지',
   prev: '이전 방송국',
   nextStation: '다음 방송국',
+  miniOpen: '플레이어 보기',
   randomStation: '무작위 방송국',
   sleep: '취침',
   sleepOff: '끄기',

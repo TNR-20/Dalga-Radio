@@ -218,6 +218,7 @@ export default {
   playPause: '再生／停止',
   prev: '前の放送局',
   nextStation: '次の放送局',
+  miniOpen: 'プレーヤーを表示',
   randomStation: 'ランダムな放送局',
   sleep: 'スリープ',
   sleepOff: 'オフ',

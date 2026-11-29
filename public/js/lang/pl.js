@@ -228,6 +228,7 @@ export default {
   playPause: 'Graj / stop',
   prev: 'Poprzednia stacja',
   nextStation: 'Następna stacja',
+  miniOpen: 'Pokaż odtwarzacz',
   randomStation: 'Losowa stacja',
   sleep: 'Usypianie',
   sleepOff: 'Wyłączone',

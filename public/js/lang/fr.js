@@ -222,6 +222,7 @@ export default {
   playPause: 'Lecture / arrêt',
   prev: 'Station précédente',
   nextStation: 'Station suivante',
+  miniOpen: 'Afficher le lecteur',
   randomStation: 'Station au hasard',
   sleep: 'Minuteur',
   sleepOff: 'Désactivé',

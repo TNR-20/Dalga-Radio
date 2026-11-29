@@ -143,12 +143,17 @@
   </footer>
 </div>
 
-<!-- compact player for phones, shown once the big player scrolls away -->
+<!-- compact player for phones, shown once the big player scrolls away: a window onto the scene that opens the player -->
 <div class="mini" id="mini" hidden>
   <span class="mini-disc" id="miniDisc"></span>
   <button type="button" class="mini-info" id="miniInfo">
-    <span class="mini-name" id="miniName" dir="auto"></span>
-    <span class="mini-line" id="miniLine" dir="auto"></span>
+    <canvas class="mini-scene" id="miniScene" aria-hidden="true"></canvas>
+    <span class="mini-text">
+      <span class="mini-name" id="miniName" dir="auto"></span>
+      <span class="mini-line" id="miniLine" dir="auto"></span>
+    </span>
+    <span class="mini-open" aria-hidden="true"><span data-icon="chevron" data-size="20"></span></span>
+    <span class="px-sr" data-i18n="miniOpen">Show the player</span>
   </button>
   <button type="button" class="play mini-play" id="miniPlay" data-i18n-aria="playPause">
     <span class="pp pp-play" data-icon="play" data-size="20"></span>

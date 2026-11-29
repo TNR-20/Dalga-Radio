@@ -218,6 +218,7 @@ export default {
   playPause: 'Phát / dừng',
   prev: 'Đài trước',
   nextStation: 'Đài tiếp theo',
+  miniOpen: 'Hiện trình phát',
   randomStation: 'Đài ngẫu nhiên',
   sleep: 'Hẹn giờ',
   sleepOff: 'Tắt',

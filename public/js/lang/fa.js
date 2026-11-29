@@ -218,6 +218,7 @@ export default {
   playPause: 'پخش / توقف',
   prev: 'ایستگاه قبلی',
   nextStation: 'ایستگاه بعدی',
+  miniOpen: 'نمایش پخش‌کننده',
   randomStation: 'ایستگاه تصادفی',
   sleep: 'خواب',
   sleepOff: 'خاموش',

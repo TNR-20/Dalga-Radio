@@ -222,6 +222,7 @@ export default {
   playPause: 'Слухати / стоп',
   prev: 'Попередня станція',
   nextStation: 'Наступна станція',
+  miniOpen: 'Показати плеєр',
   randomStation: 'Випадкова станція',
   sleep: 'Сон',
   sleepOff: 'Вимкнено',

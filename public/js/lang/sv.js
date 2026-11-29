@@ -220,6 +220,7 @@ export default {
   playPause: 'Spela / stoppa',
   prev: 'Föregående kanal',
   nextStation: 'Nästa kanal',
+  miniOpen: 'Visa spelaren',
   randomStation: 'Slumpad kanal',
   sleep: 'Insomning',
   sleepOff: 'Av',

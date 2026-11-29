@@ -220,6 +220,7 @@ export default {
   playPause: 'Ascolta / ferma',
   prev: 'Radio precedente',
   nextStation: 'Radio successiva',
+  miniOpen: 'Mostra il lettore',
   randomStation: 'Radio a caso',
   sleep: 'Spegnimento',
   sleepOff: 'Spento',

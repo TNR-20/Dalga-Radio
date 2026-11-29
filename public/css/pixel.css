@@ -329,6 +329,13 @@
 [data-skin="pixel"] .dialog h3, [data-skin="pixel"] .mini-name { font-family: var(--f-display); }
 [data-skin="pixel"] .dialog h3 { font-size: 32px; }
 [data-skin="pixel"] .mini-name { font-size: 22px; line-height: 1; }
+/* the bar at the bottom of a phone shows the scene itself (with the little radio in it), so it reads as the player */
+[data-skin="pixel"] .mini-disc { display: none; }
+[data-skin="pixel"] .mini-info { flex-direction: row; align-items: center; gap: 12px; cursor: pointer; color: inherit; }
+[data-skin="pixel"] .mini-scene { flex: none; height: 48px; width: auto; max-width: 92px; image-rendering: pixelated; box-shadow: var(--edge); margin: 3px; background: var(--pv); }
+[data-skin="pixel"] .mini-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+[data-skin="pixel"] .mini-open { flex: none; display: inline-flex; color: var(--ink); transform: rotate(180deg); }   /* up: to the player */
+[data-skin="pixel"] .mini.bump { animation: px-hop 0.4s steps(2); }
 [data-skin="pixel"] kbd { font: 600 13px var(--f-tag); }
 
 /* ---------------------------------------------------------------- responsive */

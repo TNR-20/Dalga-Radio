@@ -218,6 +218,7 @@ export default {
   playPause: 'Oxut / dayandır',
   prev: 'Əvvəlki radio',
   nextStation: 'Növbəti radio',
+  miniOpen: 'Pleyeri göstər',
   randomStation: 'Təsadüfi radio',
   sleep: 'Yuxu',
   sleepOff: 'Bağlı',

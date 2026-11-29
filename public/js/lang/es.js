@@ -222,6 +222,7 @@ export default {
   playPause: 'Reproducir / detener',
   prev: 'Emisora anterior',
   nextStation: 'Emisora siguiente',
+  miniOpen: 'Mostrar el reproductor',
   randomStation: 'Emisora al azar',
   sleep: 'Dormir',
   sleepOff: 'Apagado',

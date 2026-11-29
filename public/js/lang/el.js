@@ -222,6 +222,7 @@ export default {
   playPause: 'Αναπαραγωγή / διακοπή',
   prev: 'Προηγούμενος σταθμός',
   nextStation: 'Επόμενος σταθμός',
+  miniOpen: 'Εμφάνιση της συσκευής αναπαραγωγής',
   randomStation: 'Τυχαίος σταθμός',
   sleep: 'Ύπνος',
   sleepOff: 'Κλειστό',

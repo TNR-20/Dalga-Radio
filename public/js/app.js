@@ -147,6 +147,8 @@ const playerEl = $('#player');
 const mini = $('#mini');
 const phone = matchMedia('(max-width: 760px)');
 const compact = matchMedia('(max-width: 960px)');
+const pixelSkin = document.documentElement.dataset.skin === 'pixel';
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 // ------------------------------------------------------------------ stations
 
@@ -788,13 +790,21 @@ function renderMini() {
   const st = state.current;
   mini.hidden = !st || playerVisible || !compact.matches;
   if (mini.hidden) return;
-  if (miniKey !== st.id) { $('#miniDisc').innerHTML = discSVG(st); miniKey = st.id; }
+  if (miniKey !== st.id) {   // a new station, or the bar just came up: it hops, to be seen
+    $('#miniDisc').innerHTML = discSVG(st);
+    miniKey = st.id;
+    mini.classList.remove('bump');
+    void mini.offsetWidth;
+    mini.classList.add('bump');
+  }
   $('#miniName').textContent = st.name;
   const track = currentTrack(st);
   const prog = currentProgram(onAirFor(st));
   $('#miniLine').textContent = track ? trackText(track) : (prog?.title || tagline(st));
 }
 new IntersectionObserver(([e]) => { playerVisible = e.isIntersecting; renderMini(); }, { threshold: 0.1 }).observe(playerEl);
+mini.addEventListener('animationend', () => mini.classList.remove('bump'));
+const showPlayer = () => playerEl.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
 compact.addEventListener('change', renderMini);
 phone.addEventListener('change', renderList);
 new ResizeObserver(() => { if (!phone.matches && shelfCols() !== lastCols) renderList(); }).observe($('#list'));
@@ -926,7 +936,7 @@ function togglePlay() {
 }
 
 // The pixel page picks up where the listener left off: the station from last time plays as soon as it opens.
-const resumes = document.documentElement.dataset.skin === 'pixel';
+const resumes = pixelSkin;
 
 /** Plays the current station on opening the page. Browsers let a page start sound by itself only once it has
  *  been used for listening a few times; until then the listener's first click, tap or key starts it, unless
@@ -1138,7 +1148,7 @@ $('#playBtn').addEventListener('click', () => {
   togglePlay();
 });
 $('#miniPlay').addEventListener('click', togglePlay);
-$('#miniInfo').addEventListener('click', () => playerEl.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+$('#miniInfo').addEventListener('click', showPlayer);
 $('#prevBtn').addEventListener('click', () => step(-1));
 $('#nextBtn').addEventListener('click', () => step(1));
 $('#randomBtn')?.addEventListener('click', playRandom);
@@ -1174,7 +1184,11 @@ $('#list').addEventListener('click', e => {
   const st = stationById(rec.dataset.id);
   if (!st) return;
   if (state.current?.id === st.id && player.state !== 'error') { togglePlay(); return; }
+  const listening = player.state === 'playing' || player.state === 'loading';
   selectStation(st);
+  // starting to listen from further down the page: up to the player, so the picture is seen
+  // (switching stations while listening stays put; the bar at the bottom shows the change)
+  if (pixelSkin && !listening && !playerVisible) showPlayer();
 });
 
 $('#tabs').addEventListener('click', e => {

@@ -218,6 +218,7 @@ export default {
   playPause: 'चलाएँ / रोकें',
   prev: 'पिछला स्टेशन',
   nextStation: 'अगला स्टेशन',
+  miniOpen: 'प्लेयर दिखाएँ',
   randomStation: 'कोई भी स्टेशन',
   sleep: 'स्लीप',
   sleepOff: 'बंद',

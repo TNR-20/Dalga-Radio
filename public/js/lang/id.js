@@ -218,6 +218,7 @@ export default {
   playPause: 'Putar / berhenti',
   prev: 'Stasiun sebelumnya',
   nextStation: 'Stasiun berikutnya',
+  miniOpen: 'Tampilkan pemutar',
   randomStation: 'Stasiun acak',
   sleep: 'Tidur',
   sleepOff: 'Mati',

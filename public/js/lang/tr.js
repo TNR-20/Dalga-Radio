@@ -218,6 +218,7 @@ export default {
   playPause: 'Çal / durdur',
   prev: 'Önceki radyo',
   nextStation: 'Sonraki radyo',
+  miniOpen: 'Oynatıcıyı göster',
   randomStation: 'Rastgele radyo',
   sleep: 'Uyku',
   sleepOff: 'Kapalı',

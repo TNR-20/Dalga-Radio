@@ -220,6 +220,7 @@ export default {
   playPause: 'Afspelen / stop',
   prev: 'Vorige zender',
   nextStation: 'Volgende zender',
+  miniOpen: 'Speler tonen',
   randomStation: 'Willekeurige zender',
   sleep: 'Slaap',
   sleepOff: 'Uit',

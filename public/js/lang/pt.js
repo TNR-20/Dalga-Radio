@@ -222,6 +222,7 @@ export default {
   playPause: 'Tocar / parar',
   prev: 'Rádio anterior',
   nextStation: 'Próxima rádio',
+  miniOpen: 'Mostrar o player',
   randomStation: 'Rádio aleatória',
   sleep: 'Timer',
   sleepOff: 'Desligado',

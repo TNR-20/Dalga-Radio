@@ -221,6 +221,7 @@ export default {
   playPause: 'Abspielen / Stoppen',
   prev: 'Vorheriger Sender',
   nextStation: 'Nächster Sender',
+  miniOpen: 'Player anzeigen',
   randomStation: 'Zufälliger Sender',
   sleep: 'Timer',
   sleepOff: 'Aus',

@@ -234,6 +234,7 @@ export default {
   playPause: 'تشغيل / إيقاف',
   prev: 'المحطة السابقة',
   nextStation: 'المحطة التالية',
+  miniOpen: 'إظهار المشغّل',
   randomStation: 'محطة عشوائية',
   sleep: 'النوم',
   sleepOff: 'إيقاف',

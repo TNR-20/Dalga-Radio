@@ -256,6 +256,7 @@ const EN = {
   playPause: 'Play / stop',
   prev: 'Previous station',
   nextStation: 'Next station',
+  miniOpen: 'Show the player',
   randomStation: 'Random station',
   sleep: 'Sleep',
   sleepOff: 'Off',
