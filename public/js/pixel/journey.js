@@ -42,6 +42,10 @@ const POOLS = {
 };
 // where the station is and which places belong there: geo.js
 // now and then the radio takes a detour to a place it hasn't been lately, somewhere in the same part of the world
+// and now and then, at random, somewhere that fits any country at all (space, above the clouds, a synthwave road, the fair,
+// a rainy street...), so a listener who stays with one country's stations still gets surprises
+const GENERAL = ['space', 'clouds', 'synthwave', 'underwater', 'fair', 'city', 'highway', 'rain', 'oldies'];
+// it tops up: only after three songs without one, then even odds, so about one song in five (never a station's first)
 const WANDER = ['sea', 'city', 'highway', 'steppe', 'rain', 'oldies', 'snow', 'space', 'underwater', 'neon', 'canal', 'savanna', 'desert', 'canyon', 'fjord', 'boulevard', 'beach', 'forest', 'train', 'fair', 'synthwave', 'market', 'bosphorus', 'blossom', 'terraces', 'jungle', 'andes', 'tuktuk', 'cappadocia', 'clouds', 'arctic', 'island', 'fields'];
 // words in a song or programme title that take the radio somewhere ('*' = the word may go on: yağmur, yağmurlar)
 const KEYWORDS = [
@@ -117,10 +121,12 @@ export function chooseScene(info, chapter, prev, seen = []) {
   const st = info.station, country = st?.country || '';
   for (const [land, re] of KEY_RES) { if (!belongs(land, st)) continue; const m = re.exec(f); if (m) return { land, why: found(low, m), mood }; }
   // no word to go by: songs alternate between places that look like the station's country and places for its genre,
-  // and every sixth song (every third without a home country) is a detour; all of them in the station's part of the world
+  // and every sixth song (every third without a home country) is a detour; all of them in the station's part of the world.
+  // When the last three songs went nowhere that fits anywhere, there's an even chance this one does.
   const region = REGIONS[country];
   const pool = POOLS[info.genre] || POOLS[info.category] || POOLS.other;
-  let list = (chapter % (region ? 6 : 3) === (region ? 5 : 2) ? WANDER : region && chapter % 2 === 0 ? region : pool).filter(l => belongs(l, st));
+  const general = chapter > 0 && !seen.slice(-3).some(l => GENERAL.includes(l)) && Math.random() < 0.5;
+  let list = (general ? GENERAL : chapter % (region ? 6 : 3) === (region ? 5 : 2) ? WANDER : region && chapter % 2 === 0 ? region : pool).filter(l => belongs(l, st));
   if (list.length < 2) list = [...new Set([...(region || []), ...pool, ...WANDER])].filter(l => belongs(l, st));
   // somewhere never seen yet if there is one, else one of the few seen longest ago (so the order doesn't settle into a loop)
   const ago = land => { const i = seen.lastIndexOf(land); return i < 0 ? Infinity : seen.length - i; };
