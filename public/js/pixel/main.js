@@ -7,6 +7,7 @@ import { t, getLang } from '../i18n.js';
 import { startScene, ITEMS, previewItem } from './journey.js';
 import { outfitFor, canRender } from './pixkit.js';
 import { icon } from './sprites.js';
+import { coverDataURL } from './cover.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('scene');
@@ -281,5 +282,20 @@ const scene = startScene({
   },
 });
 renderNotes(store.get());
+
+// ---- the lock-screen picture: the little radio in what it wears, by the station's flag, with notes while a song plays.
+// It's drawn here, so it goes as a data URL; the plain radio in a file comes second, in case a phone won't take one.
+const covers = new Map();
+const PLAIN_COVER = { src: new URL('pixel-cover.png', location.href).href, sizes: '512x512', type: 'image/png' };
+dalga.setArtwork((st, { track }) => {
+  const o = { wear: outfitFor(store.get(), store.outfit()), flag: st.country || '', notes: track ? labelOf(st).bg : null };
+  const key = JSON.stringify([o, new Date().getHours()]);
+  if (!covers.has(key)) {
+    if (covers.size > 24) covers.clear();
+    covers.set(key, coverDataURL(o));
+  }
+  return [{ src: covers.get(key), sizes: '512x512', type: 'image/png' }, PLAIN_COVER];
+});
+
 document.addEventListener('dalga:lang', () => { renderNotes(store.get()); renderDisplay(); setTimeout(stationNames, 50); });
 stationNames();

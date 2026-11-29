@@ -923,19 +923,24 @@ function openSleepMenu(open) {
 // ---- media session (lock screen, media keys)
 // iOS shows no SVG artwork and drops metadata set before the sound starts,
 // so the cover is a PNG and the metadata is set again on every 'playing'.
+// The station's name on top, then "singer — song" (or the show on air), and a picture:
+// the Dalga logo, or whatever a skin draws instead (the pixel page draws its little radio).
 const COVER = new URL('cover.png', location.href).href;
+let artworkFor = null;
 function updateMediaSession() {
   if (!('mediaSession' in navigator)) return;
   const st = state.current;
   if (!st) return;
   const track = currentTrack(st);
   const prog = currentProgram(onAirFor(st));
+  let artwork = null;
+  try { artwork = artworkFor?.(st, { track, program: prog }); } catch (err) { console.warn(err); }
   try {
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: track ? track.title : (prog?.title || st.name),
-      artist: track ? (track.artist || st.name) : (prog ? st.name : tagline(st)),
-      album: track || prog ? st.name : 'Dalga',
-      artwork: [{ src: COVER, sizes: '512x512', type: 'image/png' }],
+      title: st.name,
+      artist: track ? trackText(track) : (prog?.title || tagline(st)),
+      album: track && prog ? prog.title : 'Dalga',
+      artwork: artwork || [{ src: COVER, sizes: '512x512', type: 'image/png' }],
     });
   } catch {}
 }
@@ -1217,6 +1222,8 @@ boot();
 // A read-only view for alternative skins: the pixel page draws its scene from this.
 export const dalga = {
   player,
+  /** fn(station, { track, program }) → MediaMetadata artwork for the lock screen, or null for the Dalga logo. */
+  setArtwork(fn) { artworkFor = fn; updateMediaSession(); },
   now() {
     const st = state.current;
     const info = st ? onAirFor(st) : null;
