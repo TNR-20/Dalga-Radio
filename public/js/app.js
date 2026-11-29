@@ -804,7 +804,8 @@ function renderMini() {
 }
 new IntersectionObserver(([e]) => { playerVisible = e.isIntersecting; renderMini(); }, { threshold: 0.1 }).observe(playerEl);
 mini.addEventListener('animationend', () => mini.classList.remove('bump'));
-const showPlayer = () => playerEl.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+// back up to the player: all the way to the top, so the page's name shows above it too
+const showPlayer = () => scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
 compact.addEventListener('change', renderMini);
 phone.addEventListener('change', renderList);
 new ResizeObserver(() => { if (!phone.matches && shelfCols() !== lastCols) renderList(); }).observe($('#list'));
