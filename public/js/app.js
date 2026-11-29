@@ -413,6 +413,13 @@ async function loadPlace(place, more = false) {
     const seen = new Set((atlas.stations || []).map(s => s.id));
     atlas.stations = [...(atlas.stations || []), ...data.stations.filter(s => !seen.has(s.id))];
     atlas.next = data.next;
+    // favorites saved before a station had a logo here pick it up
+    let logos = false;
+    for (const s of data.stations) {
+      const kept = state.extra[s.id];
+      if (kept && s.logo && kept.logo !== s.logo) { kept.logo = s.logo; logos = true; }
+    }
+    if (logos) store.set('extraStations', state.extra);
   } catch (err) {
     console.warn(err);
     atlas.error = true;

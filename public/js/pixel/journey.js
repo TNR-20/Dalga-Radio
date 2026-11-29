@@ -17,6 +17,7 @@ import { STORIES } from './stories.js';
 import { makeReveal, drawReveal, skipReveal, outlineItem } from './reveal.js';
 import { EVENTS, EVENT_OK } from './events.js';
 import { recordGrid } from './sprites.js';
+import { logoSrc, logoArt, wantLogo } from './logos.js';
 
 const TRANS = 28;
 export { ITEMS };
@@ -1033,29 +1034,31 @@ function playingSmoke(J, e, f) { return J.speed > 1 ? e.beat || f % 9 === 0 : f 
 
 function makeSpinner(canvas) {
   const g = canvas.getContext('2d');
-  let key = '', N = 0, src = null, img = null, out = null, LR = 0, holeR = 0;
+  let key = '', N = 0, src = null, img = null, out = null, LR = 0, holeR = 0, labelBg = 0;
   return function draw(st, label, playing, t) {
     const size = canvas.clientWidth;
     if (!size) return;
     const n = Math.round(size / (size >= 150 ? 3 : 2) / 2) * 2;
-    const k = `${st?.id || '-'}|${n}|${document.documentElement.dataset.theme}`;
+    const logo = logoSrc(st), art = logoArt(logo, n);
+    if (art === undefined) wantLogo(logo);
+    const k = `${st?.id || '-'}|${n}|${document.documentElement.dataset.theme}|${art ? 'logo' : art === null ? '' : 'wait'}`;
     if (k !== key) {
       key = k; N = n;
       canvas.width = N; canvas.height = N;
       const s = getComputedStyle(document.documentElement), v = name => s.getPropertyValue(name).trim() || '#000000';
       const tok = { 'k:pv': v('--pv'), 'k:pg': v('--pg'), 'k:ps': v('--ps'), 'k:pS': v('--pS'), 'k:pe': v('--pe'), 'k:ph': v('--card') };
-      const grid = recordGrid(N, label, { seed: st?.id || '', iconScale: N >= 48 ? 2 : 1 });
+      const grid = recordGrid(N, label, { seed: st?.id || '', iconScale: N >= 48 ? 2 : 1, art });
       src = new Uint32Array(N * N);
       for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const c = grid[y][x]; src[y * N + x] = c == null ? 0 : col(tok[c] || c); }
       img = g.createImageData(N, N); out = new Uint32Array(img.data.buffer);
-      LR = 0.58 * N / 2; holeR = N >= 48 ? 1.6 : 1.25;
+      LR = grid.labelR; holeR = N >= 48 ? 1.6 : 1.25; labelBg = col(grid.labelBg);
     }
     const ang = playing ? Math.round(t * 2.2 * 8) / 8 : 0, ca = Math.cos(ang), sa = Math.sin(ang), c = N / 2;
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const dx = x + 0.5 - c, dy = y + 0.5 - c, d = Math.hypot(dx, dy);
       if (d >= LR || d < holeR) { out[y * N + x] = src[y * N + x]; continue; }
       const sx = Math.floor(c + dx * ca + dy * sa), sy = Math.floor(c - dx * sa + dy * ca), sd = Math.hypot(sx + 0.5 - c, sy + 0.5 - c);
-      out[y * N + x] = sd < LR && sd >= holeR ? src[sy * N + sx] : col(label.bg);
+      out[y * N + x] = sd < LR && sd >= holeR ? src[sy * N + sx] : labelBg;
     }
     g.putImageData(img, 0, 0);
   };

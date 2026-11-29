@@ -1,6 +1,7 @@
 // Pixel artwork for the pixel page: icons, records and the wordmark.
 // Everything is drawn from small ASCII maps onto one grid and written out as
 // crisp SVG, so a pixel is always a whole number of screen pixels.
+import { LOGO_FRAC, logoSrc, logoArt, wantLogo, onLogo } from './logos.js';
 
 export const ICONS = {
   play: ['X......', 'XXX....', 'XXXXX..', 'XXXXXXX', 'XXXXX..', 'XXX....', 'X......'],
@@ -119,12 +120,13 @@ const isLight = hex => { const n = parseInt(hex.slice(1), 16); return ((n >> 16)
  * (hidden unless the record is current). Each station gets a small label pattern
  * of its own from its id, so no two shelves look stamped out of one mould.
  */
-export function recordGrid(N, label, { seed = '', pad = 0, ring = false, iconScale = 1, hole = true, pattern = true } = {}) {
+export function recordGrid(N, label, { seed = '', pad = 0, ring = false, iconScale = 1, hole = true, pattern = true, art = null } = {}) {
   const M = N + 2 * pad;
   const cv = blank(M, M);
   const c = M / 2;
   const R = N / 2 - 0.25;
-  const LR = 0.58 * N / 2;
+  const LR = (art ? LOGO_FRAC : 0.58) * N / 2;
+  if (art) { label = { bg: art.bg, fg: art.bg }; pattern = false; }
   const span = R - LR;
   const k = N >= 48 ? 3 : 2;
   const grooves = Array.from({ length: k }, (_, i) => LR + span * (i + 1) / (k + 1));
@@ -153,7 +155,15 @@ export function recordGrid(N, label, { seed = '', pad = 0, ring = false, iconSca
       cv[y][x] = tok;
     }
   }
-  if (label.icon) {
+  if (art) {
+    const a0 = c - art.S / 2;
+    for (let y = 0; y < art.S; y++) for (let x = 0; x < art.S; x++) {
+      if (Math.hypot(a0 + x + 0.5 - c, a0 + y + 0.5 - c) < LR) cv[a0 + y][a0 + x] = art.rows[y][x];
+    }
+  }
+  cv.labelR = LR;
+  cv.labelBg = label.bg;
+  if (label.icon && !art) {
     const rows = iconRows(label.icon);
     const iw = Math.max(...rows.map(r => r.length)) * iconScale, ih = rows.length * iconScale;
     const x0 = Math.floor(c - iw / 2);
@@ -171,8 +181,42 @@ export function recordGrid(N, label, { seed = '', pad = 0, ring = false, iconSca
   return cv;
 }
 
-export function disc(label, cls = 'disc-svg', seed = '') {
-  return toSvg(recordGrid(36, label, { seed, pad: 4, ring: true }), { cls: `${cls} px-rec` });
+/**
+ * A station's record. With a logo it shows the logo in pixels; until the logo has
+ * loaded it shows the genre label and carries data-logo, so it can be swapped in place.
+ */
+export function disc(label, cls = 'disc-svg', seed = '', st = null) {
+  const url = logoSrc(st);
+  const art = logoArt(url);
+  const wait = art === undefined ? ` data-logo="${url.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"` : '';
+  return toSvg(recordGrid(36, label, { seed, pad: 4, ring: true, art }), { cls: `${cls} px-rec`, attrs: wait });
+}
+
+// Fetch logos only for records on (or near) the screen, then swap them in.
+if (typeof document !== 'undefined' && 'IntersectionObserver' in window) {
+  const seen = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      seen.unobserve(e.target);
+      wantLogo(e.target.dataset.logo);
+    }
+  }, { rootMargin: '240px' });
+  const watch = node => {
+    if (node.nodeType !== 1) return;
+    if (node.matches('svg[data-logo]')) seen.observe(node);
+    else for (const el of node.querySelectorAll('svg[data-logo]')) seen.observe(el);
+  };
+  new MutationObserver(muts => { for (const m of muts) m.addedNodes.forEach(watch); })
+    .observe(document.documentElement, { childList: true, subtree: true });
+  onLogo(url => {
+    const art = logoArt(url);
+    for (const el of document.querySelectorAll('svg[data-logo]')) {
+      if (el.dataset.logo !== url) continue;
+      if (!art) { el.removeAttribute('data-logo'); continue; }
+      const cls = (el.getAttribute('class') || 'disc-svg px-rec').replace(/\s*px-rec\b/, '');
+      el.outerHTML = toSvg(recordGrid(36, { bg: art.bg, fg: art.bg }, { pad: 4, ring: true, art }), { cls: `${cls} px-rec` });
+    }
+  });
 }
 
 /** The small record in a category chip: a vinyl ring around the genre glyph. */

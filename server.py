@@ -35,7 +35,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, urlencode, urljoin, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.join(ROOT, "public")
@@ -638,12 +638,14 @@ def rb_stations(rows, region):
             continue
         seen.add(dedupe)
         tags = [t.strip() for t in (r.get("tags") or "").split(",") if t.strip()]
+        logo = (r.get("favicon") or "").strip()
         out.append({
             "id": "rb-" + r["stationuuid"], "uuid": r["stationuuid"], "name": name[:80],
             "country": (r.get("countrycode") or "").upper()[:2], "city": (r.get("state") or "").strip()[:40],
             "genres": tags[:3], "tags": [t[:40] for t in tags[:10]],
             "stream": url, "homepage": r.get("homepage") or "", "codec": r.get("codec") or "",
             "bitrate": r.get("bitrate") or 0, "hls": bool(r.get("hls")), "region": region,
+            "logo": logo if logo.startswith(("http://", "https://")) and len(logo) < 600 else "",
         })
     return out
 
@@ -690,6 +692,49 @@ def browse(params):
     return {"stations": rb_stations(rows, "atlas"), "next": offset + limit if len(rows) >= limit else None}
 
 
+LOGO_MAX = 2 * 1024 * 1024
+
+
+def public_url(url):
+    parts = urlsplit(url)
+    if parts.scheme not in ("http", "https") or not parts.hostname:
+        raise ValueError("unsupported url")
+    ensure_public_host(parts.hostname)
+
+
+class PublicRedirects(HTTPRedirectHandler):
+    """Follow redirects only to public addresses."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        public_url(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+logo_opener = build_opener(PublicRedirects)
+
+
+def image_type(body):
+    """The image type of some bytes, judged by the bytes themselves (servers often mislabel favicons)."""
+    head = body[:16]
+    if head.startswith(b"\x89PNG"):
+        return "image/png"
+    if head.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if head.startswith((b"GIF87a", b"GIF89a")):
+        return "image/gif"
+    if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        return "image/webp"
+    if head[:4] in (b"\x00\x00\x01\x00", b"\x00\x00\x02\x00"):
+        return "image/x-icon"
+    if head[:2] == b"BM":
+        return "image/bmp"
+    if head[4:12] in (b"ftypavif", b"ftypavis"):
+        return "image/avif"
+    text = body[:2048].lstrip(b"\xef\xbb\xbf \t\r\n").lower()
+    if text.startswith((b"<svg", b"<?xml", b"<!--", b"<!doctype svg")) and b"<svg" in body[:4096].lower():
+        return "image/svg+xml"
+    return None
+
+
 def station_from_query(qs):
     """Search results are not in stations.json; the client passes their stream + name."""
     url = qs.get("url", [""])[0]
@@ -733,7 +778,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/stations": self.api_stations, "/api/onair": self.api_onair, "/api/now": self.api_now,
             "/api/schedule": self.api_schedule, "/api/search": self.api_search,
             "/api/countries": self.api_countries, "/api/browse": self.api_browse,
-            "/api/stream": self.api_stream, "/api/hls": self.api_hls,
+            "/api/stream": self.api_stream, "/api/hls": self.api_hls, "/api/logo": self.api_logo,
         }.get(parts.path)
         try:
             if route:
@@ -829,6 +874,39 @@ class Handler(BaseHTTPRequestHandler):
             if up:
                 up.close()
             proxy_slots.release()
+
+    def api_logo(self, qs):
+        """A station's logo, so the pixel page may read its pixels (same origin) and http logos
+        load on https. Images only; the sandbox CSP keeps an svg from running script here."""
+        url = quote(qs.get("u", [""])[0], safe=":/?#[]@!$&'()*+,;=%~-._")   # non-ASCII → %XX
+        def fetch():
+            public_url(url)
+            req = Request(url, headers={"User-Agent": UA, "Accept": "image/*,*/*;q=0.5"})
+            with logo_opener.open(req, timeout=8) as resp:
+                body = resp.read(LOGO_MAX + 1)
+            if len(body) > LOGO_MAX:
+                raise ValueError("too big")
+            ctype = image_type(body)
+            if not ctype:
+                raise ValueError("not an image")
+            return ctype, body
+        try:
+            ctype, body = cache.get("logo:" + url, 86400, fetch)
+        except Exception as exc:
+            log("logo failed", url[:120], repr(exc)[:80])
+            self.send_response(404)
+            self.send_header("Content-Length", "0")
+            self.send_header("Cache-Control", "max-age=3600")
+            self.end_headers()
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "max-age=604800")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; sandbox")
+        self.end_headers()
+        self.wfile.write(body)
 
     def api_hls(self, qs):
         url = qs.get("url", [""])[0]

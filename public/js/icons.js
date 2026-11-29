@@ -163,7 +163,7 @@ export function labelOf(st) {
 /** A record: black vinyl, coloured centre label with the genre glyph. No text on it. */
 export function discSVG(st, cls = 'disc-svg') {
   const s = st ? labelOf(st) : { bg: '#D2442A', fg: CREAM, icon: 'antenna' };
-  if (skin) return skin.disc(s, cls, st?.id || '');
+  if (skin) return skin.disc(s, cls, st?.id || '', st);
   return `<svg class="${cls}" viewBox="0 0 160 160" aria-hidden="true">
 <circle cx="80" cy="80" r="78" class="vinyl"/>
 <circle cx="80" cy="80" r="64" class="groove"/><circle cx="80" cy="80" r="56" class="groove"/>

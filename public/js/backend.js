@@ -347,11 +347,13 @@ function rbStations(rows, region) {
         UNPLAYABLE.has(String(r.codec || '').toUpperCase())) continue;
     seen.add(key);
     const tags = String(r.tags || '').split(',').map(t => t.trim()).filter(Boolean);
+    const logo = String(r.favicon || '').trim();
     out.push({
       id: 'rb-' + r.stationuuid, uuid: r.stationuuid, name: name.slice(0, 80),
       country: String(r.countrycode || '').toUpperCase().slice(0, 2), city: String(r.state || '').trim().slice(0, 40),
       genres: tags.slice(0, 3), tags: tags.slice(0, 10).map(t => t.slice(0, 40)),
       stream: url, homepage: r.homepage || '', codec: r.codec || '', bitrate: r.bitrate || 0, hls: !!r.hls, region,
+      logo: /^https?:\/\//i.test(logo) && logo.length < 600 ? logo : '',
     });
   }
   return out;
