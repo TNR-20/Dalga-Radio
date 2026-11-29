@@ -1,0 +1,17 @@
+// What is really around each city or region of CY, for the pixel page (geo.js loads it when one of its stations plays).
+// `_` = traits when the station's city is unknown; `places` = [aliases, traits]. Aliases are separated by |, matched as
+// whole words (UPPERCASE ones only against the same uppercase token, so "CA" is California but "ca" is nothing); the
+// place named first in the station's text wins. Traits: coast beach island snow forest fields canyon arctic fjord
+// jungle andes canal desert savanna steppe terraces, and the landmarks paris venice pyramids.
+export default { _: "coast beach island", places: [
+  ["nicosia|lefkosia|λευκωσία|lefkoşa|nicosia district|lefkosia district|επαρχία λευκωσίας|strovolos|στρόβολος|lakatamia|λακατάμεια|latsia|λατσιά|aglantzia|αγλαντζιά|engomi|έγκωμη|δάλι|tseri|τσέρι|γέρι|deftera|kokkinotrimithia|astromeritis|klirou|peristerona|ayios dometios|agios dometios|άγιος δομέτιος|gönyeli|değirmenlik|haspolat|mesaoria|mesarya|μεσαορία|mia milia", "fields"],
+  ["troodos|τρόοδος|troodos mountains|platres|πλάτρες|kakopetria|κακοπετριά|pedoulas|πεδουλάς|kyperounta|κυπερούντα|marathasa|μαραθάσα|solea|σολέα|pitsilia|πιτσιλιά|chionistra|χιονίστρα|mount olympus cyprus|kykkos|κύκκος|prodromos|πρόδρομος|palaichori|galata cyprus|omodos|όμοδος|kalopanagiotis|machairas|μαχαιράς", "snow forest"],
+  ["limassol|lemesos|λεμεσός|leymosun|limassol district|επαρχία λεμεσού|germasogeia|γερμασόγεια|agios athanasios|άγιος αθανάσιος|kato polemidia|κάτω πολεμίδια|mesa geitonia|μέσα γειτονιά|ypsonas|ύψωνας|episkopi|επισκοπή|kolossi|κολόσσι|pissouri|πισσούρι|amathus|αμαθούντα|akrotiri|ακρωτήρι|parekklisia|mouttagiaka|pyrgos lemesou|avdimou|erimi", "coast beach island"],
+  ["larnaca|larnaka|λάρνακα|larnaka district|larnaca district|επαρχία λάρνακας|aradippou|αραδίππου|livadia larnaca|λιβάδια|oroklini|ορόκλινη|dromolaxia|δρομολαξιά|kiti|κίτι|perivolia|mazotos|μαζωτός|zygi|ζύγι|lefkara|λεύκαρα|pano lefkara|athienou|αθηένου|pyla|πύλα|tersefanou|xylofagou|ξυλοφάγου|dhekelia|mackenzie|finikoudes|φοινικούδες|alaminos", "coast beach island"],
+  ["paphos|pafos|πάφος|baf|paphos district|pafos district|επαρχία πάφου|geroskipou|γεροσκήπου|yeroskipou|peyia|pegeia|πέγεια|coral bay|polis chrysochous|πόλις χρυσοχούς|latchi|λατσί|kissonerga|chlorakas|χλώρακας|kouklia|κούκλια|akamas|ακάμας|aphrodite's rock|petra tou romiou|πέτρα του ρωμιού|tsada|kathikas|droushia|neo chorio", "coast beach island"],
+  ["famagusta|ammochostos|αμμόχωστος|gazimağusa|mağusa|famagusta district|ayia napa|agia napa|αγία νάπα|protaras|πρωταράς|paralimni|παραλίμνι|deryneia|δερύνεια|sotira|σωτήρα|liopetri|λιοπέτρι|avgorou|αυγόρου|frenaros|φρέναρος|varosha|βαρώσια|maraş|kapparis|cape greco|κάβο γκρέκο|iskele|trikomo|τρίκωμο|karpasia|karpas|karpaz|καρπασία|rizokarpaso|dipkarpaz|yeni iskele|boğaz iskele|bafra cyprus|salamis", "coast beach island"],
+  ["kyrenia|keryneia|κερύνεια|girne|kyrenia district|girne district|lapithos|λάπηθος|lapta|karavas|καραβάς|alsancak|bellapais|bellabayıs|beylerbeyi|karmi|karaoğlanoğlu|çatalköy|esentepe|tatlısu|ozanköy|edremit cyprus|kantara|kyrenia mountains|beşparmak|pentadaktylos|πενταδάκτυλος", "coast beach island"],
+  ["morphou|μόρφου|güzelyurt|morfou|lefka|lefke|λεύκα|gemikonağı|yeşilırmak|kalkanlı", "coast fields"],
+  ["kktc|KKTC|trnc|TRNC|northern cyprus|north cyprus|kuzey kıbrıs|kuzey kıbrıs türk cumhuriyeti|turkish republic of northern cyprus|kıbrıs", "coast beach island"],
+  ["cyprus|κύπρος|kypros|kıbrıs cumhuriyeti|republic of cyprus|κυπριακή δημοκρατία|chypre|zypern", "coast beach island"],
+] };

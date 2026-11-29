@@ -146,7 +146,7 @@ EXTRAS.parasol = (px, J, x, top, t, e, o) => {   // a red paper parasol with a p
 // ---------------------------------------------------------------- rice terraces, on a water buffalo (Vietnam, Indonesia, the Philippines...)
 
 LANDS.terraces = {
-  G: 72, mode: 'buffalo', hat: c => (c.flag === 'NP' || c.flag === 'BT' ? undefined : 'conical'), outdoor: true, events: ['storks', 'birds', 'plane', 'shooting', 'kites'],
+  G: 72, mode: 'buffalo', hat: c => (c.zone === 'seasia' || c.zone === 'eastasia' ? 'conical' : undefined), outdoor: true, events: ['storks', 'birds', 'plane', 'shooting', 'kites'],
   far(px, ci, r, c) {
     const tone = tod(c, { day: '#7E9E94', dawn: '#5E5474', dusk: '#4E4264', night: '#1C2232' }), mist = tod(c, { day: '#A8C4C0', dawn: '#86708E', dusk: '#74608A', night: '#283046' });
     for (let x = 0; x < CW; x++) {   // steep green peaks, their feet lost in the morning haze
@@ -821,7 +821,7 @@ RIDES.donkey = (px, J, { mx, G, e, hopY, blitHero }) => {   // a grey donkey wit
 
 // ---------------------------------------------------------------- fields of flowers, by tractor (lavender in France, tulips in the Netherlands, sunflowers, wheat...)
 
-const FIELD_KINDS = { FR: ['lavender', 'sunflower', 'lavender', 'wheat'], NL: ['tulip'], BE: ['tulip', 'wheat'], IT: ['sunflower', 'wheat', 'lavender'], ES: ['sunflower', 'wheat'], PT: ['sunflower', 'wheat'], UA: ['sunflower', 'wheat'], HU: ['sunflower', 'wheat'], _: ['wheat', 'sunflower', 'lavender', 'tulip'] };
+const FIELD_KINDS = { IN: ['wheat', 'sunflower'], PK: ['wheat', 'sunflower'], BD: ['wheat'], NP: ['wheat'], LK: ['wheat'], FR: ['lavender', 'sunflower', 'lavender', 'wheat'], NL: ['tulip'], BE: ['tulip', 'wheat'], IT: ['sunflower', 'wheat', 'lavender'], ES: ['sunflower', 'wheat'], PT: ['sunflower', 'wheat'], UA: ['sunflower', 'wheat'], HU: ['sunflower', 'wheat'], _: ['wheat', 'sunflower', 'lavender', 'tulip'] };
 const TULIPS = ['#E2302A', '#F2D23E', '#F28AB8', '#F4F4F4', '#F28A2A', '#C04AA0'];
 LANDS.fields = {
   G: 72, mode: 'tractor', hat: 'straw', outdoor: true, events: ['balloon', 'storks', 'birds', 'kites', 'shooting', 'plane'],

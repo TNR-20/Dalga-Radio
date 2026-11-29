@@ -1,0 +1,42 @@
+// What is really around each city or region of TN, for the pixel page (geo.js loads it when one of its stations plays).
+// `_` = traits when the station's city is unknown; `places` = [aliases, traits]. Aliases are separated by |, matched as
+// whole words (UPPERCASE ones only against the same uppercase token, so "CA" is California but "ca" is nothing); the
+// place named first in the station's text wins. Traits: coast beach island snow forest fields canyon arctic fjord
+// jungle andes canal desert savanna steppe terraces, and the landmarks paris venice pyramids.
+export default { _: "coast beach fields", places: [
+  ["tunis|tunis city|tunis ville|تونس|تونس العاصمة|medina de tunis|médina de tunis|la marsa|carthage|قرطاج|sidi bou said|sidi bou saïd|sidi bousaid|سيدي بوسعيد|sidi bou saïd tunis|la goulette|halq al wadi|حلق الوادي|gammarth|قمرت|bardo|le bardo|باردو|el menzah|lac de tunis|berges du lac|les berges du lac|el kram|bab souika|bab bhar|lafayette tunis|el omrane|el manar|cite el khadra|el ouardia|sidi hassine|jebel jelloud|sejoumi|séjoumi|el kabaria|ezzouhour tunis|montplaisir|mutuelleville|ain zaghouan|le kram|la soukra tunis|grand tunis", "coast beach island"],
+  ["ariana|أريانة|اريانة|raoued|رواد|la soukra|soukra|السكرة|cité ennasr|kalaat el andalous|قلعة الأندلس|sidi thabet|سيدي ثابت|mnihla|المنيهلة|ettadhamen|borj louzir|chotrana|ghazela|el ghazala", "coast beach fields"],
+  ["ben arous|بن عروس|ezzahra|hammam lif|hammam-lif|حمام الأنف|rades|radès|رادس|megrine|mégrine|مقرين|mornag|المرناق|hammam chott|hammam chatt|حمام الشط|fouchana|فوشانة|mohamedia|el mourouj|boumhel|bou mhel|بومهل|nouvelle medina|khalidia|borj cedria|borj sedria|برج السدرية", "coast beach fields"],
+  ["manouba|la manouba|منوبة|den den|دندان|oued ellil|وادي الليل|douar hicher|دوار هيشر|tebourba|طبربة|el battan|البطان|jedeida|mornaguia|المرناقية|borj el amri", "fields"],
+  ["nabeul|نابل|cap bon|cap-bon|الوطن القبلي|kelibia|kélibia|قليبية|korba|menzel temime|منزل تميم|grombalia|قرمبالية|soliman|dar chaabane|dar chaâbane|دار شعبان|beni khiar|بني خيار|el haouaria|الهوارية|takelsa|menzel bouzelfa|منزل بوزلفة|bou argoub|beni khalled|بني خلاد|el mida|azmour|tazerka|maamoura|sidi daoud", "coast beach fields"],
+  ["hammamet|الحمامات|yasmine hammamet|hammamet sud|hammamet nord|mrezga|bir bouregba|barraket essahel", "coast beach island"],
+  ["zaghouan|زغوان|el fahs|nadhour|الناظور|bir mcherga|بئر مشارقة|zriba|saouaf|djebel zaghouan|jebel zaghouan", "fields"],
+  ["bizerte|bizerta|banzart|بنزرت|menzel bourguiba|منزل بورقيبة|mateur|ras jebel|رأس الجبل|rafraf|ghar el melh|غار الملح|sejnane|سجنان|menzel jemil|منزل جميل|el alia|utique|metline|ras angela|cap blanc|zarzouna|sidi salem bizerte|cap serrat|tinja|joumine", "coast beach fields"],
+  ["beja|béja|باجة|testour|تستور|medjez el bab|majaz al bab|مجاز الباب|nefza|نفزة|teboursouk|تبرسق|dougga|amdoun|عمدون|goubellat|thibar|tibar", "fields"],
+  ["jendouba|جندوبة|bou salem|bousalem|بوسالم|fernana|فرنانة|ghardimaou|غار الدماء|balta bou aouane|oued meliz|bulla regia|chemtou", "fields"],
+  ["tabarka|طبرقة|tabarka beach|cap negro|melloula|ain sobh", "coast beach forest"],
+  ["ain draham|aïn draham|عين دراهم|kroumirie|khroumirie|hammam bourguiba|beni mtir|بني مطير|el feija|el feija national park", "forest snow"],
+  ["kef|le kef|el kef|al kaf|الكاف|tajerouine|تاجروين|dahmani|الدهماني|sakiet sidi youssef|ساقية سيدي يوسف|nebeur|السرس|kalaat senan|قلعة سنان|jerissa|الجريصة|kalaat khasba|touiref|jugurtha's table|table de jugurtha", "fields steppe"],
+  ["siliana|سليانة|makthar|maktar|مكثر|bou arada|بوعرادة|gaafour|قعفور|el krib|الكريب|rouhia|bargou|برقو|kesra", "fields"],
+  ["sousse|soussa|سوسة|port el kantaoui|el kantaoui|القنطاوي|hammam sousse|حمام سوسة|akouda|أكودة|msaken|m'saken|مساكن|kalaa kebira|القلعة الكبرى|kalaa seghira|القلعة الصغرى|enfidha|enfida|النفيضة|hergla|هرقلة|sidi bou ali|sidi el heni|kondar|bouficha|zaouiet sousse|sahloul|khezama|chott meriem", "coast beach"],
+  ["sahel tunisien|tunisian sahel|sahel|الساحل|الساحل التونسي", "coast beach"],
+  ["monastir|المنستير|skanes|skanès|ksar hellal|قصر هلال|moknine|المكنين|jemmal|sahline|الساحلين|bekalta|البقالطة|teboulba|طبلبة|ouardanine|الوردانين|lamta|لمطة|ksibet el mediouni|قصيبة المديوني|zeramdine|زرمدين|bembla|بنبلة|sayada|khniss|خنيس|ksar helal", "coast beach"],
+  ["mahdia|المهدية|mahdia city|ville de mahdia|cap afrique|mahdia medina", "coast beach island"],
+  ["ksour essef|ksour essaf|ksour es saf|قصور الساف|chebba|la chebba|salakta|سلقطة|bou merdes|بومرداس|rejiche|رجيش|melloulech|hiboun|sidi alouane", "coast beach fields"],
+  ["el jem|eljem|el djem|الجم|chorbane|شربان|souassi|السواسي|ouled chamekh|hebira|kerker", "fields"],
+  ["sfax|safaqis|صفاقس|sakiet ezzit|ساقية الزيت|sakiet eddaier|ساقية الدائر|mahres|المحرس|el amra|jebeniana|جبنيانة|agareb|bir ali ben khalifa|بئر علي بن خليفة|thyna|el hencha|الحنشة|chihia|gremda|menzel chaker|skhira|الصخيرة|ghraiba|el ain sfax|bir el hfai", "coast beach fields"],
+  ["kerkennah|kerkenna|قرقنة|remla|ouled kacem|el attaya|sidi youssef kerkennah", "coast beach"],
+  ["kairouan|kairouane|qayrawan|القيروان|haffouz|حفوز|sbikha|السبيخة|bou hajla|بوحجلة|el ala|oueslatia|الوسلاتية|chebika kairouan|cherarda|الشراردة|hajeb el ayoun|حاجب العيون|echrarda|menzel mehiri", "fields steppe"],
+  ["kasserine|القصرين|sbeitla|سبيطلة|feriana|فريانة|thala|تالة|foussana|فوسانة|chaambi|jebel chambi|jebel chaambi|الشعانبي|sbiba|سبيبة|haidra|حيدرة|majel bel abbes|ماجل بلعباس|hassi el ferid|jedelienne|ezzouhour kasserine", "steppe fields"],
+  ["sidi bouzid|sidi bou zid|سيدي بوزيد|regueb|meknassy|المكناسي|menzel bouzaiene|منزل بوزيان|jilma|جلمة|bir el hafey|بئر الحفي|mezzouna|المزونة|sidi ali ben aoun|سيدي علي بن عون|ouled haffouz|souk jedid|cebbala|sabalat ouled asker", "steppe fields"],
+  ["gabes|gabès|قابس|el hamma|el hamma gabes|الحامة|mareth|مارث|ghannouch|غنوش|metouia|المطوية|chenini gabes|chenini nahal|oudhref|wedhref|el methouia|ghannouche|zarat|teboulbou|bouchemma|chott essalem", "coast beach desert"],
+  ["matmata|مطماطة|new matmata|matmata nouvelle|tamezret|toujane|techine|beni aissa", "desert"],
+  ["djerba|jerba|جربة|houmt souk|houmt essouk|حومة السوق|midoun|ميدون|ajim|أجيم|guellala|قلالة|erriadh|er riadh|hara kebira|aghir|sidi mahrez|djerba midoun|djerba ajim|el kantara djerba", "coast beach"],
+  ["zarzis|جرجيس|zarzis beach|hassi djerbi|souihel|el mouensa", "coast beach"],
+  ["medenine|médenine|مدنين|beni khedache|بني خداش|sidi makhlouf|سيدي مخلوف|ksar jouamaa|metameur|koutine", "desert"],
+  ["ben gardane|ben guerdane|بن قردان|ras jedir|رأس جدير|el ketf|bou jlida", "coast desert"],
+  ["tataouine|foum tataouine|تطاوين|ghomrassen|غمراسن|chenini|شنني|ksar ouled soltane|قصر أولاد سلطان|remada|dehiba|الذهيبة|bir lahmar|بئر الأحمر|douiret|الدويرات|smar|el borma tunisia|ksar hadada|guermessa|ksar ghilane tataouine", "desert"],
+  ["gafsa|قفصة|metlaoui|المتلوي|redeyef|الرديف|moulares|أم العرائس|el guettar|mdhilla|المظيلة|sened|belkhir|el ksar gafsa|sidi aich gafsa|selja|seldja|gorges de selja|zannouch", "desert steppe"],
+  ["tozeur|توزر|nefta|نفطة|tamerza|tamaghza|تمغزة|chebika|الشبيكة|mides|ميداس|degache|دقاش|hezoua|حزوة|ong jemal|ong el jemel|chott el jerid|chott el djerid|شط الجريد|djerid|jerid|الجريد|el hamma du jerid|tameghza|star wars tozeur|mos espa", "desert"],
+  ["kebili|kébili|kebilli|قبلي|douz|دوز|souk lahad|faouar|el faouar|الفوار|el golaa|ksar ghilane|قصر غيلان|nefzaoua|nefzawa|نفزاوة|jemna|جمنة|bechri|sabria|zaafrane|grand erg oriental tunisie|offra", "desert"],
+] };

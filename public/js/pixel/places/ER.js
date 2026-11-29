@@ -1,0 +1,14 @@
+// What is really around each city or region of ER, for the pixel page (geo.js loads it when one of its stations plays).
+// `_` = traits when the station's city is unknown; `places` = [aliases, traits]. Aliases are separated by |, matched as
+// whole words (UPPERCASE ones only against the same uppercase token, so "CA" is California but "ca" is nothing); the
+// place named first in the station's text wins. Traits: coast beach island snow forest fields canyon arctic fjord
+// jungle andes canal desert savanna steppe terraces, and the landmarks paris venice pyramids.
+export default { _: "fields steppe", places: [
+  ["asmara|asmera|ኣስመራ|አስመራ|أسمرة|اسمرة|maekel|ma'akel|zoba maekel|central region eritrea|ዞባ ማእከል|ማእከል|godaif|ጎዳይፍ|tiravolo|ጢራቮሎ|sembel|ሰምበል|mai temenai|edaga hamus|kahawta|akria|abashawel|geza banda|paradiso asmara|adi guadad|berik|serejeka|ሰረጀቓ|galanefhi|ጋላነፍሒ|adi tekelezan|ዓዲ ተከሌዛን|embaderho|weki|dbarwa|ደባርዋ", "fields steppe"],
+  ["anseba|zoba anseba|ዓንሰባ|ዞባ ዓንሰባ|عنسبا|keren|ከረን|كرن|hagaz|ሓጋዝ|elabered|ኢላበርዕድ|habero|halhal|ሓልሓል|hamelmalo|asmat|kerkebet|sel'a|adi tekelezan anseba|geleb|ጸዓዘጋ|tsazega|mensura|habab", "fields steppe"],
+  ["gash-barka|gash barka|zoba gash barka|ጋሽ ባርካ|ዞባ ጋሽ ባርካ|القاش بركة|barentu|ባረንቱ|بارنتو|tessenei|teseney|ተሰነይ|تسني|agordat|akordat|ኣቑርደት|أغوردات|haykota|ሃይኮታ|om hajer|omhajer|ኦምሓጀር|أم حجر|mogolo|shambuko|ሻምቡቆ|goluj|ጎልጅ|molki|mensura gash|forto|logo anseba|dige|gogne|lalai gash|sela gash|guluj|ali gidir|alighidir|ዓሊ ግድር", "savanna"],
+  ["debub|zoba debub|southern region eritrea|ዞባ ደቡብ|ደቡብ ኤርትራ|الجنوبية إريتريا|mendefera|መንደፈራ|adi ugri|ዓዲ ኡግሪ|adi keyh|adi keih|ዓዲ ቀይሕ|adi quala|ዓዲ ኳላ|dekemhare|decamare|ደቀምሓረ|segeneiti|segheneity|ሰገነይቲ|senafe|ሰንዓፈ|qohaito|qohayto|ቆሓይቶ|tsorona|ጾሮና|mai mine|ማይ ምነ|areza|ዓረዛ|dubarwa|emni haili|tsilima|ጽላም|mai aini|ማይ ዓይኒ|adi barro|kudo bur|metera|matara eritrea|ዓዲ ቐይሕ|maimine|debarwa debub", "fields steppe"],
+  ["northern red sea|northern red sea region|semenawi keyih bahri|zoba semenawi keyih bahri|ሰሜናዊ ቀይሕ ባሕሪ|ሰሜናዊ ቀይሕ ባሕሪ ዞባ|شمال البحر الأحمر|massawa|massaua|mitsiwa|mitsiwwa|ምጽዋዕ|مصوع|gurgusum|ghinda|ginda|ጊንዳዕ|ghindae|she'eb|sheeb|ሸዕብ|foro|ፎሮ|dahlak|dahlak islands|dahlak archipelago|ዳህላክ|دهلك|dahlak kebir|nora dahlak|gelalo|ገላዕሎ|adobha|karora|ቃሮራ|قرورة|mersa gulbub|mersa teklay|zula|ዙላ|adulis|ኣዱሊስ|afta|emberemi|batse|taulud|ras harb|green island massawa|sheib|ghela'elo", "coast beach desert"],
+  ["nakfa|nacfa|ናቕፋ|نقفة|afabet|ኣፍዓበት|عفعبت|sahel eritrea|ሳሕል|mount denden|denden|qarora|filfil|filfil solomuna|ፍልፍል|hamasien|ሓማሴን", "steppe desert"],
+  ["southern red sea|southern red sea region|debubawi keyih bahri|zoba debubawi keyih bahri|ደቡባዊ ቀይሕ ባሕሪ|جنوب البحر الأحمر|assab|aseb|ዓሰብ|عصب|beylul|bailul|ባይሉል|beilul|tio eritrea|ጥዖ|edd eritrea|ዒድ|araeta|areta|ዓረታ|rahaita|ራሕይታ|central denkalia|southern denkalia|denkalia|dankalia|ደንካልያ|danakil eritrea|dankalia desert|thio|bure eritrea|ቡሬ|maaba|dubbi volcano|dallol eritrea|badda|haddas", "coast desert"],
+] };

@@ -1,0 +1,40 @@
+// What is really around each city or region of RS, for the pixel page (geo.js loads it when one of its stations plays).
+// `_` = traits when the station's city is unknown; `places` = [aliases, traits]. Aliases are separated by |, matched as
+// whole words (UPPERCASE ones only against the same uppercase token, so "CA" is California but "ca" is nothing); the
+// place named first in the station's text wins. Traits: coast beach island snow forest fields canyon arctic fjord
+// jungle andes canal desert savanna steppe terraces, and the landmarks paris venice pyramids.
+export default { _: "forest fields", places: [
+  ["beograd|belgrade|београд|belgrad|belgrado|grad beograd|city of belgrade|град београд|zemun|земун|novi beograd|нови београд|new belgrade|čukarica|чукарица|vračar|врачар|zvezdara|звездара|voždovac|вождовац|rakovica|раковица|savski venac|савски венац|mladenovac|младеновац|obrenovac|обреновац|lazarevac|лазаревац|grocka|гроцка|surčin|сурчин|barajevo|барајево|borča|борча|kaluđerica|kaludjerica|kaluderica|avala|авала|košutnjak|ada ciganlija|ада циганлија|dorćol|дорћол|senjak|banovo brdo|karaburma", "forest fields"],
+  ["vojvodina|војводина|vajdaság|autonomous province of vojvodina|ap vojvodina|ап војводина|аутономна покрајина војводина|pokrajina vojvodina", "fields"],
+  ["bačka|бачка|bácska|batschka", "fields"],
+  ["banat|банат|bánság", "fields"],
+  ["severnobački okrug|severnobački|севернобачки округ|севернобачки|north bačka|north backa district|subotica|суботица|szabadka|bačka topola|бачка топола|topolya|mali iđoš|mali idjoš|mali idoš|мали иђош|palić|палић|horgoš", "fields"],
+  ["južnobački okrug|južnobački|јужнобачки округ|јужнобачки|south bačka|south backa district|novi sad|нови сад|újvidék|petrovaradin|петроварадин|bačka palanka|бачка паланка|vrbas|врбас|bečej|бечеј|temerin|темерин|futog|футог|sremski karlovci|сремски карловци|titel|тител|žabalj|жабаљ|beočin|беочин|bački petrovac|бачки петровац|srbobran|србобран|kać|veternik|ветерник|sremska kamenica|bački jarak|kovilj", "forest fields"],
+  ["zapadnobački okrug|zapadnobački|западнобачки округ|западнобачки|west bačka|west backa district|sombor|сомбор|zombor|apatin|апатин|kula|кула|odžaci|оџаци|crvenka", "fields"],
+  ["severnobanatski okrug|severnobanatski|севернобанатски округ|севернобанатски|north banat|north banat district|kikinda|кикинда|nagykikinda|senta|сента|zenta|kanjiža|кањижа|magyarkanizsa|novi kneževac|нови кнежевац|čoka|чока|mokrin", "fields"],
+  ["srednjobanatski okrug|srednjobanatski|средњобанатски округ|средњобанатски|central banat|central banat district|zrenjanin|зрењанин|nagybecskerek|novi bečej|нови бечеј|žitište|житиште|sečanj|сечањ|nova crnja|нова црња|carska bara", "fields"],
+  ["južnobanatski okrug|južnobanatski|јужнобанатски округ|јужнобанатски|south banat|south banat district|pančevo|панчево|vršac|вршац|bela crkva|бела црква|kovin|ковин|alibunar|алибунар|plandište|пландиште|opovo|опово|kovačica|ковачица|deliblato|deliblatska peščara|делиблатска пешчара|vršački breg", "fields"],
+  ["sremski okrug|sremski|сремски округ|сремски|srem|срем|syrmia|srem district|sremska mitrovica|сремска митровица|ruma|рума|inđija|indjija|indija|инђија|stara pazova|стара пазова|šid|шид|pećinci|пећинци|irig|ириг|fruška gora|фрушка гора|nova pazova|stari banovci", "forest fields"],
+  ["mačvanski okrug|mačvanski|мачвански округ|мачвански|mačva|мачва|šabac|шабац|loznica|лозница|bogatić|богатић|vladimirci|владимирци|koceljeva|коцељева|mali zvornik|мали зворник|krupanj|крупањ|ljubovija|љубовија|banja koviljača|бања ковиљача|tršić|тршић|podrinje srbija", "forest fields"],
+  ["kolubarski okrug|kolubarski|колубарски округ|колубарски|kolubara|колубара|valjevo|ваљево|lajkovac|лајковац|mionica|мионица|osečina|осечина|ljig|љиг|divčibare|дивчибаре", "forest fields"],
+  ["podunavski okrug|podunavski|подунавски округ|подунавски|smederevo|смедерево|smederevska palanka|смедеревска паланка|velika plana|велика плана", "fields"],
+  ["braničevski okrug|braničevski|браничевски округ|браничевски|braničevo|požarevac|пожаревац|veliko gradište|велико градиште|golubac|голубац|kučevo|кучево|petrovac na mlavi|петровац на млави|žagubica|жагубица|malo crniće|мало црниће|žabari|жабари|kostolac|костолац|srebrno jezero|сребрно језеро|viminacijum", "forest fields"],
+  ["šumadijski okrug|šumadijski|шумадијски округ|шумадијски|šumadija|шумадија|kragujevac|крагујевац|aranđelovac|arandjelovac|arandelovac|аранђеловац|topola|топола|batočina|баточина|knić|кнић|lapovo|лапово|oplenac|опленац|bukovička banja|рудник", "forest fields"],
+  ["pomoravski okrug|pomoravski|поморавски округ|поморавски|pomoravlje|jagodina|јагодина|ćuprija|ћуприја|paraćin|параћин|svilajnac|свилајнац|despotovac|деспотовац|rekovac|рековац|resava|ресава|manasija", "forest fields"],
+  ["borski okrug|borski|борски округ|борски|bor|бор|negotin|неготин|majdanpek|мајданпек|kladovo|кладово|đerdap|djerdap|derdap|ђердап|iron gates|donji milanovac|доњи милановац|krajina srbija|negotinska krajina", "forest fields"],
+  ["zaječarski okrug|zaječarski|зајечарски округ|зајечарски|zaječar|зајечар|knjaževac|књажевац|boljevac|бољевац|sokobanja|сокобања|gamzigrad|гамзиград|felix romuliana|timočka krajina|тимочка крајина", "forest fields"],
+  ["zlatiborski okrug|zlatiborski|златиборски округ|златиборски|zlatibor|златибор|užice|ужице|čajetina|чајетина|priboj|прибој|prijepolje|пријепоље|nova varoš|нова варош|bajina bašta|бајина башта|kosjerić|косјерић|arilje|ариље|požega|пожега|sjenica|сјеница|mokra gora|мокра гора|šargan|šarganska osmica|tara planina|nacionalni park tara|zlatar|златар|kremna", "snow forest"],
+  ["moravički okrug|moravički|моравички округ|моравички|čačak|чачак|gornji milanovac|горњи милановац|ivanjica|ивањица|lučani|лучани|guča|гуча|ovčar banja|овчар бања|ovčar|kablar|golija|голија|rudnik planina", "forest fields"],
+  ["raški okrug|raški|рашки округ|рашки|raška|рашка|kraljevo|краљево|novi pazar|нови пазар|vrnjačka banja|врњачка бања|tutin|тутин|studenica|студеница|žiča|жича|sandžak|санџак|ibar|ибар|mataruška banja", "snow forest fields"],
+  ["kopaonik|копаоник|stara planina|стара планина|babin zub|бабин зуб|brzeće|брзеће|jošanička banja|vlasina|власина|besna kobila", "snow forest"],
+  ["rasinski okrug|rasinski|расински округ|расински|rasina|kruševac|крушевац|trstenik|трстеник|aleksandrovac|александровац|brus|брус|ćićevac|ћићевац|varvarin|варварин|župa aleksandrovačka", "forest fields"],
+  ["nišavski okrug|nišavski|нишавски округ|нишавски|niš|ниш|nish|aleksinac|алексинац|svrljig|сврљиг|merošina|мерошина|ražanj|ражањ|doljevac|дољевац|gadžin han|гаџин хан|niška banja|нишка бања|medijana", "forest fields"],
+  ["toplički okrug|toplički|топлички округ|топлички|toplica|prokuplje|прокупље|kuršumlija|куршумлија|blace|блаце|žitorađa|žitoradja|žitorada|житорађа|đavolja varoš|djavolja varoš|davolja varoš|ђавоља варош|devil's town|prolom banja|lukovska banja", "forest fields"],
+  ["pirotski okrug|pirotski|пиротски округ|пиротски|pirot|пирот|dimitrovgrad|димитровград|babušnica|бабушница|bela palanka|бела паланка|ponišavlje", "forest fields"],
+  ["jablanički okrug|jablanički|јабланички округ|јабланички|leskovac|лесковац|lebane|лебане|vlasotince|власотинце|bojnik|бојник|medveđa|medvedja|medveda|медвеђа|crna trava|црна трава|grdelica", "forest fields"],
+  ["pčinjski okrug|pčinjski|пчињски округ|пчињски|pčinja|vranje|врање|bujanovac|бујановац|preševo|прешево|vladičin han|владичин хан|surdulica|сурдулица|trgovište|трговиште|bosilegrad|босилеград|vranjska banja|врањска бања", "forest fields"],
+  ["centralna srbija|централна србија|central serbia|uža srbija|ужа србија|serbia proper|šumadija i zapadna srbija|шумадија и западна србија", "forest fields"],
+  ["zapadna srbija|западна србија|western serbia|west serbia", "snow forest fields"],
+  ["istočna srbija|источна србија|eastern serbia|east serbia", "forest fields"],
+  ["južna srbija|јужна србија|southern serbia|south serbia|južna i istočna srbija|јужна и источна србија|southern and eastern serbia", "forest fields"],
+] };

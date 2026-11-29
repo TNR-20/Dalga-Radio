@@ -1,0 +1,18 @@
+// What is really around each city or region of MK, for the pixel page (geo.js loads it when one of its stations plays).
+// `_` = traits when the station's city is unknown; `places` = [aliases, traits]. Aliases are separated by |, matched as
+// whole words (UPPERCASE ones only against the same uppercase token, so "CA" is California but "ca" is nothing); the
+// place named first in the station's text wins. Traits: coast beach island snow forest fields canyon arctic fjord
+// jungle andes canal desert savanna steppe terraces, and the landmarks paris venice pyramids.
+export default { _: "forest fields", places: [
+  ["skopje|скопје|skoplje|скопље|üsküp|shkup|shkupi|скопски регион|skopje region|skopski region|скопски|grad skopje|град скопје|karpoš|карпош|kisela voda|кисела вода|gazi baba|гази баба|газибаба|čair|чаир|butel|бутел|gjorče petrov|ѓорче петров|šuto orizari|шуто оризари|saraj|сарај|studeničani|zelenikovo|petrovec|петровец|ilinden|илинден|aračinovo|арачиново|sopište|сопиште|vodno|водно|kale skopje", "forest fields"],
+  ["пелагониски регион|pelagoniski region|pelagonia region|pelagonia|pelagonija|пелагонија|bitola|битола|prilep|прилеп|kruševo|крушево|demir hisar|демир хисар|krivogaštani|могила|novaci|новаци|dolneni|pelister|пелистер|baba planina", "snow forest fields"],
+  ["resen|ресен|prespa|преспа|prespansko ezero|преспанско езеро|lake prespa|oteševo|stenje", "forest fields"],
+  ["југозападен регион|jugozapaden region|southwestern region|south-western region|southwest macedonia|ohrid|охрид|ohër|ohri|struga|струга|strugë|kičevo|кичево|kërçovë|debar|дебар|dibër e madhe|makedonski brod|македонски брод|vevčani|вевчани|plasnica|centar župa|debarca|дебарца|galičica|галичица|lake ohrid|ohrid lake|охридско езеро|ohridsko ezero|sveti naum|свети наум|trpejca|peštani|lagadin", "snow forest fields"],
+  ["полошки регион|pološki region|polog region|polog|полог|pollog|tetovo|тетово|tetovë|gostivar|гостивар|mavrovo|маврово|mavrovo national park|popova šapka|попова шапка|šar planina|шар планина|mali sharr|tearce|теарце|jegunovce|bogovinje|боговиње|brvenica|vrapčište|želino|mavrovi anovi", "snow forest fields"],
+  ["североисточен регион|severoistočen region|northeastern region|north-eastern region|northeast macedonia|kumanovo|куманово|kumanovë|kratovo|кратово|kriva palanka|крива паланка|lipkovo|липково|staro nagoričane|старо нагоричане|rankovce|ранковце|osogovo|осогово", "forest fields"],
+  ["источен регион|istočen region|eastern region|east macedonia|eastern macedonia|štip|штип|kočani|кочани|probištip|пробиштип|vinica|виница|delčevo|делчево|berovo|берово|pehčevo|пехчево|makedonska kamenica|македонска каменица|zletovo|злетово|karbinci|карбинци|češinovo-obleševo|maleševo|малешево|ponikva", "forest fields"],
+  ["ovče pole|овче поле|sveti nikole|свети николе|lozovo|лозово", "fields steppe"],
+  ["југоисточен регион|jugoistočen region|southeastern region|south-eastern region|southeast macedonia|strumica|струмица|gevgelija|гевгелија|valandovo|валандово|radoviš|радовиш|dojran|дојран|star dojran|стар дојран|dojran lake|dojransko ezero|дојранско езеро|bogdanci|богданци|novo selo mk|vasilevo|василево|bosilovo|босилово|konče|конче", "fields"],
+  ["вардарски регион|vardarski region|vardar region|vardar|вардар|povardarie|повардарие|veles|велес|titov veles|kavadarci|кавадарци|negotino|неготино|gradsko|градско|rosoman|росоман|demir kapija|демир капија|čaška|чашка|tikveš|тиквеш|stobi|стоби", "fields steppe"],
+  ["makedonija|македонија|macedonia|north macedonia|severna makedonija|северна македонија|maqedonia|maqedonia e veriut|fyrom|FYROM|republic of macedonia|република македонија", "forest fields"],
+] };

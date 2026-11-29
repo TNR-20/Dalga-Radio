@@ -1,0 +1,10 @@
+// What is really around each city or region of YT, for the pixel page (geo.js loads it when one of its stations plays).
+// `_` = traits when the station's city is unknown; `places` = [aliases, traits]. Aliases are separated by |, matched as
+// whole words (UPPERCASE ones only against the same uppercase token, so "CA" is California but "ca" is nothing); the
+// place named first in the station's text wins. Traits: coast beach island snow forest fields canyon arctic fjord
+// jungle andes canal desert savanna steppe terraces, and the landmarks paris venice pyramids.
+export default { _: "coast beach", places: [
+  ["mamoudzou|kawéni|kaweni|passamainty|passamaïnty|tsoundzou|tsoundzou 1|tsoundzou 2|cavani|m'tsapéré|mtsapere|m'tsapere|kawéni village|vahibé|vahibe|mamoudzou centre|doujani|majicavo|majicavo lamir|majicavo koropa|kaweni mamoudzou|mgombani|cavani sud|hauts vallons", "coast beach"],
+  ["petite-terre|petite terre|pamandzi|dzaoudzi|labattoir|dzaoudzi-labattoir|moya|plage de moya|badamiers|four à chaux|four a chaux|lac dziani|dziani dzaha|aéroport de dzaoudzi|aéroport de pamandzi|rocher de dzaoudzi|boboka", "coast beach"],
+  ["grande-terre|grande terre|koungou|dembéni|dembeni|bandraboua|mtsamboro|m'tsamboro|acoua|mtsangamouji|m'tsangamouji|tsingoni|sada|chiconi|ouangani|chirongui|bandrélé|bandrele|kani-kéli|kani keli|kani-keli|boueni|bouéni|n'gouja|ngouja|plage de n'gouja|saziley|pointe saziley|mont choungui|choungui|mont bénara|mont benara|mtsahara|dzoumogné|dzoumogne|longoni|port de longoni|trévani|trevani|majimbini|kangani|bouyouni|hamjago|mtsangadoua|handrema|mtsamoudou|bambo est|bambo ouest|mronabéja|hagnoundrou|hamouro|tsararano|iloni|ongojou|tsimkoura|mbouini|mzouazia|poroani|sohoa|mangajou|combani|miréréni|mirereni|kahani|coconi|barakani|tsingoni village|chembenyoumba|mtsamboro islet|îlot mtsamboro|ilot mbouzi|îlot de sable blanc|ilot de sable blanc|lagon de mayotte|mayotte lagoon|bandraboua village|dzoumonié|mtsahara village|bouéni bay|baie de bouéni|sakouli|musicale plage|plage de sakouli|plage de mtsanga gouela|mtsanga gouela", "coast beach"],
+] };

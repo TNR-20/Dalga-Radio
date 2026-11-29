@@ -43,7 +43,7 @@ const ZONE_LIST = [
   ['subsaharan', 'NG GH SN CI CM KE TZ UG ET ZA ZW CD CG GA AO MZ RW BI ZM MW BW NA LS SZ MG MU SC KM DJ SO ER SS CF TD NE ML BF BJ TG LR SL GN GW GM CV ST GQ MR RE YT'],
   ['southasia', 'IN PK BD LK NP BT MV'], ['eastasia', 'JP KR KP CN TW HK MO'], ['seasia', 'TH VN LA KH MM PH ID MY SG BN TL'],
   ['northam', 'US CA BM PM'],
-  ['latam', 'MX GT BZ SV HN NI CR PA CU DO PR JM HT BS BB TT GD LC VC AG DM KN AW CW BQ SX GP MQ GF CO VE EC PE BO CL AR UY PY BR GY SR FK'],
+  ['latam', 'MX GT BZ SV HN NI CR PA CU DO PR JM HT BS BB TT GD LC VC AG DM KN AW CW BQ SX GP MQ GF KY AI VG VI TC MS BL MF CO VE EC PE BO CL AR UY PY BR GY SR FK'],
   ['oceania', 'AU NZ PG FJ SB VU NC PF WS TO KI TV NR PW FM MH GU MP AS CK NU'],
 ];
 export const ZONES = Object.fromEntries(ZONE_LIST.flatMap(([zone, codes]) => codes.split(' ').map(k => [k, zone])));
@@ -54,13 +54,13 @@ export const ZONES = Object.fromEntries(ZONE_LIST.flatMap(([zone, codes]) => cod
 const LAND_ZONES = {
   bosphorus: 'TR', halay: 'TR', cappadocia: 'TR', island: 'med TR',
   steppe: 'tr caucasus centralasia ru UA', market: 'tr mena southasia caucasus centralasia',
-  desert: 'mena centralasia IN ML NE TD MR', savanna: 'subsaharan', jungle: 'latam subsaharan seasia LK',
+  desert: 'mena centralasia IN ML NE TD MR', savanna: 'subsaharan', jungle: 'latam subsaharan seasia southasia oceania',
   canyon: 'northam MX AU', fjord: 'nordic CA US CL AR NZ', arctic: 'nordic RU CA US',   // (in the US only Alaska has them, see places/US.js)
-  canal: 'eu nordic IT', boulevard: 'eu med AR UY', fields: 'eu med nordic ru caucasus tr northam oceania AR UY',
-  forest: 'eu med nordic ru caucasus tr northam eastasia NZ', snow: 'eu med nordic ru centralasia caucasus tr northam eastasia NP BT IR CL AR NZ',
+  canal: 'eu nordic IT', boulevard: 'eu med AR UY', fields: 'eu med nordic ru caucasus tr northam oceania southasia AR UY',
+  forest: 'eu med nordic ru caucasus tr northam eastasia southasia centralasia NZ', snow: 'eu med nordic ru centralasia caucasus tr northam eastasia NP BT IR CL AR NZ',
   train: 'eu med nordic ru centralasia caucasus tr northam latam southasia eastasia oceania',
-  beach: 'med mena subsaharan southasia seasia latam oceania US tr',
-  neon: 'eastasia seasia', blossom: 'eastasia', terraces: 'seasia eastasia NP BT', andes: 'PE BO EC CL AR CO', tuktuk: 'southasia',
+  beach: 'med mena subsaharan southasia seasia latam oceania caucasus US tr',
+  neon: 'eastasia seasia', blossom: 'eastasia', terraces: 'seasia eastasia southasia MG', andes: 'PE BO EC CL AR CO', tuktuk: 'southasia',
 };
 const ZONED = Object.fromEntries(Object.entries(LAND_ZONES).map(([land, list]) => [land, new Set(list.split(' '))]));
 // no sea, beach or island village for a country without a coast
@@ -165,9 +165,8 @@ export function placeTraits(st) {
  */
 export function belongs(land, st) {
   const country = st?.country || '';
-  if (COASTAL.has(land) && LANDLOCKED.has(country)) return false;
   const need = NEEDS[land], traits = need && placeTraits(st);
-  if (traits && !traits.has(need)) return false;
+  if (traits ? !traits.has(need) : COASTAL.has(land) && LANDLOCKED.has(country)) return false;   // (a city table knows better: Aktau is on the Caspian)
   const set = ZONED[land];
   if (!set || REGIONS[country]?.includes(land)) return true;
   return !!country && (set.has(country) || set.has(ZONES[country]));

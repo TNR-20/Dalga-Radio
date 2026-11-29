@@ -1,0 +1,41 @@
+// What is really around each city or region of CH, for the pixel page (geo.js loads it when one of its stations plays).
+// `_` = traits when the station's city is unknown; `places` = [aliases, traits]. Aliases are separated by |, matched as
+// whole words (UPPERCASE ones only against the same uppercase token, so "CA" is California but "ca" is nothing); the
+// place named first in the station's text wins. Traits: coast beach island snow forest fields canyon arctic fjord
+// jungle andes canal desert savanna steppe terraces, and the landmarks paris venice pyramids.
+export default { _: "snow forest fields", places: [
+  ["zürich|zuerich|zurigo|zurich city|kanton zürich|canton of zurich|canton de zurich|winterthur|uster|dübendorf|dietikon|wädenswil|horgen|kloten|bülach|regensdorf|wetzikon|adliswil|thalwil|meilen|küsnacht|zollikon|stäfa|affoltern am albis|oerlikon|altstetten|ZH", "snow forest fields"],
+  ["bern|berne|berna|kanton bern|canton of bern|canton de berne|köniz|ostermundigen|muri bei bern|ittigen|zollikofen|worb|münsingen|belp|burgdorf|langenthal|emmental|langnau im emmental|lyss|seeland|biel|bienne|biel/bienne|BE", "snow forest fields"],
+  ["berner oberland|bernese oberland|oberland bernois|thun|thoune|interlaken|spiez|steffisburg|grindelwald|wengen|lauterbrunnen|mürren|gstaad|saanen|adelboden|kandersteg|frutigen|meiringen|brienz|zweisimmen|lenk|jungfrau|jungfraujoch|jungfrau region", "snow forest"],
+  ["berner jura|jura bernois|saint-imier|st-imier|moutier|tavannes|tramelan|la neuveville|reconvilier", "snow forest fields"],
+  ["luzern|lucerne|lucerna|kanton luzern|canton of lucerne|kriens|emmen|horw|ebikon|sursee|willisau|hochdorf|entlebuch|pilatus|rigi|vierwaldstättersee|lake lucerne|LU", "snow forest fields"],
+  ["uri|kanton uri|altdorf|andermatt|erstfeld|flüelen|schattdorf|göschenen|UR", "snow forest"],
+  ["schwyz|svitto|kanton schwyz|einsiedeln|küssnacht am rigi|lachen|freienbach|pfäffikon sz|brunnen|arth|goldau|wollerau|muotathal|SZ", "snow forest fields"],
+  ["obwalden|obwald|sarnen|engelberg|alpnach|kerns|sachseln|giswil|OW", "snow forest"],
+  ["nidwalden|nidwald|stans|hergiswil|beckenried|buochs|stansstad|NW", "snow forest"],
+  ["glarus|glaris|glarona|kanton glarus|näfels|netstal|linthal|braunwald|glarus nord|glarus süd|GL", "snow forest"],
+  ["zug|zoug|zugo|kanton zug|baar|cham|steinhausen|risch|rotkreuz|unterägeri|oberägeri|ZG", "snow forest fields"],
+  ["fribourg|freiburg|friburgo|freiburg im üechtland|canton de fribourg|canton of fribourg|kanton freiburg|bulle|gruyère|gruyères|la gruyère|murten|morat|düdingen|estavayer|estavayer-le-lac|châtel-saint-denis|romont|villars-sur-glâne|marly|FR", "snow forest fields"],
+  ["solothurn|soleure|soletta|kanton solothurn|canton of solothurn|olten|grenchen|zuchwil|dornach|balsthal|weissenstein|SO", "forest fields"],
+  ["basel|bâle|basilea|basle|basel-stadt|bâle-ville|kanton basel-stadt|riehen|bettingen|kleinbasel|BS", "forest fields"],
+  ["basel-landschaft|baselland|basel-land|baselbiet|bâle-campagne|liestal|allschwil|reinach bl|muttenz|pratteln|binningen|münchenstein|birsfelden|oberwil bl|sissach|BL", "forest fields"],
+  ["schaffhausen|schaffhouse|sciaffusa|kanton schaffhausen|neuhausen am rheinfall|rheinfall|rhine falls|stein am rhein|thayngen|SH", "forest fields"],
+  ["appenzell|appenzell ausserrhoden|appenzell outer rhodes|appenzell innerrhoden|appenzell inner rhodes|appenzellerland|herisau|trogen|teufen|urnäsch|säntis", "snow forest fields"],
+  ["st. gallen|sankt gallen|saint-gall|san gallo|kanton st. gallen|canton of st. gallen|rapperswil|rapperswil-jona|jona|gossau|rorschach|altstätten|buchs sg|toggenburg|wildhaus|wattwil|sargans|sarganserland|bad ragaz|flums|walenstadt|uzwil|flawil|rheintal sg|SG", "snow forest fields"],
+  ["wil sg|wil|wil st. gallen", "snow forest fields"],
+  ["graubünden|graubuenden|grisons|grison|grigioni|grischun|kanton graubünden|canton of graubünden|chur|coira|cuira|davos|st. moritz|sankt moritz|san murezzan|arosa|klosters|flims|laax|lenzerheide|engadin|engadine|engiadina|scuol|pontresina|samedan|poschiavo|val müstair|disentis|ilanz|thusis|landquart|bergün|savognin|surselva|prättigau|GR", "snow forest"],
+  ["aargau|argovie|argovia|kanton aargau|canton of aargau|aarau|baden|wettingen|wohlen|brugg|lenzburg|zofingen|rheinfelden|oftringen|spreitenbach|bremgarten|muri ag|reinach ag|fricktal|freiamt", "forest fields"],
+  ["thurgau|thurgovie|turgovia|kanton thurgau|canton of thurgau|frauenfeld|kreuzlingen|arbon|amriswil|weinfelden|romanshorn|bischofszell|aadorf|sirnach|TG", "forest fields"],
+  ["ticino|tessin|cantone ticino|canton ticino|canton of ticino|kanton tessin|lugano|locarno|bellinzona|mendrisio|chiasso|ascona|biasca|airolo|leventina|valle maggia|vallemaggia|minusio|muralto|losone|faido|malcantone|svizzera italiana|italian switzerland|swiss italian|TI", "snow forest"],
+  ["vaud|waadt|kanton waadt|canton de vaud|canton of vaud|lausanne|losanna|montreux|vevey|yverdon|yverdon-les-bains|nyon|morges|renens|pully|prilly|ecublens|aigle|leysin|villars-sur-ollon|les diablerets|château-d'oex|vallée de joux|le sentier|payerne|moudon|lavaux|la côte|riviera vaudoise|VD", "snow forest fields"],
+  ["valais|wallis|vallese|canton du valais|kanton wallis|canton of valais|sion|sitten|sierre|siders|martigny|monthey|brig|brig-glis|visp|zermatt|saas-fee|verbier|crans-montana|leukerbad|saint-maurice|conthey|nendaz|champéry|aletsch|oberwallis|haut-valais|bas-valais|VS", "snow forest"],
+  ["neuchâtel|neuenburg|canton de neuchâtel|canton of neuchatel|la chaux-de-fonds|le locle|val-de-travers|val-de-ruz|boudry|peseux|marin-epagnier|NE", "snow forest fields"],
+  ["geneva|genève|genf|ginevra|ginebra|canton de genève|canton of geneva|kanton genf|carouge|vernier|lancy|meyrin|onex|thônex|plan-les-ouates|versoix|chêne-bourg|GE", "snow forest fields"],
+  ["jura|canton du jura|canton of jura|kanton jura|république et canton du jura|delémont|porrentruy|saignelégier|franches-montagnes|ajoie|bassecourt|JU", "snow forest fields"],
+  ["suisse romande|romandie|romand|westschweiz|welschland|french-speaking switzerland|french switzerland|svizzera romanda", "snow forest fields"],
+  ["deutschschweiz|german swiss|swiss german|german switzerland|german-speaking switzerland|suisse alémanique|svizzera tedesca", "snow forest fields"],
+  ["zentralschweiz|innerschweiz|central switzerland|suisse centrale", "snow forest fields"],
+  ["ostschweiz|eastern switzerland|suisse orientale", "snow forest fields"],
+  ["nordwestschweiz|northwestern switzerland|mittelland|swiss plateau|plateau suisse", "forest fields"],
+  ["swiss alps|schweizer alpen|alpes suisses|alpi svizzere", "snow forest"],
+] };

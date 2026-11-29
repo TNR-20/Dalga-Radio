@@ -1,0 +1,14 @@
+// What is really around each city or region of BZ, for the pixel page (geo.js loads it when one of its stations plays).
+// `_` = traits when the station's city is unknown; `places` = [aliases, traits]. Aliases are separated by |, matched as
+// whole words (UPPERCASE ones only against the same uppercase token, so "CA" is California but "ca" is nothing); the
+// place named first in the station's text wins. Traits: coast beach island snow forest fields canyon arctic fjord
+// jungle andes canal desert savanna steppe terraces, and the landmarks paris venice pyramids.
+export default { _: "coast beach jungle", places: [
+  ["belize|belize city|belize district|ladyville|hattieville|burrell boom|sandhill|crooked tree|bermudian landing|san pedro|san pedro town|ambergris caye|ambergris|caye caulker|caye chapel|st george's caye|lighthouse reef|turneffe|blue hole|great blue hole|maskall|gales point", "coast beach"],
+  ["cayo|cayo district|san ignacio|san ignacio belize|santa elena belize|belmopan|benque viejo|benque viejo del carmen|spanish lookout|georgeville|bullet tree falls|bullet tree|xunantunich|caracol|cristo rey belize|unitedville|teakettle|roaring creek|camalote|la gracia|esperanza cayo|succotz|san jose succotz|valley of peace|blackman eddy|ontario village|armenia belize|barton creek|actun tunichil muknal|baking pot", "fields jungle"],
+  ["mountain pine ridge|pine ridge|san antonio cayo|douglas d'silva|hidden valley|thousand foot falls|rio frio", "forest jungle"],
+  ["orange walk|orange walk town|orange walk district|san estevan|august pine ridge|shipyard|blue creek|lamanai|indian church|san felipe orange walk|trinidad orange walk|guinea grass|san lazaro|carmelita|yo creek|san pablo orange walk|san roman|chan pine ridge|little belize|tower hill|rio bravo belize|gallon jug|la milpa", "fields jungle"],
+  ["corozal|corozal town|corozal district|sarteneja|chunox|progresso|copper bank|libertad corozal|ranchito|xaibe|patchakan|san narciso|san joaquin corozal|concepcion corozal|santa clara corozal|louisiana belize|chan chen|san victor|cerros|santa rita corozal", "coast beach fields"],
+  ["stann creek|stann creek district|dangriga|dangriga town|hopkins|placencia|placencia village|seine bight|maya beach|riversdale|independence village|mango creek|big creek|sittee river|cockscomb|cockscomb basin|maya centre|georgetown stann creek|silk caye|south water caye|tobacco caye|pomona|hummingbird highway|red bank|bella vista belize", "coast beach jungle"],
+  ["toledo|toledo district|punta gorda|pg town|san antonio toledo|barranco|big falls|monkey river|blue creek toledo|san pedro columbia|lubaantun|nim li punit|san miguel toledo|santa cruz toledo|silver creek|golden stream|jalacte|crique sarco|sarstoon|port honduras|bladen|jacintoville|indian creek|laguna toledo|sunday wood|conejo", "coast beach jungle"],
+] };

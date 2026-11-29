@@ -1,0 +1,15 @@
+// What is really around each city or region of MT, for the pixel page (geo.js loads it when one of its stations plays).
+// `_` = traits when the station's city is unknown; `places` = [aliases, traits]. Aliases are separated by |, matched as
+// whole words (UPPERCASE ones only against the same uppercase token, so "CA" is California but "ca" is nothing); the
+// place named first in the station's text wins. Traits: coast beach island snow forest fields canyon arctic fjord
+// jungle andes canal desert savanna steppe terraces, and the landmarks paris venice pyramids.
+export default { _: "coast beach island", places: [
+  ["valletta|il-belt valletta|il-belt|belt valletta|floriana|il-furjana|furjana|grand harbour|il-port il-kbir|marsa|il-marsa|ħamrun|hamrun|il-ħamrun|il-hamrun|pietà|tal-pietà|santa venera|qormi|ħal qormi|hal qormi|marsamxett|manoel island", "coast beach island"],
+  ["sliema|tas-sliema|st julian's|saint julian's|san ġiljan|paceville|spinola bay|st george's bay|gżira|il-gżira|msida|l-imsida|ta' xbiex|swieqi|is-swieqi|pembroke|pembroke malta|san ġwann|kappara|madliena|ibraġ|tigné", "coast beach island"],
+  ["birkirkara|b'kara|bkara|ħal birkirkara|hal birkirkara|mosta|il-mosta|naxxar|in-naxxar|attard|ħ'attard|h'attard|balzan|lija|iklin|l-iklin|għargħur|gharghur|swatar|mtarfa|l-imtarfa|rabat malta|ir-rabat|mdina|l-imdina|città notabile|dingli|ħad-dingli|had-dingli|siġġiewi|is-siġġiewi|żebbuġ malta|haz-zebbug|ħaż-żebbuġ|mġarr|l-imġarr|buskett|dingli cliffs|ta' qali|central malta", "coast beach island"],
+  ["mellieħa|mellieha|il-mellieħa|il-mellieha|st paul's bay|san pawl il-baħar|san pawl il-bahar|buġibba|qawra|xemxija|golden bay|għajn tuffieħa|ghajn tuffieha|ġnejna|paradise bay|ċirkewwa|armier|selmun|manikata|wardija|burmarrad|northern malta|north malta", "coast beach island"],
+  ["vittoriosa|birgu|il-birgu|senglea|l-isla|cospicua|bormla|three cities|tliet ibliet|kalkara|il-kalkara|żabbar|ħaż-żabbar|haż-żabbar|fgura|il-fgura|paola|raħal ġdid|rahal ġdid|tarxien|ħal tarxien|hal tarxien|santa luċija|xgħajra|xghajra|marsaskala|wied il-għajn|wied il-ghajn|marsaxlokk|birżebbuġa|pretty bay|delimara|żejtun|iż-żejtun|għaxaq|ghaxaq|gudja|il-gudja|luqa|ħal luqa|hal luqa|kirkop|mqabba|l-imqabba|qrendi|il-qrendi|żurrieq|iż-żurrieq|blue grotto|wied iż-żurrieq|ħal far|hal far|southern malta|south malta", "coast beach island"],
+  ["gozo|għawdex|ghawdex|gozo island|victoria gozo|rabat għawdex|rabat ghawdex|rabat gozo|ir-rabat għawdex|ir-rabat ghawdex|xagħra|xaghra|ix-xagħra|ix-xaghra|nadur|in-nadur|xewkija|ix-xewkija|għajnsielem|ghajnsielem|mġarr gozo|marsalforn|xlendi|ix-xlendi|sannat|ta' sannat|munxar|il-munxar|kerċem|san lawrenz|għarb|gharb|l-għarb|l-gharb|żebbuġ gozo|qala|il-qala|fontana gozo|għasri|ghasri|ramla bay|ir-ramla|dwejra|san blas|ċittadella|xwejni", "coast beach island"],
+  ["comino|kemmuna|kemmunett|blue lagoon|bejn il-kmiemen|santa marija bay", "coast beach island"],
+  ["malta|repubblika ta' malta|republic of malta|malta island", "coast beach island"],
+] };

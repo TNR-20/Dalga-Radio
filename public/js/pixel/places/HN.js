@@ -1,0 +1,28 @@
+// What is really around each city or region of HN, for the pixel page (geo.js loads it when one of its stations plays).
+// `_` = traits when the station's city is unknown; `places` = [aliases, traits]. Aliases are separated by |, matched as
+// whole words (UPPERCASE ones only against the same uppercase token, so "CA" is California but "ca" is nothing); the
+// place named first in the station's text wins. Traits: coast beach island snow forest fields canyon arctic fjord
+// jungle andes canal desert savanna steppe terraces, and the landmarks paris venice pyramids.
+export default { _: "forest fields", places: [
+  ["francisco morazán|francisco morazan|tegucigalpa|tegus|comayagüela|comayaguela|distrito central|tegucigalpa mdc|valle de ángeles|valle de angeles|santa lucía|santa lucia|talanga|ojojona|zambrano|san juan de flores|cantarranas|guaimaca|sabanagrande|el zamorano|zamorano|lepaterique|marale|orica|reitoca|curarén|alubarén|maraita|nueva armenia|san buenaventura|san antonio de oriente|tatumbla|la tigra", "forest fields"],
+  ["cortés|cortes|san pedro sula|sps|choloma|la lima|villanueva|pimienta|potrerillos|san manuel|san antonio de cortés|san francisco de yojoa", "fields"],
+  ["puerto cortés|puerto cortes|omoa|travesía|baracoa honduras|tulian", "coast beach"],
+  ["atlántida|atlantida|la ceiba|ceiba|tela|jutiapa atlántida|la masica|el porvenir atlántida|san francisco atlántida|pico bonito|cuero y salado|sambo creek|corozal la ceiba|triunfo de la cruz|lancetilla", "coast beach jungle"],
+  ["colón|colon|trujillo|tocoa|bonito oriental|santa rosa de aguán|santa fe colón|balfate|iriona|sonaguera|limón colón", "coast beach jungle"],
+  ["islas de la bahía|islas de la bahia|bay islands|roatán|roatan|utila|guanaja|coxen hole|west end roatán|west bay roatán|french harbour|oak ridge|punta gorda roatán|sandy bay roatán|cayos cochinos|isla de roatán", "coast beach"],
+  ["gracias a dios|la mosquitia|mosquitia|moskitia|puerto lempira|brus laguna|ahuas|wampusirpi|villeda morales|juan francisco bulnes|kaukira|río plátano|rio platano", "coast jungle"],
+  ["olancho|juticalpa|catacamas|san esteban|dulce nombre de culmí|culmí|salamá olancho|guarizama|silca|gualaco|san francisco de la paz|patuca|yocón|mangulile|esquipulas del norte|el rosario olancho|concordia olancho", "forest fields"],
+  ["el paraíso|el paraiso|danlí|danli|yuscarán|yuscaran|trojes|el paraíso honduras|jacaleapa|teupasenti|morocelí|moroceli|alauca|oropolí|potrerillos el paraíso|texiguat|vado ancho|yauyupe|guinope|liure|san lucas el paraíso|san antonio de flores", "forest fields"],
+  ["choluteca|san marcos de colón|pespire|marcovia|el triunfo|namasigüe|apacilagua|concepción de maría|duyure|morolica|orocuina|san isidro choluteca|santa ana de yusguare|yusguare", "fields"],
+  ["cedeño|cedeno|punta ratón|punta raton|guapinol|monjarás", "coast beach"],
+  ["valle honduras|departamento de valle|nacaome|san lorenzo|san lorenzo valle|alianza valle|aramecina|goascorán|langue|san francisco de coray", "coast fields"],
+  ["amapala|isla del tigre", "coast beach"],
+  ["comayagua|siguatepeque|la libertad comayagua|villa de san antonio|palmerola|ajuterique|lejamaní|lamaní|el rosario comayagua|esquías|humuya|las lajas comayagua|meámbar|minas de oro|ojos de agua comayagua|san jerónimo comayagua|san josé de comayagua|san luis comayagua|san sebastián comayagua|taulabé|la trinitaria|lago de yojoa|yojoa|santa cruz de yojoa|peña blanca|cerro azul meámbar", "forest fields"],
+  ["la paz|la paz honduras|marcala|santa elena la paz|chinacla|guajiquiro|lauterique|mercedes de oriente|opatoro|san antonio del norte|san josé la paz|san juan la paz|san pedro de tutule|santa ana la paz|santa maría la paz|santiago de puringla|yarula|aguanqueterique", "forest fields"],
+  ["intibucá|intibuca|la esperanza|yamaranguila|jesús de otoro|otoro|camasca|colomoncagua|concepción intibucá|dolores intibucá|magdalena intibucá|masaguara|san antonio intibucá|san isidro intibucá|san juan intibucá|san marcos de la sierra|san miguelito intibucá|santa lucía intibucá", "forest fields"],
+  ["lempira|gracias|gracias lempira|erandique|celaque|parque nacional celaque|la campa|san manuel colohete|lepaera|la iguala|candelaria lempira|cololaca|belén lempira|gualcince|san juan guarita|tomalá|valladolid lempira|virginia lempira|mapulaca|piraera|san rafael lempira|santa cruz lempira|talgua|tambla|las flores lempira", "forest fields"],
+  ["ocotepeque|nueva ocotepeque|sinuapa|san marcos ocotepeque|belén gualcho|concepción ocotepeque|dolores merendón|la encarnación|mercedes ocotepeque|san fernando ocotepeque|san francisco del valle|san jorge ocotepeque|santa fe ocotepeque|sensenti|agua caliente honduras|el poy|trifinio", "forest fields"],
+  ["copán|copan|santa rosa de copán|santa rosa de copan|copán ruinas|copan ruinas|la entrada|la entrada copán|florida copán|cucuyagua|corquín|dulce nombre copán|el paraíso copán|nueva arcadia|san jerónimo copán|san josé copán|san juan de opoa|san nicolás copán|san pedro copán|santa rita copán|trinidad de copán|veracruz copán|cabañas copán|concepción copán|dolores copán", "forest fields"],
+  ["santa bárbara|santa barbara|santa bárbara honduras|quimistán|quimistan|trinidad santa bárbara|ilama|macuelizo|azacualpa|las vegas santa bárbara|nueva frontera|san marcos santa bárbara|petoa|atima|arada|ceguaca|chinda|concepción del norte|concepción del sur|gualala|el níspero|nuevo celilac|san francisco de ojuera|san josé de colinas|san luis santa bárbara|san nicolás santa bárbara|san pedro zacapa|san vicente centenario|santa rita santa bárbara|el mochito", "forest fields"],
+  ["yoro|el progreso|progreso yoro|el progreso yoro|olanchito|morazán yoro|santa rita yoro|victoria yoro|el negrito|sulaco|yorito|jocón|jocon|arenal yoro", "fields"],
+] };
