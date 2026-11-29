@@ -3,6 +3,7 @@ import { countryOfZone } from './tzcountry.js';
 import { Player } from './player.js';
 import * as backend from './backend.js';
 import { icon, discSVG, catDisc, genreOf, LABELS } from './icons.js';
+import { fold, matches, countryIndex, readQuery } from './find.js';
 
 // ------------------------------------------------------------------ helpers
 
@@ -136,7 +137,7 @@ const state = {
   pinnedPlaces: store.get('pinnedPlaces', []),
   countries: null,                         // [{code, name, count}] from the directory
   atlas: new Map(),                        // place -> {stations, next, loading, error}
-  search: { open: false, q: '', results: null, loading: false, seq: 0 },
+  search: { open: false, q: '', results: null, inPlace: null, loading: false, seq: 0 },   // inPlace: "rock germany"
   sleep: null,
 };
 
@@ -150,7 +151,8 @@ const compact = matchMedia('(max-width: 960px)');
 // ------------------------------------------------------------------ stations
 
 function stationById(id) {
-  const st = state.byId.get(id) || state.extra[id] || state.search.results?.find(s => s.id === id);
+  const st = state.byId.get(id) || state.extra[id] || state.search.results?.find(s => s.id === id) ||
+    state.search.inPlace?.find(s => s.id === id);
   if (st) return st;
   for (const atlas of state.atlas.values()) {
     const found = atlas.stations?.find(s => s.id === id);
@@ -196,13 +198,23 @@ function placeList(place) {
   }
   const own = isCountry(place) ? state.stations.filter(s => s.country === place) : [];
   const found = state.atlas.get(place)?.stations || [];
-  const names = own.map(s => normName(s.name)).filter(n => n.length >= 4);
-  const streams = new Set(own.map(s => s.stream));
-  const dupe = st => {
-    const n = normName(st.name);
-    return streams.has(st.stream) || (n.length >= 4 && names.some(m => n.startsWith(m) || m.startsWith(n)));
-  };
+  const dupe = twinOf(own);
   return [...own, ...found.filter(st => !dupe(st))];
+}
+
+/** Tells whether a directory station is one of `own` again: the same stream, or the same name in the same country.
+ *  A country's list takes names that start alike as the same ("Kral FM 90s" with Kral FM); `exact` (for search,
+ *  where people look for those sister stations) takes only the same name, give or take "FM" or "Radio". */
+const plainName = s => normName(String(s.name || '').replace(/\b(fm|am|radio|radyo)\b/gi, ''));
+function twinOf(own, { exact = false } = {}) {
+  const name = exact ? plainName : s => normName(s.name);
+  const names = own.map(s => [name(s), s.country]).filter(([n]) => n.length >= 4);
+  const streams = new Set(own.map(s => s.stream));
+  return st => {
+    const n = name(st);
+    return streams.has(st.stream) || (n.length >= 4 && names.some(([m, c]) => (!c || !st.country || c === st.country) &&
+      (exact ? n === m : n.startsWith(m) || m.startsWith(n))));
+  };
 }
 
 function onAirFor(st) {
@@ -252,17 +264,18 @@ function shelfCols() {
   return Math.max(2, Math.floor((w + 14) / (124 + 14)));
 }
 
-/** One labelled shelf of records. Truncated shelves get a "see all" that opens the category. */
-function shelfHtml({ title, dot, catId }, items, { truncate = false } = {}) {
+/** One labelled shelf of records. Truncated shelves get a "see all" that opens the category, or with `place`
+ *  (a country's shelf in search results) the country. */
+function shelfHtml({ title, dot, catId, place, count }, items, { truncate = false } = {}) {
   const cols = shelfCols();
-  const limit = truncate && !phone.matches ? cols : Infinity;
-  const showAll = truncate && catId && items.length > (phone.matches ? 3 : cols);
+  const limit = truncate ? (phone.matches ? (place ? 24 : Infinity) : cols) : Infinity;
+  const showAll = place || (truncate && catId && items.length > (phone.matches ? 3 : cols));
   return `<section class="shelf">
     <div class="shelf-head">
-      ${shelfDot(dot)}
-      <h3 class="shelf-title">${esc(title)}</h3>
-      <span class="shelf-count">${esc(t('stationsN', { n: fmtNum(items.length) }))}</span>
-      ${showAll ? `<button type="button" class="see-all" data-cat="${catId}">${esc(t('seeAll'))}${icon('arrow', 15)}</button>` : ''}
+      ${place ? `<span class="shelf-flag" aria-hidden="true">${flagHtml(place)}</span>` : shelfDot(dot)}
+      <h3 class="shelf-title" dir="auto">${esc(title)}</h3>
+      <span class="shelf-count">${esc(t('stationsN', { n: fmtNum(count || items.length) }))}</span>
+      ${showAll ? `<button type="button" class="see-all" ${place ? `data-open-place="${place}"` : `data-cat="${catId}"`}>${esc(t('seeAll'))}${icon('arrow', 15)}</button>` : ''}
     </div>
     <div class="shelf-grid${truncate ? '' : ' wrap'}">${items.slice(0, limit).map(recHtml).join('')}</div>
     <div class="plank" aria-hidden="true"></div>
@@ -404,7 +417,7 @@ async function loadPlace(place, more = false) {
   atlas.busy = true;
   atlas.error = false;
   state.atlas.set(place, atlas);
-  const refresh = () => { if (activePlace() === place) { renderCats(); renderList(); } };
+  const refresh = () => { if (activePlace() === place || state.search.open) { renderCats(); renderList(); } };
   refresh();
   try {
     const params = { offset: String(atlas.next || 0), limit: '200' };
@@ -435,6 +448,7 @@ async function loadCountries() {
     renderPlaces();
     if (state.tab !== 'favs') renderList();   // counts in the footers
     if ($('#placeDialog').open) renderPlaceList();
+    if (state.search.open) runWorldSearch();   // a search typed before the country names arrived
   } catch (err) { console.warn(err); }
 }
 
@@ -488,19 +502,87 @@ function openPlaceDialog(mode = 'world') {
   $('#placeList [aria-current="true"]')?.scrollIntoView({ block: 'center' });
 }
 
+// ---- search: stations, genres, cities and countries
+
+let searchIndex = null, searchIndexKey = '';
+/** Country names in every language the page speaks (and the browser's), built on the first search. */
+function searchCountries() {
+  if (!state.countries) return null;
+  const key = getLang() + ':' + state.countries.length;
+  if (key !== searchIndexKey) {
+    searchIndexKey = key;
+    const langs = [...new Set([getLang(), 'en', ...LANGS.map(([code]) => code), ...BROWSER_TAGS.map(b => b.lang)])];
+    searchIndex = countryIndex(state.countries.map(c => c.code), langs, Object.fromEntries(state.countries.map(c => [c.code, c.name])));
+  }
+  return searchIndex;
+}
+
+/** What a station is known by, for matching it against a search. */
+const stationText = st => [st.name, st.city, st.tagline, st.tagline_tr, t(CATS.find(c => c.id === categoryOf(st))?.label || ''),
+  ...(st.genres || []).map(genreLabel), ...(st.tags || [])].join(' ');
+
+const placeChip = code => `<button type="button" class="place" data-open-place="${code}">${flagHtml(code)}${esc(countryName(code))}${
+  countryCount(code) ? `<span class="pill-n">${esc(fmtNum(countryCount(code)))}</span>` : ''}</button>`;
+
 function renderSearch() {
   const list = $('#list');
-  const q = state.search.q.trim().toLocaleLowerCase(getLang());
-  const pool = [...state.stations, ...Object.values(state.extra).filter(s => !state.byId.has(s.id))];
-  const local = pool.filter(s => [s.name, s.city, s.tagline, s.tagline_tr, t(CATS.find(c => c.id === categoryOf(s))?.label || ''), ...(s.genres || []).map(genreLabel)]
-    .join(' ').toLocaleLowerCase(getLang()).includes(q));
-  const localIds = new Set(local.map(s => s.id));
-  const world = (state.search.results || []).filter(s => !localIds.has(s.id));
-  let html = local.length ? shelfHtml({ title: t('searchLocal'), dot: 'eclectic' }, local) : '';
-  if (state.search.loading) html += `<p class="loading-row">${esc(t('searching'))}…</p>`;
+  const s = state.search;
+  const q = s.q.trim();
+  const { country, rest, restText, suggest } = readQuery(q, searchCountries());
+  const onlyCountry = country && !rest;
+  const shown = [];
+  const fresh = items => {
+    const twin = twinOf(shown, { exact: true });
+    const ids = new Set(shown.map(st => st.id));
+    const out = items.filter(st => !ids.has(st.id) && !twin(st) && ids.add(st.id));
+    shown.push(...out);
+    return out;
+  };
+  let html = '';
+  // countries half-typed in the search ("germ", "jap"): a way straight to their stations
+  if (suggest.length && !country) {
+    const codes = [...suggest].sort((a, b) => countryCount(b) - countryCount(a)).slice(0, 6);
+    html += `<section class="shelf"><div class="shelf-head">${shelfDot('world')}<h3 class="shelf-title">${esc(t('searchCountries'))}</h3></div>
+      <div class="places search-places">${codes.map(placeChip).join('')}</div></section>`;
+  }
+  if (onlyCountry) {   // "Japan", "radios in Japan": that country's stations
+    const atlas = state.atlas.get(country);
+    const items = fresh(placeList(country));
+    if (items.length) html += shelfHtml({ title: countryName(country), place: country, count: countryCount(country) }, items, { truncate: true });
+    else if (!atlas || atlas.loading) html += `<p class="loading-row">${esc(t('loadingStations'))}…</p>`;
+  } else if (country) {   // "rock germany": rock in Germany
+    const own = state.stations.filter(st => st.country === country && matches(stationText(st), rest));
+    const items = fresh([...own, ...(s.place === country && s.rest === rest ? s.inPlace || [] : [])]);
+    if (items.length) html += shelfHtml({ title: `${countryName(country)} · ${restText}`, place: country }, items);
+  }
+  if (!onlyCountry) {   // hand-picked and saved stations
+    const pool = [...state.stations, ...Object.values(state.extra).filter(st => !state.byId.has(st.id))];
+    const local = fresh(pool.filter(st => matches(stationText(st), q)));
+    if (local.length) html += shelfHtml({ title: t('searchLocal'), dot: 'eclectic' }, local);
+  }
+  const world = fresh(s.results || []);
+  if (s.loading) html += `<p class="loading-row">${esc(t('searching'))}…</p>`;
   else if (world.length) html += shelfHtml({ title: t('searchWorld'), dot: 'world' }, world);
-  if (!html) html = `<p class="empty">${esc(state.search.results ? t('searchNone') : t('searchHint'))}</p>`;
+  if (!html) html = `<p class="empty">${esc(s.results ? t('searchNone') : t('searchHint'))}</p>`;
   list.innerHTML = html;
+}
+
+/** Leave the search for a country's full list: the first tab when it's the listener's own country. */
+function openCountry(code) {
+  openSearch(false);
+  state.cat = 'all';
+  if (code === state.home) {
+    state.tab = 'home';
+    store.set('tab', 'home');
+    renderBrowse();
+    loadPlace(code);
+  } else {
+    state.tab = 'world';
+    store.set('tab', 'world');
+    renderTabs();
+    choosePlace(code, { pin: true });
+  }
+  $('#tabs').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 /** Update the playing ring and badges without rebuilding the shelves. */
@@ -756,25 +838,46 @@ async function fetchOnAir() {
   } catch (err) { console.warn(err); }
 }
 
-/** Search the open directory by name and by genre tag at once. */
+// words that are in a great many station names: the rarest word of a query finds more of what was meant
+const COMMON = new Set(['radio', 'radyo', 'fm', 'am', 'the', 'station', 'music', 'muzik', 'online', 'live', 'web', 'hits']);
+
+/** Search the open directory: by name, by genre tag and by city at once, and within a country when one
+ *  was named ("rock germany"). Words in another order than the station's name still find it. */
 let searchTimer;
 async function runWorldSearch() {
   const s = state.search;
   const q = s.q.trim();
   const seq = ++s.seq;
-  if (q.length < 2) { s.results = null; s.loading = false; renderList(); return; }
+  if (fold(q).length < 2) { s.results = s.inPlace = null; s.loading = false; renderList(); return; }
+  const { country, rest } = readQuery(q, searchCountries());
   s.loading = true;
   renderList();
-  const [byName, byTag] = await Promise.allSettled([
-    backend.search({ name: q, limit: '30' }),
-    backend.search({ tag: q, limit: '30' }),
+  if (country && !rest) {   // only a country: its own list is the answer (names with "usa" in them are not)
+    loadPlace(country);
+    s.results = []; s.inPlace = null; s.loading = false;
+    renderList();
+    return;
+  }
+  const words = fold(q).split(' ');
+  const key = words.filter(w => !COMMON.has(w)).reduce((a, b) => (b.length > a.length ? b : a), '');
+  const ask = params => backend.search({ limit: '30', ...params });
+  const got = await Promise.allSettled([
+    ask({ name: q }),
+    words.length > 1 && key.length >= 2 ? ask({ name: key, limit: '100' }) : null,
+    !country && q.length >= 3 ? ask({ state: q }) : null,   // a city or region: "istanbul", "bavaria"
+    ask({ tag: q }),
+    country && rest ? ask({ countrycode: country, name: rest }) : null,
+    country && rest ? ask({ countrycode: country, tag: rest }) : null,
   ]);
   if (seq !== s.seq) return;
+  const list = i => (got[i].status === 'fulfilled' && got[i].value?.stations) || [];
   const seen = new Set();
-  s.results = [byName, byTag]
-    .flatMap(r => (r.status === 'fulfilled' ? r.value.stations || [] : []))
-    .filter(st => !seen.has(st.id) && seen.add(st.id))
-    .slice(0, 40);
+  const once = st => !seen.has(st.id) && seen.add(st.id);
+  s.place = country;
+  s.rest = rest;
+  s.inPlace = country && rest ? [...list(4), ...list(5)].filter(once) : null;
+  const reordered = list(1).filter(st => matches([st.name, st.city, ...(st.tags || [])].join(' '), q));
+  s.results = [...list(0), ...reordered, ...list(2), ...list(3)].filter(once).slice(0, 60);
   s.loading = false;
   renderList();
 }
@@ -1056,6 +1159,8 @@ document.addEventListener('click', e => { if (!e.target.closest('.sleep-wrap')) 
 $('#list').addEventListener('click', e => {
   if (e.target.closest('[data-more-stations]')) { loadPlace(activePlace(), true); return; }
   if (e.target.closest('[data-retry]')) { state.atlas.delete(activePlace()); loadPlace(activePlace()); return; }
+  const country = e.target.closest('[data-open-place]')?.dataset.openPlace;
+  if (country) { openCountry(country); return; }
   const more = e.target.closest('.see-all');
   if (more) {
     state.cat = more.dataset.cat;
@@ -1122,6 +1227,13 @@ $('#searchInput').addEventListener('input', e => {
   renderList();
   clearTimeout(searchTimer);
   searchTimer = setTimeout(runWorldSearch, 400);
+});
+
+$('#searchInput').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const { country, rest } = readQuery(e.target.value, searchCountries());
+  if (country && !rest) { e.preventDefault(); openCountry(country); return; }   // "Japan" + Enter: Japan's stations
+  if (phone.matches) e.target.blur();   // phones: put the keyboard away to show the results
 });
 
 /** Narrow screens show either the stations ('list') or the program guide ('guide'). */

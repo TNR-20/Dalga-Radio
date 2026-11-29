@@ -367,7 +367,7 @@ function rbQuery(extra) {
 
 async function rbSearch(params) {
   const q = rbQuery({ limit: String(Math.min(Number(params.limit) || 60, 120)) });
-  for (const key of ['name', 'countrycode', 'tag']) if (params[key]) q[key] = String(params[key]).trim();
+  for (const key of ['name', 'countrycode', 'tag', 'state']) if (params[key]) q[key] = String(params[key]).trim();
   if (q.tag) q.tagExact = 'false';
   const rows = await cached('rb:' + JSON.stringify(q), 600, () => rbGet('/json/stations/search', q));
   return { stations: rbStations(rows, 'search') };

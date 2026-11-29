@@ -653,7 +653,7 @@ def rb_stations(rows, region):
 def search(params):
     query = {"limit": min(int(params.get("limit", 60)), 120), "hidebroken": "true",
              "order": "clickcount", "reverse": "true"}
-    for key in ("name", "countrycode", "tag"):
+    for key in ("name", "countrycode", "tag", "state"):
         if params.get(key):
             query[key] = params[key].strip()
     if "tag" in query:
