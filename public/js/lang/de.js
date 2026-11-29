@@ -19,7 +19,6 @@ export default {
   cat_oldies: 'Oldies', cat_chill: 'Chill', cat_chill_long: 'Chill & Elektro',
   cat_urban: 'Hip-Hop & R&B', cat_world: 'Weltmusik', cat_latin: 'Latin', cat_roots: 'Folk & Country',
   cat_faith: 'Glaube', cat_faith_long: 'Glaube & Spirituelles', cat_other: 'Sonstiges', cat_other_long: 'Weitere Sender',
-  brandTag1: 'Radio', brandTag2: 'weltweit',
   sceneLabel: 'Pixel-Szene: {scene}. Sie bewegt sich mit der Musik.',
   sceneHint: 'Tippe auf die Szene',
   scene_sea: 'ein kleines Radio, das übers Meer segelt', scene_city: 'ein kleines Radio, das nachts durch die Stadt skatet',

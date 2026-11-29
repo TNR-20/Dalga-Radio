@@ -20,7 +20,6 @@ export default {
   cat_oldies: 'Retro', cat_chill: 'Chill', cat_chill_long: 'Chill & electrónica',
   cat_urban: 'Hip-hop & R&B', cat_world: 'Música del mundo', cat_latin: 'Latino', cat_roots: 'Folk & country',
   cat_faith: 'Fe', cat_faith_long: 'Fe & espiritualidad', cat_other: 'Otras', cat_other_long: 'Más emisoras',
-  brandTag1: 'radios', brandTag2: 'del mundo',
   sceneLabel: 'Escena en píxeles: {scene}. Se mueve con la música.',
   sceneHint: 'Toca la escena',
   scene_sea: 'una pequeña radio navegando por el mar', scene_city: 'una pequeña radio patinando por la ciudad de noche',

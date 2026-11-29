@@ -20,7 +20,6 @@ export default {
   cat_oldies: 'Ретро', cat_chill: 'Релакс', cat_chill_long: 'Релакс і електроніка',
   cat_urban: 'Хіп-хоп і R&B', cat_world: 'Музика світу', cat_latin: 'Латино', cat_roots: 'Фолк і кантрі',
   cat_faith: 'Віра', cat_faith_long: 'Віра й духовність', cat_other: 'Інше', cat_other_long: 'Інші станції',
-  brandTag1: 'радіо', brandTag2: 'всього світу',
   sceneLabel: 'Піксельна сцена: {scene}. Вона рухається в такт музиці.',
   sceneHint: 'Натисни на сцену',
   scene_sea: 'маленьке радіо під вітрилом у морі', scene_city: 'маленьке радіо на скейті в нічному місті',

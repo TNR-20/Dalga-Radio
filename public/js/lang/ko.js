@@ -19,7 +19,6 @@ export default {
   cat_oldies: '올디스', cat_chill: '칠', cat_chill_long: '칠 & 일렉트로닉',
   cat_urban: '힙합 & R&B', cat_world: '월드 뮤직', cat_latin: '라틴', cat_roots: '포크 & 컨트리',
   cat_faith: '종교', cat_faith_long: '종교 & 영성', cat_other: '기타', cat_other_long: '더 많은 방송국',
-  brandTag1: '세계의', brandTag2: '라디오',
   sceneLabel: '픽셀 장면: {scene}. 음악에 맞춰 움직여요.',
   sceneHint: '장면을 탭해 보세요',
   scene_sea: '바다를 항해하는 작은 라디오', scene_city: '밤의 도시를 스케이트보드로 누비는 작은 라디오',

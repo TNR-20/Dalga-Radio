@@ -1,4 +1,4 @@
-# Dalga — live radio
+# Dalga Playful Radio
 
 A radio website styled after Turkish 45 rpm record labels, with the ease of a modern app.
 Turkish stations, hand-picked world stations, 50,000+ more from 224 countries, live program guides,

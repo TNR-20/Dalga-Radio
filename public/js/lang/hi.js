@@ -19,7 +19,6 @@ export default {
   cat_oldies: 'पुराने गाने', cat_chill: 'सुकून', cat_chill_long: 'सुकून और इलेक्ट्रॉनिक',
   cat_urban: 'हिप-हॉप और आर एंड बी', cat_world: 'विश्व संगीत', cat_latin: 'लैटिन', cat_roots: 'फ़ोक और कंट्री',
   cat_faith: 'धार्मिक', cat_faith_long: 'धार्मिक और आध्यात्मिक', cat_other: 'अन्य', cat_other_long: 'और स्टेशन',
-  brandTag1: 'विश्व', brandTag2: 'रेडियो',
   sceneLabel: 'पिक्सेल दृश्य: {scene}। यह संगीत के साथ थिरकता है।',
   sceneHint: 'दृश्य पर टैप करें',
   scene_sea: 'समंदर में नाव चलाता नन्हा रेडियो', scene_city: 'रात में शहर भर में स्केटिंग करता नन्हा रेडियो',

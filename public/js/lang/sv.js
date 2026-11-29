@@ -19,7 +19,6 @@ export default {
   cat_oldies: 'Gamla godingar', cat_chill: 'Chill', cat_chill_long: 'Chill & elektroniskt',
   cat_urban: 'Hiphop & R&B', cat_world: 'Världsmusik', cat_latin: 'Latin', cat_roots: 'Folk & country',
   cat_faith: 'Tro', cat_faith_long: 'Tro & andlighet', cat_other: 'Övrigt', cat_other_long: 'Fler kanaler',
-  brandTag1: 'global', brandTag2: 'radio',
   sceneLabel: 'Pixelscen: {scene}. Den rör sig i takt med musiken.',
   sceneHint: 'Tryck på scenen',
   scene_sea: 'en liten radio som seglar på havet', scene_city: 'en liten radio som åker skateboard genom stan på natten',

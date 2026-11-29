@@ -19,7 +19,6 @@ export default {
   cat_oldies: 'Nostalji', cat_chill: 'Sakin', cat_chill_long: 'Sakin & elektronik',
   cat_urban: 'Hip-hop & R&B', cat_world: 'Dünya müziği', cat_latin: 'Latin', cat_roots: 'Folk & country',
   cat_faith: 'Dini', cat_faith_long: 'Dini yayınlar', cat_other: 'Diğer', cat_other_long: 'Diğer radyolar',
-  brandTag1: 'dünya', brandTag2: 'radyosu',
   sceneLabel: 'Piksel sahne: {scene}. Müzikle birlikte hareket ediyor.',
   sceneHint: 'Sahneye dokun',
   scene_sea: 'denizde yelken açan küçük radyo', scene_city: 'gece şehirde kaykay süren küçük radyo',

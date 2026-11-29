@@ -19,7 +19,6 @@ export default {
   cat_oldies: 'Lagu lawas', cat_chill: 'Santai', cat_chill_long: 'Santai & elektronik',
   cat_urban: 'Hip-hop & R&B', cat_world: 'Musik dunia', cat_latin: 'Latin', cat_roots: 'Folk & country',
   cat_faith: 'Religi', cat_faith_long: 'Religi & spiritual', cat_other: 'Lainnya', cat_other_long: 'Stasiun lainnya',
-  brandTag1: 'radio', brandTag2: 'dunia',
   sceneLabel: 'Adegan piksel: {scene}. Bergerak mengikuti musik.',
   sceneHint: 'Ketuk adegan',
   scene_sea: 'radio kecil yang berlayar di laut', scene_city: 'radio kecil yang main skateboard keliling kota di malam hari',

@@ -19,7 +19,6 @@ export default {
   cat_oldies: 'Retro', cat_chill: 'Sakit', cat_chill_long: 'Sakit və elektron',
   cat_urban: 'Hip-hop və R&B', cat_world: 'Dünya musiqisi', cat_latin: 'Latın', cat_roots: 'Folk və kantri',
   cat_faith: 'Dini', cat_faith_long: 'Dini yayımlar', cat_other: 'Digər', cat_other_long: 'Digər radiolar',
-  brandTag1: 'dünya', brandTag2: 'radiosu',
   sceneLabel: 'Piksel səhnə: {scene}. Musiqi ilə birlikdə hərəkət edir.',
   sceneHint: 'Səhnəyə toxun',
   scene_sea: 'dənizdə yelkən açan balaca radio', scene_city: 'gecə şəhərdə skeyt sürən balaca radio',

@@ -20,7 +20,6 @@ export default {
   cat_oldies: 'Flashback', cat_chill: 'Chill', cat_chill_long: 'Chill & eletrônica',
   cat_urban: 'Hip-hop & R&B', cat_world: 'Música do mundo', cat_latin: 'Latina', cat_roots: 'Folk & country',
   cat_faith: 'Fé', cat_faith_long: 'Fé & espiritualidade', cat_other: 'Outras', cat_other_long: 'Mais rádios',
-  brandTag1: 'rádios', brandTag2: 'do mundo',
   sceneLabel: 'Cena em pixel: {scene}. Ela se move com a música.',
   sceneHint: 'Toque na cena',
   scene_sea: 'um radinho velejando pelo mar', scene_city: 'um radinho andando de skate pela cidade à noite',

@@ -19,7 +19,6 @@ export default {
   cat_oldies: 'Revival', cat_chill: 'Relax', cat_chill_long: 'Relax ed elettronica',
   cat_urban: 'Hip-hop e R&B', cat_world: 'World music', cat_latin: 'Latina', cat_roots: 'Folk e country',
   cat_faith: 'Fede', cat_faith_long: 'Fede e spiritualità', cat_other: 'Altro', cat_other_long: 'Altre radio',
-  brandTag1: 'radio', brandTag2: 'dal mondo',
   sceneLabel: 'Scena pixel: {scene}. Si muove con la musica.',
   sceneHint: 'Tocca la scena',
   scene_sea: 'una radiolina che va per mare', scene_city: 'una radiolina sullo skateboard in città, di notte',

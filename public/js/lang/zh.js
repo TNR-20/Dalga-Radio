@@ -19,7 +19,6 @@ export default {
   cat_oldies: '怀旧金曲', cat_chill: '轻松', cat_chill_long: '轻松与电子',
   cat_urban: '嘻哈与 R&B', cat_world: '世界音乐', cat_latin: '拉丁', cat_roots: '民谣与乡村',
   cat_faith: '宗教', cat_faith_long: '宗教与心灵', cat_other: '其他', cat_other_long: '更多电台',
-  brandTag1: '全球', brandTag2: '电台',
   sceneLabel: '像素场景：{scene}。它会随着音乐律动。',
   sceneHint: '点一下场景',
   scene_sea: '在海上航行的小收音机', scene_city: '夜里踩着滑板穿过城市的小收音机',

@@ -19,7 +19,6 @@ export default {
   cat_oldies: 'Nhạc xưa', cat_chill: 'Chill', cat_chill_long: 'Chill & điện tử',
   cat_urban: 'Hip-hop & R&B', cat_world: 'Nhạc thế giới', cat_latin: 'Latin', cat_roots: 'Dân gian & đồng quê',
   cat_faith: 'Tôn giáo', cat_faith_long: 'Tôn giáo & tâm linh', cat_other: 'Khác', cat_other_long: 'Thêm đài khác',
-  brandTag1: 'radio', brandTag2: 'toàn cầu',
   sceneLabel: 'Cảnh pixel: {scene}. Mọi thứ chuyển động theo nhạc.',
   sceneHint: 'Chạm vào cảnh',
   scene_sea: 'chú radio nhỏ giương buồm trên biển', scene_city: 'chú radio nhỏ trượt ván qua thành phố về đêm',

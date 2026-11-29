@@ -19,7 +19,6 @@ export default {
   cat_oldies: 'قدیمی‌ها', cat_chill: 'آرام', cat_chill_long: 'آرام و الکترونیک',
   cat_urban: 'هیپ‌هاپ و آر اند بی', cat_world: 'موسیقی جهان', cat_latin: 'لاتین', cat_roots: 'فولک و کانتری',
   cat_faith: 'مذهبی', cat_faith_long: 'مذهبی و معنوی', cat_other: 'دیگر', cat_other_long: 'ایستگاه‌های دیگر',
-  brandTag1: 'رادیوی', brandTag2: 'جهانی',
   sceneLabel: 'صحنه‌ی پیکسلی: {scene}. با موسیقی حرکت می‌کند.',
   sceneHint: 'روی صحنه بزن',
   scene_sea: 'رادیوی کوچکی که در دریا قایق‌سواری می‌کند', scene_city: 'رادیوی کوچکی که شب در شهر اسکیت‌سواری می‌کند',

@@ -19,7 +19,6 @@ export default {
   cat_oldies: 'Oldies', cat_chill: 'Chill', cat_chill_long: 'Chill & elektronisch',
   cat_urban: 'Hiphop & R&B', cat_world: 'Wereldmuziek', cat_latin: 'Latin', cat_roots: 'Folk & country',
   cat_faith: 'Geloof', cat_faith_long: 'Geloof & spiritualiteit', cat_other: 'Overig', cat_other_long: 'Meer zenders',
-  brandTag1: 'wereld', brandTag2: 'radio',
   sceneLabel: 'Pixelscène: {scene}. Alles beweegt mee met de muziek.',
   sceneHint: 'Tik op de scène',
   scene_sea: 'een radiootje dat over zee zeilt', scene_city: 'een radiootje dat ’s nachts door de stad skatet',

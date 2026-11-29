@@ -19,7 +19,6 @@ export default {
   cat_oldies: 'オールディーズ', cat_chill: 'チル', cat_chill_long: 'チル&エレクトロ',
   cat_urban: 'ヒップホップ・R&B', cat_world: 'ワールドミュージック', cat_latin: 'ラテン', cat_roots: 'フォーク&カントリー',
   cat_faith: '宗教', cat_faith_long: '宗教・スピリチュアル', cat_other: 'その他', cat_other_long: 'その他の放送局',
-  brandTag1: '世界の', brandTag2: 'ラジオ',
   sceneLabel: 'ピクセルシーン：{scene}。音楽に合わせて動きます。',
   sceneHint: 'シーンをタップ',
   scene_sea: '海を航海する小さなラジオ', scene_city: '夜の街をスケボーで駆け抜ける小さなラジオ',

@@ -663,7 +663,7 @@ function renderPlayer() {
 function updateTitle() {
   const st = state.current;
   const track = currentTrack(st);
-  document.title = st && player.state === 'playing' ? `${track ? trackText(track) + ' · ' : ''}${st.name} — Dalga` : 'Dalga — live radio';
+  document.title = st && player.state === 'playing' ? `${track ? trackText(track) + ' · ' : ''}${st.name} — Dalga` : 'Dalga Playful Radio';
 }
 
 // the antenna in the status line follows the real signal level
@@ -1106,7 +1106,7 @@ function updateMediaSession() {
     navigator.mediaSession.metadata = new MediaMetadata({
       title: st.name,
       artist: track ? trackText(track) : (prog?.title || tagline(st)),
-      album: track && prog ? prog.title : 'Dalga',
+      album: track && prog ? prog.title : 'Dalga Playful Radio',
       artwork: artwork || [{ src: COVER, sizes: '512x512', type: 'image/png' }],
     });
   } catch {}

@@ -20,7 +20,6 @@ const EN = {
   cat_oldies: 'Oldies', cat_chill: 'Chill', cat_chill_long: 'Chill & electronic',
   cat_urban: 'Hip-hop & R&B', cat_world: 'World music', cat_latin: 'Latin', cat_roots: 'Folk & country',
   cat_faith: 'Faith', cat_faith_long: 'Faith & spiritual', cat_other: 'Other', cat_other_long: 'More stations',
-  brandTag1: 'global', brandTag2: 'radio',
   sceneLabel: 'Pixel scene: {scene}. It moves with the music.',
   sceneHint: 'Tap the scene',
   scene_sea: 'a little radio sailing the sea', scene_city: 'a little radio skating through the city at night',

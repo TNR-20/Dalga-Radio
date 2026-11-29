@@ -20,7 +20,6 @@ export default {
   cat_oldies: 'Ρετρό', cat_chill: 'Χαλαρά', cat_chill_long: 'Χαλαρά & ηλεκτρονικά',
   cat_urban: 'Χιπ χοπ & R&B', cat_world: 'Μουσικές του κόσμου', cat_latin: 'Λάτιν', cat_roots: 'Φολκ & κάντρι',
   cat_faith: 'Πίστη', cat_faith_long: 'Πίστη & πνευματικότητα', cat_other: 'Άλλα', cat_other_long: 'Περισσότεροι σταθμοί',
-  brandTag1: 'παγκόσμιο', brandTag2: 'ραδιόφωνο',
   sceneLabel: 'Σκηνή pixel: {scene}. Κινείται στον ρυθμό της μουσικής.',
   sceneHint: 'Πάτα τη σκηνή',
   scene_sea: 'ένα ραδιοφωνάκι που ταξιδεύει με πανιά στη θάλασσα', scene_city: 'ένα ραδιοφωνάκι με σκέιτ στη νυχτερινή πόλη',

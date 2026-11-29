@@ -24,7 +24,6 @@ export default {
   cat_oldies: 'الزمن الجميل', cat_chill: 'هادئ', cat_chill_long: 'هادئ وإلكتروني',
   cat_urban: 'هيب هوب وآر أند بي', cat_world: 'موسيقى العالم', cat_latin: 'لاتيني', cat_roots: 'فولك وكانتري',
   cat_faith: 'ديني', cat_faith_long: 'ديني وروحاني', cat_other: 'أخرى', cat_other_long: 'محطات أخرى',
-  brandTag1: 'راديو', brandTag2: 'عالمي',
   sceneLabel: 'مشهد بكسلي: {scene}. يتحرك مع الموسيقى.',
   sceneHint: 'اضغط على المشهد',
   scene_sea: 'راديو صغير يبحر في البحر', scene_city: 'راديو صغير يجوب المدينة ليلًا على لوح تزلج',

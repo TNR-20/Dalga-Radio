@@ -19,7 +19,6 @@ export default {
   cat_oldies: 'Złote przeboje', cat_chill: 'Chillout', cat_chill_long: 'Chillout i elektronika',
   cat_urban: 'Hip-hop i R&B', cat_world: 'Muzyka świata', cat_latin: 'Latino', cat_roots: 'Folk i country',
   cat_faith: 'Religia', cat_faith_long: 'Religia i duchowość', cat_other: 'Inne', cat_other_long: 'Więcej stacji',
-  brandTag1: 'radio', brandTag2: 'świata',
   sceneLabel: 'Scena pikselowa: {scene}. Rusza się w rytm muzyki.',
   sceneHint: 'Dotknij sceny',
   scene_sea: 'radyjko żeglujące po morzu', scene_city: 'radyjko jadące nocą na deskorolce przez miasto',
