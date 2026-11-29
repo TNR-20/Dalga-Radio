@@ -212,6 +212,14 @@ export class Player extends EventTarget {
 
   async startHls(url, token) {
     const a = this.audio;
+    // iPhones and iPads play HLS themselves, and that keeps going in the background and when a
+    // station is changed from the lock screen; elsewhere hls.js is used, so the meter can listen
+    if (!this.useGraph && a.canPlayType('application/vnd.apple.mpegurl')) {
+      a.removeAttribute('crossorigin');
+      a.src = url;
+      a.play().catch(err => this.onPlayRejected(err, token));
+      return;
+    }
     let Hls = null;
     try { Hls = await loadHls(); } catch {}
     if (token !== this.token) return;

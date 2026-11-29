@@ -944,23 +944,28 @@ function updateMediaSession() {
     });
   } catch {}
 }
-if ('mediaSession' in navigator) {
+// The buttons: play/pause, and previous/next station. Live radio can't be skipped through, so the
+// seek actions stay empty: iOS shows either ±10 s or previous/next, and ±10 s whenever a seek action is set.
+// iOS also ignores handlers set before the sound starts, so they're set again on every 'playing'.
+function setMediaHandlers() {
+  if (!('mediaSession' in navigator)) return;
   const set = (a, fn) => { try { navigator.mediaSession.setActionHandler(a, fn); } catch {} };
   set('play', () => state.current && player.play(state.current));
   set('pause', () => player.pause());
   set('stop', () => player.pause());
-  set('nexttrack', () => step(1));
   set('previoustrack', () => step(-1));
-  // live radio can't be skipped through: ask for station buttons instead of ±10 s
+  set('nexttrack', () => step(1));
   for (const a of ['seekbackward', 'seekforward', 'seekto']) set(a, null);
+  try { navigator.mediaSession.setPositionState?.(); } catch {}   // no position: it's live
 }
+setMediaHandlers();
 
 // ------------------------------------------------------------------ player events
 
 player.addEventListener('state', e => {
   renderPlayer();
   refreshCards();
-  if (e.detail.state === 'playing') { startLevel(); fetchNow(); updateMediaSession(); }
+  if (e.detail.state === 'playing') { startLevel(); fetchNow(); setMediaHandlers(); updateMediaSession(); }
   else if (!player.canMeasure) $('#tag').dataset.lvl = '0';
   if ('mediaSession' in navigator) {
     navigator.mediaSession.playbackState = e.detail.state === 'playing' || e.detail.state === 'loading' ? 'playing' : 'paused';
