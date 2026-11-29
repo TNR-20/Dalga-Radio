@@ -43,6 +43,18 @@ export const ICONS = {
   boombox: ['..XXXXX..', '..X...X..', 'XXXXXXXXX', 'X.X...X.X', 'XX.X.X.XX', 'X.X...X.X', 'XXXXXXXXX'],
 };
 
+// a die for the random button: dice1 … dice6, pips punched out of a solid block; 'dice' shows five
+const PIPS = {
+  1: [[3, 3]], 2: [[1, 1], [5, 5]], 3: [[1, 1], [3, 3], [5, 5]], 4: [[1, 1], [5, 1], [1, 5], [5, 5]],
+  5: [[1, 1], [5, 1], [3, 3], [1, 5], [5, 5]], 6: [[1, 1], [5, 1], [1, 3], [5, 3], [1, 5], [5, 5]],
+};
+for (const [n, pips] of Object.entries(PIPS)) {
+  const rows = ['.XXXXX.', 'XXXXXXX', 'XXXXXXX', 'XXXXXXX', 'XXXXXXX', 'XXXXXXX', '.XXXXX.'].map(r => [...r]);
+  for (const [x, y] of pips) rows[y][x] = '.';
+  ICONS['dice' + n] = rows.map(r => r.join(''));
+}
+ICONS.dice = ICONS.dice5;
+
 // the app's icon names → ours
 const ALIAS = { newspaper: 'news', external: 'ext', chevron: 'chev', baglama: 'saz', starFill: 'star', star: 'starLine' };
 export const iconRows = name => ICONS[ALIAS[name] || name] || ICONS.note;

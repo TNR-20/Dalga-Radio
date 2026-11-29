@@ -221,6 +221,7 @@ export default {
   playPause: 'Слушать / стоп',
   prev: 'Предыдущая станция',
   nextStation: 'Следующая станция',
+  randomStation: 'Случайная станция',
   sleep: 'Сон',
   sleepOff: 'Выключен',
   minutes: '{m} мин',

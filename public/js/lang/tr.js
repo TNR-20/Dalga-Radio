@@ -217,6 +217,7 @@ export default {
   playPause: 'Çal / durdur',
   prev: 'Önceki radyo',
   nextStation: 'Sonraki radyo',
+  randomStation: 'Rastgele radyo',
   sleep: 'Uyku',
   sleepOff: 'Kapalı',
   minutes: '{m} dk',

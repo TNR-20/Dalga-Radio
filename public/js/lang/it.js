@@ -219,6 +219,7 @@ export default {
   playPause: 'Ascolta / ferma',
   prev: 'Radio precedente',
   nextStation: 'Radio successiva',
+  randomStation: 'Radio a caso',
   sleep: 'Spegnimento',
   sleepOff: 'Spento',
   minutes: '{m} min',

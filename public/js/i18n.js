@@ -218,6 +218,7 @@ const EN = {
   playPause: 'Play / stop',
   prev: 'Previous station',
   nextStation: 'Next station',
+  randomStation: 'Random station',
   sleep: 'Sleep',
   sleepOff: 'Off',
   minutes: '{m} min',

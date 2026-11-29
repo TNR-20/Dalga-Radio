@@ -397,11 +397,11 @@
   [data-skin="pixel"]:is([data-size="l"], [data-size="xl"]) .brand-tag { display: none; }
   [data-skin="pixel"][data-size="xl"] .px-logo { width: 96px; height: 33px; }
   [data-skin="pixel"]:is([data-size="l"], [data-size="xl"]) .transport { gap: 8px; }
-  /* extra large on a phone: the three buttons get the whole row; the timer and the website link sit beside the volume */
+  /* extra large on a phone: the three buttons get the whole row; the timer and the random button sit beside the volume */
   [data-skin="pixel"][data-size="xl"] .controls .transport-wrap { grid-column: 1 / -1; }
   [data-skin="pixel"][data-size="xl"] .controls .sleep-wrap { grid-column: 1; grid-row: 2; }
   [data-skin="pixel"][data-size="xl"] .controls .volume { grid-column: 2; grid-row: 2; padding: 0 6px; }
-  [data-skin="pixel"][data-size="xl"] .controls #siteBtn { grid-column: 3; grid-row: 2; }
+  [data-skin="pixel"][data-size="xl"] .controls #randomBtn { grid-column: 3; grid-row: 2; }
 }
 
 /* Calm and Still motion: no hopping, bumping or popping */
@@ -423,3 +423,24 @@
   color-scheme: dark;
 }
 [data-skin="pixel"][data-contrast="high"] .scene-notes { background: #000000; box-shadow: inset 0 0 0 3px #FFFFFF; }
+
+/* the random-station button sits where the classic page has its website link */
+@media (max-width: 760px) {
+  [data-skin="pixel"] #randomBtn { grid-column: 3; grid-row: 1; align-self: center; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  [data-skin="pixel"] #randomBtn { grid-column: auto; grid-row: auto; }
+}
+
+/* the die: hops on hover like the logo; pressed, it rolls: up, a quarter turn at a time, and down.
+   steps(1) holds each pose, so it moves in pixel-game jumps (the faces change in main.js, every 90 ms). */
+[data-skin="pixel"] #randomBtn:hover [data-icon] { animation: px-hop 0.4s steps(2); }
+[data-skin="pixel"] #randomBtn.rolling [data-icon] { animation: px-roll 0.45s steps(1, end); }
+@keyframes px-roll {
+  0% { transform: translateY(-4px) rotate(0deg); }
+  20% { transform: translateY(-10px) rotate(90deg); }
+  40% { transform: translateY(-12px) rotate(180deg); }
+  60% { transform: translateY(-8px) rotate(270deg); }
+  80% { transform: translateY(-3px) rotate(360deg); }
+  100% { transform: none; }
+}

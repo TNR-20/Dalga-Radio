@@ -219,6 +219,7 @@ export default {
   playPause: 'Afspelen / stop',
   prev: 'Vorige zender',
   nextStation: 'Volgende zender',
+  randomStation: 'Willekeurige zender',
   sleep: 'Slaap',
   sleepOff: 'Uit',
   minutes: '{m} min',

@@ -217,6 +217,7 @@ export default {
   playPause: 'Oxut / dayandır',
   prev: 'Əvvəlki radio',
   nextStation: 'Növbəti radio',
+  randomStation: 'Təsadüfi radio',
   sleep: 'Yuxu',
   sleepOff: 'Bağlı',
   minutes: '{m} dəq',

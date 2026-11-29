@@ -175,6 +175,33 @@ $('displayBtn').addEventListener('click', () => { renderDisplay(); $('displayDia
 reducedMq.addEventListener?.('change', () => applyDisplay(false));
 applyDisplay(false);
 
+// ---- the random button is a die: pressed, it hops and turns (CSS) while flicking through its faces,
+// then lands on one and keeps it. Calm and Still motion: it just shows the new face.
+const die = $('randomBtn');
+let rolling = 0;
+const face = n => {
+  const slot = die.querySelector('[data-icon]');
+  slot.dataset.icon = 'dice' + n;   // a later redraw keeps the face it landed on
+  slot.innerHTML = icon('dice' + n, 24);
+};
+die?.addEventListener('click', () => {
+  const land = 1 + Math.floor(Math.random() * 6);
+  clearInterval(rolling);
+  if (motionNow() !== 'full') return face(land);
+  die.classList.remove('rolling');
+  void die.offsetWidth;   // restart the animation on a quick second press
+  die.classList.add('rolling');
+  let k = 0;
+  rolling = setInterval(() => {
+    if (++k < 5) return face(1 + Math.floor(Math.random() * 6));
+    clearInterval(rolling);
+    face(land);
+  }, 90);
+});
+// after a roll the hover hop waits until the pointer has left, so it doesn't bounce again straight away
+die?.addEventListener('animationend', e => { if (e.animationName === 'px-roll' && !die.matches(':hover')) die.classList.remove('rolling'); });
+die?.addEventListener('pointerleave', () => { if (!die.getAnimations({ subtree: true }).length) die.classList.remove('rolling'); });
+
 // ---- next and previous say where they go (when the station playing is in the list on screen)
 function stationNames() {
   const st = dalga.now().station;

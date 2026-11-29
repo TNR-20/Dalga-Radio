@@ -565,9 +565,11 @@ function renderPlayer() {
   $('#small').textContent = small;
 
   $('#prevBtn').disabled = $('#nextBtn').disabled = !st;
-  const site = $('#siteBtn');
-  site.hidden = !st?.homepage;
-  if (st?.homepage) site.href = st.homepage;
+  const site = $('#siteBtn');   // the classic page's website link (the pixel page has the random button there)
+  if (site) {
+    site.hidden = !st?.homepage;
+    if (st?.homepage) site.href = st.homepage;
+  }
 
   renderSleepLabel();
   renderMini();
@@ -833,6 +835,17 @@ function step(dir) {
   selectStation(list[(i + dir + list.length) % list.length]);
 }
 
+/** A random record from the ones on screen (this tab and genre): never the current one, and not one played lately if there are others. */
+function playRandom() {
+  const onScreen = $$('#list .rec').map(el => stationById(el.dataset.id)).filter(Boolean);
+  const pool = [...new Map((onScreen.length ? onScreen : listFor(state.tab)).map(s => [s.id, s])).values()]
+    .filter(s => s.id !== state.current?.id);
+  if (!pool.length) return;
+  const fresh = pool.filter(s => !state.recent.includes(s.id));
+  const from = fresh.length ? fresh : pool;
+  selectStation(from[Math.floor(Math.random() * from.length)]);
+}
+
 function toggleFav(st) {
   if (!st) return;
   const adding = !state.favs.has(st.id);
@@ -992,6 +1005,7 @@ $('#miniPlay').addEventListener('click', togglePlay);
 $('#miniInfo').addEventListener('click', () => playerEl.scrollIntoView({ behavior: 'smooth', block: 'start' }));
 $('#prevBtn').addEventListener('click', () => step(-1));
 $('#nextBtn').addEventListener('click', () => step(1));
+$('#randomBtn')?.addEventListener('click', playRandom);
 $('#favBtn').addEventListener('click', () => toggleFav(state.current));
 $('#muteBtn').addEventListener('click', toggleMute);
 volInput.addEventListener('input', () => setVolume(volInput.value / 100));

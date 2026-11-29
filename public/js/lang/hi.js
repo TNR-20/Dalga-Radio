@@ -217,6 +217,7 @@ export default {
   playPause: 'चलाएँ / रोकें',
   prev: 'पिछला स्टेशन',
   nextStation: 'अगला स्टेशन',
+  randomStation: 'कोई भी स्टेशन',
   sleep: 'स्लीप',
   sleepOff: 'बंद',
   minutes: '{m} मिनट',

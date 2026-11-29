@@ -221,6 +221,7 @@ export default {
   playPause: 'Lecture / arrêt',
   prev: 'Station précédente',
   nextStation: 'Station suivante',
+  randomStation: 'Station au hasard',
   sleep: 'Minuteur',
   sleepOff: 'Désactivé',
   minutes: '{m} min',

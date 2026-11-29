@@ -219,6 +219,7 @@ export default {
   playPause: 'Spela / stoppa',
   prev: 'Föregående kanal',
   nextStation: 'Nästa kanal',
+  randomStation: 'Slumpad kanal',
   sleep: 'Insomning',
   sleepOff: 'Av',
   minutes: '{m} min',

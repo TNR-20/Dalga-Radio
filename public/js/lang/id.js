@@ -217,6 +217,7 @@ export default {
   playPause: 'Putar / berhenti',
   prev: 'Stasiun sebelumnya',
   nextStation: 'Stasiun berikutnya',
+  randomStation: 'Stasiun acak',
   sleep: 'Tidur',
   sleepOff: 'Mati',
   minutes: '{m} menit',

@@ -220,6 +220,7 @@ export default {
   playPause: 'Abspielen / Stoppen',
   prev: 'Vorheriger Sender',
   nextStation: 'Nächster Sender',
+  randomStation: 'Zufälliger Sender',
   sleep: 'Timer',
   sleepOff: 'Aus',
   minutes: '{m} Min.',

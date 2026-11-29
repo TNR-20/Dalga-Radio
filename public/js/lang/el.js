@@ -221,6 +221,7 @@ export default {
   playPause: 'Αναπαραγωγή / διακοπή',
   prev: 'Προηγούμενος σταθμός',
   nextStation: 'Επόμενος σταθμός',
+  randomStation: 'Τυχαίος σταθμός',
   sleep: 'Ύπνος',
   sleepOff: 'Κλειστό',
   minutes: '{m} λεπ.',

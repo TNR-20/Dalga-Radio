@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-skin="pixel">
+<html lang="en" data-theme="dark" data-skin="pixel">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Dalga — live radio, in pixels</title>
   <meta name="description" content="Live radio from Türkiye and 200+ countries, drawn in pixels, with a little world that moves with the music.">
-  <meta name="theme-color" content="#EFE3C9">
+  <meta name="theme-color" content="#23120E">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,8 +14,7 @@
   <link rel="stylesheet" href="css/pixel.css">
   <script>
     (function () {
-      var t = localStorage.getItem('dalga:theme');
-      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      var t = localStorage.getItem('dalga:theme') || 'dark';   // dark unless the listener picked light
       document.documentElement.dataset.theme = t;
       document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#23120E' : '#EFE3C9';
       try {
@@ -89,7 +88,7 @@
             <button type="button" class="ghost ghost-text" id="sleepBtn" aria-haspopup="menu" aria-expanded="false" aria-pressed="false" data-i18n-aria="sleepTimer"><span data-icon="timer" data-size="24"></span><span class="sleep-word" data-i18n="sleep">Sleep</span><span id="sleepLabel"></span></button>
             <div class="menu" id="sleepMenu" role="menu" hidden></div>
           </div>
-          <a class="ghost" id="siteBtn" target="_blank" rel="noopener" data-i18n-aria="website" hidden><span data-icon="external" data-size="24"></span></a>
+          <button type="button" class="ghost" id="randomBtn" data-i18n-aria="randomStation"><span data-icon="dice" data-size="24"></span></button>
         </div>
       </div>
     </div>

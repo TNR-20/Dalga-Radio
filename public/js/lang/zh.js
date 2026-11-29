@@ -217,6 +217,7 @@ export default {
   playPause: '播放/停止',
   prev: '上一个电台',
   nextStation: '下一个电台',
+  randomStation: '随机电台',
   sleep: '睡眠',
   sleepOff: '关闭',
   minutes: '{m} 分钟',

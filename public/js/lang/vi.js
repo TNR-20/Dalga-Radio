@@ -217,6 +217,7 @@ export default {
   playPause: 'Phát / dừng',
   prev: 'Đài trước',
   nextStation: 'Đài tiếp theo',
+  randomStation: 'Đài ngẫu nhiên',
   sleep: 'Hẹn giờ',
   sleepOff: 'Tắt',
   minutes: '{m} phút',

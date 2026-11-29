@@ -233,6 +233,7 @@ export default {
   playPause: 'تشغيل / إيقاف',
   prev: 'المحطة السابقة',
   nextStation: 'المحطة التالية',
+  randomStation: 'محطة عشوائية',
   sleep: 'النوم',
   sleepOff: 'إيقاف',
   minutes: '{m} دقيقة',

@@ -217,6 +217,7 @@ export default {
   playPause: 'پخش / توقف',
   prev: 'ایستگاه قبلی',
   nextStation: 'ایستگاه بعدی',
+  randomStation: 'ایستگاه تصادفی',
   sleep: 'خواب',
   sleepOff: 'خاموش',
   minutes: '{m} دقیقه',

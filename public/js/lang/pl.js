@@ -227,6 +227,7 @@ export default {
   playPause: 'Graj / stop',
   prev: 'Poprzednia stacja',
   nextStation: 'Następna stacja',
+  randomStation: 'Losowa stacja',
   sleep: 'Usypianie',
   sleepOff: 'Wyłączone',
   minutes: '{m} min',
