@@ -15,7 +15,8 @@ public/js/config.js), the page reads those four guides live from it and these fi
 are only a fallback.
 
 Guides look a few days ahead at most, so run this again to refresh them. The GitHub
-Action in .github/workflows/pages.yml can do that every 3 hours (see its triggers).
+Action in .github/workflows/pages.yml can do that every 3 hours (its triggers are off
+here: dalgaradio.com is on Cloudflare Pages).
 """
 
 import argparse

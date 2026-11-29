@@ -142,7 +142,7 @@ Stream URLs change from time to time. If a station stops playing, search for it 
 GitHub Pages only serves files, so there Dalga runs without `server.py`. The page notices and does the work itself:
 
 - the station directory, countries and search come straight from Radio Browser. Only stations with https streams are listed, because browsers block `http://` audio on `https://` pages. All hand-picked stations stream over https.
-- program guides for TRT, NTV, BBC and WNYC, whose sites don't let web pages read them, come live from the Dalga relay (below) if you set one up. Otherwise, and whenever the relay can't be reached, they come from `data/guides/*.json`, saved by `tools/build_static.py` (the GitHub Action can rerun it every 3 hours).
+- program guides for TRT, NTV, BBC and WNYC, whose sites don't let web pages read them, come live from the Dalga relay (below) if you set one up. Otherwise, and whenever the relay can't be reached, they come from `data/guides/*.json`, saved by `tools/build_static.py` (the GitHub Action can rerun it every 3 hours if you turn its triggers on).
 - live guides and song titles from ABC, Radio France, dublab, NTS, KEXP and SomaFM come straight from their feeds: each listener's device reads them itself
 - not available without the server: song titles sent inside streams (most other music stations), and the relay. The on-air antenna shows a steady signal instead of the live level.
 
@@ -151,7 +151,7 @@ Dalga itself is live at <https://dalgaradio.com>, with the pixel version as its 
 1. Run `python tools/build_static.py site --home pixel`.
 2. In the Cloudflare dashboard, open **Workers & Pages → dalgaradio → Create deployment**, drag in the `site` folder, and click **Save and deploy**.
 
-The saved guides only refresh when you do this, but the relay serves the live ones anyway. `.github/workflows/pages.yml` can do the same on GitHub Pages: it rebuilds on every push to `main` and refreshes the saved guides every 3 hours.
+The saved guides only refresh when you do this, but the relay serves the live ones anyway. `.github/workflows/pages.yml` can do the same on GitHub Pages instead. In this repository it only runs by hand, because GitHub Pages is off here; its comments say how to make it run on every push and every 3 hours.
 
 To publish your own copy:
 
@@ -160,7 +160,7 @@ To publish your own copy:
 3. Open the **Actions** tab and run *Publish to GitHub Pages* (**Run workflow**). It takes about a minute; then the site is live.
 4. For your own domain, add these records at your domain's DNS provider: four `A` records for `@` pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`, and a `CNAME` for `www` pointing to `<your-name>.github.io`. Delete any other `A` record for `@`. Then type the domain under **Settings → Pages → Custom domain**, and tick **Enforce HTTPS** once GitHub has issued the certificate.
 
-To change stations, edit `data/stations.json` and push; the site rebuilds by itself. GitHub pauses scheduled workflows in repositories with no activity for 60 days, so if guides stop updating, open **Actions** and click **Run workflow** (or push any change).
+To rebuild on every push and refresh the guides every 3 hours, uncomment the `push` and `schedule` triggers in `.github/workflows/pages.yml`; then, to change stations, edit `data/stations.json` and push. GitHub pauses scheduled workflows in repositories with no activity for 60 days, so if guides stop updating, open **Actions** and click **Run workflow** (or push any change).
 
 Other static hosts: run `python tools/build_static.py` and upload the `site` folder it makes. Without the relay, the saved guides won't refresh by themselves; run it again to update them.
 
