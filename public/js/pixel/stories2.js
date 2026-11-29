@@ -184,8 +184,9 @@ Object.assign(STORIES, {
     },
   },
 
-  festival: {   // Holi by day (tap to throw colours), Diwali after dark (tap to light the lamps)
+  festival: {   // Holi by day (tap to throw colours), Diwali after dark (tap to light the lamps), where they're celebrated
     lands: ['tuktuk'],
+    ok: c => c.flag === 'IN' || c.flag === 'NP',
     make(J, c) { return c.phase === 'day' || c.phase === 'dawn' ? holi(J) : diwali(J); },
   },
 

@@ -332,8 +332,11 @@ export const EVENTS = {
   },
 };
 
+/** Where the northern (or southern) lights are actually seen. */
+export const auroraSky = c => ['nordic', 'ru'].includes(c.zone) || ['CA', 'GL', 'NZ', 'GB', 'IE', 'EE', 'LV', 'LT'].includes(c.flag);
+
 export const EVENT_OK = {
   balloon: c => c.phase !== 'night', birds: c => c.phase !== 'night', storks: c => c.phase !== 'night',
-  shooting: c => c.night, helicopter: c => c.phase === 'day', fireworks: c => c.phase !== 'day', aurora: c => c.night,
+  shooting: c => c.night, helicopter: c => c.phase === 'day', fireworks: c => c.phase !== 'day', aurora: c => c.night && auroraSky(c),
   parrots: c => c.phase !== 'night', kites: c => c.phase !== 'night',
 };

@@ -153,7 +153,7 @@ LANDS.desert = {
   far(px, ci, r, c) {
     const tone = tod(c, { day: '#E0C090', dusk: '#B07A6A', dawn: '#B07A6A', night: '#3A3048' });
     ridgeFill(px, ci, 71, [[60, 8], [20, 3]], 60, 66, tone);
-    const pyr = c.flag === 'EG' ? ((ci % 3) + 3) % 3 === 1 : ((ci % 9) + 9) % 9 === 4;
+    const pyr = (c.flag === 'EG' || c.flag === 'SD') && ((ci % 3) + 3) % 3 === 1;   // pyramids only where there are pyramids
     if (pyr) for (const [cx, s] of [[22, 22], [44, 14]]) for (let j = 0; j < s; j++) { px.rect(cx - j, 60 - s + j, j + 1, 1, tod(c, { day: '#E8C890', night: '#4A4058', dusk: '#C89A7A' })); px.rect(cx + 1, 60 - s + j, j, 1, tod(c, { day: '#C8A070', night: '#342C40', dusk: '#9A6A5A' })); }
   },
   mid(px, ci, r, c, props) {

@@ -41,24 +41,59 @@ const POOLS = {
 };
 // the station's country: every other song takes the radio somewhere that looks like home for that station
 const REGION_LIST = [
-  ['TR', 'bosphorus market steppe cappadocia sea island'], ['AZ', 'market sea city steppe'],
+  ['TR', 'bosphorus market steppe cappadocia sea island'], ['AZ', 'market sea city steppe'], ['GE AM', 'market snow forest city'],
   ['US', 'canyon highway city train fields'], ['MX', 'canyon fair beach jungle'], ['CA', 'forest fjord snow city arctic'],
   ['GB IE', 'train rain city canal fields'], ['FR', 'boulevard train beach fields'], ['BE NL', 'canal boulevard train fields'], ['DK', 'canal boulevard sea'],
   ['ES PT', 'boulevard beach fair fields island'], ['IT', 'canal boulevard beach fields island'], ['GR CY HR MT', 'island sea beach boulevard'],
   ['DE AT CH CZ PL SK', 'train forest snow fields'], ['HU RO BG', 'fields train forest'], ['UA', 'steppe fields train snow'],
-  ['RU', 'steppe train snow arctic'], ['KZ MN', 'steppe train snow'], ['GL', 'arctic fjord snow'],
+  ['RU', 'steppe train snow arctic'], ['KZ MN', 'steppe train snow'], ['UZ KG TJ TM', 'market steppe desert snow'], ['GL', 'arctic fjord snow'],
   ['NO SE FI IS', 'fjord forest snow arctic'], ['NZ', 'fjord forest sea'], ['AU', 'canyon beach sea'],
-  ['JP KR', 'neon blossom city synthwave'], ['CN TW', 'neon blossom market terraces'], ['HK SG', 'neon market city'],
-  ['TH VN LA KH MM', 'terraces beach market neon'], ['PH ID MY', 'terraces beach jungle market'],
-  ['IN PK BD LK', 'tuktuk market train city'], ['NP BT', 'tuktuk terraces snow'], ['EG', 'desert market city'], ['MA DZ TN', 'market desert beach'],
-  ['AE SA QA KW OM BH', 'desert city beach'], ['LB IL JO SY', 'market sea desert'],
-  ['KE TZ UG ET ZA ZW', 'savanna beach market'], ['NG GH SN CI', 'savanna beach market'], ['CM CD CG GA', 'jungle savanna market'],
-  ['BR CO VE', 'beach jungle fair city'], ['CU DO PR JM', 'beach fair city'], ['PE BO EC', 'andes jungle market'],
+  ['JP KR', 'neon blossom city synthwave'], ['CN TW', 'neon blossom terraces city'], ['HK SG', 'neon city sea'],
+  ['TH VN LA KH MM', 'terraces beach neon jungle'], ['PH ID MY', 'terraces beach jungle neon'],
+  ['IN', 'tuktuk market train desert'], ['PK BD LK', 'tuktuk market train city'], ['NP BT', 'tuktuk terraces snow'], ['EG SD', 'desert market city'], ['MA DZ TN', 'market desert beach'],
+  ['AE SA QA KW OM BH', 'desert city beach'], ['LB IL JO SY IQ', 'market sea desert'], ['IR', 'market desert snow city'],
+  ['KE TZ UG ET ZA ZW', 'savanna beach city'], ['NG GH SN CI', 'savanna beach city'], ['CM CD CG GA', 'jungle savanna beach'], ['ML NE TD MR', 'desert savanna city'],
+  ['BR CO VE', 'beach jungle fair city'], ['CU DO PR JM', 'beach fair city'], ['PE BO EC', 'andes jungle city'],
   ['CL', 'andes fjord canyon'], ['AR', 'boulevard andes fjord'], ['UY', 'boulevard beach fields'],
 ];
-// now and then the radio takes a detour anywhere in the world, to a place it hasn't been lately
-const WANDER = ['sea', 'city', 'highway', 'steppe', 'rain', 'oldies', 'snow', 'space', 'underwater', 'neon', 'canal', 'savanna', 'desert', 'canyon', 'fjord', 'boulevard', 'beach', 'forest', 'train', 'fair', 'synthwave', 'market', 'bosphorus', 'blossom', 'terraces', 'jungle', 'andes', 'tuktuk', 'cappadocia', 'clouds', 'arctic', 'island', 'fields'];
 const REGIONS = Object.fromEntries(REGION_LIST.flatMap(([codes, lands]) => codes.split(' ').map(k => [k, lands.split(' ')])));
+// which part of the world each country is in...
+const ZONE_LIST = [
+  ['tr', 'TR'], ['caucasus', 'AZ GE AM'], ['ru', 'RU'], ['centralasia', 'KZ KG UZ TJ TM MN AF'],
+  ['nordic', 'NO SE FI IS DK GL FO AX SJ'],
+  ['eu', 'GB IE FR BE NL LU DE AT CH LI PL CZ SK HU SI UA BY MD RO BG LT LV EE RS BA MK XK IM JE GG'],
+  ['med', 'ES PT IT GR CY MT HR ME AL SM VA MC AD GI'],
+  ['mena', 'EG MA DZ TN LY SD EH AE SA QA KW OM BH YE LB IL PS JO SY IQ IR'],
+  ['subsaharan', 'NG GH SN CI CM KE TZ UG ET ZA ZW CD CG GA AO MZ RW BI ZM MW BW NA LS SZ MG MU SC KM DJ SO ER SS CF TD NE ML BF BJ TG LR SL GN GW GM CV ST GQ MR RE YT'],
+  ['southasia', 'IN PK BD LK NP BT MV'], ['eastasia', 'JP KR KP CN TW HK MO'], ['seasia', 'TH VN LA KH MM PH ID MY SG BN TL'],
+  ['northam', 'US CA BM PM'],
+  ['latam', 'MX GT BZ SV HN NI CR PA CU DO PR JM HT BS BB TT GD LC VC AG DM KN AW CW BQ SX GP MQ GF CO VE EC PE BO CL AR UY PY BR GY SR FK'],
+  ['oceania', 'AU NZ PG FJ SB VU NC PF WS TO KI TV NR PW FM MH GU MP AS CK NU'],
+];
+const ZONES = Object.fromEntries(ZONE_LIST.flatMap(([zone, codes]) => codes.split(' ').map(k => [k, zone])));
+// ...and where each place belongs (parts of the world, or single countries). Places not listed fit anywhere:
+// the sea, the city, the highway, rain, jazz, rock, the old tram, the fair, synthwave, space, underwater, the clouds,
+// the studio, the stadium, the concert hall and the club. A place in a country's own list above always fits it.
+const LAND_ZONES = {
+  bosphorus: 'TR', halay: 'TR', cappadocia: 'TR', island: 'med TR',
+  steppe: 'tr caucasus centralasia ru UA', market: 'tr mena southasia caucasus centralasia',
+  desert: 'mena centralasia IN ML NE TD MR', savanna: 'subsaharan', jungle: 'latam subsaharan seasia LK',
+  canyon: 'northam MX AU', fjord: 'nordic CA CL AR NZ', arctic: 'nordic RU CA',
+  canal: 'eu nordic IT', boulevard: 'eu med AR UY', fields: 'eu med nordic ru caucasus tr northam oceania AR UY',
+  forest: 'eu med nordic ru caucasus tr northam eastasia NZ', snow: 'eu med nordic ru centralasia caucasus tr northam eastasia NP BT IR CL AR NZ',
+  train: 'eu med nordic ru centralasia caucasus tr northam latam southasia eastasia oceania',
+  beach: 'med mena subsaharan southasia seasia latam oceania US tr',
+  neon: 'eastasia seasia', blossom: 'eastasia', terraces: 'seasia eastasia NP BT', andes: 'PE BO EC CL AR CO', tuktuk: 'southasia',
+};
+const ZONED = Object.fromEntries(Object.entries(LAND_ZONES).map(([land, list]) => [land, new Set(list.split(' '))]));
+/** Does this place belong where the station is? (A station with no known country only gets the places that fit anywhere.) */
+export function belongs(land, country) {
+  const set = ZONED[land];
+  if (!set || REGIONS[country]?.includes(land)) return true;
+  return !!country && (set.has(country) || set.has(ZONES[country]));
+}
+// now and then the radio takes a detour to a place it hasn't been lately, somewhere in the same part of the world
+const WANDER = ['sea', 'city', 'highway', 'steppe', 'rain', 'oldies', 'snow', 'space', 'underwater', 'neon', 'canal', 'savanna', 'desert', 'canyon', 'fjord', 'boulevard', 'beach', 'forest', 'train', 'fair', 'synthwave', 'market', 'bosphorus', 'blossom', 'terraces', 'jungle', 'andes', 'tuktuk', 'cappadocia', 'clouds', 'arctic', 'island', 'fields'];
 // words in a song or programme title that take the radio somewhere ('*' = the word may go on: yağmur, yağmurlar)
 const KEYWORDS = [
   ['stadium', 'maç maçı maçın maçta maçlar* mac gol goal* futbol* football* soccer derbi* derby spor* sport* galatasaray* fenerbahçe* beşiktaş* trabzonspor* lig league* naklen*'],
@@ -131,12 +166,14 @@ export function chooseScene(info, chapter, prev, seen = []) {
   const mood = {};
   let why = null;
   for (const [k, re] of MOOD_RES) { const m = re.exec(f); if (m) { mood[k] = true; why ??= found(low, m); } }
-  for (const [land, re] of KEY_RES) { const m = re.exec(f); if (m) return { land, why: found(low, m), mood }; }
+  const country = info.station?.country || '';
+  for (const [land, re] of KEY_RES) { if (!belongs(land, country)) continue; const m = re.exec(f); if (m) return { land, why: found(low, m), mood }; }
   // no word to go by: songs alternate between places that look like the station's country and places for its genre,
-  // and every sixth song (every third without a home country) is a detour to anywhere at all
-  const region = REGIONS[info.station?.country];
+  // and every sixth song (every third without a home country) is a detour; all of them in the station's part of the world
+  const region = REGIONS[country];
   const pool = POOLS[info.genre] || POOLS[info.category] || POOLS.other;
-  const list = chapter % (region ? 6 : 3) === (region ? 5 : 2) ? WANDER : region && chapter % 2 === 0 ? region : pool;
+  let list = (chapter % (region ? 6 : 3) === (region ? 5 : 2) ? WANDER : region && chapter % 2 === 0 ? region : pool).filter(l => belongs(l, country));
+  if (list.length < 2) list = [...new Set([...(region || []), ...pool, ...WANDER])].filter(l => belongs(l, country));
   // somewhere never seen yet if there is one, else one of the few seen longest ago (so the order doesn't settle into a loop)
   const ago = land => { const i = seen.lastIndexOf(land); return i < 0 ? Infinity : seen.length - i; };
   const fits = shuffled(list).filter(l => l !== prev || list.length < 2).sort((a, b) => ago(b) - ago(a));
@@ -163,7 +200,7 @@ function contextFor(info, W, words, mood = {}) {
     season: m >= 8 && m <= 10 ? 'autumn' : m === 11 || m <= 1 ? 'winter' : m <= 4 ? 'spring' : 'summer',
     seed: st?.id || 'dalga', name: st?.name || 'Dalga', genre: info.genre, label: info.label,
     title: songText(info), show: info.program?.title || '',
-    place: st ? (st.city || words.country(st.country) || '') : '', flag: st?.country || '', mood,
+    place: st ? (st.city || words.country(st.country) || '') : '', flag: st?.country || '', zone: ZONES[st?.country] || null, mood,
   };
 }
 
@@ -581,7 +618,7 @@ class Journey {
 
   heroOpts(e) {
     const L = this.L, pose = this.idle > 40 ? 'sit' : this.speed > 1.5 ? 'walk' : 'stand';
-    let hat = L.hat;
+    let hat = typeof L.hat === 'function' ? L.hat(this.ctx) : L.hat;
     if (this.sleepUntil && !hat) hat = 'nightcap';
     return {
       frame: Math.floor(this.cam / 3), pose, sleep: pose === 'sit' && this.idle > 60, blink: this.blink > 0, look: this.look,

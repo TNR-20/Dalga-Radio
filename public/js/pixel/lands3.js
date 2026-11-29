@@ -4,7 +4,7 @@
 // Most bring their own way to travel: RIDES[mode](px, J, k) draws the radio and what it rides, and returns
 // { top, box? } (journey.js calls it). EXTRAS[extra] draws something the radio carries on foot.
 
-import { CW, H, bayer, noise, terrain, pick, tod, drawPerson, personLook, BALLOON } from './pixkit.js';
+import { CW, H, bayer, noise, terrain, pick, tod, drawPerson, personLook, BALLOON, DEER } from './pixkit.js';
 import { LANDS, drawWater } from './lands.js';
 
 export const RIDES = {};
@@ -62,7 +62,14 @@ function hall(px, x, base, c) {   // a temple hall with a sweeping roof
   px.set(x - 5, base - 14, roof); px.set(x + 38, base - 14, roof);
   px.rect(x + 14, base - 20, 6, 2, roof);
 }
-function torii(px, x, G, c) {   // the red gate
+function paifang(px, x, G, c) {   // a red gate with a tiled roof (China, Korea, Taiwan)
+  const red = c.night ? '#7A2A30' : '#C8302A', roof = c.night ? '#14161E' : '#2E4A3A', gold = c.night ? '#6A5A30' : '#E8B83A';
+  for (const px0 of [x + 1, x + 19]) px.rect(px0, G - 20, 2, 20, red);
+  px.rect(x, G - 20, 22, 4, red); px.rect(x + 7, G - 19, 8, 2, gold);
+  for (let j = 0; j < 3; j++) px.rect(x - 3 + j, G - 23 + j, 28 - j * 2, 1, roof);
+  px.set(x - 4, G - 24, roof); px.set(x + 25, G - 24, roof); px.rect(x + 9, G - 25, 4, 2, roof);
+}
+function torii(px, x, G, c) {   // the red gate of a Japanese shrine
   const red = c.night ? '#7A2A30' : '#D2302A', dark = c.night ? '#14101A' : '#2A1A1A';
   px.rect(x + 2, G - 22, 2, 22, red); px.rect(x + 18, G - 22, 2, 22, red);
   px.rect(x + 1, G - 2, 4, 2, dark); px.rect(x + 17, G - 2, 4, 2, dark);
@@ -85,7 +92,7 @@ LANDS.blossom = {
     for (let k = 0; k < 2; k++) cherry(px, 6 + k * 30 + Math.floor(r() * 14), 66, 12 + Math.floor(r() * 7), r, c);
   },
   near(px, ci, r, c, props) {
-    if (mod(ci, 3) === 1) { torii(px, 20, 70, c); return; }
+    if (mod(ci, 3) === 1) { (c.flag === 'JP' ? torii : paifang)(px, 20, 70, c); return; }
     if (r() < 0.5) {   // a stone lantern
       const x = 8 + Math.floor(r() * 44), st = c.night ? '#5A5A6A' : '#A8A69C', dk = c.night ? '#3A3A48' : '#7A7870';
       px.rect(x - 2, 68, 7, 2, dk); px.rect(x, 62, 3, 6, st);
@@ -139,7 +146,7 @@ EXTRAS.parasol = (px, J, x, top, t, e, o) => {   // a red paper parasol with a p
 // ---------------------------------------------------------------- rice terraces, on a water buffalo (Vietnam, Indonesia, the Philippines...)
 
 LANDS.terraces = {
-  G: 72, mode: 'buffalo', hat: 'conical', outdoor: true, events: ['storks', 'birds', 'plane', 'shooting', 'kites'],
+  G: 72, mode: 'buffalo', hat: c => (c.flag === 'NP' || c.flag === 'BT' ? undefined : 'conical'), outdoor: true, events: ['storks', 'birds', 'plane', 'shooting', 'kites'],
   far(px, ci, r, c) {
     const tone = tod(c, { day: '#7E9E94', dawn: '#5E5474', dusk: '#4E4264', night: '#1C2232' }), mist = tod(c, { day: '#A8C4C0', dawn: '#86708E', dusk: '#74608A', night: '#283046' });
     for (let x = 0; x < CW; x++) {   // steep green peaks, their feet lost in the morning haze
@@ -280,7 +287,11 @@ LANDS.jungle = {
       const col = c.night ? '#14261A' : '#3A6A2A', lf = c.night ? '#1E3A24' : '#5AA040';
       for (let j = 0; j < p.len; j++) { const x = sx + Math.round(Math.sin(t * 0.9 + p.ph + j * 0.15) * (j / p.len) * 2); px.set(x, p.y + j, col); if (j % 4 === 2) px.set(x + 1, p.y + j, lf); }
     },
-    toucan(px, sx, p, J, c, e, t) { px.sprite(TOUCAN, sx, p.y + (e.beatAge < 2 ? -1 : 0), { K: '#141414', W: '#F4F0E0', O: '#F28A2A', Y: '#F2D23E' }); if (Math.floor(t * 0.5 + sx) % 7 === 0) px.set(sx + 1, p.y + 1, '#3AA0E8'); },
+    toucan(px, sx, p, J, c, e, t) {   // a toucan in the Americas, a hornbill in Africa and Asia
+      const am = c.zone === 'latam' || c.zone === 'northam';
+      px.sprite(TOUCAN, sx, p.y + (e.beatAge < 2 ? -1 : 0), am ? { K: '#141414', W: '#F4F0E0', O: '#F28A2A', Y: '#F2D23E' } : { K: '#1E1E22', W: '#F4F0E0', O: '#F2D23E', Y: '#E2302A' });
+      if (am && Math.floor(t * 0.5 + sx) % 7 === 0) px.set(sx + 1, p.y + 1, '#3AA0E8');
+    },
     fall(px, sx, p, J, c, e, t) {
       for (let y = p.top; y < 57; y++) for (let i = 0; i < 4; i++) if (noise(sx + i, y - Math.floor(t * 22), 5) < 0.7) px.set(sx + i, y, c.night ? '#8AA0B0' : '#E8F4FF');
       px.dither(sx - 4, 54, 12, 4, '#F4F8FF', 0.45);
@@ -600,8 +611,9 @@ LANDS.arctic = {
       for (let j = -7; j <= 0; j++) { const half = Math.round(Math.sqrt(1 - (j / 7.5) ** 2) * 9); px.rect(x - half, y + j, half * 2 + 1, 1, ice); if (j % 2 === 0) for (let i = -half + (j % 4 ? 2 : 0); i < half; i += 4) px.set(x + i, y + j, crack); }
       px.rect(x + 5, y - 3, 6, 4, ice); px.rect(x + 8, y - 2, 3, 3, c.phase === 'day' ? '#3A4A6A' : '#F2C25E');
       if (c.phase !== 'day') props.push({ type: 'glow', x: x + 9, y: y - 1 });
-    } else if (r() < 0.4) props.push({ type: 'bear', x: 8 + Math.floor(r() * 40), ph: r() * 6 });
-    else if (r() < 0.4) {   // a stone figure, someone was here
+    } else if (r() < 0.4 && ['CA', 'GL', 'RU', 'NO', 'SJ'].includes(c.flag)) props.push({ type: 'bear', x: 8 + Math.floor(r() * 40), ph: r() * 6 });
+    else if (r() < 0.45 && ['NO', 'SE', 'FI', 'RU', 'IS'].includes(c.flag)) props.push({ type: 'reindeer', x: 8 + Math.floor(r() * 40), ph: r() * 6 });
+    else if (r() < 0.4 && ['CA', 'GL'].includes(c.flag)) {   // an inukshuk: a stone figure, someone was here
       const x = 10 + Math.floor(r() * 40), st = c.night ? '#3A3A4A' : '#6A6A72';
       px.rect(x, 64, 2, 4, st); px.rect(x + 4, 64, 2, 4, st); px.rect(x - 1, 61, 8, 3, st); px.rect(x + 1, 57, 4, 4, st); px.rect(x - 3, 59, 12, 2, st);
     }
@@ -619,6 +631,7 @@ LANDS.arctic = {
   props: {
     bear(px, sx, p, J, c, e, t) { const fr = Math.floor(t * 2 + p.ph) % 2; px.sprite(BEAR[fr], sx + Math.round((t * 2 + p.ph * 10) % 30) - 15, 59, { W: c.night ? '#C8C4C0' : '#F4F0E0', S: c.night ? '#9A96A0' : '#D8D0BC', K: '#1A1A1A', E: '#1A1A1A' }); },
     glow(px, sx, p) { px.dither(sx - 8, p.y - 6, 16, 10, '#8A6A3A', 0.16); },
+    reindeer(px, sx, p, J, c, e, t) { for (let k = 0; k < 2; k++) px.sprite(DEER[Math.floor(t * 2 + p.ph + k) % 2], sx + k * 12, 60 + k, { A: c.night ? '#4A4038' : '#8A6A4A', H: c.night ? '#6A6068' : '#9A8A7A', E: '#1A1A1A', T: '#F4F4F4' }); },
   },
 };
 RIDES.dogsled = (px, J, { mx, G, f, hopY, blitHero }) => {   // a wooden sled and a team of four huskies in pairs
@@ -763,12 +776,13 @@ LANDS.island = {
       px.set(hs.x + hs.w - 3, hs.y + 1, c.phase === 'night' ? '#F2C25E' : blue);
       if (hs.flower) for (let i = 0; i < 4; i++) px.set(hs.x + i, hs.y + 1 + (i % 2), c.night ? '#6A2A5A' : '#D8308A');
     }
-    if (mod(ci, 3) === 1) {   // a little church with a blue dome and a bell
-      const x = 26, y = Math.min(64, topAt(32) + 6);
+    if (mod(ci, 3) === 1) {   // a little church with a blue dome and a bell in Greece and Cyprus, a mosque in Türkiye, a bell tower elsewhere
+      const x = 26, y = Math.min(64, topAt(32) + 6), greek = c.flag === 'GR' || c.flag === 'CY', tr = c.flag === 'TR';
       px.rect(x, y - 7, 12, 8, white); px.rect(x + 11, y - 7, 1, 8, side);
-      for (let j = 0; j < 5; j++) { const half = Math.round(Math.sqrt(1 - (j / 5.2) ** 2) * 5); px.rect(x + 6 - half, y - 8 - j, half * 2, 1, blue); }
-      px.rect(x - 4, y - 11, 4, 12, white); px.rect(x - 3, y - 9, 2, 2, '#2A2A3A'); px.set(x - 2, y - 8, '#C9A04A');
-      px.rect(x + 4, y - 4, 3, 5, blue);
+      if (greek || tr) for (let j = 0; j < 5; j++) { const half = Math.round(Math.sqrt(1 - (j / 5.2) ** 2) * 5); px.rect(x + 6 - half, y - 8 - j, half * 2, 1, greek ? blue : white); }
+      if (tr) { px.rect(x - 3, y - 16, 2, 17, white); px.rect(x - 4, y - 11, 4, 1, side); px.set(x - 3, y - 17, side); px.set(x - 2, y - 17, side); px.set(x - 2, y - 18, side); }
+      else { px.rect(x - 4, y - 11, 4, 12, white); px.rect(x - 3, y - 9, 2, 2, '#2A2A3A'); px.set(x - 2, y - 8, '#C9A04A'); if (!greek) { px.rect(x - 4, y - 12, 4, 1, '#B5533C'); px.set(x - 3, y - 13, '#B5533C'); px.set(x - 2, y - 13, '#B5533C'); } }
+      px.rect(x + 4, y - 4, 3, 5, greek || tr ? blue : '#8A5A3A');
     }
     if (mod(ci, 5) === 3) props.push({ type: 'mill', x: 48, y: topAt(48) - 1 });
   },

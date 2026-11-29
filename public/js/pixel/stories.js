@@ -8,7 +8,7 @@
 // `lands` limits where a story can happen (those come up more often there); `ok` checks the moment.
 
 import { FPS, H, PAR, bayer, noise, clamp, pick, rand, drawText, textWidth, canRender, drawPerson, personLook, drawFlag, drawBike, heroSprite, MOX, MOY, BALLOON, CAMEL, DEER, FOX, RABBIT, OWL, BOTTLE, FISH } from './pixkit.js';
-import { EVENTS } from './events.js';
+import { EVENTS, auroraSky } from './events.js';
 import { GIRAFFE, ELEPHANT } from './lands2.js';
 
 const hit = (J, x, y, w, h, tap) => J.hits.push({ x, y, w, h, tap });
@@ -186,7 +186,8 @@ export const STORIES = {
   parade: {
     lands: ['city', 'boulevard', 'fair', 'market', 'neon', 'beach', 'oldies', 'tower', 'jazz'],
     make(J, c) {
-      const style = J.land === 'neon' ? 'dragon' : J.land === 'beach' ? 'samba' : 'band';
+      // a dragon dance where Chinese New Year is celebrated in the streets, samba in Latin America, a marching band elsewhere
+      const style = J.land === 'neon' && ['CN', 'TW', 'HK', 'MO', 'SG', 'MY', 'VN', 'ID', 'TH', 'PH'].includes(c.flag) ? 'dragon' : J.land === 'beach' && c.zone === 'latam' ? 'samba' : 'band';
       const n = style === 'dragon' ? 10 : 9, gap = style === 'dragon' ? 6 : 9;
       const looks = Array.from({ length: n }, () => personLook(seed()));
       let x = J.W + 6;
@@ -652,7 +653,7 @@ export const STORIES = {
 
   northern: {
     lands: ['fjord', 'snow', 'forest'],
-    ok: (c, J) => J.night || c.phase !== 'day',
+    ok: (c, J) => (J.night || c.phase !== 'day') && auroraSky(c),
     make(J) {
       let life = 0;
       const len = sec(26);
