@@ -25,7 +25,7 @@ export const EVENTS = {
     };
   },
   balloon(J) {
-    const many = J.land === 'steppe' || J.land === 'halay';
+    const many = J.land === 'steppe' || J.land === 'halay' || J.land === 'cappadocia';
     const pals = [['#E2553A', '#F2B23E'], ['#3AA197', '#F3E6CC'], ['#5A8AE0', '#F2B23E'], ['#C04AA0', '#F3E6CC'], ['#F2B23E', '#E2553A']];
     const list = Array.from({ length: many ? 3 + Math.floor(rand(3)) : 1 }, (_, i) => ({ x: J.W + 6 + i * rand(14, 34), y: rand(6, 30), v: rand(0.12, 0.3), pal: pals[(i + Math.floor(rand(5))) % 5], ph: rand(6) }));
     return {
@@ -279,6 +279,49 @@ export const EVENTS = {
     const y = rand(8, 24);
     return { z: 'sky', step() { x -= 0.7; return x > -10; }, draw(px, t) { const up = Math.floor(t * 6) % 2; px.rect(x, y, 3, 3, '#5A4A3A'); px.set(x, y, '#F2D23E'); px.line(x + 1, y + 1, x + 5, y + (up ? -2 : 3), '#5A4A3A'); px.line(x + 1, y + 1, x - 3, y + (up ? -2 : 3), '#5A4A3A'); } };
   },
+  petals(J) {   // a gust of wind blows a cloud of blossom past
+    const list = Array.from({ length: 36 }, () => ({ x: J.W + rand(60), y: rand(6, 76), vx: -rand(1.1, 2), ph: rand(6), c: pick(Math.random, ['#F8C8D8', '#F4A8C0', '#FFE6EE']) }));
+    return {
+      z: 'front', step() { for (const p of list) { p.x += p.vx - J.speed * 0.02; p.y += Math.sin(J.t * 4 + p.ph) * 0.35 + 0.1; } return list.some(p => p.x > -4); },
+      draw(px, t) { for (const p of list) { px.set(p.x, p.y, p.c); if (Math.floor(t * 5 + p.ph) % 2) px.set(p.x + 1, p.y, p.c); } },
+    };
+  },
+  parrots(J) {   // a squawking flock of parrots in every colour; tap them and they loop the loop
+    const cols = [['#E2302A', '#F2C83A'], ['#3A8AE0', '#F2C83A'], ['#3AB04A', '#E2302A'], ['#F2C83A', '#3A8AE0']];
+    const n = 4 + Math.floor(rand(3)), y = rand(8, 26);
+    const list = Array.from({ length: n }, (_, i) => ({ dx: i * 7 + rand(3), dy: (i % 2) * 4 + rand(2), c: cols[i % 4], ph: rand(6) }));
+    let x = J.W + 10, loop = 0;
+    return {
+      z: 'sky', step() { x -= 0.9; if (loop > 0) loop--; return x + n * 8 > -10; },
+      draw(px, t) {
+        const a = loop > 0 ? (40 - loop) / 40 * Math.PI * 2 : 0;
+        for (const b of list) {
+          const bx = Math.round(x + b.dx - Math.sin(a) * 10), by = Math.round(y + b.dy - (1 - Math.cos(a)) * 8 + Math.sin(t * 3 + b.ph)), up = Math.floor(t * 8 + b.ph) % 2;
+          px.rect(bx, by, 3, 2, b.c[0]); px.set(bx - 1, by + 1, b.c[0]); px.set(bx - 2, by + 2, b.c[1]); px.set(bx - 3, by + 2, b.c[1]);
+          px.set(bx - 1, by, '#F2E8C8'); px.set(bx + 1, by + (up ? -1 : 2), b.c[1]); px.set(bx + 2, by + (up ? -1 : 2), b.c[1]);
+        }
+        hit(J, x - 4, y - 4, n * 8 + 8, 16, () => { if (!loop) { loop = 40; J.say('!', 20); } });
+      },
+    };
+  },
+  kites(J) {   // kites dancing high over the rooftops and fields, their strings running down out of sight
+    const pals = [['#E2302A', '#F2C83A'], ['#3AA197', '#F3E6CC'], ['#C04AA0', '#F2B23E'], ['#3A6AE0', '#F4F4F4'], ['#F28A2A', '#3AA197']];
+    const list = Array.from({ length: 3 + Math.floor(rand(3)) }, () => ({ x: rand(J.W * 0.1, J.W * 0.95), y: rand(6, 24), c: pick(Math.random, pals), ph: rand(6), dive: 0 }));
+    let life = 0;
+    return {
+      z: 'sky', step() { life++; for (const k of list) { k.x -= 0.06 + J.speed * 0.008; if (k.dive > 0) k.dive--; } return life < 420; },
+      draw(px, t) {
+        const fade = Math.min(1, life / 30, (420 - life) / 30);
+        for (const k of list) {
+          const x = Math.round(k.x + Math.sin(t * 0.7 + k.ph) * 3), y = Math.round(k.y + Math.cos(t * 0.9 + k.ph) * 2 + Math.sin(k.dive / 30 * Math.PI) * 10);
+          for (let j = 0; j < 7; j++) if (bayer(x, y + j) < fade + 0.1) { const half = j < 3 ? j : 6 - j; for (let i = -half; i <= half; i++) px.set(x + i, y + j, (i < 0) === (j < 3) ? k.c[0] : k.c[1]); }
+          for (let s = 1; s < 40; s += 2) px.set(x - Math.round(s * 0.35), y + 6 + s, '#E8DCC0');
+          for (let s = 1; s < 6; s++) px.set(x + Math.round(Math.sin(t * 4 + s) * 1.2), y + 6 + s, s % 2 ? k.c[0] : k.c[1]);
+          hit(J, x - 4, y - 2, 9, 11, () => { if (!k.dive) { k.dive = 30; J.burst(x, y + 3, 'sparkle', 6); } });
+        }
+      },
+    };
+  },
   tumbleweed(J) {
     let x = J.W + 6, y = 0, vy = 0;
     const G = (J.L.G || 76) - 4;
@@ -292,4 +335,5 @@ export const EVENTS = {
 export const EVENT_OK = {
   balloon: c => c.phase !== 'night', birds: c => c.phase !== 'night', storks: c => c.phase !== 'night',
   shooting: c => c.night, helicopter: c => c.phase === 'day', fireworks: c => c.phase !== 'day', aurora: c => c.night,
+  parrots: c => c.phase !== 'night', kites: c => c.phase !== 'night',
 };

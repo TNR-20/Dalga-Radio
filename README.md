@@ -41,21 +41,25 @@ Open <http://127.0.0.1:8080/pixel> for the same radio drawn in pixels. Everythin
 
 **Every song is a new chapter.** When the song changes (or the programme, on stations that don't send song titles), the picture closes to a circle and opens somewhere new:
 
-- **Words in the title** pick a matching place, in Turkish or English and many other names: "yağmur" or "rain" leads to a rainy street, "deniz" to the sea, "İstanbul" to a Bosphorus ferry, "maç" to the stadium, "kar" to the snow, "yıldız" to space, "düğün" to a village *halay*, "Tokyo" or "neon" to a neon alley, "Sahara" or "deve" to the desert, "safari" to the savanna, "cowboy" to the canyons, "Venezia" to the canals, "kahve" or "Paris" to a café boulevard, "çarşı" or "bazaar" to a covered market, "retro" to a synthwave road, "tren" or "train" to a steam train. A small card in the corner says what's playing and, when a word picked the place, which one.
+- **Words in the title** pick a matching place, in Turkish or English and many other names: "yağmur" or "rain" leads to a rainy street, "deniz" to the sea, "İstanbul" to a Bosphorus ferry, "maç" to the stadium, "kar" to the snow, "yıldız" to space, "düğün" to a village *halay*, "Tokyo" or "neon" to a neon alley, "Sahara" or "deve" to the desert, "safari" to the savanna, "cowboy" to the canyons, "Venezia" to the canals, "kahve" or "Paris" to a café boulevard, "çarşı" or "bazaar" to a covered market, "retro" to a synthwave road, "tren" or "train" to a steam train, "Kapadokya" or "balon" to a balloon over Cappadocia, "symphony" or "Mozart" to the concert hall, "techno" or "club" to a dance club, "sakura" or "temple" to a temple garden, "rice" or "Bali" to the rice terraces, "jungle" or "monkey" to the rainforest, "llama" or "Peru" to the Andes, "Bollywood" or "Holi" to a rickshaw street, "Santorini" or "zeytin" to an island village, "lavender" or "çiçek" to the flower fields, "penguin" or "kutup" to the Arctic, and "dream", "sky" or "bulut" above the clouds. A small card in the corner says what's playing and, when a word picked the place, which one.
 - **Love songs** fill the scene with hearts. "Gece" makes it night, and "güneş" brings out the sun.
 - **Otherwise, songs take turns between the station's country and its genre.** Every other song goes somewhere that looks like where the station is:
-  - Japan and Korea: neon alleys in the rain, the city, a synthwave road.
-  - Kenya, Nigeria, Ghana, Senegal, South Africa: a safari, a tropical beach, a market.
+  - Japan, Korea, China, Taiwan: neon alleys in the rain, a temple garden in blossom, the city, a synthwave road.
+  - Vietnam, Thailand, Indonesia, the Philippines, Malaysia: rice terraces on a water buffalo, the beach, the rainforest, a market.
+  - India, Pakistan, Bangladesh, Sri Lanka, Nepal: a busy street by auto-rickshaw, the market, the steam train.
+  - Kenya, Nigeria, Ghana, Senegal, South Africa: a safari, a tropical beach, a market. Cameroon and the Congo: the rainforest.
   - Egypt, Morocco and the Gulf: the desert by camel (with pyramids for Egypt), a covered market.
   - The USA and Mexico: red canyons and the open road. Australia: canyons with kangaroos, and the beach.
-  - Norway, Sweden, Finland, New Zealand: a fjord by kayak, the forest, the snow.
-  - France, Spain, Portugal, Argentina: a café boulevard by bicycle (a lattice tower on the Paris skyline). The Netherlands, Belgium, Denmark and Italy: canals.
-  - Brazil, Colombia, Jamaica, the Philippines: the beach and the fair. Germany, Switzerland, the UK, India: the steam train.
-  - Türkiye: the Bosphorus, the covered market, the Anatolian hills, the sea.
+  - Peru, Bolivia, Ecuador, Chile: the Andes by llama, the rainforest. Brazil and Colombia: the beach, the rainforest and the fair.
+  - Norway, Sweden, Finland, Iceland, Greenland, Canada, Russia: a fjord by kayak, the Arctic by dog sled, the forest, the snow.
+  - France, Spain, Portugal, Italy: a café boulevard by bicycle (a lattice tower on the Paris skyline), fields of lavender or sunflowers by tractor. The Netherlands and Belgium: canals and tulip fields with windmills. Greece and Cyprus: a white island village by donkey.
+  - Germany, Switzerland, the UK: the steam train, the fields, the forest.
+  - Türkiye: the Bosphorus, the covered market, the Anatolian hills, a balloon over Cappadocia, the sea, an Aegean village.
 
-  The songs in between follow the genre, each through several places: pop (city, fair, beach, highway, Bosphorus, boulevard), jazz (jazz street, rain, boulevard, canals), rock (festival, highway, canyons, city), chill (sea, synthwave, underwater, beach, space, forest), world music (market, savanna, desert, steppe, halay), oldies (the old tram, the steam train, the boulevard, the sea), news (a radio studio and radio towers), and so on.
+  The songs in between follow the genre, each through several places: pop (city, fair, beach, highway, Bosphorus, boulevard, island, clouds), jazz (jazz street, rain, boulevard, canals), classical (the concert hall, canals, the boulevard, the fields), rock (festival, highway, canyons, city, the Arctic), chill (sea, synthwave, underwater, beach, space, forest, clouds, blossom), electronic and dance (the club, synthwave, neon, space), world music (market, savanna, desert, steppe, halay, rickshaw street, Andes, rainforest, rice terraces), oldies (the old tram, the steam train, the boulevard, the sea), news (a radio studio and radio towers), and so on.
+- **It keeps moving on.** The radio remembers the last 40 places it has been (in your browser): of the places that fit, it goes somewhere it hasn't been yet, or one of those it saw longest ago, so a long listen doesn't go round the same few. Every sixth song (every third for a station with no home country) is a detour anywhere in the world.
 
-**There are 29 places, each with its own way to travel:** a sailboat, an Istanbul ferry with gulls, a skateboard, a convertible, a paper hat, a kite, an umbrella, a fedora, crowd-surfing, the old tram, leading the halay with a red *mendil*, a microphone in the studio, a football in the stadium, a sled, a rocket, a submarine, a scooter through neon rain, a little painted canal boat, a safari jeep, a camel, a convertible past the mesas, a kayak, a bicycle with a flower basket, a straw hat on the beach, a lantern in the forest, a steam locomotive (the radio's face in the cab window), a balloon at the fair, a neon-lit car on a synthwave grid, and a shopping basket in the market. Passers-by walk the streets, beaches and markets (with umbrellas when it rains, sometimes a dog); tap one and they wave.
+**There are 41 places, each with its own way to travel:** a sailboat, an Istanbul ferry with gulls, a skateboard, a convertible, a paper hat, a kite, an umbrella, a fedora, crowd-surfing, the old tram, leading the halay with a red *mendil*, a microphone in the studio, a football in the stadium, a sled, a rocket, a submarine, a scooter through neon rain, a little painted canal boat, a safari jeep, a camel, a convertible past the mesas, a kayak, a bicycle with a flower basket, a straw hat on the beach, a lantern in the forest, a steam locomotive (the radio's face in the cab window), a balloon at the fair, a neon-lit car on a synthwave grid, a shopping basket in the market, a paper parasol in a temple garden, a water buffalo through the rice terraces (in a conical hat), a dugout canoe down a rainforest river, a llama in the Andes (in a knitted *chullo*), an auto-rickshaw, a hot-air balloon over Cappadocia's fairy chimneys, a paper plane above the clouds (in a flying cap), a husky sled across the Arctic, a conductor's baton in the concert hall, the DJ decks in a club, a donkey through a white island village, and a little red tractor past lavender, tulips, sunflowers or wheat. Passers-by walk the streets, beaches and markets (with umbrellas when it rains, sometimes a dog); tap one and they wave.
 
 **Stories happen on the way.** About 20 seconds after arriving somewhere, and every half minute or so after that, something happens that fits the place and the time of day. The corner card says what's going on ("Meanwhile…"), and most stories want a tap:
 - Anywhere outdoors: a storm rolls in (umbrella up, lightning, then a rainbow by day), a meteor shower (tap a falling star to make a wish), sky lanterns rising at night, a hot-air balloon festival, another little radio that walks along for a while.
@@ -64,6 +68,7 @@ Open <http://127.0.0.1:8080/pixel> for the same radio drawn in pixels. Everythin
 - Deserts, savannas and plains: a camel caravan, a sandstorm, animals at a waterhole, the great migration, wild horses, a flock of sheep crossing the road.
 - The north: the northern lights, forest animals gathering at a campfire, building a snowman one tap at a time.
 - Roads and rails: a hitchhiker (tap to give them a ride), a bike race, the train stopping at a station named after the station's city.
+- The newer places: feeding the koi in a temple pond, white egrets that follow the buffalo, a monkey that steals a note (tap it to get it back, with a banana), a condor that drops a golden feather, Holi colours by day and Diwali lamps at night, firing the balloon's burner to climb above the clouds, a flock that falls in behind the paper plane, seals popping up through the ice, a standing ovation in the concert hall, the club waiting for the drop, island cats asleep on the steps, and a beehive that shares its honey.
 - Special places: a wedding joining the halay (tap to pin gold on the couple), lighters at the concert, a couple dancing to the jazz, a listener calling the studio, a guest musician, a penalty kick, planting the station's flag on a tiny planet, a shipwreck with treasure, a flying carpet over the market, and a can toss at the fair that wins a teddy bear the radio carries.
 
 **It relates to the station:**
@@ -92,8 +97,8 @@ Open <http://127.0.0.1:8080/pixel> for the same radio drawn in pixels. Everythin
 
 The pixel page lives in `public/pixel.html`, `public/css/pixel.css` and `public/js/pixel/`:
 - `journey.js`: how places are chosen (title words, the station's country, the genre), and the journey itself.
-- `lands.js` and `lands2.js`: the places.
-- `stories.js`: the stories, with their captions in `public/js/i18n.js` and `public/js/lang/` (`story_*`).
+- `lands.js`, `lands2.js` and `lands3.js`: the places (`lands3.js` also draws its rides).
+- `stories.js` and `stories2.js`: the stories, with their captions in `public/js/i18n.js` and `public/js/lang/` (`story_*`).
 - `events.js`: smaller things that happen on the way.
 - `reveal.js`: the moment a new item is unlocked.
 - `pixkit.js`: drawing, the font, the radio character and flags.

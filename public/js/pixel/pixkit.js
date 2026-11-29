@@ -495,6 +495,25 @@ export function heroSprite(o) {
   } else if (head === 'fez') {
     for (let y = -4; y <= -1; y++) for (let x = (y < -2 ? 3 : 2); x <= (y < -2 ? 7 : 8); x++) s(x, y, '#C8302A');
     s(5, -5, '#1A1A1A'); s(6, -5, '#1A1A1A'); s(7, -4, '#1A1A1A'); s(8, -3, '#1A1A1A'); s(8, -2, '#F2B23E');
+  } else if (head === 'conical') {   // a woven conical hat
+    for (let x = -2; x <= 12; x++) s(x, -1, x % 3 === 0 ? '#C8AE76' : '#E8D49A');
+    for (let x = 0; x <= 10; x++) s(x, -2, x % 3 === 1 ? '#D8C08A' : '#EEDCA6');
+    for (let x = 2; x <= 8; x++) s(x, -3, '#F2E2B2');
+    for (let x = 4; x <= 6; x++) s(x, -4, '#F4E6BA');
+    s(5, -5, '#F6EAC4');
+  } else if (head === 'chullo') {   // a knitted Andean hat with ear flaps and a pompom
+    for (let x = 1; x <= 9; x++) { s(x, -1, x % 2 ? '#E2302A' : '#F2B23E'); s(x, -2, '#E2302A'); }
+    for (let x = 2; x <= 8; x++) s(x, -3, x % 3 === 0 ? '#F3EEE4' : '#3AA197');
+    for (let x = 4; x <= 6; x++) s(x, -4, '#E2302A');
+    s(5, -5, '#F2B23E');
+    for (const x of [-1, 11]) { s(x, 0, '#E2302A'); s(x, 1, '#E2302A'); s(x, 2, '#F2B23E'); s(x, 3, '#F2B23E'); }
+  } else if (head === 'aviator') {   // a leather flying cap, goggles pushed up
+    for (let x = 1; x <= 9; x++) s(x, -1, '#7A4A2A');
+    for (let x = 2; x <= 8; x++) s(x, -2, '#8A5A32');
+    for (let x = 3; x <= 7; x++) s(x, -3, '#7A4A2A');
+    for (const x of [2, 4, 5, 6, 8]) s(x, -2, '#3A3A3A');
+    s(3, -2, '#9AD8F0'); s(7, -2, '#9AD8F0');
+    for (const x of [-1, 11]) { s(x, 0, '#7A4A2A'); s(x, 1, '#7A4A2A'); }
   } else if (head === 'wizard') {
     for (let x = 0; x <= 10; x++) s(x, -1, '#3A2A6A');
     for (let k = 0; k < 7; k++) { const half = Math.max(0, 3 - Math.floor(k / 2)); for (let x = 5 - half; x <= 5 + half; x++) s(x + Math.floor(k / 3), -2 - k, '#4A3A8A'); }
@@ -573,7 +592,7 @@ export function drawAura(px, aura, hb, t, tall = 0) {
   }
 }
 /** How much a head item sticks up (so a halo floats above it). */
-export const HEAD_HEIGHT = { straw: 4, paper: 4, fedora: 4, nightcap: 3, beanie: 3, cap: 3, crown: 3, tophat: 6, fez: 5, wizard: 8 };
+export const HEAD_HEIGHT = { straw: 4, paper: 4, fedora: 4, nightcap: 3, beanie: 3, cap: 3, crown: 3, tophat: 6, fez: 5, wizard: 8, conical: 5, chullo: 5, aviator: 3 };
 
 // ---------------------------------------------------------------- flags (9×6) for the countries the stations come from
 

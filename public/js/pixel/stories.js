@@ -274,7 +274,7 @@ export const STORIES = {
   snack: {
     lands: ['neon', 'market', 'city', 'boulevard', 'fair', 'beach'],
     make(J) {
-      const kind = { neon: 'noodles', market: 'tea', beach: 'icecream', fair: 'candy', city: 'icecream', boulevard: 'crepe' }[J.land];
+      const kind = { neon: 'noodles', market: 'tea', tuktuk: 'tea', beach: 'icecream', fair: 'candy', city: 'icecream', boulevard: 'crepe' }[J.land] || 'tea';
       const aw = { noodles: ['#E2302A', '#F4F4F4'], tea: ['#2A4A8A', '#F2C83A'], icecream: ['#F28AB8', '#F4F4F4'], candy: ['#C04AA0', '#F4F4F4'], crepe: ['#2E6A4A', '#F4F4F4'] }[kind];
       const vendor = personLook(seed()), stopX = J.mx + 32;
       let wx = ahead(J, 8), ate = 0, wait = 0;

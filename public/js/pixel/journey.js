@@ -13,7 +13,9 @@
 import { FPS, H, PAR, col, rng, bayer, noise, clamp, pick, rand, hash, Px, drawText, textWidth, canRender, Ears, phaseOf, SKY, drawSky, moonPhase, celestial, drawCelestial, NOTE, HEART, HEART3, CAT, CAT_SIT, PAPER_PLANE, FISH, heroSprite, heroFace, MOX, MOY, drawPerson, personLook, drawBike, drawFlag, ITEMS, outfitFor, drawPet, drawTrail, drawAura, HEAD_HEIGHT } from './pixkit.js';
 import { LANDS } from './lands.js';
 import './lands2.js';
+import { RIDES, EXTRAS } from './lands3.js';
 import { STORIES } from './stories.js';
+import './stories2.js';
 import { makeReveal, drawReveal, skipReveal, outlineItem } from './reveal.js';
 import { EVENTS, EVENT_OK } from './events.js';
 import { recordGrid } from './sprites.js';
@@ -24,60 +26,80 @@ export { ITEMS };
 
 // ---------------------------------------------------------------- choosing where to go
 
-// each genre moves through a few lands, one per song
+// each genre moves through a few lands, one per song (a station's own genre first, then its shelf)
 const POOLS = {
-  pop: ['city', 'fair', 'beach', 'highway', 'bosphorus', 'boulevard'], urban: ['city', 'neon', 'highway', 'rock'],
-  news: ['studio', 'tower', 'studio', 'train'], turkish: ['steppe', 'halay', 'bosphorus', 'market'],
-  arabesk: ['rain', 'bosphorus', 'highway', 'desert'], jazz: ['jazz', 'rain', 'boulevard', 'canal'],
-  rock: ['rock', 'highway', 'canyon', 'city'], oldies: ['oldies', 'train', 'boulevard', 'sea'],
-  chill: ['sea', 'synthwave', 'underwater', 'beach', 'space', 'forest'], worldmusic: ['market', 'savanna', 'desert', 'steppe', 'halay'],
-  latin: ['beach', 'fair', 'boulevard', 'city'], roots: ['forest', 'train', 'steppe', 'fjord'],
-  faith: ['desert', 'steppe', 'snow', 'sea'], other: ['sea', 'space', 'forest', 'fair', 'underwater'],
+  pop: ['city', 'fair', 'beach', 'highway', 'bosphorus', 'boulevard', 'island', 'clouds'], urban: ['city', 'neon', 'highway', 'rock', 'club'],
+  news: ['studio', 'tower', 'studio', 'train'], turkish: ['steppe', 'halay', 'bosphorus', 'market', 'cappadocia'],
+  arabesk: ['rain', 'bosphorus', 'highway', 'desert', 'cappadocia'], jazz: ['jazz', 'rain', 'boulevard', 'canal'],
+  classical: ['concert', 'canal', 'boulevard', 'snow', 'fields', 'blossom'],
+  rock: ['rock', 'highway', 'canyon', 'city', 'arctic'], oldies: ['oldies', 'train', 'boulevard', 'sea', 'fields'],
+  chill: ['sea', 'synthwave', 'underwater', 'beach', 'space', 'forest', 'clouds', 'blossom'],
+  electronic: ['club', 'synthwave', 'neon', 'space', 'city', 'clouds'], dance: ['club', 'synthwave', 'neon', 'city', 'fair'],
+  worldmusic: ['market', 'savanna', 'desert', 'steppe', 'halay', 'tuktuk', 'andes', 'jungle', 'terraces'],
+  latin: ['beach', 'fair', 'boulevard', 'city', 'jungle', 'andes'], roots: ['forest', 'train', 'steppe', 'fjord', 'fields', 'andes'],
+  faith: ['desert', 'steppe', 'snow', 'sea', 'clouds', 'blossom'], other: ['sea', 'space', 'forest', 'fair', 'underwater', 'clouds', 'arctic'],
 };
 // the station's country: every other song takes the radio somewhere that looks like home for that station
 const REGION_LIST = [
-  ['TR', 'bosphorus market steppe sea'], ['AZ', 'market sea city'],
-  ['US', 'canyon highway city train'], ['MX', 'canyon fair beach'], ['CA', 'forest fjord snow city'],
-  ['GB IE', 'train rain city canal'], ['FR', 'boulevard train beach'], ['BE NL', 'canal boulevard train'], ['DK', 'canal boulevard sea'],
-  ['ES PT', 'boulevard beach fair'], ['IT', 'canal boulevard beach'], ['GR CY HR', 'sea beach boulevard'],
-  ['DE AT CH CZ PL HU SK', 'train forest snow'], ['UA RU KZ MN', 'steppe train snow'],
-  ['NO SE FI IS', 'fjord forest snow'], ['NZ', 'fjord forest sea'], ['AU', 'canyon beach sea'],
-  ['JP KR', 'neon city synthwave'], ['HK SG TW CN', 'neon market city'], ['TH VN PH ID MY', 'beach neon market'],
-  ['IN PK BD LK NP', 'market train city'], ['EG', 'desert market city'], ['MA DZ TN', 'market desert beach'],
+  ['TR', 'bosphorus market steppe cappadocia sea island'], ['AZ', 'market sea city steppe'],
+  ['US', 'canyon highway city train fields'], ['MX', 'canyon fair beach jungle'], ['CA', 'forest fjord snow city arctic'],
+  ['GB IE', 'train rain city canal fields'], ['FR', 'boulevard train beach fields'], ['BE NL', 'canal boulevard train fields'], ['DK', 'canal boulevard sea'],
+  ['ES PT', 'boulevard beach fair fields island'], ['IT', 'canal boulevard beach fields island'], ['GR CY HR MT', 'island sea beach boulevard'],
+  ['DE AT CH CZ PL SK', 'train forest snow fields'], ['HU RO BG', 'fields train forest'], ['UA', 'steppe fields train snow'],
+  ['RU', 'steppe train snow arctic'], ['KZ MN', 'steppe train snow'], ['GL', 'arctic fjord snow'],
+  ['NO SE FI IS', 'fjord forest snow arctic'], ['NZ', 'fjord forest sea'], ['AU', 'canyon beach sea'],
+  ['JP KR', 'neon blossom city synthwave'], ['CN TW', 'neon blossom market terraces'], ['HK SG', 'neon market city'],
+  ['TH VN LA KH MM', 'terraces beach market neon'], ['PH ID MY', 'terraces beach jungle market'],
+  ['IN PK BD LK', 'tuktuk market train city'], ['NP BT', 'tuktuk terraces snow'], ['EG', 'desert market city'], ['MA DZ TN', 'market desert beach'],
   ['AE SA QA KW OM BH', 'desert city beach'], ['LB IL JO SY', 'market sea desert'],
-  ['KE TZ UG ET ZA NG GH SN CI CM ZW', 'savanna beach market'],
-  ['BR CO CU DO PR JM VE', 'beach fair city'], ['AR CL PE UY BO', 'boulevard fjord canyon'],
+  ['KE TZ UG ET ZA ZW', 'savanna beach market'], ['NG GH SN CI', 'savanna beach market'], ['CM CD CG GA', 'jungle savanna market'],
+  ['BR CO VE', 'beach jungle fair city'], ['CU DO PR JM', 'beach fair city'], ['PE BO EC', 'andes jungle market'],
+  ['CL', 'andes fjord canyon'], ['AR', 'boulevard andes fjord'], ['UY', 'boulevard beach fields'],
 ];
+// now and then the radio takes a detour anywhere in the world, to a place it hasn't been lately
+const WANDER = ['sea', 'city', 'highway', 'steppe', 'rain', 'oldies', 'snow', 'space', 'underwater', 'neon', 'canal', 'savanna', 'desert', 'canyon', 'fjord', 'boulevard', 'beach', 'forest', 'train', 'fair', 'synthwave', 'market', 'bosphorus', 'blossom', 'terraces', 'jungle', 'andes', 'tuktuk', 'cappadocia', 'clouds', 'arctic', 'island', 'fields'];
 const REGIONS = Object.fromEntries(REGION_LIST.flatMap(([codes, lands]) => codes.split(' ').map(k => [k, lands.split(' ')])));
 // words in a song or programme title that take the radio somewhere ('*' = the word may go on: yağmur, yağmurlar)
 const KEYWORDS = [
-  ['stadium', 'maç* mac gol goal* futbol* football* soccer derbi* derby spor* sport* galatasaray* fenerbahçe* beşiktaş* trabzonspor* lig league* naklen*'],
+  ['stadium', 'maç maçı maçın maçta maçlar* mac gol goal* futbol* football* soccer derbi* derby spor* sport* galatasaray* fenerbahçe* beşiktaş* trabzonspor* lig league* naklen*'],
   ['bosphorus', 'istanbul* boğaz* vapur* galata* üsküdar* kadıköy* beyoğlu* bosphorus eminönü* ortaköy*'],
+  ['cappadocia', 'kapadokya* cappadocia* göreme* ürgüp* peribaca* balon* balloon*'],
+  ['concert', 'symphon* senfoni* orchestr* orkestr* opera operas operası concerto* konçerto* sonata* sonat mozart* beethoven* bach chopin* vivaldi* tchaikovsk* çaykovski* brahms* haydn* schubert* verdi* puccini* debussy* requiem* nocturne* noktürn* philharmon* filarmon* overture* uvertür* adagio* allegro* andante* ballet* bale classical* classique* klassik*'],
+  ['club', 'club* clubbing kulüp* disco* disko* techno* tekno* rave raver* dj deejay* remix* edm trance* dancefloor* afterparty*'],
+  ['arctic', 'arctic* arktik* polar* kutup* igloo* iglo* penguen* penguin* husky* huskies inuit* iceberg* buzdağ* alaska* greenland* grönland* siberia* sibirya* lapland* laponya* eskimo*'],
+  ['blossom', 'sakura* cherry* kiraz* blossom* hanami* kyoto* temple* tapınak* zen bonsai* pagoda* pagod* geisha* samurai* kimono* bahar baharı baharda spring springtime ilkbahar*'],
+  ['terraces', 'rice pirinç* çeltik* paddy paddies terrace* teras* bali balinese vietnam* saigon* hanoi* mekong* buffalo* manda pho'],
+  ['jungle', 'jungle* cangıl* amazon* amazonas rainforest* parrot* papağan* toucan* tukan* monkey* maymun* tarzan* congo* kongo* borneo* anaconda*'],
+  ['andes', 'andes andean llama* lama lamas alpaca* alpaka* peru* inca* inka* machu* condor* kondor* cusco* cuzco* titicaca* quechua* bolivia* charango* pachamama*'],
+  ['tuktuk', 'bollywood* india* hindistan* hint delhi* mumbai* bombay* chai masala* holi diwali* divali* raga ragas sitar* tabla punjab* pencap* bhangra* desi kolkata* calcutta* rickshaw* tuktuk* curry* bengal* goa'],
+  ['island', 'santorini* mykonos* greece* yunan* ege aegean* sirtaki* zorba* bouzouki* buzuki* ouzo* akdeniz* mediterran* crete* girit* rodos* rhodes* bodrum* çeşme* zeytin* olive* kalimera* cyclad* kiklad* naxos*'],
   ['snow', 'kar karlı kış* snow* winter* ayaz* frozen frost* noel christmas* aralık* december'],
   ['space', 'yıldız* star stars uzay* space* galaxy* galaksi* gezegen* planet* roket* rocket* cosmic* kozmik* evren* universe* astronaut* mars'],
+  ['clouds', 'cloud* bulut* gökyüz* sky skies heaven* cennet* angel* melek* dream* rüya* hayal* fly flying flight* uçuş* kanat* wing* paradise* özgür* freedom* free'],
   ['underwater', 'derin* deep okyanus* ocean* balık* fish* sualtı* underwater* mercan* coral* mavi blue'],
-  ['beach', 'plaj* beach* tropi* palm* palmiye* reggae* samba* bossa* copacabana* hawai* aloha* caribbean* karayip* rio ipanema* coconut* hindistan*'],
+  ['beach', 'plaj* beach* tropi* palm* palmiye* reggae* samba* bossa* copacabana* hawai* aloha* caribbean* karayip* rio ipanema* coconut*'],
   ['sea', 'deniz* sea sahil* kumsal* ada adalar* island* martı* dalga* wave* yelken* sail* liman* harbo* kıyı* shore*'],
-  ['rain', 'yağmur* rain* storm* fırtına* gözyaş* tears ağla* cry* bulut* cloud* hüzün* sonbahar* autumn*'],
+  ['rain', 'yağmur* rain* storm* fırtına* gözyaş* tears ağla* cry* hüzün* sonbahar* autumn*'],
   ['halay', 'düğün* halay* davul* zurna* horon* kına* gelin* kolbastı* wedding*'],
   ['synthwave', 'synth* retro* 80s 1980* outrun* vapor* cyber* laser* lazer* arcade* atari*'],
-  ['neon', 'neon* tokyo* japon* japan* seoul* seul kore* korea* kpop k-pop jpop j-pop anime* sakura* osaka* shibuya* hong kong* kawaii*'],
+  ['neon', 'neon* tokyo* japon* japan* seoul* seul kore* korea* kpop k-pop jpop j-pop anime* osaka* shibuya* hong kong* kawaii*'],
   ['rock', 'rock* metal* ateş* fire burn* scream* çığlık* konser* concert*'],
   ['jazz', 'jazz* caz blues* swing* saksafon* saxophone* piano* piyano*'],
   ['oldies', 'eski* nostalji* hatıra* memory memories remember* yesterday* dün geçmiş* 45lik'],
-  ['canal', 'canal* venedik* venice* venezia* amsterdam* gondol* gondola* tulip* lale*'],
-  ['savanna', 'safari* savan* afrika* africa* aslan* lion* lions zürafa* giraffe* fil elephant* zebra* kenya* serengeti* jungle* cangıl* kilimanjaro*'],
+  ['canal', 'canal* venedik* venice* venezia* amsterdam* gondol* gondola*'],
+  ['savanna', 'safari* savan* afrika* africa* aslan* lion* lions zürafa* giraffe* fil elephant* zebra* kenya* serengeti* kilimanjaro*'],
   ['desert', 'çöl* desert* sahra* sahara* deve* camel* kum sand* vaha oasis* mısır egypt* kahire cairo dubai* arabia* bedevi* bedouin*'],
   ['canyon', 'kanyon* canyon* western* kovboy* cowboy* texas* arizona* country route vegas* nashville* desperado* outlaw*'],
-  ['fjord', 'fiyort* fjord* norveç* norway* nordic* viking* buzul* glacier* aurora* kutup* arctic* iceland* izlanda*'],
+  ['fjord', 'fiyort* fjord* norveç* norway* nordic* viking* buzul* glacier* aurora* iceland* izlanda*'],
   ['boulevard', 'paris* bulvar* boulevard* kafe* cafe* café* kahve* coffee* fransız* french* bonjour* bisiklet* bicycle* bike* croissant* parisien*'],
   ['market', 'kapalıçarşı* çarşı* pazar* bazaar* bazar* market* souk* baharat* spice* halı* carpet* kilim* marrakesh* marakeş* misk* lokum*'],
-  ['fair', 'lunapark* funfair* fair carnival* karnaval* festival* festiv* circus* sirk* bayram* panayır* balon* balloon*'],
+  ['fair', 'lunapark* funfair* fair carnival* karnaval* festival* festiv* circus* sirk* bayram* panayır*'],
   ['train', 'tren* train* trains rail* raylar* istasyon* locomotive* lokomotif* express* ekspres* vagon* garı* gar'],
+  ['fields', 'lavanta* lavender* provence* toscana* tuscany* toskana* sunflower* ayçiçe* girasol* tournesol* tulip* lale* vineyard* üzüm* grape* harvest* hasat* meadow* çayır* çiçek* flower* fleur* flores flor bee bees arı honey* farm* çiftlik* tractor* traktör* poppy poppies gelincik* buğday* wheat* tarla* field*'],
   ['forest', 'orman* forest* woods tree* ağaç* yaprak* leaf leaves baykuş* owl kamp* camp* geyik* deer* tilki* fox* wild*'],
   ['highway', 'yol yollar* road* highway* drive* driving araba* otoban* otoyol* ride riding kaç* escape* hız* speed* yolculu* travel*'],
-  ['city', 'şehir* city cities downtown* sokak* street* club* kulüp* party* parti* dance* dans*'],
-  ['steppe', 'dağ* mountain* köy* village* toprak* ova* yayla* rüzgar* wind* tarla* field* anadolu* memleket* bozkır* steppe* horse* horses atlar*'],
+  ['city', 'şehir* city cities downtown* sokak* street* party* parti* dance* dans*'],
+  ['steppe', 'dağ* mountain* köy* village* toprak* ova* yayla* rüzgar* wind* anadolu* memleket* bozkır* steppe* horse* horses atlar*'],
 ];
 const MOODS = [
   ['love', 'aşk* love* sevda* sevgili* kalp* heart* gönül* yar yarim* canım* darling* aşkım* amor* amour* liebe* sevgi* seviyorum*'],
@@ -99,22 +121,37 @@ function found(low, m) {
   const w = low.slice(m.index, end < 0 ? undefined : end).replace(/[^\p{L}\p{N}'’-]+$/u, '');
   return w ? w[0].toLocaleUpperCase('tr') + w.slice(1) : m[0];
 }
-export function chooseScene(info, chapter, prev) {
+/**
+ * Where the next song goes. `seen` is the list of places visited lately (oldest first): among the places that fit,
+ * the one not seen for longest wins, so a long listen keeps moving on instead of going round the same few.
+ */
+export function chooseScene(info, chapter, prev, seen = []) {
   const text = [info.track?.title, info.track?.artist, info.program?.title].filter(Boolean).join(' · ');
   const low = text.toLocaleLowerCase('tr'), f = fold(low);
   const mood = {};
   let why = null;
   for (const [k, re] of MOOD_RES) { const m = re.exec(f); if (m) { mood[k] = true; why ??= found(low, m); } }
   for (const [land, re] of KEY_RES) { const m = re.exec(f); if (m) return { land, why: found(low, m), mood }; }
-  // no word to go by: songs alternate between places that look like the station's country and places for its genre
+  // no word to go by: songs alternate between places that look like the station's country and places for its genre,
+  // and every sixth song (every third without a home country) is a detour to anywhere at all
   const region = REGIONS[info.station?.country];
-  const home = region && chapter % 2 === 0;
-  const list = home ? region : POOLS[info.category] || POOLS.other;
-  const k = hash(info.station?.id || '') + (region ? Math.floor(chapter / 2) : chapter);
-  let land = list[k % list.length];
-  if (land === prev && list.length > 1) land = list[(k + 1) % list.length];
-  return { land, why, mood };
+  const pool = POOLS[info.genre] || POOLS[info.category] || POOLS.other;
+  const list = chapter % (region ? 6 : 3) === (region ? 5 : 2) ? WANDER : region && chapter % 2 === 0 ? region : pool;
+  // somewhere never seen yet if there is one, else one of the few seen longest ago (so the order doesn't settle into a loop)
+  const ago = land => { const i = seen.lastIndexOf(land); return i < 0 ? Infinity : seen.length - i; };
+  const fits = shuffled(list).filter(l => l !== prev || list.length < 2).sort((a, b) => ago(b) - ago(a));
+  const fresh = fits.filter(l => ago(l) === Infinity);
+  const choice = fresh.length ? fresh : fits.slice(0, Math.max(1, Math.ceil(fits.length / 3)));
+  return { land: choice[Math.floor(Math.random() * choice.length)], why, mood };
 }
+function shuffled(list) {
+  const a = [...new Set(list)];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+const SEEN_KEY = 'dalga:px:seen';
+function loadSeen() { try { const v = JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); return Array.isArray(v) ? v.filter(l => LANDS[l]).slice(-40) : []; } catch { return []; } }
+function saveSeen(list) { try { localStorage.setItem(SEEN_KEY, JSON.stringify(list.slice(-40))); } catch {} }
 function contextFor(info, W, words, mood = {}) {
   const d = new Date();
   let hour = d.getHours() + d.getMinutes() / 60;
@@ -152,6 +189,7 @@ class Journey {
     this.fav = null; this.favStation = null; this.sleepUntil = null;
     this.walkers = []; this.story = null; this.nextStory = 18; this.lastStory = null; this.t = 0;
     this.reveals = []; this.reveal = null; this.spot = null;
+    this.seen = loadSeen();
   }
   get mx() { return Math.round(this.W * 0.28); }
   get L() { return LANDS[this.land]; }
@@ -173,13 +211,14 @@ class Journey {
     const newStation = a.sid !== this.arrivedAt;
     this.arrivedAt = a.sid;
     this.land = a.land; this.ctx = a.ctx;
+    if (a.sid && !this.fixedTime && this.seen[this.seen.length - 1] !== a.land) { this.seen.push(a.land); saveSeen(this.seen); }
     this.purge();
     this.story = null; this.nextStory = this.t + 16 + rand(8);
     if (!a.sid) return;
     if (newStation && a.ctx.place) this.hooks.caption('place', a.ctx.place, null, a.ctx.flag);
     if (a.ctx.title) this.hooks.caption('song', a.ctx.title, a.why);
     else if (a.ctx.show) this.hooks.caption('show', a.ctx.show, a.why);
-    if (newStation && !this.L.still && canRender(a.ctx.place)) this.signs.push({ wx: this.cam + this.W * 0.85 });
+    if (newStation && !this.L.still && !this.L.noSign && canRender(a.ctx.place)) this.signs.push({ wx: this.cam + this.W * 0.85 });
     this.cheer = 14; this.say('note', 40);
   }
   purge() {
@@ -310,6 +349,7 @@ class Journey {
       return;
     }
     this.hop = this.hopMax = 12; this.hopH = 12;   // jump: high notes can only be caught in the air
+    if (this.L.tap?.(this, x, y)) return;
     const L = this.land;
     if (L === 'stadium') this.kick();
     else if (L === 'space') { this.speed += 30; this.burst(x, y, 'sparkle', 10); }
@@ -330,10 +370,10 @@ class Journey {
     if (sid !== this.stationId) {
       const first = this.stationId === undefined;
       this.stationId = sid; this.chapter = 0; this.chapterKey = key;
-      this.go(chooseScene(info, 0, this.land), info, first || reduced ? 'now' : 'wave');
+      this.go(chooseScene(info, 0, this.land, this.seen), info, first || reduced ? 'now' : 'wave');
     } else if (key !== this.chapterKey) {
       this.chapterKey = key; this.chapter++;
-      this.go(chooseScene(info, this.chapter, this.land), info, reduced ? 'now' : 'iris');
+      this.go(chooseScene(info, this.chapter, this.land, this.seen), info, reduced ? 'now' : 'iris');
     }
     if (this.trans > 0) {
       this.trans--;
@@ -367,7 +407,8 @@ class Journey {
       if (e.beat && v > 0.92 && !this.calm) this.shake = 2;
       if (e.drop) {
         this.hop = this.hopMax = 14; this.hopH = 10; this.cheer = 18; this.say('!', 30);
-        if (this.land === 'stadium') { this.kick(); this.goal = 50; this.crowdWave = 60; this.burst(this.W / 2, 10, 'confetti', 40); }
+        if (L.drop) L.drop(this, e);
+        else if (this.land === 'stadium') { this.kick(); this.goal = 50; this.crowdWave = 60; this.burst(this.W / 2, 10, 'confetti', 40); }
         else if (this.night || this.land === 'rock') { this.rocket(rand(this.W * 0.2, this.W * 0.8)); this.rocket(rand(this.W * 0.2, this.W * 0.8)); }
         else this.burst(rand(this.W * 0.3, this.W * 0.9), 6, 'confetti', 30);
       }
@@ -433,7 +474,7 @@ class Journey {
     this.hits = [];
     const skyKind = L.sky || 'time';
     drawSky(px, 0, 0, W, H, SKY[skyKind === 'time' ? c.phase : skyKind]);
-    if (this.night && skyKind !== 'rain' && skyKind !== 'water' && skyKind !== 'bazaar') {
+    if (this.night && !L.indoor && skyKind !== 'rain' && skyKind !== 'water' && skyKind !== 'bazaar') {
       const tick = Math.floor(t * 3);
       for (let i = 0; i < W / 4; i++) px.set(Math.floor(noise(i, 1, 33) * W), Math.floor(noise(i, 2, 33) * 46), noise(i, tick, 7) < 0.12 + e.treble * 0.35 ? '#FFF6D8' : '#6E6898');
     }
@@ -464,7 +505,7 @@ class Journey {
     L.overlay?.(px, this, c, e, t, f);
     for (const ev of this.events) if (ev.z === 'front') ev.draw(px, t, f);
     this.story?.front?.(px, t, f, e);
-    if (L.outdoor && !L.dry) this.drawSeason(px, t);
+    if (L.outdoor && !L.dry && !L.noSeason) this.drawSeason(px, t);
     if (L.outdoor && !L.dry && this.weather.kind === 'shower') { if (c.season === 'winter') this.snowfall(px, e, t, 1.2); else this.rain(px, e, t, f, px.w / 2, '#8A9AC8'); }
     for (const ev of this.events) if (ev.z === 'top') ev.draw(px, t, f);
     this.story?.top?.(px, t, f, e);
@@ -545,7 +586,7 @@ class Journey {
     return {
       frame: Math.floor(this.cam / 3), pose, sleep: pose === 'sit' && this.idle > 60, blink: this.blink > 0, look: this.look,
       mouth: this.shh > 0 ? 'shh' : this.mouth > 0 ? 'o' : 'smile', glow: e.beatAge < 2, pulse: e.bass > 0.6 && !this.muted, bob: e.beatAge < 3,
-      cheer: this.cheer > 0, wear: this.wear, tick: this.f, hat, phones: this.land === 'studio', thrust: this.hop > 0 || this.speed > 14,
+      cheer: this.cheer > 0, wear: this.wear, tick: this.f, hat, phones: this.land === 'studio' || !!L.phones, thrust: this.hop > 0 || this.speed > 14,
     };
   }
 
@@ -564,7 +605,7 @@ class Journey {
     };
     let top = G - 11, box = null;
     if (this.trans > 0 && this.transKind === 'wave') { this.heroBox = { x: mx, y: 40, w: 11, h: 11 }; return; }
-    if (this.wear.trail && this.heroBox && (this.speed > 1.5 || mode === 'rocket' || mode === 'sub' || mode === 'carpet')) this.parts.push(...drawTrail(px, this.wear.trail, this.heroBox, t, f));
+    if (this.wear.trail && this.heroBox && (this.speed > 1.5 || mode === 'rocket' || mode === 'sub' || mode === 'carpet' || mode === 'glider' || mode === 'balloon')) this.parts.push(...drawTrail(px, this.wear.trail, this.heroBox, t, f));
     switch (mode) {
       case 'boat': {
         const bob = Math.round(Math.sin(t * 2));
@@ -717,7 +758,9 @@ class Journey {
         if (this.speed > 6 && f % 2 === 0) this.parts.push({ x: mx - 3, y: G - 1, vx: rand(-0.8, -0.3), vy: rand(-0.6, -0.2), g: 0.04, life: 0, max: 14, c: '#FFFFFF' });
         break;
       }
-      default: {   // on foot
+      default: {
+        if (RIDES[mode]) { const r = RIDES[mode](px, this, { mx, G, o, e, t, f, hopY, blitHero }); top = r.top; box = r.box || null; break; }
+        // on foot
         const walkBob = o.pose === 'walk' && (o.frame & 1) ? -1 : 0;
         top = (o.pose === 'sit' ? G - 9 : G - 11) + hopY + walkBob;
         const extra = this.extra;
@@ -727,6 +770,7 @@ class Journey {
         if (extra === 'umbrella') drawUmbrella(px, mx, top, o.pose === 'sit');
         if (extra === 'lantern') { const sw = Math.round(Math.sin(t * 2.4)), lx = mx + 13 + sw, ly = top + 3; px.line(mx + 10, top + 4, lx + 1, ly - 1, '#5A4A3A'); px.rect(lx, ly, 3, 4, '#3A2A1A'); px.set(lx + 1, ly + 1, e.beatAge < 2 ? '#FFFFFF' : '#FFE08A'); px.set(lx + 1, ly + 2, '#F2B23E'); if (this.ctx.phase !== 'day') px.dither(lx - 4, ly - 3, 11, 10, '#FFE08A', 0.18); }
         if (extra === 'basket') { px.rect(mx + 9, top + 6, 6, 3, '#A8743A'); px.line(mx + 9, top + 6, mx + 12, top + 3, '#8A5A2A'); px.line(mx + 12, top + 3, mx + 14, top + 6, '#8A5A2A'); px.set(mx + 10, top + 5, '#E2302A'); px.set(mx + 12, top + 5, '#F2B23E'); px.set(mx + 13, top + 5, '#3A8A3A'); }
+        EXTRAS[extra]?.(px, this, mx, top, t, e, o);
         if (extra === 'teddy') { px.rect(mx + 11, top + 4, 4, 4, '#A8743A'); px.rect(mx + 11, top + 2, 4, 2, '#A8743A'); px.set(mx + 11, top + 1, '#A8743A'); px.set(mx + 14, top + 1, '#A8743A'); px.set(mx + 12, top + 3, '#1A1A1A'); px.set(mx + 13, top + 3, '#1A1A1A'); px.set(mx + 12, top + 5, '#E2553A'); }
       }
     }
