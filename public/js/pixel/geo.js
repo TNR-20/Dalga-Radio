@@ -95,10 +95,10 @@ const TR_DISTRICTS = {
 };
 /** Türkiye's provinces, written as places.js entries: the Bosphorus only in İstanbul, the sea only on the coast... */
 function turkey() {
-  const AEGEAN = new Set(['izmir', 'aydin', 'mugla', 'canakkale', 'balikesir']), places = [];
+  const AEGEAN = new Set(['izmir', 'aydin', 'mugla', 'canakkale', 'balikesir']), METRO = new Set(['istanbul', 'ankara', 'izmir']), places = [];
   for (const [region, list] of Object.entries(TR_PROVINCES)) for (const item of list.split(' ')) {
     const names = item.replace('+', '').split('/'), name = names[0], coast = item.endsWith('+'), warm = coast && (region === 'akdeniz' || region === 'ege');
-    const traits = ['fields'];
+    const traits = METRO.has(name) ? [] : ['fields'];   // no tractor through the fields for İstanbul, Ankara or İzmir
     if (coast) traits.push('coast'); else traits.push('steppe');
     if (warm) traits.push('beach');
     if (AEGEAN.has(name)) traits.push('island');
@@ -123,20 +123,44 @@ export function loadPlaces(country) {
     for (const k of placeCache.keys()) if (k.startsWith(country + '|')) placeCache.delete(k);
   }).catch(() => { HAS.delete(country); delete LOADING[country]; }));
 }
+// the big cities: a station there doesn't drive a tractor through the fields, even if its region is farmland
+// (matched as the name the station gives: "Madrid" is the city, "Comunidad de Madrid" the region with its fields)
+const METRO_LIST = {
+  US: 'new york|new york city|nyc|manhattan|brooklyn|bronx|queens|los angeles|chicago|houston|dallas|fort worth|philadelphia|washington dc|washington d c|miami|atlanta|boston|phoenix|san francisco|oakland|san jose|detroit|seattle|san diego|minneapolis|denver|baltimore|las vegas|tampa|orlando|st louis|saint louis|charlotte|san antonio|austin|pittsburgh|portland|sacramento|cleveland|cincinnati|kansas city|columbus|indianapolis|nashville|new orleans|salt lake city|milwaukee',
+  CA: 'toronto|montreal|montréal|vancouver|calgary|ottawa|edmonton|winnipeg|quebec city|mississauga',
+  MX: 'ciudad de mexico|mexico city|cdmx|distrito federal|guadalajara|monterrey|puebla|tijuana|leon|ciudad juarez',
+  BR: 'sao paulo|rio de janeiro|belo horizonte|brasilia|porto alegre|recife|salvador|fortaleza|curitiba|belem|goiania|campinas|manaus',
+  AR: 'buenos aires|ciudad autonoma de buenos aires|caba|capital federal|cordoba|rosario', CL: 'santiago|santiago de chile',
+  CO: 'bogota|medellin|cali|barranquilla', PE: 'lima', VE: 'caracas|maracaibo', EC: 'guayaquil|quito', UY: 'montevideo', DO: 'santo domingo', CU: 'la habana|havana',
+  GB: 'london|birmingham|manchester|glasgow|leeds|liverpool|newcastle|sheffield', IE: 'dublin',
+  FR: 'paris|lyon|marseille|lille|toulouse|bordeaux|nice', DE: 'berlin|hamburg|munchen|munich|koln|cologne|frankfurt|stuttgart|dusseldorf|essen|dortmund',
+  ES: 'madrid|barcelona|valencia|sevilla|seville', IT: 'roma|rome|milano|milan|napoli|naples|torino|turin', PT: 'lisboa|lisbon|porto',
+  NL: 'amsterdam|rotterdam|den haag|the hague', BE: 'brussel|bruxelles|brussels|antwerpen|antwerp', AT: 'wien|vienna', CH: 'zurich|geneve|geneva',
+  CZ: 'praha|prague', HU: 'budapest', PL: 'warszawa|warsaw|krakow|lodz|wroclaw', RO: 'bucuresti|bucharest', BG: 'sofia|софия', GR: 'athens|athina|αθηνα|thessaloniki',
+  RS: 'beograd|belgrade|београд', UA: 'kyiv|kiev|київ|kharkiv|odesa|odessa', BY: 'minsk|минск', SE: 'stockholm', NO: 'oslo', DK: 'kobenhavn|copenhagen', FI: 'helsinki',
+  RU: 'moscow|moskva|москва|saint petersburg|st petersburg|sankt peterburg|санкт петербург|novosibirsk|новосибирск|yekaterinburg|ekaterinburg|kazan|nizhny novgorod',
+  EG: 'cairo|alexandria|giza', SA: 'riyadh|jeddah', AE: 'dubai|abu dhabi', IR: 'tehran|mashhad|isfahan', IL: 'tel aviv|jerusalem', IQ: 'baghdad', MA: 'casablanca', DZ: 'alger|algiers',
+  NG: 'lagos|abuja|kano|ibadan', KE: 'nairobi', ZA: 'johannesburg|cape town|durban|pretoria', ET: 'addis ababa', GH: 'accra|kumasi',
+  IN: 'delhi|new delhi|mumbai|bombay|kolkata|calcutta|chennai|madras|bengaluru|bangalore|hyderabad|ahmedabad|pune', PK: 'karachi|lahore|islamabad', BD: 'dhaka',
+  CN: 'beijing|shanghai|guangzhou|shenzhen|chengdu|chongqing|tianjin|wuhan|xian|hangzhou|nanjing', JP: 'tokyo|osaka|yokohama|nagoya|kobe|sapporo|fukuoka',
+  KR: 'seoul|busan|incheon', TW: 'taipei|kaohsiung|taichung', PH: 'manila|quezon city|makati|cebu city|davao city', ID: 'jakarta|surabaya|bandung|medan',
+  TH: 'bangkok', VN: 'hanoi|ho chi minh|ho chi minh city|saigon', MY: 'kuala lumpur', AU: 'sydney|melbourne|brisbane|perth|adelaide', NZ: 'auckland',
+};
 const words = s => String(s || '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const lower = s => fold(String(s || '').toLocaleLowerCase('tr'));
+const METROS = Object.fromEntries(Object.entries(METRO_LIST).map(([cc, list]) => [cc, new Set(list.split('|').map(x => words(lower(x))))]));
 const TABLES = {};
 function table(country) {
   if (country in TABLES) return TABLES[country];
   if (HAS.has(country) && !LOADED[country]) { loadPlaces(country); return PENDING; }
   const src = country === 'TR' ? turkey() : LOADED[country];
   if (!src) return (TABLES[country] = null);
-  const entries = [];
+  const entries = [], metros = METROS[country];
   for (const [aliases, traits] of src.places) {
-    const set = new Set(traits.split(' ').filter(Boolean));
+    const set = new Set(traits.split(' ').filter(Boolean)), city = new Set([...set].filter(t => t !== 'fields'));
     for (const a of aliases.split('|')) {
       const upper = a === a.toUpperCase() && /\p{Lu}/u.test(a);
-      entries.push({ key: ` ${upper ? words(a) : words(lower(a))} `, upper, set, len: a.length });
+      entries.push({ key: ` ${upper ? words(a) : words(lower(a))} `, upper, set: metros?.has(words(lower(a))) ? city : set, len: a.length });
     }
   }
   entries.sort((a, b) => b.len - a.len);
