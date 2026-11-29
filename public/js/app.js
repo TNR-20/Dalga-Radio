@@ -369,10 +369,10 @@ function renderPlaces() {
   const bar = $('#places');
   bar.hidden = state.tab === 'favs' || (state.search.open && !!state.search.q.trim());
   if (bar.hidden) return;
-  if (state.tab === 'home') {   // the first tab: which country it is, and a way to pick another
+  if (state.tab === 'home') {   // the first tab: how many stations its country has (the tab names it), and a way to pick another
     const n = countryCount(state.home);
     bar.innerHTML =
-      `<span class="place place-here">${flagHtml(state.home)}${esc(countryName(state.home))}${n ? `<span class="pill-n">${esc(fmtNum(n))}</span>` : ''}</span>` +
+      (n ? `<span class="place place-here">${flagHtml(state.home)}${esc(t('stationsN', { n: fmtNum(n) }))}</span>` : '') +
       `<button type="button" class="place place-all" data-home-dialog aria-haspopup="dialog">${esc(t('homeChange'))}${icon('chevron', 14)}</button>`;
     return;
   }
