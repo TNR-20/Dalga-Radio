@@ -41,7 +41,7 @@ const POOLS = {
 };
 // the station's country: every other song takes the radio somewhere that looks like home for that station
 const REGION_LIST = [
-  ['TR', 'bosphorus market steppe cappadocia sea island'], ['AZ', 'market sea city steppe'], ['GE AM', 'market snow forest city'],
+  ['TR', 'bosphorus market steppe cappadocia sea island halay fields train snow forest beach'], ['AZ', 'market sea city steppe'], ['GE AM', 'market snow forest city'],
   ['US', 'canyon highway city train fields'], ['MX', 'canyon fair beach jungle'], ['CA', 'forest fjord snow city arctic'],
   ['GB IE', 'train rain city canal fields'], ['FR', 'boulevard train beach fields'], ['BE NL', 'canal boulevard train fields'], ['DK', 'canal boulevard sea'],
   ['ES PT', 'boulevard beach fair fields island'], ['IT', 'canal boulevard beach fields island'], ['GR CY HR MT', 'island sea beach boulevard'],
@@ -86,8 +86,58 @@ const LAND_ZONES = {
   neon: 'eastasia seasia', blossom: 'eastasia', terraces: 'seasia eastasia NP BT', andes: 'PE BO EC CL AR CO', tuktuk: 'southasia',
 };
 const ZONED = Object.fromEntries(Object.entries(LAND_ZONES).map(([land, list]) => [land, new Set(list.split(' '))]));
-/** Does this place belong where the station is? (A station with no known country only gets the places that fit anywhere.) */
-export function belongs(land, country) {
+// no sea, beach or island village for a country without a coast
+const LANDLOCKED = new Set('AT CH CZ SK HU RS MK XK BY MD LU LI AD SM VA KZ KG UZ TJ TM AF MN AM NP BT LA ET UG RW BI SS CF TD NE ML BF ZM ZW MW BW LS SZ BO PY'.split(' '));
+const COASTAL = new Set(['sea', 'beach', 'island', 'underwater', 'bosphorus']);
+// Türkiye, city by city: each province's geographical region, '+' when it's on the coast (aliases after '/'),
+// and well-known districts, so a station in Bağcılar or Ardeşen still finds its province
+const TR_PROVINCES = {
+  marmara: 'istanbul+ tekirdag+ kocaeli/izmit+ sakarya/adapazari+ yalova+ bursa+ balikesir+ canakkale+ edirne kirklareli bilecik',
+  ege: 'izmir+ aydin+ mugla+ manisa denizli usak kutahya afyonkarahisar/afyon',
+  akdeniz: 'antalya+ mersin/icel+ adana+ hatay/antakya/iskenderun+ osmaniye kahramanmaras/maras isparta burdur',
+  karadeniz: 'zonguldak+ bartin+ kastamonu+ sinop+ samsun+ ordu+ giresun+ trabzon+ rize+ artvin+ duzce+ karabuk bolu amasya tokat corum gumushane bayburt',
+  icanadolu: 'ankara konya kayseri eskisehir sivas yozgat aksaray nevsehir nigde kirsehir kirikkale cankiri karaman',
+  dogu: 'erzurum kars van malatya elazig agri erzincan tunceli bingol mus bitlis hakkari igdir ardahan',
+  guneydogu: 'gaziantep/antep sanliurfa/urfa diyarbakir mardin batman siirt sirnak adiyaman kilis',
+};
+const TR_DISTRICTS = {
+  istanbul: 'kadikoy besiktas uskudar sisli beyoglu bakirkoy fatih kartal pendik maltepe atasehir beylikduzu esenyurt bagcilar avrupa anadolu',
+  ankara: 'cankaya kecioren yenimahalle etimesgut sincan', izmir: 'karsiyaka bornova konak buca cesme', mugla: 'bodrum marmaris fethiye dalaman',
+  aydin: 'kusadasi didim nazilli', balikesir: 'ayvalik bandirma edremit', antalya: 'alanya manavgat kemer', rize: 'ardesen', van: 'ercis',
+  sanliurfa: 'viransehir siverek', hatay: 'samandag defne', mersin: 'tarsus silifke', kocaeli: 'gebze', bursa: 'inegol mudanya gemlik', denizli: 'pamukkale',
+};
+const TR_INDEX = {};
+for (const [region, list] of Object.entries(TR_PROVINCES)) for (const item of list.split(' ')) {
+  const names = item.replace('+', '').split('/'), place = { name: names[0], region, coast: item.endsWith('+') };
+  for (const n of names) TR_INDEX[n] = place;
+}
+for (const [province, list] of Object.entries(TR_DISTRICTS)) for (const d of list.split(' ')) TR_INDEX[d] ??= TR_INDEX[province];
+const trCache = new Map();
+function trPlace(city) {
+  if (!trCache.has(city)) trCache.set(city, fold(String(city || '').toLocaleLowerCase('tr')).split(/[^a-z]+/).map(w => TR_INDEX[w]).find(Boolean) || null);
+  return trCache.get(city);
+}
+const AEGEAN = new Set(['izmir', 'aydin', 'mugla', 'canakkale', 'balikesir']);
+const TR_RULES = {   // in Türkiye, a place only shows up where it's part of the view
+  bosphorus: p => p.name === 'istanbul',
+  sea: p => p.coast, underwater: p => p.coast,
+  beach: p => p.coast && (p.region === 'akdeniz' || p.region === 'ege'),
+  island: p => AEGEAN.has(p.name),
+  cappadocia: p => p.region === 'icanadolu',
+  steppe: p => !p.coast,
+  halay: p => ['icanadolu', 'dogu', 'guneydogu', 'akdeniz'].includes(p.region) || p.name === 'istanbul',
+  forest: p => !['icanadolu', 'guneydogu'].includes(p.region),
+  snow: p => !(p.coast && (p.region === 'akdeniz' || p.region === 'ege')) && p.region !== 'guneydogu',
+};
+const TR_NO_CITY = new Set(['bosphorus', 'cappadocia', 'island', 'beach']);   // a Turkish station with no city: none of the places tied to one
+/**
+ * Does this place belong where the station is? Its country's part of the world, no sea without a coast, and in Türkiye
+ * its city. (A station with no known country only gets the places that fit anywhere.)
+ */
+export function belongs(land, st) {
+  const country = st?.country || '';
+  if (COASTAL.has(land) && LANDLOCKED.has(country)) return false;
+  if (country === 'TR') { const p = trPlace(st.city); if (p ? TR_RULES[land] && !TR_RULES[land](p) : TR_NO_CITY.has(land)) return false; }
   const set = ZONED[land];
   if (!set || REGIONS[country]?.includes(land)) return true;
   return !!country && (set.has(country) || set.has(ZONES[country]));
@@ -166,14 +216,14 @@ export function chooseScene(info, chapter, prev, seen = []) {
   const mood = {};
   let why = null;
   for (const [k, re] of MOOD_RES) { const m = re.exec(f); if (m) { mood[k] = true; why ??= found(low, m); } }
-  const country = info.station?.country || '';
-  for (const [land, re] of KEY_RES) { if (!belongs(land, country)) continue; const m = re.exec(f); if (m) return { land, why: found(low, m), mood }; }
+  const st = info.station, country = st?.country || '';
+  for (const [land, re] of KEY_RES) { if (!belongs(land, st)) continue; const m = re.exec(f); if (m) return { land, why: found(low, m), mood }; }
   // no word to go by: songs alternate between places that look like the station's country and places for its genre,
   // and every sixth song (every third without a home country) is a detour; all of them in the station's part of the world
   const region = REGIONS[country];
   const pool = POOLS[info.genre] || POOLS[info.category] || POOLS.other;
-  let list = (chapter % (region ? 6 : 3) === (region ? 5 : 2) ? WANDER : region && chapter % 2 === 0 ? region : pool).filter(l => belongs(l, country));
-  if (list.length < 2) list = [...new Set([...(region || []), ...pool, ...WANDER])].filter(l => belongs(l, country));
+  let list = (chapter % (region ? 6 : 3) === (region ? 5 : 2) ? WANDER : region && chapter % 2 === 0 ? region : pool).filter(l => belongs(l, st));
+  if (list.length < 2) list = [...new Set([...(region || []), ...pool, ...WANDER])].filter(l => belongs(l, st));
   // somewhere never seen yet if there is one, else one of the few seen longest ago (so the order doesn't settle into a loop)
   const ago = land => { const i = seen.lastIndexOf(land); return i < 0 ? Infinity : seen.length - i; };
   const fits = shuffled(list).filter(l => l !== prev || list.length < 2).sort((a, b) => ago(b) - ago(a));
