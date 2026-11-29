@@ -14,6 +14,7 @@ import { FPS, H, PAR, col, rng, bayer, noise, clamp, pick, rand, hash, Px, drawT
 import { LANDS } from './lands.js';
 import './lands2.js';
 import { RIDES, EXTRAS } from './lands3.js';
+import { REGIONS, ZONES, belongs, placeTraits, fold } from './geo.js';
 import { STORIES } from './stories.js';
 import './stories2.js';
 import { makeReveal, drawReveal, skipReveal, outlineItem } from './reveal.js';
@@ -22,7 +23,7 @@ import { recordGrid } from './sprites.js';
 import { logoSrc, logoArt, wantLogo } from './logos.js';
 
 const TRANS = 28;
-export { ITEMS };
+export { ITEMS, belongs };
 
 // ---------------------------------------------------------------- choosing where to go
 
@@ -39,109 +40,7 @@ const POOLS = {
   latin: ['beach', 'fair', 'boulevard', 'city', 'jungle', 'andes'], roots: ['forest', 'train', 'steppe', 'fjord', 'fields', 'andes'],
   faith: ['desert', 'steppe', 'snow', 'sea', 'clouds', 'blossom'], other: ['sea', 'space', 'forest', 'fair', 'underwater', 'clouds', 'arctic'],
 };
-// the station's country: every other song takes the radio somewhere that looks like home for that station
-const REGION_LIST = [
-  ['TR', 'bosphorus market steppe cappadocia sea island halay fields train snow forest beach'], ['AZ', 'market sea city steppe'], ['GE AM', 'market snow forest city'],
-  ['US', 'canyon highway city train fields'], ['MX', 'canyon fair beach jungle'], ['CA', 'forest fjord snow city arctic'],
-  ['GB IE', 'train rain city canal fields'], ['FR', 'boulevard train beach fields'], ['BE NL', 'canal boulevard train fields'], ['DK', 'canal boulevard sea'],
-  ['ES PT', 'boulevard beach fair fields island'], ['IT', 'canal boulevard beach fields island'], ['GR CY HR MT', 'island sea beach boulevard'],
-  ['DE AT CH CZ PL SK', 'train forest snow fields'], ['HU RO BG', 'fields train forest'], ['UA', 'steppe fields train snow'],
-  ['RU', 'steppe train snow arctic'], ['KZ MN', 'steppe train snow'], ['UZ KG TJ TM', 'market steppe desert snow'], ['GL', 'arctic fjord snow'],
-  ['NO SE FI IS', 'fjord forest snow arctic'], ['NZ', 'fjord forest sea'], ['AU', 'canyon beach sea'],
-  ['JP KR', 'neon blossom city synthwave'], ['CN TW', 'neon blossom terraces city'], ['HK SG', 'neon city sea'],
-  ['TH VN LA KH MM', 'terraces beach neon jungle'], ['PH ID MY', 'terraces beach jungle neon'],
-  ['IN', 'tuktuk market train desert'], ['PK BD LK', 'tuktuk market train city'], ['NP BT', 'tuktuk terraces snow'], ['EG SD', 'desert market city'], ['MA DZ TN', 'market desert beach'],
-  ['AE SA QA KW OM BH', 'desert city beach'], ['LB IL JO SY IQ', 'market sea desert'], ['IR', 'market desert snow city'],
-  ['KE TZ UG ET ZA ZW', 'savanna beach city'], ['NG GH SN CI', 'savanna beach city'], ['CM CD CG GA', 'jungle savanna beach'], ['ML NE TD MR', 'desert savanna city'],
-  ['BR CO VE', 'beach jungle fair city'], ['CU DO PR JM', 'beach fair city'], ['PE BO EC', 'andes jungle city'],
-  ['CL', 'andes fjord canyon'], ['AR', 'boulevard andes fjord'], ['UY', 'boulevard beach fields'],
-];
-const REGIONS = Object.fromEntries(REGION_LIST.flatMap(([codes, lands]) => codes.split(' ').map(k => [k, lands.split(' ')])));
-// which part of the world each country is in...
-const ZONE_LIST = [
-  ['tr', 'TR'], ['caucasus', 'AZ GE AM'], ['ru', 'RU'], ['centralasia', 'KZ KG UZ TJ TM MN AF'],
-  ['nordic', 'NO SE FI IS DK GL FO AX SJ'],
-  ['eu', 'GB IE FR BE NL LU DE AT CH LI PL CZ SK HU SI UA BY MD RO BG LT LV EE RS BA MK XK IM JE GG'],
-  ['med', 'ES PT IT GR CY MT HR ME AL SM VA MC AD GI'],
-  ['mena', 'EG MA DZ TN LY SD EH AE SA QA KW OM BH YE LB IL PS JO SY IQ IR'],
-  ['subsaharan', 'NG GH SN CI CM KE TZ UG ET ZA ZW CD CG GA AO MZ RW BI ZM MW BW NA LS SZ MG MU SC KM DJ SO ER SS CF TD NE ML BF BJ TG LR SL GN GW GM CV ST GQ MR RE YT'],
-  ['southasia', 'IN PK BD LK NP BT MV'], ['eastasia', 'JP KR KP CN TW HK MO'], ['seasia', 'TH VN LA KH MM PH ID MY SG BN TL'],
-  ['northam', 'US CA BM PM'],
-  ['latam', 'MX GT BZ SV HN NI CR PA CU DO PR JM HT BS BB TT GD LC VC AG DM KN AW CW BQ SX GP MQ GF CO VE EC PE BO CL AR UY PY BR GY SR FK'],
-  ['oceania', 'AU NZ PG FJ SB VU NC PF WS TO KI TV NR PW FM MH GU MP AS CK NU'],
-];
-const ZONES = Object.fromEntries(ZONE_LIST.flatMap(([zone, codes]) => codes.split(' ').map(k => [k, zone])));
-// ...and where each place belongs (parts of the world, or single countries). Places not listed fit anywhere:
-// the sea, the city, the highway, rain, jazz, rock, the old tram, the fair, synthwave, space, underwater, the clouds,
-// the studio, the stadium, the concert hall and the club. A place in a country's own list above always fits it.
-const LAND_ZONES = {
-  bosphorus: 'TR', halay: 'TR', cappadocia: 'TR', island: 'med TR',
-  steppe: 'tr caucasus centralasia ru UA', market: 'tr mena southasia caucasus centralasia',
-  desert: 'mena centralasia IN ML NE TD MR', savanna: 'subsaharan', jungle: 'latam subsaharan seasia LK',
-  canyon: 'northam MX AU', fjord: 'nordic CA CL AR NZ', arctic: 'nordic RU CA',
-  canal: 'eu nordic IT', boulevard: 'eu med AR UY', fields: 'eu med nordic ru caucasus tr northam oceania AR UY',
-  forest: 'eu med nordic ru caucasus tr northam eastasia NZ', snow: 'eu med nordic ru centralasia caucasus tr northam eastasia NP BT IR CL AR NZ',
-  train: 'eu med nordic ru centralasia caucasus tr northam latam southasia eastasia oceania',
-  beach: 'med mena subsaharan southasia seasia latam oceania US tr',
-  neon: 'eastasia seasia', blossom: 'eastasia', terraces: 'seasia eastasia NP BT', andes: 'PE BO EC CL AR CO', tuktuk: 'southasia',
-};
-const ZONED = Object.fromEntries(Object.entries(LAND_ZONES).map(([land, list]) => [land, new Set(list.split(' '))]));
-// no sea, beach or island village for a country without a coast
-const LANDLOCKED = new Set('AT CH CZ SK HU RS MK XK BY MD LU LI AD SM VA KZ KG UZ TJ TM AF MN AM NP BT LA ET UG RW BI SS CF TD NE ML BF ZM ZW MW BW LS SZ BO PY'.split(' '));
-const COASTAL = new Set(['sea', 'beach', 'island', 'underwater', 'bosphorus']);
-// Türkiye, city by city: each province's geographical region, '+' when it's on the coast (aliases after '/'),
-// and well-known districts, so a station in Bağcılar or Ardeşen still finds its province
-const TR_PROVINCES = {
-  marmara: 'istanbul+ tekirdag+ kocaeli/izmit+ sakarya/adapazari+ yalova+ bursa+ balikesir+ canakkale+ edirne kirklareli bilecik',
-  ege: 'izmir+ aydin+ mugla+ manisa denizli usak kutahya afyonkarahisar/afyon',
-  akdeniz: 'antalya+ mersin/icel+ adana+ hatay/antakya/iskenderun+ osmaniye kahramanmaras/maras isparta burdur',
-  karadeniz: 'zonguldak+ bartin+ kastamonu+ sinop+ samsun+ ordu+ giresun+ trabzon+ rize+ artvin+ duzce+ karabuk bolu amasya tokat corum gumushane bayburt',
-  icanadolu: 'ankara konya kayseri eskisehir sivas yozgat aksaray nevsehir nigde kirsehir kirikkale cankiri karaman',
-  dogu: 'erzurum kars van malatya elazig agri erzincan tunceli bingol mus bitlis hakkari igdir ardahan',
-  guneydogu: 'gaziantep/antep sanliurfa/urfa diyarbakir mardin batman siirt sirnak adiyaman kilis',
-};
-const TR_DISTRICTS = {
-  istanbul: 'kadikoy besiktas uskudar sisli beyoglu bakirkoy fatih kartal pendik maltepe atasehir beylikduzu esenyurt bagcilar avrupa anadolu',
-  ankara: 'cankaya kecioren yenimahalle etimesgut sincan', izmir: 'karsiyaka bornova konak buca cesme', mugla: 'bodrum marmaris fethiye dalaman',
-  aydin: 'kusadasi didim nazilli', balikesir: 'ayvalik bandirma edremit', antalya: 'alanya manavgat kemer', rize: 'ardesen', van: 'ercis',
-  sanliurfa: 'viransehir siverek', hatay: 'samandag defne', mersin: 'tarsus silifke', kocaeli: 'gebze', bursa: 'inegol mudanya gemlik', denizli: 'pamukkale',
-};
-const TR_INDEX = {};
-for (const [region, list] of Object.entries(TR_PROVINCES)) for (const item of list.split(' ')) {
-  const names = item.replace('+', '').split('/'), place = { name: names[0], region, coast: item.endsWith('+') };
-  for (const n of names) TR_INDEX[n] = place;
-}
-for (const [province, list] of Object.entries(TR_DISTRICTS)) for (const d of list.split(' ')) TR_INDEX[d] ??= TR_INDEX[province];
-const trCache = new Map();
-function trPlace(city) {
-  if (!trCache.has(city)) trCache.set(city, fold(String(city || '').toLocaleLowerCase('tr')).split(/[^a-z]+/).map(w => TR_INDEX[w]).find(Boolean) || null);
-  return trCache.get(city);
-}
-const AEGEAN = new Set(['izmir', 'aydin', 'mugla', 'canakkale', 'balikesir']);
-const TR_RULES = {   // in Türkiye, a place only shows up where it's part of the view
-  bosphorus: p => p.name === 'istanbul',
-  sea: p => p.coast, underwater: p => p.coast,
-  beach: p => p.coast && (p.region === 'akdeniz' || p.region === 'ege'),
-  island: p => AEGEAN.has(p.name),
-  cappadocia: p => p.region === 'icanadolu',
-  steppe: p => !p.coast,
-  halay: p => ['icanadolu', 'dogu', 'guneydogu', 'akdeniz'].includes(p.region) || p.name === 'istanbul',
-  forest: p => !['icanadolu', 'guneydogu'].includes(p.region),
-  snow: p => !(p.coast && (p.region === 'akdeniz' || p.region === 'ege')) && p.region !== 'guneydogu',
-};
-const TR_NO_CITY = new Set(['bosphorus', 'cappadocia', 'island', 'beach']);   // a Turkish station with no city: none of the places tied to one
-/**
- * Does this place belong where the station is? Its country's part of the world, no sea without a coast, and in Türkiye
- * its city. (A station with no known country only gets the places that fit anywhere.)
- */
-export function belongs(land, st) {
-  const country = st?.country || '';
-  if (COASTAL.has(land) && LANDLOCKED.has(country)) return false;
-  if (country === 'TR') { const p = trPlace(st.city); if (p ? TR_RULES[land] && !TR_RULES[land](p) : TR_NO_CITY.has(land)) return false; }
-  const set = ZONED[land];
-  if (!set || REGIONS[country]?.includes(land)) return true;
-  return !!country && (set.has(country) || set.has(ZONES[country]));
-}
+// where the station is and which places belong there: geo.js
 // now and then the radio takes a detour to a place it hasn't been lately, somewhere in the same part of the world
 const WANDER = ['sea', 'city', 'highway', 'steppe', 'rain', 'oldies', 'snow', 'space', 'underwater', 'neon', 'canal', 'savanna', 'desert', 'canyon', 'fjord', 'boulevard', 'beach', 'forest', 'train', 'fair', 'synthwave', 'market', 'bosphorus', 'blossom', 'terraces', 'jungle', 'andes', 'tuktuk', 'cappadocia', 'clouds', 'arctic', 'island', 'fields'];
 // words in a song or programme title that take the radio somewhere ('*' = the word may go on: yağmur, yağmurlar)
@@ -191,7 +90,6 @@ const MOODS = [
   ['night', 'gece* night* midnight* karanlık* dark* moonlight* mehtap*'],
   ['sun', 'güneş* sun sunny sunshine* summer* yaz gündüz* sabah* morning*'],
 ];
-const fold = s => s.replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ş/g, 's').replace(/ç/g, 'c').replace(/ö/g, 'o').replace(/ü/g, 'u').normalize('NFD').replace(/\p{M}/gu, '');
 const wordRe = list => new RegExp(list.split(' ').map(w => {
   const pre = w.endsWith('*'), base = fold(pre ? w.slice(0, -1) : w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return pre ? `(?<![a-z0-9])${base}` : `(?<![a-z0-9])${base}(?![a-z0-9])`;
@@ -250,7 +148,7 @@ function contextFor(info, W, words, mood = {}) {
     season: m >= 8 && m <= 10 ? 'autumn' : m === 11 || m <= 1 ? 'winter' : m <= 4 ? 'spring' : 'summer',
     seed: st?.id || 'dalga', name: st?.name || 'Dalga', genre: info.genre, label: info.label,
     title: songText(info), show: info.program?.title || '',
-    place: st ? (st.city || words.country(st.country) || '') : '', flag: st?.country || '', zone: ZONES[st?.country] || null, mood,
+    place: st ? (st.city || words.country(st.country) || '') : '', flag: st?.country || '', zone: ZONES[st?.country] || null, traits: st ? placeTraits(st) : null, mood,
   };
 }
 
@@ -467,7 +365,7 @@ class Journey {
       if (this.trans === Math.floor(TRANS / 2) && this.pending) { this.arrive(this.pending); this.pending = null; }
     } else if (f % 20 === 0 && this.ctx && !this.fixedTime) {
       const fresh = contextFor(info, this.W, this.words, this.ctx.mood);
-      Object.assign(this.ctx, { hour: fresh.hour, phase: fresh.phase, night: fresh.night, title: fresh.title, show: fresh.show });
+      Object.assign(this.ctx, { hour: fresh.hour, phase: fresh.phase, night: fresh.night, title: fresh.title, show: fresh.show, traits: fresh.traits });
     }
     const L = this.L;
     this.night = this.ctx.night || L.sky === 'night' || L.sky === 'space' || L.sky === 'synth';

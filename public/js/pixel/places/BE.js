@@ -1,0 +1,25 @@
+// What is really around each city or region of BE, for the pixel page (geo.js loads it when one of its stations plays).
+// `_` = traits when the station's city is unknown; `places` = [aliases, traits]. Aliases are separated by |, matched as
+// whole words (UPPERCASE ones only against the same uppercase token, so "CA" is California but "ca" is nothing); the
+// place named first in the station's text wins. Traits: coast beach island snow forest fields canyon arctic fjord
+// jungle andes canal desert savanna steppe terraces, and the landmarks paris venice pyramids.
+export default { _: "fields forest", places: [
+  ["brussels|brussel|bruxelles|brüssel|brussels-capital|brussels capital|brussels capital region|brussels hoofdstedelijk gewest|région de bruxelles-capitale|région de bruxelles capitale|region bruxelles capitale|ixelles|elsene|schaerbeek|schaarbeek|anderlecht|uccle|ukkel|molenbeek|sint-jans-molenbeek|sint jans molenbeek|etterbeek|woluwe|woluwe-saint-lambert|woluwe saint lambert|woluwe-saint-pierre|woluwe saint pierre|saint-gilles|saint gilles|sint-gillis|sint gillis|laeken|jette|evere|auderghem|oudergem|watermael-boitsfort|watermael boitsfort|koekelberg|ganshoren|berchem-sainte-agathe|berchem sainte agathe|saint-josse|saint josse|sint-joost|sint joost", "forest fields"],
+  ["antwerpen|antwerp|anvers|provincie antwerpen|mechelen|malines|turnhout|lier|herentals|mortsel|schoten|brasschaat|kontich|edegem|wijnegem|hoboken|deurne antwerpen|berchem|merksem|ekeren|kempen belgium|kempen|campine|heist-op-den-berg|heist op den berg|willebroek|westerlo|essen antwerpen", "fields forest"],
+  ["oost-vlaanderen|oost vlaanderen|east flanders|flandre orientale", "fields"],
+  ["ghent|gent|gand|ledeberg|gentbrugge|sint-amandsberg|sint amandsberg|mariakerke", "canal fields"],
+  ["aalst|alost|sint-niklaas|sint niklaas|dendermonde|termonde|oudenaarde|audenarde|ronse|renaix|eeklo|lokeren|ninove|geraardsbergen|grammont|wetteren|zele|beveren|temse|deinze|zottegem|waasland|meetjesland|vlaamse ardennen|flemish ardennes", "fields"],
+  ["west-vlaanderen|west vlaanderen|west flanders|flandre occidentale|belgian coast|belgische kust|côte belge|cote belge|de kust|ostend|oostende|ostende|knokke|knokke-heist|knokke heist|de panne|blankenberge|nieuwpoort|nieuport|koksijde|coxyde|middelkerke|de haan|zeebrugge|wenduine|bredene|westende|oostduinkerke", "coast fields"],
+  ["bruges|brugge|brügge|damme", "canal fields coast"],
+  ["kortrijk|courtrai|roeselare|roulers|ypres|ieper|waregem|menin|izegem|torhout|tielt|poperinge|diksmuide|dixmude|veurne|furnes|harelbeke|wevelgem|westhoek", "fields"],
+  ["vlaams-brabant|vlaams brabant|flemish brabant|brabant flamand|leuven|louvain|vilvoorde|tienen|tirlemont|aarschot|zaventem|dilbeek|grimbergen|asse|diest|tervuren|overijse|machelen|kortenberg|pajottenland|hageland|halle vlaams-brabant|halle vlaams brabant|halle-vilvoorde|halle vilvoorde", "fields forest"],
+  ["limburg belgium|belgisch limburg|limbourg|province de limbourg|hasselt|genk|sint-truiden|sint truiden|saint-trond|saint trond|tongeren|tongres|maasmechelen|lommel|beringen|bilzen|lanaken|heusden-zolder|heusden zolder|houthalen|houthalen-helchteren|houthalen helchteren|maaseik|neerpelt|leopoldsburg|haspengouw|hesbaye", "fields forest"],
+  ["brabant wallon|walloon brabant|waals-brabant|waals brabant|wavre|waver|nivelles|nijvel|ottignies|louvain-la-neuve|louvain la neuve|ottignies-louvain-la-neuve|ottignies louvain la neuve|waterloo|braine-l'alleud|braine l alleud|tubize|jodoigne|rixensart|la hulpe|genval|rebecq|perwez", "fields forest"],
+  ["hainaut|henegouwen|charleroi|mons|tournai|doornik|la louvière|la louviere|mouscron|moeskroen|binche|soignies|zinnik|châtelet|fleurus|ath hainaut|enghien|edingen|péruwelz|thuin|chimay|beaumont hainaut|boussu|quaregnon|saint-ghislain|saint ghislain|borinage|wallonie picarde", "fields forest"],
+  ["liège|liege|luik|lüttich|province de liège|verviers|seraing|huy|hoei|herstal|eupen|malmedy|stavelot|spa-francorchamps|spa francorchamps|francorchamps|sankt vith|st. vith|st vith|ostbelgien|east belgium|cantons de l'est|cantons de l est|oostkantons|hautes fagnes|high fens|hoge venen|waremme|flémalle|chaudfontaine|esneux|aywaille|theux|welkenraedt", "forest fields snow"],
+  ["luxembourg belge|province de luxembourg|provincie luxemburg|arlon|aarlen|bastogne|bastenaken|marche-en-famenne|marche en famenne|neufchâteau|bouillon|durbuy|la roche-en-ardenne|la roche en ardenne|libramont|virton|saint-hubert|saint hubert|vielsalm|houffalize|gaume|ardennes|ardenne|ardennen|ardennes belges|belgian ardennes", "forest snow fields"],
+  ["luxembourg|luxemburg|lëtzebuerg|grand-duché de luxembourg|grand duché de luxembourg|grand duchy of luxembourg", "forest fields"],
+  ["namur|namen|province de namur|dinant|ciney|gembloux|philippeville|couvin|andenne|rochefort belgique|beauraing|florennes|sambreville|fosses-la-ville|fosses la ville|condroz|famenne", "forest fields"],
+  ["wallonie|wallonia|wallonië|walloon region|région wallonne|region wallonne", "forest fields"],
+  ["vlaanderen|flanders|flandre|flandres|vlaams gewest|flemish region|région flamande", "fields"],
+] };

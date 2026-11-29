@@ -1,0 +1,43 @@
+// What is really around each city or region of PE, for the pixel page (geo.js loads it when one of its stations plays).
+// `_` = traits when the station's city is unknown; `places` = [aliases, traits]. Aliases are separated by |, matched as
+// whole words (UPPERCASE ones only against the same uppercase token, so "CA" is California but "ca" is nothing); the
+// place named first in the station's text wins. Traits: coast beach island snow forest fields canyon arctic fjord
+// jungle andes canal desert savanna steppe terraces, and the landmarks paris venice pyramids.
+export default { _: "coast andes", places: [
+  ["chimbote|nuevo chimbote|casma|huarmey|samanco", "coast"],
+  ["huaraz|huaraz ancash|caraz|caraz ancash|carhuaz|yungay|recuay|cordillera blanca|callejón de huaylas|huari|pomabamba|chacas|chavín de huántar|chavín", "andes"],
+  ["trujillo|huanchaco|chepén|chepen|pacasmayo|virú|paiján|ascope|chocope|salaverry|guadalupe la libertad|chan chan|trujillo la libertad|chepén la libertad|pacasmayo la libertad", "coast fields"],
+  ["huamachuco|otuzco|santiago de chuco|pataz|tayabamba|julcán|sánchez carrión", "andes"],
+  ["barranca|huacho|huaral|cañete|san vicente de cañete|chancay|paramonga|huaura|asia lima|cerro azul cañete|lunahuaná", "coast fields"],
+  ["huarochirí|yauyos|oyón|matucana|cajatambo|san mateo de huanchor|chosica", "andes"],
+  ["mollendo|camaná|camaná arequipa|islay|matarani|punta de bombón", "coast"],
+  ["tingo maría|tingo maria|leoncio prado|aucayacu|puerto inca", "jungle"],
+  ["quillabamba|la convención|kimbiri|pichari|echarati", "jungle"],
+  ["chanchamayo|satipo|pichanaki|perené|oxapampa|pozuzo|selva central", "jungle"],
+  ["ilo|ilo moquegua", "coast"],
+  ["amazonas|chachapoyas|bagua|bagua grande|jumbilla|bongará|luya|rodríguez de mendoza|condorcanqui|kuélap|gocta|utcubamba|pedro ruiz", "jungle andes"],
+  ["áncash|ancash|ancash region", "coast andes"],
+  ["apurímac|apurimac|abancay|andahuaylas|chalhuanca|chincheros", "andes"],
+  ["arequipa|caylloma|chivay|colca|cañón del colca|cotahuasi|aplao|majes|el pedregal|yanahuara|cayma|cerro colorado arequipa|paucarpata|mariano melgar", "canyon andes"],
+  ["ayacucho|huamanga|huanta|puquio|coracora|san miguel ayacucho|vilcashuamán", "andes"],
+  ["cajamarca|bambamarca|cutervo|celendín|jaén|cajabamba|contumazá|hualgayoc|san ignacio cajamarca|san marcos cajamarca|san pablo cajamarca|san miguel cajamarca", "fields andes"],
+  ["callao|el callao|bellavista callao", "coast"],
+  ["cusco|cuzco|qosqo|machu picchu|urubamba|sicuani|valle sagrado|sacred valley|ollantaytambo|pisac|calca|espinar|anta cusco|chinchero|aguas calientes", "andes"],
+  ["huancavelica|lircay|acobamba|pampas huancavelica|tayacaja", "andes"],
+  ["huánuco|huanuco|llata|panao", "jungle andes"],
+  ["ica|chincha|chincha alta|pisco|nazca|nasca|paracas|huacachina|palpa", "coast fields desert"],
+  ["junín|junin|huancayo|tarma|jauja|la oroya|chupaca|concepción junín|valle del mantaro", "fields andes"],
+  ["la libertad|región la libertad", "coast fields andes"],
+  ["lambayeque|chiclayo|ferreñafe|pimentel|josé leonardo ortiz|motupe|túcume|monsefú|santa rosa lambayeque|eten", "coast fields"],
+  ["lima|lima peru|lima perú|lima metropolitana|miraflores|santiago de surco|san juan de lurigancho|san juan de miraflores|chorrillos|villa el salvador|la molina|san isidro lima|san miguel lima|magdalena del mar|pueblo libre|jesús maría|la victoria lima|rímac|san borja|surquillo|independencia lima|carabayllo|puente piedra|villa maría del triunfo|lurín|pachacámac|punta hermosa|san bartolo|ancón|lima norte|lima sur|lima este|cono norte", "coast"],
+  ["loreto|iquitos|yurimaguas|requena|contamana|caballococha", "jungle"],
+  ["madre de dios|puerto maldonado|tambopata|manu", "jungle"],
+  ["moquegua|omate|carumas", "coast andes"],
+  ["pasco|cerro de pasco|yanahuanca|daniel alcides carrión", "andes"],
+  ["piura|sullana|talara|paita|máncora|mancora|sechura|chulucanas|catacaos|colán|castilla piura|vichayito", "coast beach"],
+  ["puno|puno province|juliaca|azángaro|ilave|ayaviri|yunguyo|titicaca|lago titicaca|desaguadero|huancané|lampa puno|macusani", "andes"],
+  ["san martín|san martin|tarapoto|moyobamba|juanjuí|tocache|uchiza|rioja|bellavista san martín|nueva cajamarca|saposoa", "jungle"],
+  ["tacna|tarata|candarave|ite|locumba", "coast andes"],
+  ["tumbes|zorritos|punta sal|aguas verdes|zarumilla", "coast beach"],
+  ["ucayali|pucallpa|atalaya|aguaytía", "jungle"],
+] };

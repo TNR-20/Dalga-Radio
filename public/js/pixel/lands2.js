@@ -153,7 +153,7 @@ LANDS.desert = {
   far(px, ci, r, c) {
     const tone = tod(c, { day: '#E0C090', dusk: '#B07A6A', dawn: '#B07A6A', night: '#3A3048' });
     ridgeFill(px, ci, 71, [[60, 8], [20, 3]], 60, 66, tone);
-    const pyr = (c.flag === 'EG' || c.flag === 'SD') && ((ci % 3) + 3) % 3 === 1;   // pyramids only where there are pyramids
+    const pyr = !!c.traits?.has('pyramids') && ((ci % 3) + 3) % 3 === 1;   // pyramids only where there are pyramids (Giza and Cairo, northern Sudan)
     if (pyr) for (const [cx, s] of [[22, 22], [44, 14]]) for (let j = 0; j < s; j++) { px.rect(cx - j, 60 - s + j, j + 1, 1, tod(c, { day: '#E8C890', night: '#4A4058', dusk: '#C89A7A' })); px.rect(cx + 1, 60 - s + j, j, 1, tod(c, { day: '#C8A070', night: '#342C40', dusk: '#9A6A5A' })); }
   },
   mid(px, ci, r, c, props) {
@@ -256,7 +256,7 @@ LANDS.boulevard = {
   far(px, ci, r, c) {
     const tone = tod(c, { day: '#8A94AC', dusk: '#3A3058', dawn: '#4E3E66', night: '#1C1A34' });
     skyline(px, r, 50, 4, 12, tone, null, 5, 7);
-    const tower = c.flag === 'FR' ? ((ci % 8) + 8) % 8 === 5 : false;
+    const tower = c.flag === 'FR' && !!c.traits?.has('paris') && ((ci % 8) + 8) % 8 === 5;   // the Eiffel tower, only in Paris
     if (tower) {   // a tall iron lattice tower on the skyline
       for (let j = 0; j < 46; j++) { const half = Math.round(1 + (j / 46) ** 2 * 10); px.set(32 - half, 4 + j, tone); px.set(32 + half, 4 + j, tone); if (j % 4 === 0) px.rect(32 - half, 4 + j, half * 2 + 1, 1, tone); }
       px.rect(31, 0, 3, 4, tone);

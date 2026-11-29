@@ -186,8 +186,8 @@ export const STORIES = {
   parade: {
     lands: ['city', 'boulevard', 'fair', 'market', 'neon', 'beach', 'oldies', 'tower', 'jazz'],
     make(J, c) {
-      // a dragon dance where Chinese New Year is celebrated in the streets, samba in Latin America, a marching band elsewhere
-      const style = J.land === 'neon' && ['CN', 'TW', 'HK', 'MO', 'SG', 'MY', 'VN', 'ID', 'TH', 'PH'].includes(c.flag) ? 'dragon' : J.land === 'beach' && c.zone === 'latam' ? 'samba' : 'band';
+      // a dragon dance where Chinese New Year is celebrated in the streets, samba in Brazil, a marching band elsewhere
+      const style = J.land === 'neon' && ['CN', 'TW', 'HK', 'MO', 'SG', 'MY', 'VN', 'ID', 'TH', 'PH'].includes(c.flag) ? 'dragon' : J.land === 'beach' && c.flag === 'BR' ? 'samba' : 'band';
       const n = style === 'dragon' ? 10 : 9, gap = style === 'dragon' ? 6 : 9;
       const looks = Array.from({ length: n }, () => personLook(seed()));
       let x = J.W + 6;
@@ -482,7 +482,7 @@ export const STORIES = {
   gondola: {
     lands: ['canal'],
     make(J, c) {
-      const venice = c.flag === 'IT', man = personLook(seed());
+      const venice = c.flag === 'IT' && !!c.traits?.has('venice'), man = personLook(seed());
       let x = J.W + 10;
       J.line(venice ? 'gondola_start' : 'flowers_start');
       return {

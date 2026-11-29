@@ -1,0 +1,43 @@
+// What is really around each city or region of AU, for the pixel page (geo.js loads it when one of its stations plays).
+// `_` = traits when the station's city is unknown; `places` = [aliases, traits]. Aliases are separated by |, matched as
+// whole words (UPPERCASE ones only against the same uppercase token, so "CA" is California but "ca" is nothing); the
+// place named first in the station's text wins. Traits: coast beach island snow forest fields canyon arctic fjord
+// jungle andes canal desert savanna steppe terraces, and the landmarks paris venice pyramids.
+export default { _: "coast beach fields", places: [
+  ["new south wales|NSW", "coast beach forest fields"],
+  ["sydney|parramatta|bondi|manly beach|cronulla|penrith|liverpool nsw|blacktown|chatswood|north sydney|hornsby|sutherland shire|northern beaches|palm beach|campbelltown|camden nsw|newcastle|newcastle nsw|maitland|lake macquarie|port stephens|central coast|gosford|wyong|wollongong|illawarra|shellharbour|kiama|nowra|shoalhaven|jervis bay|ulladulla|batemans bay|narooma|bega|merimbula|eden nsw", "coast beach forest"],
+  ["byron bay|ballina|lismore|tweed heads|murwillumbah|grafton|yamba|coffs harbour|port macquarie|kempsey|taree|forster|northern rivers|mid north coast|nambucca|lord howe island", "coast beach forest"],
+  ["dubbo|orange nsw|bathurst|tamworth|armidale|new england|albury|wagga wagga|wagga|griffith|moree|parkes|mudgee|goulburn|queanbeyan|lithgow|blue mountains|katoomba|hunter valley|cessnock|singleton|muswellbrook|young nsw|cowra|forbes|narrabri|gunnedah|inverell|glen innes|leeton|deniliquin|riverina|tumut", "fields forest"],
+  ["snowy mountains|thredbo|jindabyne|perisher|cooma|charlotte pass|selwyn snowfields|falls creek|mount buller|mt buller|mount hotham|mt hotham|bright vic|dinner plain|victorian alps|mansfield", "snow forest"],
+  ["broken hill|bourke|cobar|lightning ridge|white cliffs|wilcannia|menindee|outback nsw|far west nsw", "canyon"],
+  ["victoria|VIC|geelong|great ocean road|torquay|lorne|apollo bay|warrnambool|portland vic|mornington peninsula|mornington|phillip island|gippsland|latrobe valley|traralgon|morwell|sale vic|bairnsdale|lakes entrance|wonthaggi|surf coast|bellarine|queenscliff|port fairy|wilsons promontory", "coast forest fields"],
+  ["melbourne|naarm|st kilda|frankston|dandenong|box hill|footscray|richmond vic|fitzroy|brunswick|carlton|werribee|melton|sunbury|ringwood|yarra valley|healesville|dandenong ranges", "coast forest"],
+  ["ballarat|bendigo|shepparton|wodonga|wangaratta|horsham|castlemaine|daylesford|echuca|swan hill|hamilton vic|ararat|benalla|kyneton|seymour|grampians|halls gap", "fields forest"],
+  ["mildura|sunraysia|robinvale", "fields"],
+  ["queensland|QLD|queenslander", "coast beach"],
+  ["queensland brisbane|brisbane queensland|brisbane|meanjin|logan|redcliffe|moreton bay|caboolture|redland|cleveland qld|wynnum|north lakes|springfield qld|gold coast|surfers paradise|southport|coolangatta|broadbeach|burleigh heads|robina|tamborine|sunshine coast|noosa|maroochydore|caloundra|mooloolaba|nambour|gympie", "coast beach forest"],
+  ["ipswich|toowoomba|darling downs|warwick|dalby|kingaroy|stanthorpe|lockyer valley|gatton", "fields forest"],
+  ["townsville|magnetic island|ingham|ayr|bowen|mackay|whitsundays|whitsunday|airlie beach|proserpine|hamilton island|bundaberg|hervey bay|maryborough|fraser coast|fraser island|k'gari|gladstone|yeppoon|capricorn coast|agnes water|thursday island|torres strait", "coast beach"],
+  ["queensland cairns|cairns queensland|cairns|far north queensland|FNQ|port douglas|daintree|cape tribulation|mossman|innisfail|mission beach|cooktown|tully|atherton|atherton tablelands|kuranda|cape york|weipa", "coast beach jungle"],
+  ["rockhampton|biloela queensland|queensland biloela|biloela|emerald qld|roma qld|moranbah|blackwater|chinchilla|goondiwindi|central queensland", "fields"],
+  ["mount isa queensland|queensland mount isa|mount isa|mt isa|longreach|winton|charleville|cloncurry|barcaldine|birdsville|hughenden|julia creek|cunnamulla|quilpie|outback queensland|western queensland", "canyon"],
+  ["western australia|WA|perth|boorloo|fremantle|freo|mandurah|rockingham|joondalup|cottesloe|scarborough wa|rottnest|rottnest island|midland wa|armadale wa|geraldton|kalbarri|jurien bay|lancelin", "coast beach"],
+  ["bunbury|busselton|margaret river|dunsborough|augusta wa|albany|denmark wa|esperance|pemberton|manjimup|south west wa|great southern", "coast forest fields"],
+  ["wheatbelt|northam|narrogin|merredin|york wa|katanning|moora|kellerberrin", "fields"],
+  ["kalgoorlie|boulder wa|coolgardie|goldfields|pilbara|newman wa|tom price|karijini|paraburdoo|meekatharra|mount magnet|leonora|laverton|norseman|outback wa", "canyon"],
+  ["broome|kimberley|kununurra|derby wa|port hedland|south hedland|karratha|dampier|exmouth|ningaloo|coral bay|carnarvon|onslow|shark bay|monkey mia|wyndham|fitzroy crossing|halls creek", "coast beach canyon"],
+  ["south australia|SA|adelaide|tarndanya|glenelg|henley beach|port adelaide|semaphore|brighton sa|salisbury sa|elizabeth sa|marion sa|noarlunga|adelaide hills|fleurieu|mclaren vale|yorke peninsula", "coast beach fields"],
+  ["barossa|barossa valley|clare valley|murray bridge|riverland|renmark|berri|loxton|gawler|mount barker sa|naracoorte|coonawarra", "fields"],
+  ["mount gambier|mt gambier|limestone coast|millicent|penola", "fields forest"],
+  ["whyalla|port lincoln|eyre peninsula|port pirie|victor harbor|kangaroo island|kingscote|ceduna|robe|kadina|wallaroo|moonta|goolwa", "coast fields"],
+  ["port augusta", "coast canyon"],
+  ["coober pedy|roxby downs|flinders ranges|oodnadatta|andamooka|leigh creek|wilpena|marree|outback sa|nullarbor", "canyon"],
+  ["tasmania|TAS|tassie|lutruwita|hobart|nipaluna|kunanyi|mount wellington|glenorchy|kingston tas|sorell|huon valley|bruny island|freycinet|bicheno|swansea tas|st helens|devonport|burnie|ulverstone|wynyard|stanley tas|smithton|queenstown tas|strahan|cradle mountain|derwent valley|new norfolk", "coast forest fields snow"],
+  ["launceston|tamar valley|scottsdale|deloraine|longford|george town tas|bridestowe", "forest fields"],
+  ["northern territory|NT|top end", "coast beach canyon"],
+  ["darwin|garramilla|palmerston|casuarina|nightcliff|howard springs|humpty doo|mindil|tiwi islands|nhulunbuy|gove|arnhem land", "coast beach"],
+  ["alice springs|mparntwe|uluru|ayers rock|yulara|kata tjuta|kings canyon|watarrka|tennant creek|katherine|nitmiluk|kakadu|jabiru|litchfield|red centre|central australia|daly waters|mataranka|hermannsburg", "canyon"],
+  ["australian capital territory|ACT|canberra|ngunnawal|belconnen|tuggeranong|woden|gungahlin|weston creek|fyshwick|braddon", "forest fields"],
+  ["christmas island|cocos islands|cocos keeling islands|cocos (keeling) islands", "coast beach jungle"],
+  ["norfolk island", "coast forest"],
+] };
