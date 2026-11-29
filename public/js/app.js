@@ -1126,16 +1126,32 @@ function setMediaHandlers() {
 }
 setMediaHandlers();
 
+// iOS builds its lock-screen card a moment after the sound starts, and can build it over what the page
+// gave it (it then shows no name and no picture), so it gets them again a little later, and again
+// whenever the page is hidden (the phone is locked, or another app comes up).
+let lockTimers = [];
+function tellLockScreen() {
+  setMediaHandlers();
+  updateMediaSession();
+  lockTimers.forEach(clearTimeout);
+  lockTimers = [1500, 5000].map(ms => setTimeout(() => { if (player.state === 'playing') { setMediaHandlers(); updateMediaSession(); } }, ms));
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && player.state === 'playing') { setMediaHandlers(); updateMediaSession(); }
+});
+
 // ------------------------------------------------------------------ player events
 
 player.addEventListener('state', e => {
+  const playing = e.detail.state === 'playing';
+  if (playing) tellLockScreen();   // first, so nothing below can keep it off the lock screen
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.playbackState = playing || e.detail.state === 'loading' ? 'playing' : 'paused';
+  }
   renderPlayer();
   refreshCards();
-  if (e.detail.state === 'playing') { startLevel(); fetchNow(); setMediaHandlers(); updateMediaSession(); }
+  if (playing) { startLevel(); fetchNow(); }
   else if (!player.canMeasure) $('#tag').dataset.lvl = '0';
-  if ('mediaSession' in navigator) {
-    navigator.mediaSession.playbackState = e.detail.state === 'playing' || e.detail.state === 'loading' ? 'playing' : 'paused';
-  }
 });
 player.addEventListener('failed', () => toast(t('errStation', { name: state.current?.name || '' }), 5000));
 player.addEventListener('reconnecting', () => toast(t('reconnecting')));
@@ -1184,11 +1200,8 @@ $('#list').addEventListener('click', e => {
   const st = stationById(rec.dataset.id);
   if (!st) return;
   if (state.current?.id === st.id && player.state !== 'error') { togglePlay(); return; }
-  const listening = player.state === 'playing' || player.state === 'loading';
   selectStation(st);
-  // starting to listen from further down the page: up to the player, so the picture is seen
-  // (switching stations while listening stays put; the bar at the bottom shows the change)
-  if (pixelSkin && !listening && !playerVisible) showPlayer();
+  if (pixelSkin && !playerVisible) showPlayer();   // a station picked further down: up to the player, so it's seen
 });
 
 $('#tabs').addEventListener('click', e => {

@@ -41,7 +41,7 @@ Open <http://127.0.0.1:8080/pixel> for the same radio drawn in pixels. Everythin
 
 **It picks up where you left off.** Opening the page (or coming back to it with the Back button) plays the station from last time. Browsers only let a page start sound by itself once it has been used for listening a few times; until then the first click, tap or key on the page starts it, unless that already plays something else (a station, the play button). The classic page waits for you to press play.
 
-**The player is never far.** Starting a station from further down the page (when nothing was playing) glides up to the player, so you see the wave roll in; switching stations while listening keeps your place. On a phone, once the player scrolls away, the bar at the bottom shows a live window onto the scene with the little radio in it, and tapping it goes back up to the player.
+**The player is never far.** Picking a station from further down the page glides up to the player, so you see the wave roll in. On a phone, once the player scrolls away, the bar at the bottom shows a live window onto the scene with the little radio in it, and tapping it goes back up to the player.
 
 **Every song is a new chapter.** When the song changes (or the programme, on stations that don't send song titles), the picture closes to a circle and opens somewhere new:
 
