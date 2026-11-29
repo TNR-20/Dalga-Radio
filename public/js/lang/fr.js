@@ -231,6 +231,7 @@ export default {
   website: 'Site de la station',
   mute: 'Couper le son',
   volume: 'Volume',
+  volumeButtons: 'Règle le volume avec les boutons de l’appareil',
   recent: 'Écoutées récemment',
 
   guide: 'Programme',

@@ -227,6 +227,7 @@ export default {
   website: 'وب‌سایت ایستگاه',
   mute: 'بی‌صدا',
   volume: 'صدا',
+  volumeButtons: 'از دکمه‌های صدای دستگاه استفاده کن',
   recent: 'اخیراً',
 
   guide: 'برنامه‌ی پخش',

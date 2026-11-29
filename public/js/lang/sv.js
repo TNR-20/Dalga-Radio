@@ -229,6 +229,7 @@ export default {
   website: 'Kanalens webbplats',
   mute: 'Ljud av',
   volume: 'Volym',
+  volumeButtons: 'Använd enhetens volymknappar',
   recent: 'Senast lyssnade',
 
   guide: 'Tablå',

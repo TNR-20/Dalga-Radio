@@ -227,6 +227,7 @@ export default {
   website: 'Radionun saytı',
   mute: 'Səssiz',
   volume: 'Səs səviyyəsi',
+  volumeButtons: 'Səsi cihazın düymələri ilə tənzimlə',
   recent: 'Son dinlənənlər',
 
   guide: 'Yayım proqramı',

@@ -227,6 +227,7 @@ export default {
   website: 'Radyonun sitesi',
   mute: 'Sessiz',
   volume: 'Ses',
+  volumeButtons: 'Sesi cihazının tuşlarıyla ayarla',
   recent: 'Son dinlenenler',
 
   guide: 'Yayın akışı',

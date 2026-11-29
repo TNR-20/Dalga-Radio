@@ -237,6 +237,7 @@ export default {
   website: 'Strona stacji',
   mute: 'Wycisz',
   volume: 'Głośność',
+  volumeButtons: 'Użyj przycisków głośności urządzenia',
   recent: 'Ostatnio słuchane',
 
   guide: 'Ramówka',

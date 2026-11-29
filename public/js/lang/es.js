@@ -231,6 +231,7 @@ export default {
   website: 'Web de la emisora',
   mute: 'Silenciar',
   volume: 'Volumen',
+  volumeButtons: 'Usa los botones de volumen del dispositivo',
   recent: 'Escuchadas hace poco',
 
   guide: 'Programación',

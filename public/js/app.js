@@ -1231,6 +1231,8 @@ async function boot() {
   // would play silent through Web Audio, so play them plainly. The antenna then shows a
   // steady signal instead of following the level.
   if (backend.isStatic()) { player.useGraph = false; player.directOnly = true; }
+  // iPhones and iPads: the device's buttons set the volume (a skin can show that instead of the slider)
+  document.documentElement.toggleAttribute('data-fixed-volume', !player.canSetVolume);
   if (!['home', 'world', 'favs'].includes(state.tab)) state.tab = 'home';   // 'tr' from before the first tab followed the listener
   if (state.place !== 'picks' && state.place !== 'top' && !isCountry(state.place)) state.place = 'picks';
   const last = stationById(store.get('last', null));

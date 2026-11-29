@@ -227,6 +227,7 @@ export default {
   website: '电台网站',
   mute: '静音',
   volume: '音量',
+  volumeButtons: '请用设备的音量键调节',
   recent: '最近收听',
 
   guide: '节目单',

@@ -229,6 +229,7 @@ export default {
   website: 'Website van de zender',
   mute: 'Dempen',
   volume: 'Volume',
+  volumeButtons: 'Gebruik de volumeknoppen van je apparaat',
   recent: 'Laatst beluisterd',
 
   guide: 'Programmagids',

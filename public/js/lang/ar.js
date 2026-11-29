@@ -243,6 +243,7 @@ export default {
   website: 'موقع المحطة',
   mute: 'كتم الصوت',
   volume: 'مستوى الصوت',
+  volumeButtons: 'استخدم أزرار الصوت في جهازك',
   recent: 'مؤخرًا',
 
   guide: 'جدول البرامج',

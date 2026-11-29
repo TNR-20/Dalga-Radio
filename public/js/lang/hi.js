@@ -227,6 +227,7 @@ export default {
   website: 'स्टेशन की वेबसाइट',
   mute: 'म्यूट',
   volume: 'आवाज़',
+  volumeButtons: 'आवाज़ के लिए डिवाइस के बटन इस्तेमाल करें',
   recent: 'हाल ही में',
 
   guide: 'प्रोग्राम गाइड',

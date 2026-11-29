@@ -229,6 +229,7 @@ export default {
   website: 'Sito della radio',
   mute: 'Muto',
   volume: 'Volume',
+  volumeButtons: 'Usa i tasti del volume del dispositivo',
   recent: 'Ascoltate di recente',
 
   guide: 'Palinsesto',

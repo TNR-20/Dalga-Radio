@@ -227,6 +227,7 @@ export default {
   website: 'Situs stasiun',
   mute: 'Bisukan',
   volume: 'Volume',
+  volumeButtons: 'Gunakan tombol volume perangkat',
   recent: 'Baru-baru ini',
 
   guide: 'Jadwal acara',

@@ -230,6 +230,7 @@ export default {
   website: 'Website des Senders',
   mute: 'Stummschalten',
   volume: 'Lautstärke',
+  volumeButtons: 'Lautstärke über die Tasten deines Geräts',
   recent: 'Zuletzt gehört',
 
   guide: 'Programm',

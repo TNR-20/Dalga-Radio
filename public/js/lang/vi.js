@@ -227,6 +227,7 @@ export default {
   website: 'Trang web của đài',
   mute: 'Tắt tiếng',
   volume: 'Âm lượng',
+  volumeButtons: 'Dùng nút âm lượng của thiết bị',
   recent: 'Nghe gần đây',
 
   guide: 'Lịch phát sóng',

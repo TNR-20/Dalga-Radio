@@ -218,17 +218,39 @@
 }
 [data-skin="pixel"] .volume input::-webkit-slider-runnable-track {
   height: 12px;
+  border-radius: 0;
   background: repeating-linear-gradient(90deg, transparent 0 6px, var(--card) 6px 9px),
     linear-gradient(90deg, var(--ink) 0 var(--pct), var(--track-solid) var(--pct));
 }
-[data-skin="pixel"] .volume input::-webkit-slider-thumb { width: 12px; height: 24px; margin-top: -6px; border: 3px solid var(--line); background: var(--tomato); }
+/* the knob: a 5×8 pixel sprite in 3px cells: outline with stepped corners, a shine, a shaded bottom row */
+[data-skin="pixel"] .volume input {
+  --knob: linear-gradient(rgba(255, 255, 255, 0.5) 0 0) 3px 3px / 3px 3px no-repeat,
+    linear-gradient(rgba(0, 0, 0, 0.3) 0 0) 3px 18px / 9px 3px no-repeat,
+    linear-gradient(var(--tomato) 0 0) 3px 3px / 9px 18px no-repeat,
+    linear-gradient(var(--line) 0 0) 3px 0 / 9px 3px no-repeat,
+    linear-gradient(var(--line) 0 0) 3px 21px / 9px 3px no-repeat,
+    linear-gradient(var(--line) 0 0) 0 3px / 3px 18px no-repeat,
+    linear-gradient(var(--line) 0 0) 12px 3px / 3px 18px no-repeat;
+}
+[data-skin="pixel"] .volume input::-webkit-slider-thumb {
+  box-sizing: border-box; width: 15px; height: 24px; margin-top: -6px;
+  border: 0; border-radius: 0; box-shadow: none; background: var(--knob);
+}
 [data-skin="pixel"] .volume input::-moz-range-track {
   height: 12px;
+  border-radius: 0;
   background: repeating-linear-gradient(90deg, transparent 0 6px, var(--card) 6px 9px),
     linear-gradient(90deg, var(--ink) 0 var(--pct), var(--track-solid) var(--pct));
 }
 [data-skin="pixel"] .volume input::-moz-range-progress { background: transparent; }
-[data-skin="pixel"] .volume input::-moz-range-thumb { width: 9px; height: 18px; border: 3px solid var(--line); background: var(--tomato); }
+[data-skin="pixel"] .volume input::-moz-range-thumb {
+  box-sizing: border-box; width: 15px; height: 24px;
+  border: 0; border-radius: 0; box-shadow: none; background: var(--knob);
+}
+/* iPhones and iPads: the device's buttons set the volume, so a note takes the slider's place (mute still works) */
+[data-skin="pixel"] .vol-hw { display: none; }
+[data-skin="pixel"][data-fixed-volume] .volume input { display: none; }
+[data-skin="pixel"][data-fixed-volume] .vol-hw { display: block; min-width: 0; font: 600 13px/1.25 var(--f-tag); color: var(--ink-2); }
 [data-skin="pixel"] .ghost-text { font: 600 14px var(--f-tag); }
 [data-skin="pixel"] .menu button { font-weight: 500; }
 

@@ -20,6 +20,12 @@ function loadHls() {
 
 export const isHlsUrl = url => /\.m3u8($|\?)/i.test(url);
 
+// iPhones and iPads leave the volume to the device's buttons: a page can't set audio.volume
+// there (it always reads back 1). Muting still works.
+const VOLUME_SETTABLE = (() => {
+  try { const a = document.createElement('audio'); a.volume = 0.5; return Math.abs(a.volume - 0.5) < 0.01; } catch { return true; }
+})();
+
 const relayHints = new Set((() => { try { return JSON.parse(localStorage.getItem('dalga:relay') || '[]'); } catch { return []; } })());
 
 export class Player extends EventTarget {
@@ -103,6 +109,9 @@ export class Player extends EventTarget {
 
   get canMeasure() { return !!this.analyser; }
 
+  /** Can the page change the volume? (Through Web Audio always; without it, not on iOS.) */
+  get canSetVolume() { return this.useGraph || VOLUME_SETTABLE; }
+
   // ---- internals
   routesFor(station) {
     const url = station.stream;
@@ -158,9 +167,11 @@ export class Player extends EventTarget {
     // squared curve feels even across the slider
     const v = this.muted ? 0 : this.volume * this.volume * this.fade;
     if (this.gain) {
+      this.audio.muted = false;
       this.audio.volume = 1;
       this.gain.gain.setTargetAtTime(v, this.ctx.currentTime, 0.04);
     } else {
+      this.audio.muted = this.muted;   // the one control iOS lets a page use
       this.audio.volume = v;
     }
   }

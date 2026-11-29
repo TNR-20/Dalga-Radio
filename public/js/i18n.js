@@ -228,6 +228,7 @@ const EN = {
   website: 'Station website',
   mute: 'Mute',
   volume: 'Volume',
+  volumeButtons: 'Use your device’s volume buttons',
   recent: 'Lately',
 
   guide: 'Program guide',

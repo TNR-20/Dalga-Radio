@@ -231,6 +231,7 @@ export default {
   website: 'Site da rádio',
   mute: 'Silenciar',
   volume: 'Volume',
+  volumeButtons: 'Use os botões de volume do aparelho',
   recent: 'Ouvidas recentemente',
 
   guide: 'Programação',

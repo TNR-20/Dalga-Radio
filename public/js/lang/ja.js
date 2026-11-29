@@ -227,6 +227,7 @@ export default {
   website: '放送局のウェブサイト',
   mute: 'ミュート',
   volume: '音量',
+  volumeButtons: '音量は端末のボタンで調整してください',
   recent: '最近聴いた局',
 
   guide: '番組表',

@@ -227,6 +227,7 @@ export default {
   website: '방송국 웹사이트',
   mute: '음소거',
   volume: '볼륨',
+  volumeButtons: '기기의 음량 버튼을 사용하세요',
   recent: '최근 들은 방송',
 
   guide: '편성표',
