@@ -338,7 +338,6 @@ export default {
   tourHi: 'مرحبًا! أنا الراديو الصغير.',
   tourIntro: 'دعني أريك المكان.',
   tourGo: 'هيا بنا',
-  tourSkip: 'تخطٍّ',
   tourCountry: 'اختر بلدًا',
   tourCountrySub: 'احتفظ ببلدك أو غيّره.',
   tourCat: 'اختر فئة',

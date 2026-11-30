@@ -324,7 +324,6 @@ export default {
   tourHi: 'Hej! Jag är den lilla radion.',
   tourIntro: 'Jag visar dig runt.',
   tourGo: 'Nu kör vi',
-  tourSkip: 'Hoppa över',
   tourCountry: 'Välj ett land',
   tourCountrySub: 'Behåll ditt eller byt.',
   tourCat: 'Välj en kategori',

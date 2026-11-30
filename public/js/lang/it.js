@@ -324,7 +324,6 @@ export default {
   tourHi: 'Ciao! Sono la radiolina.',
   tourIntro: 'Ti faccio fare un giro.',
   tourGo: 'Andiamo',
-  tourSkip: 'Salta',
   tourCountry: 'Scegli un paese',
   tourCountrySub: 'Tieni il tuo o cambialo.',
   tourCat: 'Scegli una categoria',

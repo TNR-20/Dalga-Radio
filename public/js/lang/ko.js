@@ -322,7 +322,6 @@ export default {
   tourHi: '안녕하세요! 저는 작은 라디오예요.',
   tourIntro: '제가 안내해 드릴게요.',
   tourGo: '시작하기',
-  tourSkip: '건너뛰기',
   tourCountry: '나라를 골라 보세요',
   tourCountrySub: '지금 나라 그대로 둬도 되고, 바꿔도 돼요.',
   tourCat: '카테고리를 골라 보세요',

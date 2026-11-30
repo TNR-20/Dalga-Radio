@@ -11,8 +11,10 @@
 //   Later, not straight away (the user's wish): after DICE_AFTER of listening, once the die is on screen, a card
 //   lights it: "Feeling lucky?". A roll, Done or a tap outside ends it; someone who rolls it before then never sees it.
 //   It gives nothing (no notes: the user didn't want the outfits unlocking any faster).
-//   It shows once, only to new visitors (nothing played, saved or collected yet); Skip or Escape ends it for good.
-//   dalga:tour: 'dice' while the die card is still to come, then 'done' (or 'skipped').
+//   It shows once, only to new visitors (nothing played, saved or collected yet). It can't be skipped (the user's
+//   choice, 2026-11-30): no Skip, and Escape doesn't end it. The one required step is picking a station, so if the
+//   shelves never come (no connection), the tour ends by itself rather than hold the page.
+//   dalga:tour: 'dice' once a station plays (the die card is still to come), then 'done'.
 
 import { t, getLang } from '../i18n.js';
 import { icon } from './sprites.js';
@@ -146,7 +148,6 @@ export function startTour({ player, now }) {
     card.innerHTML = step.html;
     void card.offsetWidth;
     card.classList.add('tour-in');   // each new card fades in and rises a little
-    card.querySelector('.tour-skip')?.addEventListener('click', () => end('skipped'));
     wrap.classList.toggle('touring', !step.dock);   // the radio's own captions wait while a card sits on the scene
     if (!card.isConnected) {
       document.body.append(hole, ...blocks, card);
@@ -155,7 +156,7 @@ export function startTour({ player, now }) {
     if (!raf) raf = requestAnimationFrame(frame);
     if (step.focus) card.querySelector(step.focus)?.focus({ preventScroll: true });
   }
-  const count = n => `<div class="tour-top"><span>${fmt(n)} / ${fmt(STEPS)}</span><button class="tour-skip" type="button">${t('tourSkip')}</button></div>`;
+  const count = n => `<div class="tour-top"><span>${fmt(n)} / ${fmt(STEPS)}</span></div>`;
 
   function end(how) {
     if (over) return;
@@ -171,7 +172,8 @@ export function startTour({ player, now }) {
     keys = false;
     if (next === 'dice') diceLater();
   }
-  const onKey = e => { if (e.key === 'Escape' && cur && !over) { e.preventDefault(); end('skipped'); } };
+  // Escape doesn't end the tour (it can't be skipped); on the die card it's the same as Done
+  const onKey = e => { if (e.key === 'Escape' && cur && !over && phase === 'dice') { e.preventDefault(); end('done'); } };
 
   // a state change from the player, until stop() is called
   const onState = fn => {
@@ -184,7 +186,7 @@ export function startTour({ player, now }) {
   function hello() {
     show({ el: () => wrap, center: true, cls: 'tour-hello', focus: '.tour-go', html: `
       <div class="tour-hi"><span class="tour-hero"></span><div><h3>${t('tourHi')}</h3><p>${t('tourIntro')}</p></div></div>
-      <div class="tour-act"><button class="tour-skip" type="button">${t('tourSkip')}</button><button class="tour-go" type="button">${t('tourGo')} ${icon('next', 14)}</button></div>` });
+      <div class="tour-act"><button class="tour-go" type="button">${t('tourGo')} ${icon('next', 14)}</button></div>` });
     card.querySelector('.tour-hero').replaceWith(heroCanvas());
     card.querySelector('.tour-go').addEventListener('click', country);
     stop = onState(s => { if (busy(s)) tuning(s); });
@@ -241,6 +243,14 @@ export function startTour({ player, now }) {
     scrollNear($('list'), 72);
     startStep({ el: () => $('list'), dock: true, cls: 'tour-dock',
       html: `${count(3)}<p class="tour-text">${t('tourStation')}</p><p class="tour-sub">${t('tourStationSub')}</p>` }, () => {});
+    // the shelves may still be coming (a new country's list loads); if none come at all, the tour ends by itself
+    let waited = 0;
+    const watch = setInterval(() => {
+      if (document.querySelector('#list .rec')) { waited = 0; return; }
+      if ((waited += 500) >= 15000) { clearInterval(watch); end('done'); }
+    }, 500);
+    const off = stop;
+    stop = () => { clearInterval(watch); off?.(); };
   }
   // while it connects: a word on the scene, nothing dimmed; a station that doesn't answer sends you back to step 1
   function tuning(s) {
@@ -266,6 +276,7 @@ export function startTour({ player, now }) {
   }
   function picture() {
     if (over) return;
+    try { localStorage.setItem(KEY, 'dice'); } catch {}   // a station plays: from here a reload brings only the die card
     showOnly({ el: () => wrap, ev: 'pointerdown', btn: `${t('tourNext')} ${icon('next', 12)}`,
       html: `${count(4)}<p class="tour-text">${t('tourScene')}</p><p class="tour-sub">${t('tourSceneSub')}</p>` }, star);
   }

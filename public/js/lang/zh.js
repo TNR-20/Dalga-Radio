@@ -322,7 +322,6 @@ export default {
   tourHi: '你好！我是小收音机。',
   tourIntro: '我带你转一转。',
   tourGo: '出发',
-  tourSkip: '跳过',
   tourCountry: '选一个国家',
   tourCountrySub: '保留当前国家，或者换一个。',
   tourCat: '选一个类别',

@@ -322,7 +322,6 @@ export default {
   tourHi: 'Salam! Mən balaca radioyam.',
   tourIntro: 'Gəl, sənə hər şeyi göstərim.',
   tourGo: 'Başlayaq',
-  tourSkip: 'Keç',
   tourCountry: 'Bir ölkə seç',
   tourCountrySub: 'Öz ölkəndə qal və ya dəyiş.',
   tourCat: 'Bir kateqoriya seç',

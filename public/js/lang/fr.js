@@ -326,7 +326,6 @@ export default {
   tourHi: 'Salut ! Je suis la petite radio.',
   tourIntro: 'Je te fais faire le tour.',
   tourGo: 'C’est parti',
-  tourSkip: 'Passer',
   tourCountry: 'Choisis un pays',
   tourCountrySub: 'Garde le tien ou change-le.',
   tourCat: 'Choisis une catégorie',

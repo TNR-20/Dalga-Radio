@@ -324,7 +324,6 @@ export default {
   tourHi: 'Hoi! Ik ben het radiootje.',
   tourIntro: 'Ik laat je even rondkijken.',
   tourGo: 'Daar gaan we',
-  tourSkip: 'Overslaan',
   tourCountry: 'Kies een land',
   tourCountrySub: 'Houd het jouwe of kies een ander.',
   tourCat: 'Kies een categorie',

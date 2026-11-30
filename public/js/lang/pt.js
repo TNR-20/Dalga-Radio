@@ -326,7 +326,6 @@ export default {
   tourHi: 'Oi! Eu sou o radinho.',
   tourIntro: 'Vou te mostrar tudo.',
   tourGo: 'Vamos lá',
-  tourSkip: 'Pular',
   tourCountry: 'Escolha um país',
   tourCountrySub: 'Fique com o seu ou troque.',
   tourCat: 'Escolha uma categoria',

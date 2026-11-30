@@ -332,7 +332,6 @@ export default {
   tourHi: 'Cześć! Jestem radyjko.',
   tourIntro: 'Pokażę ci, co i jak.',
   tourGo: 'Zaczynamy',
-  tourSkip: 'Pomiń',
   tourCountry: 'Wybierz kraj',
   tourCountrySub: 'Zostaw swój albo zmień.',
   tourCat: 'Wybierz kategorię',

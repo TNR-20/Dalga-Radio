@@ -324,7 +324,6 @@ const EN = {
   tourHi: 'Hi! I’m the little radio.',
   tourIntro: 'Let me show you around.',
   tourGo: 'Let’s go',
-  tourSkip: 'Skip',
   tourCountry: 'Pick a country',
   tourCountrySub: 'Keep yours, or change it.',
   tourCat: 'Pick a category',

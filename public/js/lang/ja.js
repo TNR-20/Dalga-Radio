@@ -322,7 +322,6 @@ export default {
   tourHi: 'こんにちは！ちいさなラジオです。',
   tourIntro: 'ご案内しますね。',
   tourGo: 'はじめる',
-  tourSkip: 'スキップ',
   tourCountry: '国を選ぼう',
   tourCountrySub: 'このままでも、変えてもOK。',
   tourCat: 'カテゴリを選ぼう',

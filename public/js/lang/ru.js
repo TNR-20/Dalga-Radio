@@ -326,7 +326,6 @@ export default {
   tourHi: 'Привет! Я маленькое радио.',
   tourIntro: 'Давай я всё покажу.',
   tourGo: 'Поехали',
-  tourSkip: 'Пропустить',
   tourCountry: 'Выбери страну',
   tourCountrySub: 'Оставь свою или смени.',
   tourCat: 'Выбери категорию',

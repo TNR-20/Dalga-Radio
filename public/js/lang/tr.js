@@ -322,7 +322,6 @@ export default {
   tourHi: 'Merhaba! Ben küçük radyo.',
   tourIntro: 'Gel, sana etrafı göstereyim.',
   tourGo: 'Hadi başlayalım',
-  tourSkip: 'Geç',
   tourCountry: 'Bir ülke seç',
   tourCountrySub: 'Kendi ülkende kal ya da değiştir.',
   tourCat: 'Bir kategori seç',

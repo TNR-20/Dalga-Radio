@@ -322,7 +322,6 @@ export default {
   tourHi: 'Xin chào! Mình là chú radio nhỏ.',
   tourIntro: 'Để mình dẫn bạn đi một vòng nhé.',
   tourGo: 'Bắt đầu nào',
-  tourSkip: 'Bỏ qua',
   tourCountry: 'Chọn một quốc gia',
   tourCountrySub: 'Giữ quốc gia của bạn hoặc đổi.',
   tourCat: 'Chọn một thể loại',

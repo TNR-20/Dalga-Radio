@@ -322,7 +322,6 @@ export default {
   tourHi: 'سلام! من رادیوی کوچولو هستم.',
   tourIntro: 'بیا همه‌جا را نشانت بدهم.',
   tourGo: 'برویم',
-  tourSkip: 'رد شدن',
   tourCountry: 'یک کشور انتخاب کن',
   tourCountrySub: 'کشور خودت را نگه دار یا عوضش کن.',
   tourCat: 'یک دسته انتخاب کن',

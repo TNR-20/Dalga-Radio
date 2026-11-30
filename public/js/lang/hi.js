@@ -322,7 +322,6 @@ export default {
   tourHi: 'नमस्ते! मैं नन्हा रेडियो हूँ।',
   tourIntro: 'आइए, मैं आपको सब दिखाता हूँ।',
   tourGo: 'चलिए',
-  tourSkip: 'छोड़ें',
   tourCountry: 'कोई देश चुनें',
   tourCountrySub: 'अपना देश रखें या बदलें।',
   tourCat: 'कोई श्रेणी चुनें',

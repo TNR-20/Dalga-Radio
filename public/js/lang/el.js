@@ -326,7 +326,6 @@ export default {
   tourHi: 'Γεια! Είμαι το ραδιοφωνάκι.',
   tourIntro: 'Έλα να σου δείξω.',
   tourGo: 'Πάμε',
-  tourSkip: 'Παράλειψη',
   tourCountry: 'Διάλεξε χώρα',
   tourCountrySub: 'Κράτα τη δική σου ή άλλαξέ τη.',
   tourCat: 'Διάλεξε κατηγορία',

@@ -322,7 +322,6 @@ export default {
   tourHi: 'Hai! Aku si radio kecil.',
   tourIntro: 'Ayo kutunjukkan sekeliling.',
   tourGo: 'Ayo mulai',
-  tourSkip: 'Lewati',
   tourCountry: 'Pilih negara',
   tourCountrySub: 'Tetap di negaramu atau ganti.',
   tourCat: 'Pilih kategori',
