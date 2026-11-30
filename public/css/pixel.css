@@ -53,6 +53,13 @@
   transition: none;
 }
 [data-skin="pixel"] .play:active { transform: translate(3px, 3px); box-shadow: var(--edge); }
+/* Room for the icons before the script draws them in, so the header, the controls and the search bar don't jump
+   when they arrive. Only while a box is still empty: a drawn icon sizes itself. The sizes are those of
+   js/pixel/sprites.js: 7 dots a side (the timer 8 high, the antenna 11 wide), 3 px a dot, 4 from size 24. */
+[data-skin="pixel"] [data-icon]:empty { width: 21px; height: 21px; }
+[data-skin="pixel"] :is([data-size="24"], [data-size="26"])[data-icon]:empty { width: 28px; height: 28px; }
+[data-skin="pixel"] [data-icon="timer"]:empty { height: 32px; }
+[data-skin="pixel"] [data-icon="antenna"]:empty { width: 33px; }
 [data-skin="pixel"] :is(.menu, .mini, .dialog) {
   border: 0;
   box-shadow: var(--edge), 7px 4px 0 0 var(--shadow), 4px 7px 0 0 var(--shadow);
@@ -74,7 +81,7 @@
 /* ---------------------------------------------------------------- header */
 
 [data-skin="pixel"] .logo { padding: 0; font: inherit; display: inline-flex; }
-[data-skin="pixel"] .px-logo { width: 174px; height: 60px; }
+[data-skin="pixel"] :is(.px-logo, .logo:empty) { width: 174px; height: 60px; }   /* (the empty box: room for the logo before it's drawn) */
 [data-skin="pixel"] .px-logo .pl { fill: var(--ink); }
 [data-skin="pixel"] .px-logo .pt { fill: var(--teal); }
 [data-skin="pixel"] .brand:hover .px-logo { animation: px-hop 0.4s steps(2); }
@@ -411,7 +418,7 @@
 }
 
 @media (max-width: 760px) {
-  [data-skin="pixel"] .px-logo { width: 116px; height: 40px; }
+  [data-skin="pixel"] :is(.px-logo, .logo:empty) { width: 116px; height: 40px; }
   [data-skin="pixel"] .player { grid-template-columns: 104px minmax(0, 1fr); gap: 14px 16px; padding: 16px; box-shadow: var(--edge), 8px 5px 0 0 var(--shadow), 5px 8px 0 0 var(--shadow); }
   [data-skin="pixel"] .scene-wrap { grid-row: 1; min-height: 166px; }
   [data-skin="pixel"] .player .disc { grid-row: 2 / span 2; }   /* beside the tag and the name; the song gets the full width below */
@@ -498,13 +505,13 @@
 [data-skin="pixel"] .tag { max-width: 100%; overflow: hidden; }
 [data-skin="pixel"] #tagText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 400px) {
-  [data-skin="pixel"] .px-logo { width: 100px; height: 34px; }
+  [data-skin="pixel"] :is(.px-logo, .logo:empty) { width: 100px; height: 34px; }
   [data-skin="pixel"] .top-nav { gap: 6px; }
 }
 @media (max-width: 560px) {   /* on a phone the header keeps to one row: the small tag next to the logo steps aside */
   [data-skin="pixel"] .search-key { display: none; }   /* no keyboard on a phone: no "/" hint */
   [data-skin="pixel"]:is([data-size="l"], [data-size="xl"]) .brand-tag { display: none; }
-  [data-skin="pixel"][data-size="xl"] .px-logo { width: 96px; height: 33px; }
+  [data-skin="pixel"][data-size="xl"] :is(.px-logo, .logo:empty) { width: 96px; height: 33px; }
   [data-skin="pixel"]:is([data-size="l"], [data-size="xl"]) .transport { gap: 8px; }
   /* extra large on a phone: the three buttons get the whole row; the timer and the random button sit beside the volume */
   [data-skin="pixel"][data-size="xl"] .controls .transport-wrap { grid-column: 1 / -1; }
