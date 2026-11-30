@@ -1137,6 +1137,16 @@ export function startScene({ canvas, wrap, discCanvas, getNow, player, labelOf, 
 
   // Full: everything moves. Calm: slower, no shaking or flashes. Still: a still picture that changes with each song.
   const motion = () => hooks.motion?.() || (reduced.matches ? 'still' : 'full');
+
+  // Scrolled out of view with nothing to draw it for, the scene rests: no frames until it is back (a phone's
+  // battery). hooks.resting() says when nothing needs it (main.js: no station playing or starting, and the phone's
+  // mini player, which shows a window onto it, isn't up). Like a hidden page, the journey goes on where it was.
+  const inView = new Set([wrap, discCanvas].filter(Boolean));   // (in view until the first report says otherwise)
+  const watch = new IntersectionObserver(entries => {
+    for (const e of entries) e.isIntersecting ? inView.add(e.target) : inView.delete(e.target);
+  });
+  for (const el of inView) watch.observe(el);
+  const resting = () => !inView.size && !!hooks.resting?.();
   function frame(now) {
     const info = getNow();
     info.label = info.station ? labelOf(info.station) : null;
@@ -1175,6 +1185,7 @@ export function startScene({ canvas, wrap, discCanvas, getNow, player, labelOf, 
       if (now < last) last = 0;   // a clock that went back never holds the frames up
       if (now - last < 1000 / (motion() === 'still' ? 2 : FPS) - 2) return;
       last = now;
+      if (resting()) { prevNow = null; return; }   // (no leap in the scene's clock when it wakes)
       frame(now);
     };
     requestAnimationFrame(loop);

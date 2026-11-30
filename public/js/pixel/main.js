@@ -302,7 +302,12 @@ const scene = startScene({
   player: dalga.player,
   labelOf,
   store,
-  hooks: { caption, words, count: renderNotes, revealing: on => $('sceneWrap').classList.toggle('revealing', on), motion: motionNow },
+  hooks: {
+    caption, words, count: renderNotes, revealing: on => $('sceneWrap').classList.toggle('revealing', on), motion: motionNow,
+    // out of view, the scene may rest when no station plays (a playing one sends captions, read aloud too) and the
+    // phone's mini player, which shows a window onto it, isn't up
+    resting: () => $('mini').hidden && !['playing', 'loading'].includes(dalga.player.state),
+  },
   describe: name => {
     canvas.title = t('sceneHint');
     return t('sceneLabel', { scene: t('scene_' + name) });
