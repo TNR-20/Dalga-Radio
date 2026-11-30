@@ -25,6 +25,10 @@ ad boxes and js/ads.js, which fills them: one tall ad in each empty margin besid
 one in the "about" text on narrower ones. The text pages and the 404 page carry no ads. Local runs
 (server.py) never see any of it.
 
+Visitor statistics (Cloudflare Web Analytics and Google Analytics 4, since 2026-11-30) are not added here: they are
+in public/index.html's <head>, which every page here is built from, and they only switch on at dalgaradio.com. The
+privacy pages below describe them: keep the two in step with what public/js/stats.js sends.
+
 Turkish lines never attach a suffix to a {country} or {name}: the phrasing works around it.
 """
 import html
@@ -186,15 +190,15 @@ ABOUT_PATH = {"en": "/about/", "tr": "/tr/hakkinda/"}
 DOCS = {
     "en": {
         "privacy_title": f"Privacy Policy | {SITE_NAME}",
-        "privacy_desc": ("What Dalga Playful Radio keeps (only settings in your own browser), which services your browser "
-                         "talks to when you listen, and how Google AdSense ads and cookies work on dalgaradio.com."),
+        "privacy_desc": ("What Dalga Playful Radio keeps, which services your browser talks to, how visits are counted, "
+                         "and how Google AdSense ads and cookies work."),
         "privacy": """<h1 id="aboutTitle">Privacy policy</h1>
 <p class="doc-date">Last updated: {date}</p>
 <p>Dalga Playful Radio (dalgaradio.com) is a free website for listening to radio stations from around the world. This page explains what the site keeps, what other services see when you use it, and how ads work here. Questions are welcome at {mail}.</p>
 <h3>No account, nothing to sign up for</h3>
 <p>Dalga has no accounts, sign-up or newsletter. We don't ask for your name, email address or location.</p>
 <h3>What stays in your browser</h3>
-<p>Your settings are saved in your own browser's local storage, so they are still there on your next visit: language, theme and display choices, volume, favorite and recently played stations, the country you picked, and the notes and outfits your little radio collects. They never leave your device and we can't see them. Clearing this site's data in your browser removes them.</p>
+<p>Your settings are saved in your own browser's local storage, so they are still there on your next visit: language, theme and display choices, volume, favorite and recently played stations, the country you picked, and the notes and outfits your little radio collects. They stay on your device: we never see your lists or settings, only the counts described under "Visitor statistics" below. Clearing this site's data in your browser removes them.</p>
 <h3>Services your browser talks to</h3>
 <p>To play radio, your browser connects to other services directly. Like any website, each of them sees your IP address and basic browser details:</p>
 <ul>
@@ -204,7 +208,13 @@ DOCS = {
 <li>Cloudflare, which hosts dalgaradio.com and runs the small helpers that fetch station logos and some program guides. Cloudflare may keep short-lived logs for security and reliability.</li>
 <li>Google Fonts and jsDelivr, which deliver the site's fonts, country flags and a streaming library.</li>
 </ul>
-<p>Dalga doesn't use analytics or tracking scripts of its own.</p>
+<h3>Visitor statistics</h3>
+<p>To know how many people listen, how they find Dalga and what to improve, dalgaradio.com counts visits with two services:</p>
+<ul>
+<li><a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> counts page views, the site you came from, your country, your type of device and browser, and how fast the page loaded. It sets no cookies, keeps nothing in your browser and doesn't follow you to other sites.</li>
+<li><a href="https://marketingplatform.google.com/about/analytics/" target="_blank" rel="noopener">Google Analytics</a> counts the pages you open and a few things you do on the radio: the station that plays or fails to play (its name and country), the tab or country you open, that you searched (only how many results came up and any country you named, never the words you typed), the language you pick, a favorite you add and the sleep timer you set. It uses cookies (such as <code>_ga</code>) to tell one visit from another. Your browser sends Google your IP address, which Google Analytics uses to work out your approximate location without storing it. Google signals, which would link visits to Google accounts, is off, and detailed data is deleted after 2 months.</li>
+</ul>
+<p>Neither service learns your name or email address, and we can't tell who you are from them. You can block Google Analytics with Google's <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">opt-out browser add-on</a>.</p>
 <h3>Ads</h3>
 <p>Dalga is free because of ads from Google AdSense. They appear beside the player on wide screens and under the station information on smaller ones. They are never inside the player and don't play sound.</p>
 <ul>
@@ -215,7 +225,7 @@ DOCS = {
 </ul>
 <p>If you opt out, you may still see ads, but they won't be personalised.</p>
 <h3>Your choices in Europe, the UK and Switzerland</h3>
-<p>If you visit from the European Economic Area, the United Kingdom or Switzerland, Google's consent message (a certified consent management platform) first asks whether ads may use cookies and personal data. Ads use them for personalisation only if you agree, and you can change your answer at any time.</p>
+<p>If you visit from the European Economic Area, the United Kingdom or Switzerland, Google's consent message (a certified consent management platform) first asks whether ads and Google Analytics may use cookies and personal data. Ads use them for personalisation, and Google Analytics sets its cookies, only if you agree; until then Google Analytics only gets cookieless signals that can't tell visitors apart. You can change your answer at any time. Cloudflare Web Analytics uses no cookies, so it doesn't need to ask.</p>
 <button type="button" class="pillbtn" id="consentBtn" hidden>Change your cookie choices</button>
 <h3>Children</h3>
 <p>Dalga is a site for a general audience and isn't directed at children under 13 (16 in some countries). We don't knowingly collect personal information from children.</p>
@@ -243,15 +253,15 @@ DOCS = {
     },
     "tr": {
         "privacy_title": f"Gizlilik Politikası | {SITE_NAME}",
-        "privacy_desc": ("Dalga Playful Radio neleri saklar (yalnızca kendi tarayıcındaki ayarlar), dinlerken tarayıcın "
-                         "hangi hizmetlere bağlanır, dalgaradio.com'da Google AdSense reklamları ve çerezler nasıl çalışır."),
+        "privacy_desc": ("Dalga Playful Radio neleri saklar, tarayıcın hangi hizmetlere bağlanır, ziyaretler nasıl sayılır, "
+                         "Google AdSense reklamları ve çerezler nasıl çalışır."),
         "privacy": """<h1 id="aboutTitle">Gizlilik politikası</h1>
 <p class="doc-date">Son güncelleme: {date}</p>
 <p>Dalga Playful Radio (dalgaradio.com), dünyanın dört bir yanından radyo dinlemek için ücretsiz bir web sitesi. Bu sayfa sitenin neleri sakladığını, siteyi kullanırken başka hizmetlerin neleri gördüğünü ve reklamların burada nasıl çalıştığını anlatır. Soruların için: {mail}.</p>
 <h3>Hesap yok, üyelik yok</h3>
 <p>Dalga'da hesap, üyelik ya da bülten yok. Adını, e-posta adresini ya da konumunu sormayız.</p>
 <h3>Tarayıcında kalanlar</h3>
-<p>Ayarların, bir sonraki ziyaretinde de yerinde olsun diye kendi tarayıcının yerel depolamasına kaydedilir: dil, tema ve görünüm seçimlerin, ses düzeyi, favori ve son dinlediğin radyolar, seçtiğin ülke, küçük radyonun topladığı notalar ve kıyafetler. Bunlar cihazından hiç çıkmaz, biz göremeyiz. Tarayıcında bu sitenin verilerini silersen bunlar da silinir.</p>
+<p>Ayarların, bir sonraki ziyaretinde de yerinde olsun diye kendi tarayıcının yerel depolamasına kaydedilir: dil, tema ve görünüm seçimlerin, ses düzeyi, favori ve son dinlediğin radyolar, seçtiğin ülke, küçük radyonun topladığı notalar ve kıyafetler. Bunlar cihazında kalır: listelerini ve ayarlarını görmeyiz, yalnızca aşağıda "Ziyaret istatistikleri" bölümünde anlatılan sayımları görürüz. Tarayıcında bu sitenin verilerini silersen bunlar da silinir.</p>
 <h3>Tarayıcının bağlandığı hizmetler</h3>
 <p>Radyo çalmak için tarayıcın başka hizmetlere doğrudan bağlanır. Her web sitesinde olduğu gibi, bunların her biri IP adresini ve temel tarayıcı bilgilerini görür:</p>
 <ul>
@@ -261,7 +271,13 @@ DOCS = {
 <li>Cloudflare: dalgaradio.com'u barındırır, istasyon logolarını ve bazı yayın akışlarını getiren küçük yardımcıları çalıştırır. Güvenlik ve sorunsuz çalışma için kısa süreli kayıtlar tutabilir.</li>
 <li>Google Fonts ve jsDelivr: sitenin yazı tiplerini, ülke bayraklarını ve bir yayın kitaplığını sunar.</li>
 </ul>
-<p>Dalga'nın kendine ait bir analiz ya da izleme kodu yok.</p>
+<h3>Ziyaret istatistikleri</h3>
+<p>Kaç kişinin dinlediğini, Dalga'yı nasıl bulduklarını ve neyi iyileştirmemiz gerektiğini bilmek için dalgaradio.com ziyaretleri iki hizmetle sayar:</p>
+<ul>
+<li><a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a> sayfa görüntülemelerini, geldiğin siteyi, ülkeni, cihaz ve tarayıcı türünü ve sayfanın ne kadar hızlı açıldığını sayar. Çerez kullanmaz, tarayıcında hiçbir şey saklamaz ve seni başka sitelerde izlemez.</li>
+<li><a href="https://marketingplatform.google.com/about/analytics/" target="_blank" rel="noopener">Google Analytics</a> açtığın sayfaları ve radyoda yaptığın birkaç şeyi sayar: çalan ya da çalamayan istasyonu (adı ve ülkesiyle), açtığın sekmeyi ya da ülkeyi, arama yaptığını (yalnızca kaç sonuç çıktığını ve aramada geçen bir ülkeyi; yazdığın kelimeleri asla), seçtiğin dili, eklediğin favoriyi ve kurduğun uyku zamanlayıcısını. Ziyaretleri birbirinden ayırmak için çerez (örneğin <code>_ga</code>) kullanır. Tarayıcın Google'a IP adresini gönderir; Google Analytics bunu yaklaşık konumunu bulmak için kullanır ama saklamaz. Ziyaretleri Google hesaplarına bağlayan Google sinyalleri kapalı, ayrıntılı veriler 2 ay sonra silinir.</li>
+</ul>
+<p>İki hizmet de adını ya da e-posta adresini öğrenmez; bunlardan kim olduğunu anlayamayız. Google Analytics'i Google'ın <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">devre dışı bırakma eklentisiyle</a> engelleyebilirsin.</p>
 <h3>Reklamlar</h3>
 <p>Dalga'nın ücretsiz olmasını Google AdSense reklamları sağlıyor. Reklamlar geniş ekranlarda çaların yanında, küçük ekranlarda istasyon bilgilerinin altında görünür. Hiçbir zaman çaların içinde olmaz ve ses çalmaz.</p>
 <ul>
@@ -272,7 +288,7 @@ DOCS = {
 </ul>
 <p>Kapatsan da reklam görebilirsin, ama bunlar kişiselleştirilmiş olmaz.</p>
 <h3>Avrupa, Birleşik Krallık ve İsviçre'deki seçimlerin</h3>
-<p>Avrupa Ekonomik Alanı, Birleşik Krallık ya da İsviçre'den giriyorsan, Google'ın onay mesajı (sertifikalı bir onay yönetim platformu) önce reklamların çerez ve kişisel veri kullanıp kullanamayacağını sorar. Reklamlar bunları kişiselleştirme için ancak sen kabul edersen kullanır; cevabını istediğin zaman değiştirebilirsin.</p>
+<p>Avrupa Ekonomik Alanı, Birleşik Krallık ya da İsviçre'den giriyorsan, Google'ın onay mesajı (sertifikalı bir onay yönetim platformu) önce reklamların ve Google Analytics'in çerez ve kişisel veri kullanıp kullanamayacağını sorar. Reklamlar bunları kişiselleştirme için ancak sen kabul edersen kullanır, Google Analytics de çerezlerini ancak o zaman koyar; o zamana kadar Google Analytics'e yalnızca ziyaretçileri birbirinden ayıramayan, çerezsiz sinyaller gider. Cevabını istediğin zaman değiştirebilirsin. Cloudflare Web Analytics çerez kullanmadığı için sormaz.</p>
 <button type="button" class="pillbtn" id="consentBtn" hidden>Çerez seçimlerini değiştir</button>
 <h3>Çocuklar</h3>
 <p>Dalga genel kitleye yönelik bir sitedir; 13 yaşından (bazı ülkelerde 16) küçük çocuklara yönelik değildir. Çocuklardan bilerek kişisel bilgi toplamayız.</p>

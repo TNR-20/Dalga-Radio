@@ -30,6 +30,36 @@
       } catch (e) {}
     })();
   </script>
+  <script>
+    // Visitor statistics, on dalgaradio.com only: local runs (server.py) and the *.pages.dev copies send nothing.
+    // What is counted, and why, is in js/stats.js; the privacy page tells visitors.
+    (function () {
+      if (!/(^|\.)dalgaradio\.com$/.test(location.hostname)) return;
+      var add = function (src, attrs) {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = src;
+        for (var k in attrs) s.setAttribute(k, attrs[k]);
+        document.head.appendChild(s);
+      };
+      // Cloudflare Web Analytics: no cookies and nothing kept in the browser, so it counts every visit
+      add('https://static.cloudflareinsights.com/beacon.min.js', { 'data-cf-beacon': '{"token": "c5b7504f62da4e278e29d90d7732ef3f"}' });
+      // Google Analytics 4. In the EEA, the UK and Switzerland it keeps nothing in the browser until the visitor
+      // agrees in Google's consent message (AdSense > Privacy & messaging, with consent mode on), which updates this.
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('consent', 'default', {
+        ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+        region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU',
+          'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'],
+        wait_for_update: 500,
+      });
+      gtag('set', 'ads_data_redaction', true);
+      gtag('js', new Date());
+      gtag('config', 'G-D05WQJ6D2G');
+      add('https://www.googletagmanager.com/gtag/js?id=G-D05WQJ6D2G');
+    })();
+  </script>
 </head>
 <body>
 <div class="app">

@@ -4,6 +4,7 @@ import { Player } from './player.js';
 import * as backend from './backend.js';
 import { icon, discSVG, catDisc, genreOf, LABELS } from './icons.js';
 import { fold, matches, countryIndex, readQuery } from './find.js';
+import { track, trackSettled } from './stats.js';
 
 // ------------------------------------------------------------------ helpers
 
@@ -177,6 +178,13 @@ function describe(st) {
 }
 // hand-picked stations carry an English and a Turkish line; other languages describe the station in their own words
 const tagline = st => st['tagline_' + getLang()] || (getLang() === 'en' && st.tagline) || describe(st);
+
+/** A station as the visitor statistics name it (js/stats.js). */
+const statsOf = st => ({
+  station_name: st.name,
+  station_country: st.country || 'none',
+  station_source: state.byId.has(st.id) ? 'hand_picked' : 'directory',
+});
 
 function keepExtra(st) {
   if (state.byId.has(st.id)) return;
@@ -409,6 +417,7 @@ function choosePlace(place, { pin = false } = {}) {
   state.place = place;
   state.cat = 'all';
   store.set('place', place);
+  track('country_open', { place, tab_name: 'world' });
   renderPlaces();
   renderCats();
   renderList();
@@ -466,6 +475,7 @@ function setHome(code) {
   state.home = code;
   store.set('home', code);
   state.cat = 'all';
+  track('country_open', { place: code, tab_name: 'home' });
   renderBrowse();
   loadPlace(code);
   toast(t('homeSet', { country: countryName(code) }));
@@ -582,6 +592,7 @@ function openCountry(code) {
   if (code === state.home) {
     state.tab = 'home';
     store.set('tab', 'home');
+    track('country_open', { place: code, tab_name: 'home' });
     renderBrowse();
     loadPlace(code);
   } else {
@@ -868,6 +879,7 @@ async function runWorldSearch() {
     loadPlace(country);
     s.results = []; s.inPlace = null; s.loading = false;
     renderList();
+    trackSettled('station_search', { search_country: country, search_results: 0 });
     return;
   }
   const words = fold(q).split(' ');
@@ -892,6 +904,8 @@ async function runWorldSearch() {
   s.results = [...list(0), ...reordered, ...list(2), ...list(3)].filter(once).slice(0, 60);
   s.loading = false;
   renderList();
+  // how the search went, never what was typed
+  trackSettled('station_search', { search_country: country || 'none', search_results: s.results.length + (s.inPlace?.length || 0) });
 }
 
 /** The search field is always on screen: "open" focuses it, closing clears it. */
@@ -997,7 +1011,7 @@ function playRandom() {
 function toggleFav(st) {
   if (!st) return;
   const adding = !state.favs.has(st.id);
-  if (adding) { state.favs.add(st.id); keepExtra(st); toast(t('favAdded', { name: st.name }), 4500); }
+  if (adding) { state.favs.add(st.id); keepExtra(st); toast(t('favAdded', { name: st.name }), 4500); track('favorite_add', statsOf(st)); }
   else { state.favs.delete(st.id); toast(t('favRemoved', { name: st.name })); }
   store.set('favs', [...state.favs]);
   renderPlayer();
@@ -1051,6 +1065,7 @@ function setSleep(minutes) {
   } else {
     state.sleep = { until: Date.now() + minutes * 60000 };
     sleepTick = setInterval(onSleepTick, 1000);
+    track('sleep_timer_set', { minutes });
     toast(t('sleepSet', { m: fmtNum(minutes) }));
   }
   renderSleepMenu();
@@ -1144,9 +1159,11 @@ document.addEventListener('visibilitychange', () => {
 
 // ------------------------------------------------------------------ player events
 
+let counted = null;   // the station whose start was last counted, so pause and play again isn't another one
 player.addEventListener('state', e => {
   const playing = e.detail.state === 'playing';
   if (playing) tellLockScreen();   // first, so nothing below can keep it off the lock screen
+  if (playing && state.current && state.current.id !== counted) { counted = state.current.id; track('station_play', statsOf(state.current)); }
   if ('mediaSession' in navigator) {
     navigator.mediaSession.playbackState = playing || e.detail.state === 'loading' ? 'playing' : 'paused';
   }
@@ -1155,7 +1172,10 @@ player.addEventListener('state', e => {
   if (playing) { startLevel(); fetchNow(); }
   else if (!player.canMeasure) $('#tag').dataset.lvl = '0';
 });
-player.addEventListener('failed', () => toast(t('errStation', { name: state.current?.name || '' }), 5000));
+player.addEventListener('failed', () => {
+  toast(t('errStation', { name: state.current?.name || '' }), 5000);
+  if (state.current) track('station_error', statsOf(state.current));
+});
 player.addEventListener('reconnecting', () => toast(t('reconnecting')));
 player.addEventListener('autoplay-blocked', () => toast(t('autoplayBlocked')));
 
@@ -1212,6 +1232,7 @@ $('#tabs').addEventListener('click', e => {
   state.tab = tab;
   state.cat = 'all';
   store.set('tab', tab);
+  track('tab_open', { tab_name: tab });
   if (state.search.open) openSearch(false);
   renderBrowse();
   if (tab === 'world') { loadCountries(); loadPlace(state.place); }
@@ -1319,7 +1340,10 @@ $('#langList').addEventListener('click', e => {
   const code = e.target.closest('[data-lang]')?.dataset.lang;
   if (!code) return;
   $('#langDialog').close();
-  if (code !== getLang()) store.set('home', null);   // a new language brings its own country to the first tab
+  if (code !== getLang()) {
+    store.set('home', null);   // a new language brings its own country to the first tab
+    track('language_change', { ui_language: code });
+  }
   setLang(code, { save: true });
 });
 document.addEventListener('dalga:lang', () => {
