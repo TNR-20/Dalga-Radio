@@ -186,6 +186,16 @@ const statsOf = st => ({
   station_source: state.byId.has(st.id) ? 'hand_picked' : 'directory',
 });
 
+/** Favorites, recent stations and the directory stations they need are shared by every open Dalga tab.
+ *  Read them again before changing them, so a tab opened earlier never writes back its old copy
+ *  (that used to drop favorites added in another tab, or the details a directory favorite needs). */
+function syncSaved() {
+  state.favs = new Set(store.get('favs', []));
+  state.recent = store.get('recent', []);
+  state.extra = store.get('extraStations', {});
+}
+
+/** Keep a directory station's details while it is a favorite or recent. Call syncSaved() first. */
 function keepExtra(st) {
   if (state.byId.has(st.id)) return;
   state.extra[st.id] = st;
@@ -444,6 +454,7 @@ async function loadPlace(place, more = false) {
     atlas.stations = [...(atlas.stations || []), ...data.stations.filter(s => !seen.has(s.id))];
     atlas.next = data.next;
     // favorites saved before a station had a logo here pick it up
+    syncSaved();
     let logos = false;
     for (const s of data.stations) {
       const kept = state.extra[s.id];
@@ -927,6 +938,7 @@ function selectStation(st, { play = true } = {}) {
   if (!st) return;
   const changed = state.current?.id !== st.id;
   state.current = st;
+  syncSaved();
   keepExtra(st);
   state.recent = [st.id, ...state.recent.filter(id => id !== st.id)].slice(0, 12);
   store.set('recent', state.recent);
@@ -1010,6 +1022,7 @@ function playRandom() {
 
 function toggleFav(st) {
   if (!st) return;
+  syncSaved();
   const adding = !state.favs.has(st.id);
   if (adding) { state.favs.add(st.id); keepExtra(st); toast(t('favAdded', { name: st.name }), 4500); track('favorite_add', statsOf(st)); }
   else { state.favs.delete(st.id); toast(t('favRemoved', { name: st.name })); }
@@ -1020,6 +1033,37 @@ function toggleFav(st) {
   if (state.tab === 'favs') { renderCats(); renderList(); }
   // a little pop on the star and the tab count, so it's clear where the station went
   if (adding) for (const el of [$('#favIcon'), $('#favCount')]) { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+}
+
+/** Show what changed after another tab saved favorites or recent stations. */
+function renderSaved() {
+  renderPlayer();
+  renderTabs();
+  refreshCards();
+  if (state.tab === 'favs') { renderCats(); renderList(); }
+}
+
+addEventListener('storage', e => {
+  if (e.key !== null && !['dalga:favs', 'dalga:recent', 'dalga:extraStations'].includes(e.key)) return;
+  syncSaved();
+  if (booted) renderSaved();
+});
+
+/** Directory favorites whose details this browser lost (to an older tab, before tabs kept in sync)
+ *  are looked up again by their id, so they come back to Favorites. */
+async function recoverFavorites() {
+  const lost = [...state.favs].filter(id => id.startsWith('rb-') && !stationById(id));
+  if (!lost.length) return;
+  try {
+    const found = await backend.lookup(lost.slice(0, 100));
+    if (!found.length) return;
+    syncSaved();
+    for (const st of found) if (state.favs.has(st.id)) state.extra[st.id] = st;
+    store.set('extraStations', state.extra);
+    renderSaved();
+  } catch (err) {
+    console.warn(err);
+  }
 }
 
 let toastTimer;
@@ -1460,6 +1504,7 @@ async function boot() {
   booted = true;
   renderAll();
   if (last && resumes) resumeOnOpen();
+  recoverFavorites();
   fetchOnAir();
   loadCountries();
   if (state.tab === 'world') loadPlace(state.place);

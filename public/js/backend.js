@@ -112,6 +112,14 @@ export function browse(params) {
   return isStatic() ? rbBrowse(params) : getJSON('api/browse?' + new URLSearchParams(params));
 }
 
+/** Directory stations by their Dalga id ('rb-<uuid>'), straight from Radio Browser in either mode
+ *  (it lets browsers read it): brings back favorites whose saved details were lost. */
+export async function lookup(ids) {
+  const uuids = ids.map(id => /^rb-([0-9a-f-]{36})$/i.exec(id)?.[1]).filter(Boolean);
+  if (!uuids.length) return [];
+  return rbStations(await rbGet('/json/stations/byuuid', { uuids: uuids.join(',') }), 'atlas');
+}
+
 // ------------------------------------------------------------------ static: guides and songs
 
 const nowSec = () => Date.now() / 1000;
