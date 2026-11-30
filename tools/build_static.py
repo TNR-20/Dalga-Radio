@@ -21,8 +21,10 @@ here: dalgaradio.com is on Cloudflare Pages).
 """
 
 import argparse
+import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 import time
@@ -71,6 +73,95 @@ def fetch_guide(station):
         return station, None, exc
 
 
+# ------------------------------------------------------------------ versioned scripts and styles
+
+ASSET_DIRS = ("js", "css")
+# a module's relative imports: `from './x.js'`, `import './x.js'`, `import(`./lang/${code}.js`)`
+IMPORT_RE = re.compile(r"""(\bfrom\s*|\bimport\s*\(?\s*)(['"`])(\.{1,2}/[^'"`\n]+?\.js)\2""")
+STATIC_IMPORT_RE = re.compile(r"""(?:\bfrom\s*|\bimport\s+)(['"])(\.{1,2}/[^'"\n]+?\.js)\1""")
+# a page's own scripts and styles: src="js/…", href="css/…" (relative: the pages use <base href="/"> or sit at /)
+PAGE_ASSET_RE = re.compile(r"""((?:src|href)=")((?:js|css)/[^"?#]+\.(?:js|css))(")""")
+ENTRY = "js/pixel/main.js"
+CACHE_HEADERS = ("# scripts and styles: their addresses change with their content (?v=, tools/build_static.py)\n"
+                 "/js/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+                 "/css/*\n  Cache-Control: public, max-age=31536000, immutable\n")
+
+
+def asset_files(out):
+    for folder in ASSET_DIRS:
+        for root, dirs, files in os.walk(os.path.join(out, folder)):
+            dirs.sort()
+            for name in sorted(files):
+                if name.endswith((".js", ".css")):
+                    yield os.path.join(root, name)
+
+
+def static_imports(out, rel):
+    """The modules `rel` (a path like js/app.js) imports by name, not the ones it loads later with import()."""
+    with open(os.path.join(out, rel), encoding="utf-8") as fh:
+        code = fh.read()
+    base = os.path.dirname(rel)
+    return [os.path.normpath(os.path.join(base, spec)).replace(os.sep, "/") for _, spec in STATIC_IMPORT_RE.findall(code)]
+
+
+def version_assets(out):
+    """Long caching for scripts and styles, safely: every address of a script or style gets ?v=<content hash>, so a
+    changed file has a new address and a browser never keeps an old one. That covers the modules' imports of each
+    other (static and import()), the pages' <script>/<link> tags, and _headers lets browsers keep them a year.
+    The pages themselves stay max-age=0, so they always point at the current files. Every page that runs the app
+    also lists the app's modules as modulepreload, so the browser fetches them all at once instead of discovering
+    them three imports deep. server.py serves public/ as it is: none of this applies there."""
+    digest = hashlib.sha256()
+    for path in asset_files(out):
+        digest.update(os.path.relpath(path, out).replace(os.sep, "/").encode())
+        with open(path, "rb") as fh:
+            digest.update(fh.read())
+    v = digest.hexdigest()[:10]
+    tag = f"?v={v}"
+
+    # the modules the app needs before it starts, in the order they're found
+    order, seen = [], set()
+    queue = [ENTRY]
+    while queue:
+        rel = queue.pop(0)
+        if rel in seen or not os.path.isfile(os.path.join(out, rel)):
+            continue
+        seen.add(rel)
+        order.append(rel)
+        queue += static_imports(out, rel)
+
+    for path in asset_files(out):
+        if not path.endswith(".js"):
+            continue
+        with open(path, encoding="utf-8") as fh:
+            code = fh.read()
+        new = IMPORT_RE.sub(lambda m: f"{m.group(1)}{m.group(2)}{m.group(3)}{tag}{m.group(2)}", code)
+        if new != code:
+            with open(path, "w", encoding="utf-8", newline="") as fh:
+                fh.write(new)
+
+    preload = "".join(f'\n  <link rel="modulepreload" href="{rel}{tag}">' for rel in order)
+    pages = 0
+    for root, _, files in os.walk(out):
+        for name in files:
+            if not name.endswith(".html"):
+                continue
+            path = os.path.join(root, name)
+            with open(path, encoding="utf-8") as fh:
+                page = fh.read()
+            new = PAGE_ASSET_RE.sub(lambda m: m.group(1) + m.group(2) + tag + m.group(3), page)
+            if f'src="{ENTRY}{tag}"' in new:
+                new, found = re.subn(r'(<link rel="stylesheet" href="css/pixel\.css[^"]*">)', lambda m: m.group(1) + preload, new, count=1)
+                assert found, f"{path}: no pixel.css link to put the module list after"
+            if new != page:
+                with open(path, "w", encoding="utf-8", newline="") as fh:
+                    fh.write(new)
+                pages += 1
+    with open(os.path.join(out, "_headers"), "a", encoding="utf-8", newline="\n") as fh:
+        fh.write(CACHE_HEADERS)
+    print(f"Assets: version {v}, {len(order)} modules preloaded, {pages} pages pointed at them.")
+
+
 def default_site_url():
     """dalgaradio.com's builds run on Cloudflare Pages (CF_PAGES=1); local and export builds stay relative."""
     if os.environ.get("DALGA_SITE_URL"):
@@ -111,6 +202,7 @@ def main():
     if args.site_url:
         import seo
         seo.write(out, args.site_url, stations, limit=args.seo_limit)
+    version_assets(out)   # last: it points every page (the search pages too) at the versioned files
 
 
 if __name__ == "__main__":
