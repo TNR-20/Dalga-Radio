@@ -4,10 +4,11 @@
 
 Writes public/favicon.svg (browser tabs), public/favicon.ico (16 + 32 px, for
 browsers and tools that ask for /favicon.ico) and public/apple-touch-icon.png
-(180 px, phone home screens). Edit RADIO below and run it again.
+(180 px, phone home screens). Edit HERO below and run it again.
 
-The picture: a little tomato radio in the pixel page's palette, antenna with a
-mustard antenna, speaker on the left, and a teal wave ("dalga") in the dial window.
+The picture: the pixel page's little radio character (heroSprite() in
+public/js/pixel/pixkit.js) in its plain outfit: tomato body, cream face with a
+smile, antenna with a mustard tip, arms and feet. Same colours as the sprite (MC).
 """
 import os
 import struct
@@ -16,36 +17,44 @@ import zlib
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC = os.path.join(ROOT, "public")
 
-# Colours from public/css/style.css (dark theme) and pixel.css.
+# The character's colours (MC in public/js/pixel/pixkit.js), plus the antenna tip.
 PAL = {
-    "K": "#1F1A16",  # ink / outline
-    "C": "#F3E6CC",  # cream
-    "T": "#E2553A",  # tomato
-    "t": "#B23A22",  # tomato shade
-    "h": "#F08566",  # tomato light
-    "M": "#F2B23E",  # mustard
-    "A": "#3AA197",  # teal
+    "D": "#1F1A16",  # outline, eyes, arms and feet
+    "B": "#E2553A",  # tomato body, and the smile
+    "S": "#B23A22",  # body shade
+    "F": "#F6ECD8",  # cream face
+    "G": "#7A2E22",  # speaker grille
+    "M": "#F2B23E",  # mustard antenna tip
+    "P": "#EFE3C9",  # paper tile behind the character
 }
-PAPER = "#EFE3C9"  # light page paper, behind the home-screen icon (the dark outline vanishes on dark)
+PAPER = PAL["P"]   # the light page paper: without it the dark outline, arms and feet vanish on dark tab bars
 
-RADIO = [
-    "............MM..",
-    "............MM..",
-    "...........M....",
+HERO = [
+    "................",
     "..........M.....",
-    ".KKKKKKKKKKKKKK.",
-    "KhhhhhhhhhhhhhhK",
-    "KTTTTTTTTTTTTTTK",
-    "KTCCCCTTKKKKKKTK",
-    "KCCKKCCTKCCCCKTK",
-    "KCKKKKCTKAACAKTK",
-    "KCKKKKCTKCCAAKTK",
-    "KCCKKCCTKKKKKKTK",
-    "KTCCCCTTTMTTMTTK",
-    "KttttttttttttttK",
-    ".KKKKKKKKKKKKKK.",
-    "..tt........tt..",
+    "..........D.....",
+    "..........D.....",
+    ".........D......",
+    "....DDDDDDD.....",
+    "...DBBBBBBBD....",
+    "..DBFFFFFFFBD...",
+    "..DBFDFFFDFBD...",
+    "..DBFFDBDFFBD...",
+    "..DBBBBBBBBBD...",
+    ".DDBGBGBGBGBDD..",
+    "..DSBBBBBBBSD...",
+    "...DDDDDDDDD....",
+    ".....D...D......",
+    ".....DD..DD.....",
 ]
+
+
+def tiled(grid):
+    """The character on a paper tile with its corner pixels cut away (the pixel page's stepped corners)."""
+    n = len(grid)
+    corners = {(0, 0), (n - 1, 0), (0, n - 1), (n - 1, n - 1)}
+    return ["".join("P" if ch == "." and (x, y) not in corners else ch for x, ch in enumerate(row))
+            for y, row in enumerate(grid)]
 
 
 def rgb(hexcolour):
@@ -115,12 +124,13 @@ def ico(images):
 
 
 def main():
+    tile = tiled(HERO)
     with open(os.path.join(PUBLIC, "favicon.svg"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(svg(RADIO))
+        f.write(svg(tile))
     with open(os.path.join(PUBLIC, "favicon.ico"), "wb") as f:
-        f.write(ico([(16, png(pixels(RADIO, 16, 1))), (32, png(pixels(RADIO, 32, 2)))]))
+        f.write(ico([(16, png(pixels(tile, 16, 1))), (32, png(pixels(tile, 32, 2)))]))
     with open(os.path.join(PUBLIC, "apple-touch-icon.png"), "wb") as f:
-        f.write(png(pixels(RADIO, 180, 9, PAPER)))
+        f.write(png(pixels(HERO, 180, 10, PAPER)))
     print("wrote public/favicon.svg, public/favicon.ico, public/apple-touch-icon.png")
 
 
