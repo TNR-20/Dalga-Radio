@@ -1245,6 +1245,22 @@ $('#sleepMenu').addEventListener('click', e => {
   if (!b) return;
   setSleep(Number(b.dataset.min));
   openSleepMenu(false);
+  $('#sleepBtn').focus();   // not left on a button that just hid
+});
+// a menu's keys: arrows move between the times (not the volume), Escape goes back to the button
+$('#sleepMenu').addEventListener('keydown', e => {
+  const items = [...$('#sleepMenu').querySelectorAll('button')];
+  const i = items.indexOf(document.activeElement);
+  const to = { ArrowDown: i + 1, ArrowUp: Math.max(i, 0) - 1, Home: 0, End: items.length - 1 }[e.key];
+  if (to !== undefined) {
+    e.preventDefault();
+    e.stopPropagation();
+    items[(to + items.length) % items.length]?.focus();
+  } else if (e.key === 'Escape') {
+    e.stopPropagation();
+    openSleepMenu(false);
+    $('#sleepBtn').focus();
+  } else if (e.key === 'Tab') openSleepMenu(false);
 });
 document.addEventListener('click', e => { if (!e.target.closest('.sleep-wrap')) openSleepMenu(false); });
 
