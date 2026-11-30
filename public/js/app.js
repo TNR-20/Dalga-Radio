@@ -98,11 +98,11 @@ function homeFor(lang) {
   return tagged ? tagged.region : homes[0];
 }
 
-// Flags are SVGs from the open flag-icons set (MIT): Windows can't draw flag emoji.
-// If one fails to load, the two-letter code badge takes its place.
-const FLAG_CDN = 'https://cdn.jsdelivr.net/npm/flag-icons@7.6.0/flags/4x3/';
+// Flags are SVGs from the open flag-icons set (MIT), served from this site (tools/flags.py copies them to
+// public/flags/): Windows can't draw flag emoji. If one fails to load, the two-letter code badge takes its place.
+const FLAGS = 'flags/';
 const flagHtml = code =>
-  `<img class="flag" src="${FLAG_CDN}${code.toLowerCase()}.svg" alt="" width="22" height="16" loading="lazy" decoding="async" data-cc="${code}">`;
+  `<img class="flag" src="${FLAGS}${code.toLowerCase()}.svg" alt="" width="22" height="16" loading="lazy" decoding="async" data-cc="${code}">`;
 document.addEventListener('error', e => {
   const img = e.target;
   if (!(img instanceof HTMLImageElement) || !img.classList.contains('flag')) return;

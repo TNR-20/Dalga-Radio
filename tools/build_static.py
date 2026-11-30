@@ -88,7 +88,10 @@ CACHE_HEADERS = ("# scripts and styles: their addresses change with their conten
                  "/js/*\n  Cache-Control: public, max-age=31536000, immutable\n"
                  "/css/*\n  Cache-Control: public, max-age=31536000, immutable\n"
                  "# fonts: their file names carry a hash of their content (tools/fonts.py)\n"
-                 "/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n")
+                 "/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+                 "# flags (tools/flags.py): a month; as images they can't run anything, and opened directly neither\n"
+                 "/flags/*\n  Cache-Control: public, max-age=2592000\n"
+                 "  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'\n")
 
 
 def asset_files(out):
