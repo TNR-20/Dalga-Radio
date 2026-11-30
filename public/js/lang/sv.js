@@ -333,7 +333,7 @@ export default {
   tourStationSub: 'Tryck på en skiva för att lyssna.',
   tourTuning: 'Ansluter…',
   tourScene: 'En levande bild',
-  tourSceneSub: 'Den rör sig med musiken. Tryck på den när du vill.',
+  tourSceneSub: 'Den rör sig med musiken. Tryck för att interagera när du vill.',
   tourNext: 'Nästa',
   tourFav: 'Spara favoriter',
   tourFavSub: 'Tryck på ★ på alla kanaler du gillar.',

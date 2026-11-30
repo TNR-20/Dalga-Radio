@@ -331,7 +331,7 @@ export default {
   tourStationSub: '레코드를 누르면 재생돼요.',
   tourTuning: '연결 중…',
   tourScene: '살아 있는 그림',
-  tourSceneSub: '음악에 맞춰 움직여요. 언제든 눌러 보세요.',
+  tourSceneSub: '음악에 맞춰 움직여요. 언제든 눌러서 상호작용해 보세요.',
   tourNext: '다음',
   tourFav: '즐겨찾기 저장',
   tourFavSub: '마음에 드는 방송국의 ★을 눌러 보세요.',

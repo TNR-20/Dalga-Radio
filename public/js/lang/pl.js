@@ -341,7 +341,7 @@ export default {
   tourStationSub: 'Dotknij płyty, żeby słuchać.',
   tourTuning: 'Łączenie…',
   tourScene: 'Żywy obrazek',
-  tourSceneSub: 'Rusza się w rytm muzyki. Dotknij go, kiedy chcesz.',
+  tourSceneSub: 'Rusza się w rytm muzyki. Dotknij, aby wejść z nim w interakcję, kiedy chcesz.',
   tourNext: 'Dalej',
   tourFav: 'Zapisuj ulubione',
   tourFavSub: 'Dotknij ★ przy każdej stacji, która ci się podoba.',

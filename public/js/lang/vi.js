@@ -331,7 +331,7 @@ export default {
   tourStationSub: 'Chạm vào một đĩa nhạc để nghe.',
   tourTuning: 'Đang kết nối…',
   tourScene: 'Bức tranh sống động',
-  tourSceneSub: 'Nó chuyển động theo nhạc. Chạm vào bất cứ lúc nào.',
+  tourSceneSub: 'Nó chuyển động theo nhạc. Chạm để tương tác bất cứ lúc nào.',
   tourNext: 'Tiếp',
   tourFav: 'Lưu đài yêu thích',
   tourFavSub: 'Chạm ★ ở bất kỳ đài nào bạn thích.',

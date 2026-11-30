@@ -334,7 +334,7 @@ export default {
   tourStationSub: 'Tippe auf eine Platte, um sie zu hören.',
   tourTuning: 'Verbinde…',
   tourScene: 'Ein lebendiges Bild',
-  tourSceneSub: 'Es bewegt sich mit der Musik. Tippe jederzeit darauf.',
+  tourSceneSub: 'Es bewegt sich mit der Musik. Tippe jederzeit, um damit zu interagieren.',
   tourNext: 'Weiter',
   tourFav: 'Favoriten speichern',
   tourFavSub: 'Tippe bei jedem Sender, der dir gefällt, auf ★.',

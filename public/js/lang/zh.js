@@ -331,7 +331,7 @@ export default {
   tourStationSub: '点一张唱片就能收听。',
   tourTuning: '连接中…',
   tourScene: '会动的画面',
-  tourSceneSub: '它会跟着音乐动起来，随时点点看。',
+  tourSceneSub: '它会跟着音乐动起来，随时点击互动。',
   tourNext: '下一步',
   tourFav: '收藏喜欢的电台',
   tourFavSub: '在喜欢的电台上点 ★。',

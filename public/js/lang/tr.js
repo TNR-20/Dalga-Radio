@@ -331,7 +331,7 @@ export default {
   tourStationSub: 'Çalmak için bir plağa dokun.',
   tourTuning: 'Bağlanıyor…',
   tourScene: 'Canlı bir resim',
-  tourSceneSub: 'Müzikle birlikte hareket eder. İstediğin zaman dokun.',
+  tourSceneSub: 'Müzikle birlikte hareket eder. Etkileşim için istediğin zaman dokun.',
   tourNext: 'İleri',
   tourFav: 'Favorilere ekle',
   tourFavSub: 'Beğendiğin her radyoda ★ simgesine dokun.',

@@ -331,7 +331,7 @@ export default {
   tourStationSub: 'Ketuk piringan hitam untuk mendengarkan.',
   tourTuning: 'Menyambungkan…',
   tourScene: 'Gambar yang hidup',
-  tourSceneSub: 'Ia bergerak mengikuti musik. Ketuk kapan saja.',
+  tourSceneSub: 'Ia bergerak mengikuti musik. Ketuk untuk berinteraksi kapan saja.',
   tourNext: 'Berikutnya',
   tourFav: 'Simpan favorit',
   tourFavSub: 'Ketuk ★ pada stasiun mana pun yang kamu suka.',

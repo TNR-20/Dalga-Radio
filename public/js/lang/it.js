@@ -333,7 +333,7 @@ export default {
   tourStationSub: 'Tocca un disco per ascoltarlo.',
   tourTuning: 'Sintonizzazione…',
   tourScene: 'Un’immagine viva',
-  tourSceneSub: 'Si muove con la musica. Toccala quando vuoi.',
+  tourSceneSub: 'Si muove con la musica. Toccala per interagire quando vuoi.',
   tourNext: 'Avanti',
   tourFav: 'Salva i preferiti',
   tourFavSub: 'Tocca ★ su ogni radio che ti piace.',

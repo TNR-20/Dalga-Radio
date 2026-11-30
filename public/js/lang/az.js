@@ -331,7 +331,7 @@ export default {
   tourStationSub: 'Dinləmək üçün bir plastinkaya toxun.',
   tourTuning: 'Qoşulur…',
   tourScene: 'Canlı şəkil',
-  tourSceneSub: 'Musiqi ilə birlikdə hərəkət edir. İstədiyin vaxt toxun.',
+  tourSceneSub: 'Musiqi ilə birlikdə hərəkət edir. Qarşılıqlı əlaqə üçün istədiyin vaxt toxun.',
   tourNext: 'Növbəti',
   tourFav: 'Seçilmişlərə əlavə et',
   tourFavSub: 'Bəyəndiyin hər radioda ★ işarəsinə toxun.',

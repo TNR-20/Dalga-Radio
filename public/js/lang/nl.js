@@ -333,7 +333,7 @@ export default {
   tourStationSub: 'Tik op een plaat om te luisteren.',
   tourTuning: 'Verbinden…',
   tourScene: 'Een levend plaatje',
-  tourSceneSub: 'Het beweegt mee met de muziek. Tik erop wanneer je wilt.',
+  tourSceneSub: 'Het beweegt mee met de muziek. Tik erop voor interactie, wanneer je wilt.',
   tourNext: 'Volgende',
   tourFav: 'Bewaar favorieten',
   tourFavSub: 'Tik op ★ bij elke zender die je leuk vindt.',

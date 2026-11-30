@@ -331,7 +331,7 @@ export default {
   tourStationSub: 'レコードをタップすると再生します。',
   tourTuning: '接続中…',
   tourScene: '動く絵',
-  tourSceneSub: '音楽に合わせて動きます。いつでもタップしてみてください。',
+  tourSceneSub: '音楽に合わせて動きます。タップでいつでもインタラクションできます。',
   tourNext: '次へ',
   tourFav: 'お気に入りに保存',
   tourFavSub: '気に入った放送局の★をタップ。',

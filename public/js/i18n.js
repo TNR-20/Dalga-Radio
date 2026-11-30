@@ -333,7 +333,7 @@ const EN = {
   tourStationSub: 'Tap any record to play it.',
   tourTuning: 'Tuning in…',
   tourScene: 'A living picture',
-  tourSceneSub: 'It moves with the music. Tap it anytime.',
+  tourSceneSub: 'It moves with the music. Tap to interact anytime.',
   tourNext: 'Next',
   tourFav: 'Save favorites',
   tourFavSub: 'Tap ★ on any station you like.',

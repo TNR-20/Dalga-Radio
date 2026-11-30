@@ -347,7 +347,7 @@ export default {
   tourStationSub: 'المس أسطوانة للاستماع.',
   tourTuning: 'جارٍ الاتصال…',
   tourScene: 'صورة حية',
-  tourSceneSub: 'تتحرك مع الموسيقى. المسها متى شئت.',
+  tourSceneSub: 'تتحرك مع الموسيقى. المسها للتفاعل متى شئت.',
   tourNext: 'التالي',
   tourFav: 'احفظ المفضلة',
   tourFavSub: 'المس ★ على أي محطة تعجبك.',
