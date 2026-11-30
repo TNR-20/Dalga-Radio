@@ -266,6 +266,7 @@ export default {
   footData: 'برنامه‌ها و نام آهنگ‌ها از فیدهای عمومی هر ایستگاه می‌آیند.',
   footAbout: 'درباره Dalga', footPrivacy: 'حریم خصوصی', adLabel: 'تبلیغات',
   errStation: '{name} الان پاسخ نمی‌دهد. ایستگاه دیگری را امتحان کن.',
+  offAirTitle: '{name} پاسخ نمی‌دهد',
   reconnecting: 'سیگنال قطع شد — در حال اتصال دوباره…',
   autoplayBlocked: 'برای شروع، دکمه‌ی پخش را بزن.',
   kPlay: 'پخش / توقف', kVol: 'زیاد / کم کردن صدا', kMute: 'بی‌صدا', kNext: 'ایستگاه بعدی / قبلی',

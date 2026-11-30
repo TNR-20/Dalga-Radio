@@ -304,6 +304,8 @@ const scene = startScene({
   store,
   hooks: {
     caption, words, count: renderNotes, revealing: on => $('sceneWrap').classList.toggle('revealing', on), motion: motionNow,
+    // off air: after the scene has reacted, the off-air card comes up (st = null: something plays again, it goes)
+    offAir: st => showOffAir(st),
     // out of view, the scene may rest when no station plays (a playing one sends captions, read aloud too) and the
     // phone's mini player, which shows a window onto it, isn't up
     resting: () => $('mini').hidden && !['playing', 'loading'].includes(dalga.player.state),
@@ -314,6 +316,28 @@ const scene = startScene({
   },
 });
 renderNotes(store.get());
+
+// ---- off air: once the scene has gone dark around the radio (journey.js), a card drops in saying the station isn't
+// answering, with the die to roll for another one. It goes when anything plays again.
+const offCard = document.createElement('div');
+offCard.className = 'offair';
+offCard.hidden = true;
+offCard.setAttribute('role', 'status');
+offCard.innerHTML = '<span class="off-label"></span><span class="off-title" dir="auto"></span><button type="button" class="off-roll"><span class="off-die"></span><span class="off-word"></span></button>';
+$('sceneWrap').append(offCard);
+offCard.querySelector('.off-roll').addEventListener('click', () => { offCard.hidden = true; $('randomBtn').click(); });
+function showOffAir(st) {
+  if (!st) { offCard.hidden = true; return; }
+  offCard.querySelector('.off-label').textContent = t('tagOffline');
+  offCard.querySelector('.off-title').textContent = t('offAirTitle', { name: st.name });
+  offCard.querySelector('.off-die').innerHTML = icon('dice', 22);
+  offCard.querySelector('.off-word').textContent = t('randomStation');
+  offCard.classList.remove('in');
+  offCard.hidden = false;
+  void offCard.offsetWidth;
+  offCard.classList.add('in');
+}
+dalga.player.addEventListener('state', e => { if (e.detail.state !== 'error') offCard.hidden = true; });
 
 // ---- the die's country roulette: a card over the scene flicks through flags and country names, slowing down,
 // and lands on the country the random station comes from (the station starts once it has landed and its list is

@@ -266,6 +266,7 @@ export default {
   footData: 'Jadwal acara dan judul lagu berasal dari feed publik tiap stasiun.',
   footAbout: 'Tentang Dalga', footPrivacy: 'Kebijakan privasi', adLabel: 'Iklan',
   errStation: '{name} sedang tidak merespons. Coba stasiun lain.',
+  offAirTitle: '{name} tidak merespons',
   reconnecting: 'Sinyal terputus — menyambungkan ulang…',
   autoplayBlocked: 'Tekan putar untuk mulai mendengarkan.',
   kPlay: 'Putar / berhenti', kVol: 'Volume naik / turun', kMute: 'Bisukan', kNext: 'Stasiun berikutnya / sebelumnya',

@@ -270,6 +270,7 @@ export default {
   footData: 'A programação e os nomes das músicas vêm dos dados públicos de cada rádio.',
   footAbout: 'Sobre o Dalga', footPrivacy: 'Privacidade', adLabel: 'Anúncios',
   errStation: '{name} não está respondendo agora. Tente outra rádio.',
+  offAirTitle: '{name} não está respondendo',
   reconnecting: 'O sinal caiu — reconectando…',
   autoplayBlocked: 'Aperte o play para começar a ouvir.',
   kPlay: 'Tocar / parar', kVol: 'Aumentar / diminuir volume', kMute: 'Silenciar', kNext: 'Rádio seguinte / anterior',

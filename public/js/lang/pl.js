@@ -276,6 +276,7 @@ export default {
   footData: 'Ramówki i tytuły piosenek pochodzą z publicznych źródeł każdej stacji.',
   footAbout: 'O Dalga', footPrivacy: 'Prywatność', adLabel: 'Reklamy',
   errStation: '{name} teraz nie odpowiada. Spróbuj innej stacji.',
+  offAirTitle: '{name} nie odpowiada',
   reconnecting: 'Sygnał zerwany — łączę ponownie…',
   autoplayBlocked: 'Naciśnij „Graj”, żeby zacząć słuchać.',
   kPlay: 'Graj / stop', kVol: 'Głośniej / ciszej', kMute: 'Wycisz', kNext: 'Następna / poprzednia stacja',

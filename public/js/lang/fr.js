@@ -270,6 +270,7 @@ export default {
   footData: 'Les programmes et les titres viennent des flux publics de chaque station.',
   footAbout: 'À propos de Dalga', footPrivacy: 'Confidentialité', adLabel: 'Publicités',
   errStation: '{name} ne répond pas pour le moment. Essaie une autre station.',
+  offAirTitle: '{name} ne répond pas',
   reconnecting: 'Signal perdu — reconnexion…',
   autoplayBlocked: 'Appuie sur lecture pour commencer l’écoute.',
   kPlay: 'Lecture / arrêt', kVol: 'Monter / baisser le volume', kMute: 'Couper le son', kNext: 'Station suivante / précédente',

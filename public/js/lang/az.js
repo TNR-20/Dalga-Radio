@@ -266,6 +266,7 @@ export default {
   footData: 'Yayım proqramları və mahnı adları hər radionun açıq mənbələrindən gəlir.',
   footAbout: 'Dalga haqqında', footPrivacy: 'Məxfilik siyasəti', adLabel: 'Reklamlar',
   errStation: '{name} hazırda cavab vermir. Başqa radio yoxla.',
+  offAirTitle: '{name} cavab vermir',
   reconnecting: 'Siqnal kəsildi — yenidən qoşulur…',
   autoplayBlocked: 'Dinləmək üçün oxut düyməsinə bas.',
   kPlay: 'Oxut / dayandır', kVol: 'Səsi artır / azalt', kMute: 'Səssiz', kNext: 'Növbəti / əvvəlki radio',

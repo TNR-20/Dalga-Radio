@@ -1313,7 +1313,7 @@ player.addEventListener('state', e => {
   else if (!player.canMeasure) $('#tag').dataset.lvl = '0';
 });
 player.addEventListener('failed', () => {
-  toast(t('errStation', { name: state.current?.name || '' }), 5000);
+  if (!pixelSkin || !playerVisible) toast(t('errStation', { name: state.current?.name || '' }), 5000);   // in view, the radio says it
   if (state.current) track('station_error', statsOf(state.current));
 });
 player.addEventListener('reconnecting', () => toast(t('reconnecting')));

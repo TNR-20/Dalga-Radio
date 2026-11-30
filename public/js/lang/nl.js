@@ -268,6 +268,7 @@ export default {
   footData: 'Programmagidsen en titels komen uit de openbare feeds van elke zender.',
   footAbout: 'Over Dalga', footPrivacy: 'Privacy', adLabel: 'Advertenties',
   errStation: '{name} reageert nu niet. Probeer een andere zender.',
+  offAirTitle: '{name} reageert niet',
   reconnecting: 'Signaal weg — opnieuw verbinden…',
   autoplayBlocked: 'Druk op afspelen om te gaan luisteren.',
   kPlay: 'Afspelen / stop', kVol: 'Volume harder / zachter', kMute: 'Dempen', kNext: 'Volgende / vorige zender',

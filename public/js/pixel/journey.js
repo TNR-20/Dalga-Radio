@@ -24,6 +24,7 @@ import { recordGrid } from './sprites.js';
 import { logoSrc, logoArt, wantLogo } from './logos.js';
 
 const TRANS = 28;
+const OFF_REACT = 1.2;   // off air: seconds the scene reacts before the off-air card comes up
 export { ITEMS, belongs };
 
 // ---------------------------------------------------------------- choosing where to go
@@ -355,6 +356,12 @@ class Journey {
     this.f++; this.t = t;
     const f = this.f, playing = info.state === 'playing';
     this.state = info.state;
+    // Off air: the whole scene reacts first (a jolt, the world stops and its colours drain away, startScene below;
+    // the radio jumps and hunts for a signal), then the off-air card comes up (main.js).
+    const off = info.state === 'error' && !!info.station;
+    if (off && !this.offAir) { this.offAir = { t0: t, said: false }; this.hop = this.hopMax = 10; this.hopH = 6; this.mouth = 10; if (!this.calm) this.shake = 6; }
+    else if (!off && this.offAir) { this.offAir = null; this.hooks.offAir?.(null); }
+    if (this.offAir && !this.offAir.said && t - this.offAir.t0 > OFF_REACT) { this.offAir.said = true; this.hooks.offAir?.(info.station); }
     const sid = info.station?.id || null;
     const song = songText(info), show = info.program?.title || '';
     const key = sid ? `${sid}|${song || show || Math.floor(t / 240)}` : 'idle';
@@ -382,6 +389,7 @@ class Journey {
     this.vol = v;
     this.muted = !!player?.muted;
     this.mono += ((this.muted ? 1 : 0) - this.mono) * 0.08;
+    this.dark = (this.dark || 0) + ((this.offAir ? 1 : 0) - (this.dark || 0)) * 0.1;   // off air: about a second to go dark, and to come back
     this.sleepUntil = info.sleep || null;
     if (sid && sid === this.favStation && this.fav === false && info.fav) { this.events.push(this.heartBalloon()); this.cheer = 24; this.burst(this.mx + 5, (this.heroBox?.y ?? 50) - 4, 'heart', 10); }
     this.fav = !!info.fav; this.favStation = sid;
@@ -425,7 +433,7 @@ class Journey {
     if (this.bubble && --this.bubble.life <= 0) this.bubble = null;
     this.blink = this.blink > 0 ? this.blink - 1 : (Math.random() < 0.012 ? 3 : 0);
     if (f % 40 === 0) this.look = Math.random() < 0.3 ? (Math.random() < 0.5 ? -1 : 1) : 0;
-    if (this.idle > 50 && f % 26 === 0) this.parts.push({ x: (this.heroBox?.x ?? this.mx) + 9, y: (this.heroBox?.y ?? 60) - 4, vx: 0.15, vy: -0.25, g: 0, life: 0, max: 40, c: '#F3E6CC', z: true });
+    if (this.idle > 50 && !this.offAir && f % 26 === 0) this.parts.push({ x: (this.heroBox?.x ?? this.mx) + 9, y: (this.heroBox?.y ?? 60) - 4, vx: 0.15, vy: -0.25, g: 0, life: 0, max: 40, c: '#F3E6CC', z: true });
     if (this.sleepUntil && f % 200 === 0 && playing) this.say('z', 30);
     this.rings = this.rings.filter(r => (r.r += 1.4) < r.max);
     this.events = this.events.filter(ev => ev.step(this, this.ctx, e, t));
@@ -574,6 +582,19 @@ class Journey {
     const L = this.L, pose = this.idle > 40 ? 'sit' : this.speed > 1.5 ? 'walk' : 'stand';
     let hat = typeof L.hat === 'function' ? L.hat(this.ctx) : L.hat;
     if (this.sleepUntil && !hat) hat = 'nightcap';
+    const off = this.offAir ? this.t - this.offAir.t0 : null;
+    if (off != null) {
+      // off air, the radio reacts: a start ("o!"), then it keeps hunting for a signal (antenna twitching, looking
+      // left and right, now and then), worried, while the world around it has gone grey
+      const searching = off < OFF_REACT || (off % 3) < 1, hopping = false;
+      return {
+        frame: 0, pose: 'stand', sleep: false, blink: this.blink > 0 && !searching,
+        look: searching ? (off < 0.6 ? 0 : Math.floor(off * 4) % 2 ? 1 : -1) : 0,
+        mouth: 'o', glow: false, pulse: false,
+        bob: searching && Math.floor(off * 8) % 2 === 0, cheer: false, wave: hopping,
+        wear: this.wear, tick: this.f, hat, phones: this.land === 'studio' || !!L.phones, thrust: this.hop > 0,
+      };
+    }
     return {
       frame: Math.floor(this.cam / 3), pose, sleep: pose === 'sit' && this.idle > 60, blink: this.blink > 0, look: this.look,
       mouth: this.shh > 0 ? 'shh' : this.mouth > 0 ? 'o' : 'smile', glow: e.beatAge < 2, pulse: e.bass > 0.6 && !this.muted, bob: e.beatAge < 3,
@@ -906,6 +927,16 @@ class Journey {
       for (let i = 0; i < b.length; i++) {
         const v = b[i], r = v & 255, g = (v >> 8) & 255, bl = (v >> 16) & 255, L = r * 0.3 + g * 0.59 + bl * 0.11;
         b[i] = (0xFF000000 | ((bl + (L - bl) * m) << 16) | ((g + (L - g) * m) << 8) | (r + (L - r) * m)) >>> 0;
+      }
+    }
+    if (this.dark > 0.02) {   // off air: the lights go out, grey and dim; only the radio keeps its colours
+      const d = this.dark, W = this.W, hb = this.heroBox;
+      const x0 = hb ? hb.x - 3 : -1, x1 = hb ? hb.x + hb.w + 3 : -1, y0 = hb ? hb.y - 14 : -1, y1 = hb ? hb.y + hb.h + 3 : -1;
+      for (let i = 0; i < b.length; i++) {
+        const x = i % W, y = (i / W) | 0;
+        if (x >= x0 && x < x1 && y >= y0 && y < y1) continue;
+        const v = b[i], r = v & 255, g = (v >> 8) & 255, bl = (v >> 16) & 255, L = (r * 0.3 + g * 0.59 + bl * 0.11) * (1 - 0.5 * d);
+        b[i] = (0xFF000000 | (Math.min(255, bl + (L + 6 - bl) * d) << 16) | ((g + (L - g) * d) << 8) | (r + (L - r) * d)) >>> 0;
       }
     }
     if (this.sleepUntil) {   // the sleep timer: the last five minutes slowly get darker

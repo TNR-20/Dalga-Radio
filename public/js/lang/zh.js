@@ -266,6 +266,7 @@ export default {
   footData: '节目单和歌曲名来自各电台的公开数据源。',
   footAbout: '关于 Dalga', footPrivacy: '隐私政策', adLabel: '广告',
   errStation: '{name} 暂时没有响应，换个电台试试吧。',
+  offAirTitle: '{name} 没有响应',
   reconnecting: '信号中断，正在重新连接…',
   autoplayBlocked: '按下播放键开始收听。',
   kPlay: '播放/停止', kVol: '调高/调低音量', kMute: '静音', kNext: '下一个/上一个电台',

@@ -282,6 +282,7 @@ export default {
   footData: 'تأتي جداول البرامج وأسماء الأغاني من البيانات العامة التي تنشرها كل محطة.',
   footAbout: 'عن Dalga', footPrivacy: 'الخصوصية', adLabel: 'إعلانات',
   errStation: '{name} لا تستجيب الآن. جرّب محطة أخرى.',
+  offAirTitle: '{name} لا تستجيب',
   reconnecting: 'انقطعت الإشارة — جارٍ إعادة الاتصال…',
   autoplayBlocked: 'اضغط تشغيل لتبدأ الاستماع.',
   kPlay: 'تشغيل / إيقاف', kVol: 'رفع / خفض الصوت', kMute: 'كتم الصوت', kNext: 'المحطة التالية / السابقة',

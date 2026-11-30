@@ -269,6 +269,7 @@ export default {
   footData: 'Programme und Songtitel kommen aus den öffentlichen Feeds der Sender.',
   footAbout: 'Über Dalga', footPrivacy: 'Datenschutz', adLabel: 'Anzeigen',
   errStation: '{name} antwortet gerade nicht. Versuch es mit einem anderen Sender.',
+  offAirTitle: '{name} antwortet nicht',
   reconnecting: 'Signal unterbrochen – verbinde neu…',
   autoplayBlocked: 'Drücke auf Play, um zuzuhören.',
   kPlay: 'Abspielen / Stoppen', kVol: 'Lauter / leiser', kMute: 'Stummschalten', kNext: 'Nächster / vorheriger Sender',

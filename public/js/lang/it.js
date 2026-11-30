@@ -268,6 +268,7 @@ export default {
   footData: 'Palinsesti e titoli delle canzoni arrivano dai feed pubblici di ogni radio.',
   footAbout: 'Informazioni su Dalga', footPrivacy: 'Privacy', adLabel: 'Annunci',
   errStation: '{name} non risponde in questo momento. Prova un’altra radio.',
+  offAirTitle: '{name} non risponde',
   reconnecting: 'Segnale perso — riconnessione…',
   autoplayBlocked: 'Premi play per iniziare ad ascoltare.',
   kPlay: 'Ascolta / ferma', kVol: 'Volume su / giù', kMute: 'Muto', kNext: 'Radio successiva / precedente',

@@ -268,6 +268,7 @@ export default {
   footData: 'Tablåer och låttitlar kommer från varje kanals öppna flöden.',
   footAbout: 'Om Dalga', footPrivacy: 'Integritet', adLabel: 'Annonser',
   errStation: '{name} svarar inte just nu. Prova en annan kanal.',
+  offAirTitle: '{name} svarar inte',
   reconnecting: 'Signalen bröts — ansluter igen…',
   autoplayBlocked: 'Tryck på spela för att börja lyssna.',
   kPlay: 'Spela / stoppa', kVol: 'Volym upp / ner', kMute: 'Ljud av', kNext: 'Nästa / föregående kanal',
