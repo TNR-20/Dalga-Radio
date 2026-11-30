@@ -388,7 +388,8 @@
    about text instead. Never in the player or the scene, and never near the phone mini player. A box Google leaves
    empty hides itself. */
 
-[data-skin="pixel"] .ad-label { margin: 0 0 5px; font: 600 11px/1.2 var(--f-tag); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+[data-skin="pixel"] .ad-label { margin: 0 0 5px; font: 600 11px/1.2 var(--f-tag); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); visibility: hidden; }
+[data-skin="pixel"] .ad-slot:has(ins[data-ad-status="filled"]) .ad-label { visibility: visible; }   /* no label over an empty box (before an ad arrives, or before AdSense approves the site) */
 [data-skin="pixel"] .ad-slot ins { max-width: 100%; }
 [data-skin="pixel"] .ad-slot:has(ins[data-ad-status="unfilled"]) { display: none !important; }
 [data-skin="pixel"] .ad-rail { display: none; }
