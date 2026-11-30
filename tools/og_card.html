@@ -2,8 +2,9 @@
 <!-- The 1200x630 picture shown when a dalgaradio.com link is shared (public/og-image.png). Re-render with:
      chrome --headless=new --hide-scrollbars --window-size=1200,630 --virtual-time-budget=6000
             --screenshot=public/og-image.png tools/og_card.html
-     The letters are the wordmark's pixel glyphs (public/js/pixel/sprites.js) and the radio is the
-     site icon's grid (tools/make_icons.py). -->
+     The letters are the wordmark's pixel glyphs (public/js/pixel/sprites.js) and the little radio
+     character is the site icon's HERO grid (tools/make_icons.py), on the same paper tile so its dark
+     outline, arms and feet show against the dark card. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -32,13 +33,15 @@ const GLYPHS = {
   l: [['XX', 'XX', 'XX', 'XX', 'XX', 'XX', 'XX'], 7],
   g: [['.XXXXX', 'XX..XX', 'XX..XX', 'XX..XX', '.XXXXX', '....XX', 'XXXXX.'], 5],
 };
-const RADIO = [
-  '............MM..', '............MM..', '...........M....', '..........M.....',
-  '.KKKKKKKKKKKKKK.', 'KhhhhhhhhhhhhhhK', 'KTTTTTTTTTTTTTTK', 'KTCCCCTTKKKKKKTK',
-  'KCCKKCCTKCCCCKTK', 'KCKKKKCTKAACAKTK', 'KCKKKKCTKCCAAKTK', 'KCCKKCCTKKKKKKTK',
-  'KTCCCCTTTMTTMTTK', 'KttttttttttttttK', '.KKKKKKKKKKKKKK.', '..tt........tt..',
+const HERO = [   // same as HERO in tools/make_icons.py
+  '................', '..........M.....', '..........D.....', '..........D.....',
+  '.........D......', '....DDDDDDD.....', '...DBBBBBBBD....', '..DBFFFFFFFBD...',
+  '..DBFDFFFDFBD...', '..DBFFDBDFFBD...', '..DBBBBBBBBBD...', '.DDBGBGBGBGBDD..',
+  '..DSBBBBBBBSD...', '...DDDDDDDDD....', '.....D...D......', '.....DD..DD.....',
 ];
-const PAL = { K: '#1F1A16', C: '#F3E6CC', T: '#E2553A', t: '#B23A22', h: '#F08566', M: '#F2B23E', A: '#3AA197' };
+const PAL = { D: '#1F1A16', B: '#E2553A', S: '#B23A22', F: '#F6ECD8', G: '#7A2E22', M: '#F2B23E', P: '#EFE3C9' };
+const TILE = 18, HX = 2, HY = 1;   // the character sits on an 18x18 paper tile with two-step corners
+const cut = (x, y) => { const cx = Math.min(x, TILE - 1 - x), cy = Math.min(y, TILE - 1 - y); return cx + cy < 2; };
 
 function draw(id, w, h, unit, left, top, paint) {
   const cv = document.getElementById(id);
@@ -62,11 +65,16 @@ draw('word', width, 10, 16, 92, 92, ctx => {
   });
 });
 
-draw('radio', 16, 16, 24, 776, 120, ctx => {
-  RADIO.forEach((row, y) => [...row].forEach((c, x) => { if (c !== '.') { ctx.fillStyle = PAL[c]; ctx.fillRect(x, y, 1, 1); } }));
+draw('radio', TILE, TILE, 21, 772, 104, ctx => {
+  for (let y = 0; y < TILE; y++) for (let x = 0; x < TILE; x++) {
+    if (cut(x, y)) continue;
+    const c = HERO[y - HY]?.[x - HX];
+    ctx.fillStyle = PAL[c && c !== '.' ? c : 'P'];
+    ctx.fillRect(x, y, 1, 1);
+  }
 });
 
-// a stepped teal wave under the radio ("dalga" means wave)
+// a stepped teal wave under the character ("dalga" means wave)
 draw('wave', 100, 8, 6, 600, 560, ctx => {
   ctx.fillStyle = '#3AA197';
   for (let x = 0; x < 100; x++) {
