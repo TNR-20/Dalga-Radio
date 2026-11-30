@@ -411,6 +411,16 @@ export async function setLang(next, { save = false } = {}) {
   document.dispatchEvent(new CustomEvent('dalga:lang', { detail: next }));
 }
 
+// A page the browser kept in memory (Back to it) or another open tab still shows the language from before a choice
+// made elsewhere on the site; coming back to it, it takes the language that was picked.
+function followSaved() {
+  let saved = null;
+  try { saved = localStorage.getItem('dalga:language'); } catch {}
+  if (CODES.has(saved) && saved !== lang) setLang(saved);
+}
+addEventListener('pageshow', e => { if (e.persisted) followSaved(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) followSaved(); });
+
 // "{n} stations": a language may give each plural form its own string (stationsN_one, _few, _many…).
 // Numbers often arrive already formatted ("1.234", "١٢"), so read the digits back out of them.
 function countOf(n) {
