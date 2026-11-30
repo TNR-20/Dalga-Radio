@@ -339,7 +339,7 @@ export default {
   tourStation: 'Wybierz stację',
   tourStationSub: 'Dotknij płyty, żeby słuchać.',
   tourTuning: 'Łączenie…',
-  tourScene: 'Żywy obrazek',
+  tourScene: 'Twoje figlarne radyjko',
   tourSceneSub: 'Rusza się w rytm muzyki. Dotknij, aby wejść z nim w interakcję, kiedy chcesz.',
   tourNext: 'Dalej',
   tourFav: 'Zapisuj ulubione',

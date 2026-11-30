@@ -329,7 +329,7 @@ export default {
   tourStation: 'یک ایستگاه انتخاب کن',
   tourStationSub: 'برای گوش دادن روی یک صفحه بزن.',
   tourTuning: 'در حال اتصال…',
-  tourScene: 'تصویری زنده',
+  tourScene: 'رادیوی بازیگوش تو',
   tourSceneSub: 'با موسیقی حرکت می‌کند. هر وقت خواستی برای تعامل رویش بزن.',
   tourNext: 'بعدی',
   tourFav: 'علاقه‌مندی‌ها را نگه دار',

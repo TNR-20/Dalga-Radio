@@ -329,7 +329,7 @@ export default {
   tourStation: '放送局を選ぼう',
   tourStationSub: 'レコードをタップすると再生します。',
   tourTuning: '接続中…',
-  tourScene: '動く絵',
+  tourScene: 'あなたの遊び好きなラジオ',
   tourSceneSub: '音楽に合わせて動きます。タップでいつでもインタラクションできます。',
   tourNext: '次へ',
   tourFav: 'お気に入りに保存',

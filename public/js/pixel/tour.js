@@ -6,7 +6,7 @@
 //   2. A category: tap one, or Next keeps All.
 //   3. A station: the shelves are lit, the card is docked at the bottom; any record starts it.
 //   Starting a station any other way at any of these (Play, the keyboard) also counts and jumps ahead.
-//   4. The living picture and 5. the favorite star are only shown, never required: Next / Done, tapping the thing
+//   4. The scene ("Your playful radio") and 5. the favorite star are only shown, never required: Next / Done, tapping the thing
 //      itself or tapping anywhere outside moves on.
 //   Later, not straight away (the user's wish): after DICE_AFTER of listening, once the die is on screen, a card
 //   lights it: "Feeling lucky?". A roll, Done or a tap outside ends it; someone who rolls it before then never sees it.

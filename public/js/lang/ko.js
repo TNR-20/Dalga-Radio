@@ -329,7 +329,7 @@ export default {
   tourStation: '방송국을 골라 보세요',
   tourStationSub: '레코드를 누르면 재생돼요.',
   tourTuning: '연결 중…',
-  tourScene: '살아 있는 그림',
+  tourScene: '당신의 장난꾸러기 라디오',
   tourSceneSub: '음악에 맞춰 움직여요. 언제든 눌러서 상호작용해 보세요.',
   tourNext: '다음',
   tourFav: '즐겨찾기 저장',

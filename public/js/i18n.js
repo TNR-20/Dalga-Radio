@@ -331,7 +331,7 @@ const EN = {
   tourStation: 'Pick a station',
   tourStationSub: 'Tap any record to play it.',
   tourTuning: 'Tuning in…',
-  tourScene: 'A living picture',
+  tourScene: 'Your playful radio',
   tourSceneSub: 'It moves with the music. Tap to interact anytime.',
   tourNext: 'Next',
   tourFav: 'Save favorites',

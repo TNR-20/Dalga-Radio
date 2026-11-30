@@ -331,7 +331,7 @@ export default {
   tourStation: 'Scegli una radio',
   tourStationSub: 'Tocca un disco per ascoltarlo.',
   tourTuning: 'Sintonizzazione…',
-  tourScene: 'Un’immagine viva',
+  tourScene: 'La tua radio giocherellona',
   tourSceneSub: 'Si muove con la musica. Toccala per interagire quando vuoi.',
   tourNext: 'Avanti',
   tourFav: 'Salva i preferiti',

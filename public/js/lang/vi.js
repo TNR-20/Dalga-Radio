@@ -329,7 +329,7 @@ export default {
   tourStation: 'Chọn một đài',
   tourStationSub: 'Chạm vào một đĩa nhạc để nghe.',
   tourTuning: 'Đang kết nối…',
-  tourScene: 'Bức tranh sống động',
+  tourScene: 'Chiếc radio tinh nghịch của bạn',
   tourSceneSub: 'Nó chuyển động theo nhạc. Chạm để tương tác bất cứ lúc nào.',
   tourNext: 'Tiếp',
   tourFav: 'Lưu đài yêu thích',

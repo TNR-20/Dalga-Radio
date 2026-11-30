@@ -333,7 +333,7 @@ export default {
   tourStation: 'Обери станцію',
   tourStationSub: 'Торкнись платівки, щоб слухати.',
   tourTuning: 'Підключаюся…',
-  tourScene: 'Жива картинка',
+  tourScene: 'Твоє грайливе радіо',
   tourSceneSub: 'Вона рухається під музику. Торкайся, щоб взаємодіяти, будь-коли.',
   tourNext: 'Далі',
   tourFav: 'Зберігай улюблене',

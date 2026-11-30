@@ -332,7 +332,7 @@ export default {
   tourStation: 'Wähle einen Sender',
   tourStationSub: 'Tippe auf eine Platte, um sie zu hören.',
   tourTuning: 'Verbinde…',
-  tourScene: 'Ein lebendiges Bild',
+  tourScene: 'Dein verspieltes Radio',
   tourSceneSub: 'Es bewegt sich mit der Musik. Tippe jederzeit, um damit zu interagieren.',
   tourNext: 'Weiter',
   tourFav: 'Favoriten speichern',

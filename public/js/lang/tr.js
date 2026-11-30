@@ -329,7 +329,7 @@ export default {
   tourStation: 'Bir radyo seç',
   tourStationSub: 'Çalmak için bir plağa dokun.',
   tourTuning: 'Bağlanıyor…',
-  tourScene: 'Canlı bir resim',
+  tourScene: 'Oyunbaz radyon',
   tourSceneSub: 'Müzikle birlikte hareket eder. Etkileşim için istediğin zaman dokun.',
   tourNext: 'İleri',
   tourFav: 'Favorilere ekle',

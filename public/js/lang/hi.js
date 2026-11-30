@@ -329,7 +329,7 @@ export default {
   tourStation: 'कोई स्टेशन चुनें',
   tourStationSub: 'सुनने के लिए किसी रिकॉर्ड पर टैप करें।',
   tourTuning: 'कनेक्ट हो रहा है…',
-  tourScene: 'एक जीती-जागती तस्वीर',
+  tourScene: 'आपका चंचल रेडियो',
   tourSceneSub: 'यह संगीत के साथ चलती है। जब चाहें, इंटरैक्ट करने के लिए टैप करें।',
   tourNext: 'आगे',
   tourFav: 'पसंदीदा सहेजें',

@@ -345,7 +345,7 @@ export default {
   tourStation: 'اختر محطة',
   tourStationSub: 'المس أسطوانة للاستماع.',
   tourTuning: 'جارٍ الاتصال…',
-  tourScene: 'صورة حية',
+  tourScene: 'راديوك المرح',
   tourSceneSub: 'تتحرك مع الموسيقى. المسها للتفاعل متى شئت.',
   tourNext: 'التالي',
   tourFav: 'احفظ المفضلة',

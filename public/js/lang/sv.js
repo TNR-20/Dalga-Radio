@@ -331,7 +331,7 @@ export default {
   tourStation: 'Välj en kanal',
   tourStationSub: 'Tryck på en skiva för att lyssna.',
   tourTuning: 'Ansluter…',
-  tourScene: 'En levande bild',
+  tourScene: 'Din lekfulla radio',
   tourSceneSub: 'Den rör sig med musiken. Tryck för att interagera när du vill.',
   tourNext: 'Nästa',
   tourFav: 'Spara favoriter',

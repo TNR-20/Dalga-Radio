@@ -329,7 +329,7 @@ export default {
   tourStation: 'Pilih stasiun',
   tourStationSub: 'Ketuk piringan hitam untuk mendengarkan.',
   tourTuning: 'Menyambungkan…',
-  tourScene: 'Gambar yang hidup',
+  tourScene: 'Radio ceriamu',
   tourSceneSub: 'Ia bergerak mengikuti musik. Ketuk untuk berinteraksi kapan saja.',
   tourNext: 'Berikutnya',
   tourFav: 'Simpan favorit',

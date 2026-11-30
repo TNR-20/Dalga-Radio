@@ -329,7 +329,7 @@ export default {
   tourStation: 'Bir radio seç',
   tourStationSub: 'Dinləmək üçün bir plastinkaya toxun.',
   tourTuning: 'Qoşulur…',
-  tourScene: 'Canlı şəkil',
+  tourScene: 'Sənin oynaq radion',
   tourSceneSub: 'Musiqi ilə birlikdə hərəkət edir. Qarşılıqlı əlaqə üçün istədiyin vaxt toxun.',
   tourNext: 'Növbəti',
   tourFav: 'Seçilmişlərə əlavə et',

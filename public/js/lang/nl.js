@@ -331,7 +331,7 @@ export default {
   tourStation: 'Kies een zender',
   tourStationSub: 'Tik op een plaat om te luisteren.',
   tourTuning: 'Verbinden…',
-  tourScene: 'Een levend plaatje',
+  tourScene: 'Jouw speelse radio',
   tourSceneSub: 'Het beweegt mee met de muziek. Tik erop voor interactie, wanneer je wilt.',
   tourNext: 'Volgende',
   tourFav: 'Bewaar favorieten',

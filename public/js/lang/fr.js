@@ -333,7 +333,7 @@ export default {
   tourStation: 'Choisis une station',
   tourStationSub: 'Touche un disque pour l’écouter.',
   tourTuning: 'Connexion…',
-  tourScene: 'Une image vivante',
+  tourScene: 'Ta radio joueuse',
   tourSceneSub: 'Elle bouge avec la musique. Touche-la pour interagir quand tu veux.',
   tourNext: 'Suivant',
   tourFav: 'Garde tes favoris',
