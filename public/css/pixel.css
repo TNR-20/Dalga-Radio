@@ -578,13 +578,22 @@
    steps(1) holds each pose, so it moves in pixel-game jumps (the faces change in main.js, every 90 ms). */
 [data-skin="pixel"] #randomBtn:hover [data-icon] { animation: px-hop 0.4s steps(2); }
 [data-skin="pixel"] #randomBtn.rolling [data-icon] { animation: px-roll 0.45s steps(1, end); }
-/* while nothing plays, the die gives a little hop now and then: there's a whole world in it */
+/* the die hops now and then, so it gets noticed: about every 45 s while you listen (the first one ~25 s after the
+   page opens), and every 5 s before anything has played: there's a whole world in it. Never while hovered or
+   rolling; Calm and Still motion turn it off with every other animation. */
+[data-skin="pixel"] #randomBtn:not(:hover):not(.rolling) [data-icon] { animation: px-nudge-rare 45s steps(1, end) -19.5s infinite; }
 [data-skin="pixel"] .player[data-state="idle"] #randomBtn:not(:hover):not(.rolling) [data-icon] { animation: px-nudge 5s steps(1, end) 2s infinite; }
 @keyframes px-nudge {
   0%, 84%, 100% { transform: none; }
   86% { transform: translateY(-5px) rotate(-15deg); }
   89% { transform: translateY(-7px) rotate(10deg); }
   92% { transform: translateY(-3px) rotate(-5deg); }
+}
+@keyframes px-nudge-rare {   /* the same hop, squeezed into the last half second of 45 */
+  0%, 98.8%, 100% { transform: none; }
+  99.0% { transform: translateY(-5px) rotate(-15deg); }
+  99.3% { transform: translateY(-7px) rotate(10deg); }
+  99.6% { transform: translateY(-3px) rotate(-5deg); }
 }
 @keyframes px-roll {
   0% { transform: translateY(-4px) rotate(0deg); }
