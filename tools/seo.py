@@ -213,7 +213,7 @@ DOCS = {
 <li><a href="https://www.radio-browser.info/" target="_blank" rel="noopener">Radio Browser</a>, the open station directory, for station lists and search.</li>
 <li>Stations' public program guide and song title feeds (for example SomaFM, KEXP, NTS, Radio France and ABC), to show what's on.</li>
 <li>Cloudflare, which hosts dalgaradio.com and runs the small helpers that fetch station logos and some program guides. Cloudflare may keep short-lived logs for security and reliability.</li>
-<li>jsDelivr, which delivers a streaming library (hls.js) that some stations need. The site's fonts and country flags come from dalgaradio.com itself.</li>
+<li>Google Fonts and jsDelivr, which deliver the site's fonts, country flags and a streaming library.</li>
 </ul>
 <h3>Visitor statistics</h3>
 <p>To know how many people listen, how they find Dalga and what to improve, dalgaradio.com counts visits with two services:</p>
@@ -276,7 +276,7 @@ DOCS = {
 <li>İstasyon listeleri ve arama için açık istasyon rehberi <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">Radio Browser</a>.</li>
 <li>Şu an ne çaldığını göstermek için istasyonların herkese açık yayın akışı ve şarkı bilgisi kaynakları (örneğin SomaFM, KEXP, NTS, Radio France ve ABC).</li>
 <li>Cloudflare: dalgaradio.com'u barındırır, istasyon logolarını ve bazı yayın akışlarını getiren küçük yardımcıları çalıştırır. Güvenlik ve sorunsuz çalışma için kısa süreli kayıtlar tutabilir.</li>
-<li>jsDelivr: bazı istasyonların ihtiyaç duyduğu bir yayın kitaplığını (hls.js) sunar. Sitenin yazı tipleri ve ülke bayrakları doğrudan dalgaradio.com'dan gelir.</li>
+<li>Google Fonts ve jsDelivr: sitenin yazı tiplerini, ülke bayraklarını ve bir yayın kitaplığını sunar.</li>
 </ul>
 <h3>Ziyaret istatistikleri</h3>
 <p>Kaç kişinin dinlediğini, Dalga'yı nasıl bulduklarını ve neyi iyileştirmemiz gerektiğini bilmek için dalgaradio.com ziyaretleri iki hizmetle sayar:</p>

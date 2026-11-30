@@ -361,14 +361,13 @@ async function load(code) {
 }
 
 /** The pixel page's Japanese face (css/pixel.css, :lang(ja)). Only Japanese pages ask for it: its list of
- *  character slices alone is 30 KB, too much to hold every other page's first paint up for.
- *  (tools/build_static.py versions this address like the others: keep it a plain 'css/….css' string.) */
+ *  character slices alone is 30 KB, too much to hold every other page's first paint up for. */
 function loadJapaneseFont() {
   if (document.getElementById('font-ja')) return;
   const link = document.createElement('link');
   link.id = 'font-ja';
   link.rel = 'stylesheet';
-  link.href = 'css/fonts-ja.css';
+  link.href = 'https://fonts.googleapis.com/css2?family=DotGothic16&display=swap';
   document.head.appendChild(link);
 }
 
