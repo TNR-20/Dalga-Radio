@@ -81,10 +81,14 @@ IMPORT_RE = re.compile(r"""(\bfrom\s*|\bimport\s*\(?\s*)(['"`])(\.{1,2}/[^'"`\n]
 STATIC_IMPORT_RE = re.compile(r"""(?:\bfrom\s*|\bimport\s+)(['"])(\.{1,2}/[^'"\n]+?\.js)\1""")
 # a page's own scripts and styles: src="js/…", href="css/…" (relative: the pages use <base href="/"> or sit at /)
 PAGE_ASSET_RE = re.compile(r"""((?:src|href)=")((?:js|css)/[^"?#]+\.(?:js|css))(")""")
+# a stylesheet a script adds itself, named as a plain string: 'css/fonts-ja.css' (js/i18n.js)
+SCRIPT_CSS_RE = re.compile(r"""(['"])(css/[\w.-]+\.css)\1""")
 ENTRY = "js/pixel/main.js"
 CACHE_HEADERS = ("# scripts and styles: their addresses change with their content (?v=, tools/build_static.py)\n"
                  "/js/*\n  Cache-Control: public, max-age=31536000, immutable\n"
-                 "/css/*\n  Cache-Control: public, max-age=31536000, immutable\n")
+                 "/css/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+                 "# fonts: their file names carry a hash of their content (tools/fonts.py)\n"
+                 "/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n")
 
 
 def asset_files(out):
@@ -136,6 +140,7 @@ def version_assets(out):
         with open(path, encoding="utf-8") as fh:
             code = fh.read()
         new = IMPORT_RE.sub(lambda m: f"{m.group(1)}{m.group(2)}{m.group(3)}{tag}{m.group(2)}", code)
+        new = SCRIPT_CSS_RE.sub(lambda m: f"{m.group(1)}{m.group(2)}{tag}{m.group(1)}", new)
         if new != code:
             with open(path, "w", encoding="utf-8", newline="") as fh:
                 fh.write(new)
@@ -146,7 +151,7 @@ def version_assets(out):
     # get addresses from the root; the others keep them relative (a copy may live in a subfolder elsewhere).
     # The header also makes the browser start these before it has read the page's own stylesheet links, and the
     # page can't show until those are in: so the two stylesheets go first in the list, as preloads.
-    styles = [f"css/{name}" for name in ("style.css", "pixel.css") if os.path.isfile(os.path.join(out, "css", name))]
+    styles = [f"css/{name}" for name in ("fonts.css", "style.css", "pixel.css") if os.path.isfile(os.path.join(out, "css", name))]
     preload = {root: "".join(f'\n  <link rel="preload" href="{root}{rel}{tag}" as="style">' for rel in styles)
                + "".join(f'\n  <link rel="modulepreload" href="{root}{rel}{tag}">' for rel in order) for root in ("", "/")}
     pages = 0
