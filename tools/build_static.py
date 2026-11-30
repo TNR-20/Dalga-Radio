@@ -140,7 +140,11 @@ def version_assets(out):
             with open(path, "w", encoding="utf-8", newline="") as fh:
                 fh.write(new)
 
-    preload = "".join(f'\n  <link rel="modulepreload" href="{rel}{tag}">' for rel in order)
+    # Cloudflare Pages copies these links into a Link header (and early hints) of each page, where an address is
+    # read from the page's own path, not from <base href="/">: under /radio/x/y/ "js/app.js" would point at
+    # /radio/x/y/js/app.js. So pages that use <base href="/"> (the search pages, served from the domain's root)
+    # get addresses from the root; the others keep them relative (a copy may live in a subfolder elsewhere).
+    preload = {root: "".join(f'\n  <link rel="modulepreload" href="{root}{rel}{tag}">' for rel in order) for root in ("", "/")}
     pages = 0
     for root, _, files in os.walk(out):
         for name in files:
@@ -151,7 +155,8 @@ def version_assets(out):
                 page = fh.read()
             new = PAGE_ASSET_RE.sub(lambda m: m.group(1) + m.group(2) + tag + m.group(3), page)
             if f'src="{ENTRY}{tag}"' in new:
-                new, found = re.subn(r'(<link rel="stylesheet" href="css/pixel\.css[^"]*">)', lambda m: m.group(1) + preload, new, count=1)
+                links = preload["/" if '<base href="/">' in new else ""]
+                new, found = re.subn(r'(<link rel="stylesheet" href="css/pixel\.css[^"]*">)', lambda m: m.group(1) + links, new, count=1)
                 assert found, f"{path}: no pixel.css link to put the module list after"
             if new != page:
                 with open(path, "w", encoding="utf-8", newline="") as fh:
