@@ -565,12 +565,10 @@
 }
 [data-skin="pixel"][data-contrast="high"] .scene-notes { background: #000000; box-shadow: inset 0 0 0 3px #FFFFFF; }
 
-/* the random-station button, beside the sleep timer: the same notched button as previous and next (the user picked
-   this over teal or mustard versions, 2026-11-30: one of the set, no accent) */
-[data-skin="pixel"] #randomBtn { flex: none; margin-left: 6px; }
+/* the random-station button, beside the sleep timer and drawn like it: a plain icon, no frame. (2026-11-30 the user
+   compared a teal tile, a framed button and framing both, and chose this: Sleep and the die match.) */
 @media (max-width: 760px) {
-  [data-skin="pixel"] .controls { grid-template-columns: 52px 1fr 52px; }
-  [data-skin="pixel"] #randomBtn { grid-column: 3; grid-row: 1; align-self: center; justify-self: end; margin-left: 0; }
+  [data-skin="pixel"] #randomBtn { grid-column: 3; grid-row: 1; align-self: center; }
 }
 @media (orientation: landscape) and (max-height: 520px) {
   [data-skin="pixel"] #randomBtn { grid-column: auto; grid-row: auto; }
