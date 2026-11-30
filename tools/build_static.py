@@ -144,7 +144,11 @@ def version_assets(out):
     # read from the page's own path, not from <base href="/">: under /radio/x/y/ "js/app.js" would point at
     # /radio/x/y/js/app.js. So pages that use <base href="/"> (the search pages, served from the domain's root)
     # get addresses from the root; the others keep them relative (a copy may live in a subfolder elsewhere).
-    preload = {root: "".join(f'\n  <link rel="modulepreload" href="{root}{rel}{tag}">' for rel in order) for root in ("", "/")}
+    # The header also makes the browser start these before it has read the page's own stylesheet links, and the
+    # page can't show until those are in: so the two stylesheets go first in the list, as preloads.
+    styles = [f"css/{name}" for name in ("style.css", "pixel.css") if os.path.isfile(os.path.join(out, "css", name))]
+    preload = {root: "".join(f'\n  <link rel="preload" href="{root}{rel}{tag}" as="style">' for rel in styles)
+               + "".join(f'\n  <link rel="modulepreload" href="{root}{rel}{tag}">' for rel in order) for root in ("", "/")}
     pages = 0
     for root, _, files in os.walk(out):
         for name in files:
