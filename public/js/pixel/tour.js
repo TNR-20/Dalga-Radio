@@ -76,6 +76,7 @@ export function startTour({ player, now }) {
   card.setAttribute('role', 'dialog');
   card.setAttribute('aria-label', t('tourLabel'));
   let cur = null, raf = 0, stop = null, over = false, keys = false;
+  let again = null;   // the step on screen, to show it again (in another language)
 
   // The frame and the card glide to each new place instead of jumping (the user asked for smoother, 2026-11-30).
   // They move in page coordinates, so scrolling carries them exactly and they only travel between targets;
@@ -149,6 +150,7 @@ export function startTour({ player, now }) {
     void card.offsetWidth;
     card.classList.add('tour-in');   // each new card fades in and rises a little
     wrap.classList.toggle('touring', !step.dock);   // the radio's own captions wait while a card sits on the scene
+    document.documentElement.classList.add('tour-on');   // the header's Aa and language buttons stay usable (pixel.css)
     if (!card.isConnected) {
       document.body.append(hole, ...blocks, card);
       requestAnimationFrame(() => requestAnimationFrame(() => dim(!cur?.free)));   // the first dimming fades in
@@ -168,6 +170,7 @@ export function startTour({ player, now }) {
     card.classList.add('tour-out');
     setTimeout(() => { cancelAnimationFrame(raf); raf = 0; for (const e of [hole, ...blocks, card]) e.remove(); }, 300);
     wrap.classList.remove('touring');
+    document.documentElement.classList.remove('tour-on');
     removeEventListener('keydown', onKey, true);
     keys = false;
     if (next === 'dice') diceLater();
@@ -184,6 +187,7 @@ export function startTour({ player, now }) {
 
   // ---- hello: a card in the middle of the scene. Starting a station right away counts as step 1.
   function hello() {
+    again = hello;
     show({ el: () => wrap, center: true, cls: 'tour-hello', focus: '.tour-go', html: `
       <div class="tour-hi"><span class="tour-hero"></span><div><h3>${t('tourHi')}</h3><p>${t('tourIntro')}</p></div></div>
       <div class="tour-act"><button class="tour-go" type="button">${t('tourGo')} ${icon('next', 14)}</button></div>` });
@@ -208,6 +212,7 @@ export function startTour({ player, now }) {
 
   // ---- 1. a country: yours is shown; Change country opens the list, and closing it moves on
   function country() {
+    again = country;
     const bar = $('places');
     if (!bar || bar.hidden || !bar.children.length) return category();
     scrollNear(bar, innerHeight * 0.42);
@@ -226,6 +231,7 @@ export function startTour({ player, now }) {
   // ---- 2. a category: tap one, or Next keeps All
   function category() {
     if (over) return;
+    again = category;
     const cats = $('cats');
     if (!cats || !cats.children.length) return station();
     scrollNear(cats, innerHeight * 0.5);
@@ -240,6 +246,7 @@ export function startTour({ player, now }) {
   // ---- 3. a station: the shelves are lit, the card is docked at the bottom of the screen
   function station() {
     if (over) return;
+    again = station;
     scrollNear($('list'), 72);
     startStep({ el: () => $('list'), dock: true, cls: 'tour-dock',
       html: `${count(3)}<p class="tour-text">${t('tourStation')}</p><p class="tour-sub">${t('tourStationSub')}</p>` }, () => {});
@@ -255,6 +262,7 @@ export function startTour({ player, now }) {
   // while it connects: a word on the scene, nothing dimmed; a station that doesn't answer sends you back to step 1
   function tuning(s) {
     stop?.(); stop = null;
+    again = () => tuning(player.state);
     if (s === 'playing') { setTimeout(picture, 700); return; }
     show({ el: () => wrap, free: true, center: true, html: `<p class="tour-text">${t('tourTuning')}</p>` });
     stop = onState(st => {
@@ -276,11 +284,13 @@ export function startTour({ player, now }) {
   }
   function picture() {
     if (over) return;
+    again = picture;
     try { localStorage.setItem(KEY, 'dice'); } catch {}   // a station plays: from here a reload brings only the die card
     showOnly({ el: () => wrap, ev: 'pointerdown', btn: `${t('tourNext')} ${icon('next', 12)}`,
       html: `${count(4)}<p class="tour-text">${t('tourScene')}</p><p class="tour-sub">${t('tourSceneSub')}</p>` }, star);
   }
   function star() {
+    again = star;
     const fav = $('favBtn');
     if (!fav || fav.hidden) return end('done');
     showOnly({ el: () => fav, btn: t('tourDone'),
@@ -312,11 +322,15 @@ export function startTour({ player, now }) {
   }
   // the die card: rolling it, Done or a tap outside ends it
   function dice() {
+    again = dice;
     const die = $('randomBtn');
     if (!die || !die.offsetWidth) return end('done');
     showOnly({ el: () => die, btn: t('tourDone'), delay: 0,   // a roll fades the card out at once, so its roulette shows in full
       html: `<p class="tour-text">${t('tourDice')}</p><p class="tour-sub">${t('tourDiceSub')}</p>` }, () => end('done'));
   }
+
+  // a language picked during the tour (from the header, which stays usable): the card on screen says it again in it
+  document.addEventListener('dalga:lang', () => { if (cur && !over) again?.(); });
 
   if (mode === 'dice') { diceLater(); return; }
   // the hello waits until the shelves are in, so the page under it has settled

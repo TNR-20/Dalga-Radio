@@ -655,6 +655,9 @@
 [data-skin="pixel"] { --tour-scrim: rgba(11, 5, 4, 0.78); }
 [data-skin="pixel"][data-theme="light"] { --tour-scrim: rgba(31, 26, 22, 0.62); }
 [data-skin="pixel"] .tour-block { position: fixed; z-index: 79; background: var(--tour-scrim); transition: opacity 0.3s ease; }
+/* the header's buttons (Aa: text size, contrast; the language) stay above the dimming: a new visitor may need them
+   before the tour is over, and the tour can't be skipped */
+[data-skin="pixel"].tour-on .top-nav { position: relative; z-index: 81; }
 [data-skin="pixel"] .tour-hole {
   position: fixed; z-index: 80; pointer-events: none;
   box-shadow: 0 -4px 0 0 #F2B23E, 0 4px 0 0 #F2B23E, -4px 0 0 0 #F2B23E, 4px 0 0 0 #F2B23E;
