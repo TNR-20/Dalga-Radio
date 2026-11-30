@@ -112,7 +112,12 @@ document.addEventListener('error', e => {
   img.replaceWith(badge);
 }, true);
 const isCountry = place => /^[A-Z]{2}$/.test(place || '');
-const fmtNum = n => new Intl.NumberFormat(getLang()).format(n);
+const numFormats = new Map();   // one formatter per language: making one is slow, and a list asks for hundreds
+const fmtNum = n => {
+  const lang = getLang();
+  if (!numFormats.has(lang)) numFormats.set(lang, new Intl.NumberFormat(lang));
+  return numFormats.get(lang).format(n);
+};
 const countryCount = code => state.countries?.find(c => c.code === code)?.count || 0;
 
 // ------------------------------------------------------------------ state
