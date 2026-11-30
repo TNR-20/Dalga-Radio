@@ -311,12 +311,14 @@ const scene = startScene({
 renderNotes(store.get());
 
 // ---- the bar at the bottom of a phone shows a window onto the scene, around the little radio, so it's clear
-// that it is the player and that the picture goes on up there. It copies the scene ten times a second while shown.
+// that it is the player and that the picture goes on up there. It copies the scene ten times a second while shown,
+// right after the scene draws (so it starts again with the scene's loop when a phone comes back from the lock screen).
 {
   const mini = $('mini'), view = $('miniScene'), g = view.getContext('2d');
   let last = 0, cx = 0;
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) view.width = 0; });   // fresh memory on the next copy
   const copy = now => {
-    requestAnimationFrame(copy);
+    if (now < last) last = 0;
     if (mini.hidden || now - last < 100 || !canvas.width) return;
     last = now;
     const W = canvas.width, H = canvas.height, w = Math.min(W, Math.round(H * 1.6));
@@ -326,7 +328,7 @@ renderNotes(store.get());
     if (view.width !== w || view.height !== H) { view.width = w; view.height = H; }
     g.drawImage(canvas, sx, 0, w, H, 0, 0, w, H);
   };
-  requestAnimationFrame(copy);
+  scene.afterFrame(copy);
 }
 
 // ---- the lock-screen picture: the little radio in what it wears, by the station's flag, with notes while a song plays.

@@ -1072,7 +1072,7 @@ function playingSmoke(J, e, f) { return J.speed > 1 ? e.beat || f % 9 === 0 : f 
 function makeSpinner(canvas) {
   const g = canvas.getContext('2d');
   let key = '', N = 0, src = null, img = null, out = null, LR = 0, holeR = 0, labelBg = 0;
-  return function draw(st, label, playing, t) {
+  const draw = function (st, label, playing, t) {
     const size = canvas.clientWidth;
     if (!size) return;
     const n = Math.round(size / (size >= 150 ? 3 : 2) / 2) * 2;
@@ -1099,6 +1099,8 @@ function makeSpinner(canvas) {
     }
     g.putImageData(img, 0, 0);
   };
+  draw.reset = () => { key = ''; };   // set the canvas up again on the next frame (fresh memory)
+  return draw;
 }
 
 // ---------------------------------------------------------------- the loop
@@ -1109,7 +1111,10 @@ export function startScene({ canvas, wrap, discCanvas, getNow, player, labelOf, 
   const ears = new Ears();
   const spin = makeSpinner(discCanvas);
   let W = 0, img = null, out = null, px = null, J = null, described = '', last = 0;
-  const t0 = performance.now();
+  // The scene's own clock. It moves with the frames, at most a second per frame, so after the page has been
+  // hidden (a phone's screen off) the journey carries on where it was instead of leaping ahead.
+  let clock = 0, prevNow = null;
+  const afterFrame = new Set();
 
   function resize() {
     const cssW = wrap.clientWidth;
@@ -1135,7 +1140,9 @@ export function startScene({ canvas, wrap, discCanvas, getNow, player, labelOf, 
   function frame(now) {
     const info = getNow();
     info.label = info.station ? labelOf(info.station) : null;
-    const t = (now - t0) / 1000;
+    clock += prevNow == null ? 0 : Math.min(1, Math.max(0, (now - prevNow) / 1000));
+    prevNow = now;
+    const t = clock;
     if (!J) { J = new Journey(W, store, hooks); J.refreshWear(); }
     ears.update(player.spectrum(), player.sampleRate, info.state === 'playing', t);
     try {
@@ -1152,15 +1159,49 @@ export function startScene({ canvas, wrap, discCanvas, getNow, player, labelOf, 
     g.putImageData(img, 0, 0);
     if (J.land !== described) { described = J.land; canvas.setAttribute('aria-label', describe(J.land)); }
     spin(info.station, info.label || { bg: '#D2442A', fg: '#F6ECD8', icon: 'antenna' }, info.state === 'playing', t);
+    for (const fn of afterFrame) fn(now);
   }
-  function loop(now) {
+
+  // The frame loop. Phones pause a hidden page's animation frames, and coming back from the lock screen
+  // they don't always hand them back (the radio kept playing while the scene stood still). So the loop can
+  // be started again: each start makes the chain before it stop at its next frame, so only one ever runs.
+  let generation = 0, lastTick = performance.now();
+  function run() {
+    const mine = ++generation;
+    const loop = now => {
+      if (mine !== generation) return;
+      lastTick = performance.now();
+      requestAnimationFrame(loop);
+      if (now < last) last = 0;   // a clock that went back never holds the frames up
+      if (now - last < 1000 / (motion() === 'still' ? 2 : FPS) - 2) return;
+      last = now;
+      frame(now);
+    };
     requestAnimationFrame(loop);
-    if (now - last < 1000 / (motion() === 'still' ? 2 : FPS) - 2) return;
-    last = now;
-    frame(now);
   }
-  requestAnimationFrame(loop);
+  run();
+
+  // Hidden pages may also lose their canvases' memory, and on some phones a canvas then never shows another
+  // frame. Coming back, the canvases get fresh memory and the loop starts again.
+  function fresh() {
+    if (W) { canvas.width = W; canvas.height = H; img = g.createImageData(W, H); out = new Uint32Array(img.data.buffer); }
+    spin.reset();
+  }
+  function wake() {
+    if (document.hidden) return;
+    fresh();
+    prevNow = null;   // no leap in the scene's clock
+    run();
+  }
+  document.addEventListener('visibilitychange', wake);
+  addEventListener('pageshow', e => { if (e.persisted) wake(); });
+  canvas.addEventListener('contextrestored', fresh);
+  // and if frames still stop coming while the page is in view, start them again
+  setInterval(() => { if (!document.hidden && performance.now() - lastTick > 1500) { prevNow = null; run(); } }, 1000);
+
   return {
+    /** fn(now) after every frame drawn (the phone's mini player copies the scene from here). */
+    afterFrame(fn) { afterFrame.add(fn); },
     refresh() { J?.refreshWear(); },
     /** Where the little radio is, in canvas pixels, and the canvas size: the speech bubble goes next to it. */
     hero() { return J?.heroBox && (!J.trans || J.transKind === 'iris') ? { ...J.heroBox, W, H } : null; },   // (on the wave it rides elsewhere)
