@@ -360,6 +360,17 @@ async function load(code) {
   return loaded[code];
 }
 
+/** The pixel page's Japanese face (css/pixel.css, :lang(ja)). Only Japanese pages ask for it: its list of
+ *  character slices alone is 30 KB, too much to hold every other page's first paint up for. */
+function loadJapaneseFont() {
+  if (document.getElementById('font-ja')) return;
+  const link = document.createElement('link');
+  link.id = 'font-ja';
+  link.rel = 'stylesheet';
+  link.href = 'https://fonts.googleapis.com/css2?family=DotGothic16&display=swap';
+  document.head.appendChild(link);
+}
+
 /** Switch the interface language. `save` remembers an explicit choice; a guess is made again next visit. */
 export async function setLang(next, { save = false } = {}) {
   if (!CODES.has(next)) next = 'en';
@@ -374,6 +385,7 @@ export async function setLang(next, { save = false } = {}) {
   const html = document.documentElement;
   html.lang = next;
   html.dir = RTL.has(next) ? 'rtl' : 'ltr';
+  if (next === 'ja') loadJapaneseFont();
   applyI18n();
   document.dispatchEvent(new CustomEvent('dalga:lang', { detail: next }));
 }
