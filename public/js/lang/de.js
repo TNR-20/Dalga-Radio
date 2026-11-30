@@ -339,5 +339,6 @@ export default {
   tourFav: 'Favoriten speichern',
   tourFavSub: 'Tippe bei jedem Sender, der dir gefällt, auf ★.',
   tourDone: 'Fertig',
-  tourEnd: 'Alles bereit! Viel Spaß mit der Musik.',
+  tourDice: 'Lust auf Zufall?',
+  tourDiceSub: 'Würfle jederzeit für einen Überraschungssender.',
 };

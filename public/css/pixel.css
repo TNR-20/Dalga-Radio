@@ -707,8 +707,6 @@
 [data-skin="pixel"] .tour-hi p { margin: 4px 0 0; font: 600 16px/1.3 var(--f-ui); color: #5A5047; }
 /* the station step: the shelves are lit and run off the screen, so its card is docked at the bottom */
 [data-skin="pixel"] .tour-card.tour-dock { left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); }
-[data-skin="pixel"] .tour-end { display: flex; align-items: center; gap: 10px; margin: 2px 0 0; }
-[data-skin="pixel"] .tour-end svg { color: var(--bubble-mark); }
 /* while a card sits on the scene, the radio's own speech bubble waits */
 [data-skin="pixel"] .scene-wrap.touring .scene-cap { visibility: hidden; }
 [data-skin="pixel"]:is([data-motion="calm"], [data-motion="still"]) .tour-hole { --lit: #F2B23E; }

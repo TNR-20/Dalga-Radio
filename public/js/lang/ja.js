@@ -336,5 +336,6 @@ export default {
   tourFav: 'お気に入りに保存',
   tourFavSub: '気に入った放送局の★をタップ。',
   tourDone: '完了',
-  tourEnd: '準備完了！音楽を楽しんでください。',
+  tourDice: '運だめししてみる？',
+  tourDiceSub: 'サイコロを振れば、いつでもサプライズの放送局に出会えます。',
 };

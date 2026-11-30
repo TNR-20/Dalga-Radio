@@ -338,5 +338,6 @@ export default {
   tourFav: 'Spara favoriter',
   tourFavSub: 'Tryck på ★ på alla kanaler du gillar.',
   tourDone: 'Klart',
-  tourEnd: 'Allt klart! Njut av musiken.',
+  tourDice: 'Känner du dig lyckosam?',
+  tourDiceSub: 'Slå tärningen när du vill för en överraskningskanal.',
 };

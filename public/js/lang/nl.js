@@ -338,5 +338,6 @@ export default {
   tourFav: 'Bewaar favorieten',
   tourFavSub: 'Tik op ★ bij elke zender die je leuk vindt.',
   tourDone: 'Klaar',
-  tourEnd: 'Klaar! Veel luisterplezier.',
+  tourDice: 'Zin in een verrassing?',
+  tourDiceSub: 'Gooi de dobbelsteen wanneer je wilt voor een verrassingszender.',
 };

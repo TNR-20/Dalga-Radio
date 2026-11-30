@@ -340,5 +340,6 @@ export default {
   tourFav: 'Garde tes favoris',
   tourFavSub: 'Touche ★ sur chaque station qui te plaît.',
   tourDone: 'Terminé',
-  tourEnd: 'C’est prêt ! Bonne écoute.',
+  tourDice: 'Envie de hasard ?',
+  tourDiceSub: 'Lance le dé quand tu veux pour une station surprise.',
 };

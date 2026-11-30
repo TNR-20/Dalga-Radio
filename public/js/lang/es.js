@@ -340,5 +340,6 @@ export default {
   tourFav: 'Guarda tus favoritas',
   tourFavSub: 'Toca ★ en cualquier emisora que te guste.',
   tourDone: 'Listo',
-  tourEnd: '¡Todo listo! Disfruta la música.',
+  tourDice: '¿Te sientes con suerte?',
+  tourDiceSub: 'Tira el dado cuando quieras para una emisora sorpresa.',
 };

@@ -336,5 +336,6 @@ export default {
   tourFav: 'Seçilmişlərə əlavə et',
   tourFavSub: 'Bəyəndiyin hər radioda ★ işarəsinə toxun.',
   tourDone: 'Hazırdır',
-  tourEnd: 'Hər şey hazırdır! Musiqinin dadını çıxar.',
+  tourDice: 'Bəxtini sınamaq istəyirsən?',
+  tourDiceSub: 'Sürpriz radio üçün istədiyin vaxt zəri at.',
 };

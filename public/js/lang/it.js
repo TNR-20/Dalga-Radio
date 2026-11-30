@@ -338,5 +338,6 @@ export default {
   tourFav: 'Salva i preferiti',
   tourFavSub: 'Tocca ★ su ogni radio che ti piace.',
   tourDone: 'Fatto',
-  tourEnd: 'Tutto pronto! Buon ascolto.',
+  tourDice: 'Ti senti fortunato?',
+  tourDiceSub: 'Lancia il dado quando vuoi per una radio a sorpresa.',
 };

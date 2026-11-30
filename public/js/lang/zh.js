@@ -336,5 +336,6 @@ export default {
   tourFav: '收藏喜欢的电台',
   tourFavSub: '在喜欢的电台上点 ★。',
   tourDone: '完成',
-  tourEnd: '准备好了！享受音乐吧。',
+  tourDice: '想碰碰运气吗？',
+  tourDiceSub: '随时掷骰子，来一个惊喜电台。',
 };

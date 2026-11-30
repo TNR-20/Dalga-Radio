@@ -8,7 +8,8 @@
 //   Starting a station any other way at any of these (Play, the keyboard) also counts and jumps ahead.
 //   4. The living picture and 5. the favorite star are only shown, never required: Next / Done, tapping the thing
 //      itself or tapping anywhere outside moves on.
-//   It ends with "All set!" and gives nothing (no notes: the user didn't want the outfits unlocking any faster).
+//   The last card points at the die: "Feeling lucky?" (not a step of its own: no count, Done or a roll ends it).
+//   It gives nothing (no notes: the user didn't want the outfits unlocking any faster).
 //   It shows once, only to new visitors (nothing played, saved or collected yet); Skip or Escape ends it for good.
 
 import { t, getLang } from '../i18n.js';
@@ -244,7 +245,7 @@ export function startTour({ player, now }) {
     show({ ...step, focus: '.tour-go', html: `${step.html}<div class="tour-act"><button class="tour-go" type="button">${step.btn}</button></div>` });
     card.querySelector('.tour-go').addEventListener('click', go);
     for (const b of blocks) b.onclick = go;
-    const target = step.el(), ev = step.ev || 'click', later = () => setTimeout(go, 400);
+    const target = step.el(), ev = step.ev || 'click', later = () => setTimeout(go, step.delay ?? 400);
     target.addEventListener(ev, later, { once: true });
     stop = () => { target.removeEventListener(ev, later); for (const b of blocks) b.onclick = null; };
   }
@@ -256,14 +257,17 @@ export function startTour({ player, now }) {
   function star() {
     const fav = $('favBtn');
     if (!fav || fav.hidden) return done();
-    showOnly({ el: () => fav, btn: t('tourDone'),
+    showOnly({ el: () => fav, btn: `${t('tourNext')} ${icon('next', 12)}`,
       html: `${count(5)}<p class="tour-text">${t('tourFav')}</p><p class="tour-sub">${t('tourFavSub')}</p>` }, done);
   }
 
-  // ---- done: a last word in the middle of the scene
+  // ---- the last word points at the die: rolling it, Done or a tap outside ends the tour
   function done() {
-    show({ el: () => wrap, free: true, center: true, html: `<p class="tour-text tour-end">${icon('note', 24)} ${t('tourEnd')}</p>` });
-    setTimeout(() => end('done'), 2600);
+    if (over) return;
+    const die = $('randomBtn');
+    if (!die || !die.offsetWidth) return end('done');
+    showOnly({ el: () => die, btn: t('tourDone'), delay: 0,   // a roll fades the tour out at once, so its roulette shows in full
+      html: `<p class="tour-text">${t('tourDice')}</p><p class="tour-sub">${t('tourDiceSub')}</p>` }, () => end('done'));
   }
 
   // the hello waits until the shelves are in, so the page under it has settled

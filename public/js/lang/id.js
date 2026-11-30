@@ -336,5 +336,6 @@ export default {
   tourFav: 'Simpan favorit',
   tourFavSub: 'Ketuk ★ pada stasiun mana pun yang kamu suka.',
   tourDone: 'Selesai',
-  tourEnd: 'Siap! Selamat menikmati musiknya.',
+  tourDice: 'Lagi beruntung?',
+  tourDiceSub: 'Lempar dadu kapan saja untuk stasiun kejutan.',
 };

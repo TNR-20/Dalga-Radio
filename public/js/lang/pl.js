@@ -346,5 +346,6 @@ export default {
   tourFav: 'Zapisuj ulubione',
   tourFavSub: 'Dotknij ★ przy każdej stacji, która ci się podoba.',
   tourDone: 'Gotowe',
-  tourEnd: 'Wszystko gotowe! Miłego słuchania.',
+  tourDice: 'Masz szczęście?',
+  tourDiceSub: 'Rzuć kostką, kiedy chcesz, a trafisz na stację niespodziankę.',
 };

@@ -336,5 +336,6 @@ export default {
   tourFav: '즐겨찾기 저장',
   tourFavSub: '마음에 드는 방송국의 ★을 눌러 보세요.',
   tourDone: '완료',
-  tourEnd: '준비 끝! 음악을 즐기세요.',
+  tourDice: '운을 시험해 볼까요?',
+  tourDiceSub: '언제든 주사위를 굴리면 깜짝 방송국이 나와요.',
 };

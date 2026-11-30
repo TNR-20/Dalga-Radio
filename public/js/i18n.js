@@ -338,7 +338,8 @@ const EN = {
   tourFav: 'Save favorites',
   tourFavSub: 'Tap ★ on any station you like.',
   tourDone: 'Done',
-  tourEnd: 'All set! Enjoy the music.',
+  tourDice: 'Feeling lucky?',
+  tourDiceSub: 'Roll the die anytime for a surprise station.',
 };
 
 // Every language Dalga speaks, by its own name. English is built in and fills any gap;

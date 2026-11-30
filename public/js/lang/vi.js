@@ -336,5 +336,6 @@ export default {
   tourFav: 'Lưu đài yêu thích',
   tourFavSub: 'Chạm ★ ở bất kỳ đài nào bạn thích.',
   tourDone: 'Xong',
-  tourEnd: 'Xong rồi! Chúc bạn nghe nhạc vui.',
+  tourDice: 'Thử vận may nhé?',
+  tourDiceSub: 'Tung xúc xắc bất cứ lúc nào để nghe một đài bất ngờ.',
 };

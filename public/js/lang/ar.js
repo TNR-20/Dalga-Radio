@@ -352,5 +352,6 @@ export default {
   tourFav: 'احفظ المفضلة',
   tourFavSub: 'المس ★ على أي محطة تعجبك.',
   tourDone: 'تم',
-  tourEnd: 'كل شيء جاهز! استمتع بالموسيقى.',
+  tourDice: 'هل تشعر بالحظ؟',
+  tourDiceSub: 'ارمِ النرد متى شئت لمحطة مفاجئة.',
 };
