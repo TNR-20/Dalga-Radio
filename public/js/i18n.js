@@ -303,7 +303,7 @@ const EN = {
   footDir: 'Station directory for 200+ countries:',
   footData: "Program guides and song titles come from each station's public feeds.",
   footAbout: 'About Dalga', footPrivacy: 'Privacy policy', adLabel: 'Advertisements',
-  errStation: '{name} isn’t responding right now. Try another station.',
+  errStation: '{name} isn’t responding right now. Try another station.',
   offAirTitle: '{name} isn’t answering',
   reconnecting: 'Signal dropped — reconnecting…',
   autoplayBlocked: 'Press play to start listening.',
