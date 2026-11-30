@@ -655,11 +655,6 @@ function renderPlayer() {
   $('#small').textContent = small;
 
   $('#prevBtn').disabled = $('#nextBtn').disabled = !st;
-  const site = $('#siteBtn');   // the classic page's website link (the pixel page has the random button there)
-  if (site) {
-    site.hidden = !st?.homepage;
-    if (st?.homepage) site.href = st.homepage;
-  }
 
   renderSleepLabel();
   renderMini();

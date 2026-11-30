@@ -180,7 +180,6 @@ export default {
   item_gold: 'روکش طلایی',
   item_stars: 'هاله‌ی ستاره‌ای',
   item_rainbowcoat: 'روکش رنگین‌کمانی',
-  classicLook: 'ظاهر کلاسیک',
 
   placePicks: 'انتخاب‌های Dalga',
   placePicksHint: 'دست‌چین، با برنامه‌ی پخش و نام آهنگ‌ها',

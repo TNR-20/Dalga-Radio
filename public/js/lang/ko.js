@@ -180,7 +180,6 @@ export default {
   item_gold: '황금 바디',
   item_stars: '별빛 오라',
   item_rainbowcoat: '무지개 바디',
-  classicLook: '클래식 스타일',
 
   placePicks: 'Dalga 추천',
   placePicksHint: '편성표와 곡 제목까지 볼 수 있는 엄선된 방송국',

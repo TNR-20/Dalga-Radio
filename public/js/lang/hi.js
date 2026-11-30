@@ -180,7 +180,6 @@ export default {
   item_gold: 'सुनहरा रंग',
   item_stars: 'तारों भरी आभा',
   item_rainbowcoat: 'इंद्रधनुषी रंग',
-  classicLook: 'क्लासिक लुक',
 
   placePicks: 'Dalga की पसंद',
   placePicksHint: 'चुने हुए स्टेशन, प्रोग्राम गाइड और गानों के नाम के साथ',

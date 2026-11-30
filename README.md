@@ -1,6 +1,6 @@
 # Dalga Playful Radio
 
-A radio website styled after Turkish 45 rpm record labels, with the ease of a modern app.
+A playful radio website drawn in pixels, with the ease of a modern app.
 Turkish stations, hand-picked world stations, 50,000+ more from 224 countries, live program guides,
 the song that's playing now, and nothing you don't need.
 
@@ -35,11 +35,11 @@ To reach it from your phone on the same Wi-Fi: `$env:HOST="0.0.0.0"; python serv
 
 There are no tuning sounds, no static and no fake dial: you click a station and it plays.
 
-## The pixel version
+## The pixel world
 
-Open <http://127.0.0.1:8080/pixel> for the same radio drawn in pixels. Everything works the same (the stations, search, guides, favorites and settings are shared), but the player card opens with a little pixel radio on a journey that follows what you're listening to.
+Dalga is drawn in pixels: the player card opens with a little pixel radio on a journey that follows what you're listening to. (Until 30 November 2026 there was also a classic look, styled after Turkish 45 rpm record labels; it was removed, and `/classic` and `/pixel` now lead to the home page.)
 
-**It picks up where you left off.** Opening the page (or coming back to it with the Back button) plays the station from last time. Browsers only let a page start sound by itself once it has been used for listening a few times; until then the first click, tap or key on the page starts it, unless that already plays something else (a station, the play button). The classic page waits for you to press play.
+**It picks up where you left off.** Opening the page (or coming back to it with the Back button) plays the station from last time. Browsers only let a page start sound by itself once it has been used for listening a few times; until then the first click, tap or key on the page starts it, unless that already plays something else (a station, the play button).
 
 **The player is never far.** Picking a station from further down the page glides up to the player, so you see the wave roll in. On a phone, once the player scrolls away, the bar at the bottom shows a live window onto the scene with the little radio in it, and tapping it goes back up to the player.
 
@@ -101,7 +101,7 @@ Open <http://127.0.0.1:8080/pixel> for the same radio drawn in pixels. Everythin
 - **Next and previous say where they go:** the station names appear under the buttons.
 - **The Aa menu** in the header sets how the page looks, and remembers it: light or dark; Readable or Pixel text (Readable, the default, uses a plain font for everything but the logo and titles; Pixel uses pixel type throughout); three text sizes; motion (Full; Calm, with no shaking or flashes and a slower scene; Still, a still picture that changes with each song; Still is also the default when the system asks for less motion); high contrast (black, white and yellow); and whether screen readers announce song changes and new items.
 
-The pixel page lives in `public/pixel.html`, `public/css/pixel.css` and `public/js/pixel/`:
+The page is `public/index.html`; its pixel parts live in `public/css/pixel.css` (on top of `public/css/style.css`) and `public/js/pixel/`:
 - `journey.js`: how places are chosen (title words, the station's country, the genre), and the journey itself.
 - `geo.js` and `places/`: where the station is (its country's part of the world, its city or region) and which places belong there.
 - `lands.js`, `lands2.js` and `lands3.js`: the places (`lands3.js` also draws its rides).
@@ -110,8 +110,6 @@ The pixel page lives in `public/pixel.html`, `public/css/pixel.css` and `public/
 - `taps.js`: what happens when you tap the radio, empty space, or the scenery.
 - `reveal.js`: the moment a new item is unlocked.
 - `pixkit.js`: drawing, the font, the radio character and flags.
-
-The classic page doesn't load any of it.
 
 ## How it works
 
@@ -159,9 +157,9 @@ GitHub Pages only serves files, so there Dalga runs without `server.py`. The pag
 - live guides and song titles from ABC, Radio France, dublab, NTS, KEXP and SomaFM come straight from their feeds: each listener's device reads them itself
 - not available without the server: song titles sent inside streams (most other music stations), and the relay. The on-air antenna shows a steady signal instead of the live level.
 
-Dalga itself is live at <https://dalgaradio.com>, with the pixel version as its front page (the classic look is at `/classic`). It is hosted on Cloudflare Pages (project `dalgaradio`, also at <https://dalgaradio.pages.dev>); the domain is registered at Hostinger and uses Cloudflare's nameservers.
+Dalga itself is live at <https://dalgaradio.com> (the old `/classic` and `/pixel` addresses redirect to the home page). It is hosted on Cloudflare Pages (project `dalgaradio`, also at <https://dalgaradio.pages.dev>); the domain is registered at Hostinger and uses Cloudflare's nameservers.
 
-The Cloudflare project is connected to this repository, so publishing is automatic: on every push to `main`, Cloudflare runs `python tools/build_static.py site --home pixel` and puts the `site` folder online, usually within a minute. Build logs are under **Workers & Pages → dalgaradio → Deployments**, where **Retry deployment** rebuilds the latest commit. Cloudflare's GitHub app can only see this repository (GitHub **Settings → Applications → Cloudflare Workers and Pages**).
+The Cloudflare project is connected to this repository, so publishing is automatic: on every push to `main`, Cloudflare runs `python tools/build_static.py site --home pixel` (`--home` no longer does anything; it is still accepted so this command keeps working) and puts the `site` folder online, usually within a minute. Build logs are under **Workers & Pages → dalgaradio → Deployments**, where **Retry deployment** rebuilds the latest commit. Cloudflare's GitHub app can only see this repository (GitHub **Settings → Applications → Cloudflare Workers and Pages**).
 
 The pixel page draws each station's real logo on its record, in pixels. Logos come from Radio Browser (its `favicon`) or the `logo` field in `data/stations.json`, and pass through `api/logo` so the page may read their pixels and http-only logos still load on https: `server.py` answers it locally, and on Cloudflare `functions/api/logo.js` does (Cloudflare picks up the `functions` folder by itself). Elsewhere, such as GitHub Pages, records keep their genre labels. Each logo is fetched once per browser and the finished pixel art is kept in the browser. To keep listeners' downloads small, the Cloudflare function asks Cloudflare to shrink each logo to 128 px first (Cloudflare Images transformations; this works on the free plan without any setting, which covers 5,000 different images a month). When that isn't possible it passes on the original only if it is under 200 KB, and bigger logos fall back to the genre label.
 
@@ -176,7 +174,7 @@ To publish your own copy:
 
 To rebuild on every push and refresh the guides every 3 hours, uncomment the `push` and `schedule` triggers in `.github/workflows/pages.yml`; then, to change stations, edit `data/stations.json` and push. GitHub pauses scheduled workflows in repositories with no activity for 60 days, so if guides stop updating, open **Actions** and click **Run workflow** (or push any change).
 
-**Search engines.** On Cloudflare the build also writes pages for search engines (`tools/seo.py`; it switches on by itself there, or pass `--site-url https://dalgaradio.com`). Each one is the real pixel app with a station or country already chosen, plus a short visible section underneath with facts and links: `/radio/` (every country), `/radio/<country>/`, `/radio/<country>/<station>/` for each hand-picked station and each country's 20 most listened directory stations that play over https, and Turkish versions under `/tr/` (`/tr/radyo/…`) for every country and for Türkiye's stations, linked to each other with `hreflang`. About 3,400 pages in all, rebuilt from Radio Browser on every push (about 15 seconds; if Radio Browser can't be reached the build fails and the last good version stays online). The build also writes `sitemap.xml`, `robots.txt`, a `404.html` (so made-up addresses answer 404 rather than the home page), canonical addresses, social-preview tags with `og-image.png` (drawn by `tools/og_card.html`), and `_headers` that keeps the `*.pages.dev` copies out of search results. The classic look is marked `noindex`. Try it locally with `python tools/build_static.py site --home pixel --site-url https://dalgaradio.com --seo-limit 5` and the `site` preview in `.claude/launch.json` (`/api/logo` only exists on Cloudflare). Country names come from `data/country_names.json` (English and Turkish, from the browser's own data).
+**Search engines.** On Cloudflare the build also writes pages for search engines (`tools/seo.py`; it switches on by itself there, or pass `--site-url https://dalgaradio.com`). Each one is the real pixel app with a station or country already chosen, plus a short visible section underneath with facts and links: `/radio/` (every country), `/radio/<country>/`, `/radio/<country>/<station>/` for each hand-picked station and each country's 20 most listened directory stations that play over https, and Turkish versions under `/tr/` (`/tr/radyo/…`) for every country and for Türkiye's stations, linked to each other with `hreflang`. About 3,400 pages in all, rebuilt from Radio Browser on every push (about 15 seconds; if Radio Browser can't be reached the build fails and the last good version stays online). The build also writes `sitemap.xml`, `robots.txt`, a `404.html` (so made-up addresses answer 404 rather than the home page), canonical addresses, social-preview tags with `og-image.png` (drawn by `tools/og_card.html`), and `_headers` that keeps the `*.pages.dev` copies out of search results. Try it locally with `python tools/build_static.py site --site-url https://dalgaradio.com --seo-limit 5` and the `site` preview in `.claude/launch.json` (`/api/logo` only exists on Cloudflare). Country names come from `data/country_names.json` (English and Turkish, from the browser's own data).
 
 Other static hosts: run `python tools/build_static.py` and upload the `site` folder it makes. Without the relay, the saved guides won't refresh by themselves; run it again to update them.
 

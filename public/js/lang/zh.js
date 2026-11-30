@@ -180,7 +180,6 @@ export default {
   item_gold: '金色外壳',
   item_stars: '星光光晕',
   item_rainbowcoat: '彩虹外壳',
-  classicLook: '经典造型',
 
   placePicks: 'Dalga 精选',
   placePicksHint: '人工精选，附节目单和歌曲名',

@@ -184,7 +184,6 @@ export default {
   item_gold: 'золоте забарвлення',
   item_stars: 'зоряне сяйво',
   item_rainbowcoat: 'райдужне забарвлення',
-  classicLook: 'Класичний вигляд',
 
   placePicks: 'Вибір Dalga',
   placePicksHint: 'Дібрані вручну, з програмою передач і назвами пісень',

@@ -180,7 +180,6 @@ export default {
   item_gold: 'altın kaplama',
   item_stars: 'yıldız halesi',
   item_rainbowcoat: 'gökkuşağı kaplama',
-  classicLook: 'Klasik görünüm',
 
   placePicks: 'Dalga seçkisi',
   placePicksHint: 'Elle seçilmiş, yayın akışı ve şarkı bilgisiyle',

@@ -4,7 +4,6 @@ Build Dalga as a static site, for GitHub Pages or any host that only serves file
 
     python tools/build_static.py            -> ./site
     python tools/build_static.py <folder>   -> that folder
-    add --home pixel                         -> the pixel version is the front page (dalgaradio.com)
     add --site-url https://dalgaradio.com    -> plus the pages for search engines (tools/seo.py);
                                                 on Cloudflare Pages this is automatic
 
@@ -47,14 +46,16 @@ def prepare(out):
         shutil.rmtree(out)
     shutil.copytree(server.PUBLIC, out)
     marker = '<meta name="dalga-static" content="1">'   # tells backend.js there is no server
-    for name in ("index.html", "pixel.html"):   # the classic page and the pixel version
-        path = os.path.join(out, name)
-        with open(path, encoding="utf-8") as fh:
-            page = fh.read()
-        page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + marker, 1)
-        assert marker in page, f"{name} has no <meta charset> to put the static marker after"
-        with open(path, "w", encoding="utf-8") as fh:
-            fh.write(page)
+    path = os.path.join(out, "index.html")
+    with open(path, encoding="utf-8") as fh:
+        page = fh.read()
+    page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + marker, 1)
+    assert marker in page, "index.html has no <meta charset> to put the static marker after"
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(page)
+    with open(os.path.join(out, "_redirects"), "w", encoding="utf-8") as fh:   # Cloudflare Pages / Netlify
+        # the pixel page used to live at /pixel, and the classic look (removed 2026-11-30) at /classic
+        fh.write("/pixel.html / 301\n/pixel / 301\n/classic.html / 301\n/classic / 301\n")
     os.makedirs(os.path.join(out, "data", "guides"))
     shutil.copy(server.STATIONS_FILE, os.path.join(out, "data", "stations.json"))
     open(os.path.join(out, ".nojekyll"), "w").close()   # serve files as they are, no Jekyll
@@ -70,25 +71,6 @@ def fetch_guide(station):
         return station, None, exc
 
 
-def swap(path, old, new):
-    with open(path, encoding="utf-8") as fh:
-        page = fh.read()
-    assert old in page, f"{os.path.basename(path)} has no {old!r} to change"
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(page.replace(old, new, 1))
-
-
-def pixel_home(out):
-    """Make the pixel version the front page: pixel.html -> index.html, the classic page -> classic.html."""
-    os.replace(os.path.join(out, "index.html"), os.path.join(out, "classic.html"))
-    os.replace(os.path.join(out, "pixel.html"), os.path.join(out, "index.html"))
-    swap(os.path.join(out, "index.html"), '<a class="brand" href="pixel.html">', '<a class="brand" href="./">')
-    swap(os.path.join(out, "index.html"), '<a href="./" data-i18n="classicLook">', '<a href="classic.html" data-i18n="classicLook">')
-    swap(os.path.join(out, "classic.html"), '<a class="brand" href="./">', '<a class="brand" href="classic.html">')
-    with open(os.path.join(out, "_redirects"), "w", encoding="utf-8") as fh:   # Cloudflare Pages / Netlify
-        fh.write("/pixel.html / 301\n/pixel / 301\n")
-
-
 def default_site_url():
     """dalgaradio.com's builds run on Cloudflare Pages (CF_PAGES=1); local and export builds stay relative."""
     if os.environ.get("DALGA_SITE_URL"):
@@ -99,18 +81,17 @@ def default_site_url():
 def main():
     parser = argparse.ArgumentParser(description="Build Dalga as a static site.")
     parser.add_argument("out", nargs="?", default=os.path.join(ROOT, "site"), help="output folder (default: ./site)")
-    parser.add_argument("--home", choices=("classic", "pixel"), default="classic",
-                        help="which version the front page shows (pixel: the classic page moves to classic.html)")
+    parser.add_argument("--home", choices=("classic", "pixel"), default="pixel",
+                        help="no longer used: there is only the pixel page now (still accepted so older build "
+                             "commands, like the one set on Cloudflare, keep working)")
     parser.add_argument("--site-url", default=default_site_url(),
                         help="the site's public address, e.g. https://dalgaradio.com: adds the pages for search engines "
-                             "(tools/seo.py; needs --home pixel). Default: $DALGA_SITE_URL, or https://dalgaradio.com "
+                             "(tools/seo.py). Default: $DALGA_SITE_URL, or https://dalgaradio.com "
                              "on Cloudflare Pages, else none")
     parser.add_argument("--seo-limit", type=int, default=None, help="only the N biggest countries (quick local tries)")
     args = parser.parse_args()
     out = os.path.abspath(args.out)
     prepare(out)
-    if args.home == "pixel":
-        pixel_home(out)
     stations = server.stations()["list"]
     targets = [s for s in stations if (s.get("schedule") or "").split(":")[0] in FILE_KINDS]
     written, failed = 0, []
@@ -127,11 +108,9 @@ def main():
     print(f"Built {out}: {len(stations)} stations, {written}/{len(targets)} program guides.")
     for line in failed:
         print("  no guide:", line)
-    if args.site_url and args.home == "pixel":
+    if args.site_url:
         import seo
         seo.write(out, args.site_url, stations, limit=args.seo_limit)
-    elif args.site_url:
-        print("No search pages: they are built on the pixel page, so add --home pixel.")
 
 
 if __name__ == "__main__":

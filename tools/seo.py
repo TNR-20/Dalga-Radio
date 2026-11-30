@@ -580,13 +580,6 @@ def write(out, site, handpicked, limit=None):
         fh.write("# keep the *.pages.dev copies out of search results (dalgaradio.com is the real address)\n"
                  "https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n"
                  "https://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n")
-    classic = os.path.join(out, "classic.html")
-    if os.path.exists(classic):   # the same app in its other look: not a search result of its own
-        with open(classic, encoding="utf-8") as fh:
-            page = fh.read()
-        page = page.replace("</head>", '  <meta name="robots" content="noindex, follow">\n</head>', 1)
-        with open(classic, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(page)
     station_pages = sum(len(c["stations"]) for c in model)
     print(f"SEO: {pages} pages ({n} countries, {station_pages} stations), {len(w.urls)} in sitemap.xml, "
           f"{time.time() - started:.0f}s")

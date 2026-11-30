@@ -196,7 +196,6 @@ export default {
   item_gold: 'طلاء ذهبي',
   item_stars: 'هالة من النجوم',
   item_rainbowcoat: 'طلاء بألوان قوس قزح',
-  classicLook: 'الشكل الكلاسيكي',
 
   placePicks: 'مختارات Dalga',
   placePicksHint: 'مختارة بعناية، مع جداول البرامج وأسماء الأغاني',

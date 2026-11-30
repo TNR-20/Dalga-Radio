@@ -945,7 +945,7 @@ class Handler(BaseHTTPRequestHandler):
         rel = path.lstrip("/") or "index.html"
         full = os.path.realpath(os.path.join(PUBLIC, rel))
         if not full.startswith(os.path.realpath(PUBLIC) + os.sep) or not os.path.isfile(full):
-            # "/pixel" serves pixel.html; any other unknown page falls back to the app
+            # "/name" serves name.html if there is one; any other unknown page falls back to the app
             page = os.path.realpath(os.path.join(PUBLIC, rel + ".html"))
             if "." not in os.path.basename(rel) and page.startswith(os.path.realpath(PUBLIC) + os.sep) and os.path.isfile(page):
                 full = page

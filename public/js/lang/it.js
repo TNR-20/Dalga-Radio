@@ -182,7 +182,6 @@ export default {
   item_gold: 'vernice dorata',
   item_stars: 'aura stellata',
   item_rainbowcoat: 'vernice arcobaleno',
-  classicLook: 'Look classico',
 
   placePicks: 'Scelte da Dalga',
   placePicksHint: 'Scelte a mano, con palinsesti e titoli delle canzoni',

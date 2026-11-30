@@ -814,7 +814,6 @@ kbd { display: inline-block; min-width: 26px; padding: 2px 7px; border: 2px soli
   .transport { grid-column: 2; grid-row: 1; justify-content: center; }
   .extras { display: contents; }
   .sleep-wrap { grid-column: 1; grid-row: 1; align-self: center; }
-  #siteBtn { grid-column: 3; grid-row: 1; align-self: center; }
   .volume { grid-column: 1 / -1; grid-row: 2; max-width: none; }
   .ghost-text { padding: 0; }
   #sleepLabel { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); font-size: 11px; }
@@ -878,7 +877,7 @@ kbd { display: inline-block; min-width: 26px; padding: 2px 7px; border: 2px soli
   .transport { gap: 10px; }
   .play { width: 52px; height: 52px; }
   .extras { display: flex; margin-left: auto; }
-  .sleep-wrap, #siteBtn { grid-column: auto; grid-row: auto; }
+  .sleep-wrap { grid-column: auto; grid-row: auto; }
   #sleepLabel { position: static; transform: none; font-size: 12px; }
   .volume { max-width: 200px; }
   .browse-head { flex-wrap: nowrap; }

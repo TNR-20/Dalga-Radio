@@ -180,7 +180,6 @@ export default {
   item_gold: 'qızılı boya',
   item_stars: 'ulduzlu nur',
   item_rainbowcoat: 'göy qurşağı boyası',
-  classicLook: 'Klassik görünüş',
 
   placePicks: 'Dalga seçimi',
   placePicksHint: 'Əllə seçilib, yayım proqramı və mahnı adları ilə',

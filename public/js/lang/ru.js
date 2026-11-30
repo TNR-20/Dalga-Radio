@@ -184,7 +184,6 @@ export default {
   item_gold: 'золотая окраска',
   item_stars: 'звёздное сияние',
   item_rainbowcoat: 'радужная окраска',
-  classicLook: 'Классический вид',
 
   placePicks: 'Выбор Dalga',
   placePicksHint: 'Отобраны вручную, с программой передач и названиями песен',

@@ -180,7 +180,6 @@ export default {
   item_gold: 'eine goldene Lackierung',
   item_stars: 'eine Sternenaura',
   item_rainbowcoat: 'eine Regenbogen-Lackierung',
-  classicLook: 'Klassischer Look',
 
   placePicks: 'Dalga-Auswahl',
   placePicksHint: 'Handverlesen, mit Sendeplänen und Songtiteln',

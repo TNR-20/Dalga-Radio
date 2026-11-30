@@ -182,7 +182,6 @@ export default {
   item_gold: 'gouden lak',
   item_stars: 'sterrenaura',
   item_rainbowcoat: 'regenbooglak',
-  classicLook: 'Klassieke look',
 
   placePicks: 'Gekozen door Dalga',
   placePicksHint: 'Met de hand gekozen, met programmagids en titels',

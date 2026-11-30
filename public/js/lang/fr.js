@@ -181,7 +181,6 @@ export default {
   item_gold: 'une peinture dorée',
   item_stars: 'une aura étoilée',
   item_rainbowcoat: 'une peinture arc-en-ciel',
-  classicLook: 'Look classique',
 
   placePicks: 'La sélection Dalga',
   placePicksHint: 'Choisies à la main, avec programmes et titres des chansons',

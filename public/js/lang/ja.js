@@ -180,7 +180,6 @@ export default {
   item_gold: '金色のボディ',
   item_stars: '星のオーラ',
   item_rainbowcoat: '虹色のボディ',
-  classicLook: 'クラシックスタイル',
 
   placePicks: 'Dalgaのおすすめ',
   placePicksHint: '番組表と曲名がわかる、厳選した放送局',

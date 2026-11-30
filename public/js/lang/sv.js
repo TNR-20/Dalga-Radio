@@ -182,7 +182,6 @@ export default {
   item_gold: 'guldlack',
   item_stars: 'stjärnaura',
   item_rainbowcoat: 'regnbågslack',
-  classicLook: 'Klassiskt utseende',
 
   placePicks: 'Utvalda av Dalga',
   placePicksHint: 'Handplockade, med tablåer och låttitlar',

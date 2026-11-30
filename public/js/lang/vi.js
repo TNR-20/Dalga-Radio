@@ -180,7 +180,6 @@ export default {
   item_gold: 'vỏ vàng kim',
   item_stars: 'hào quang đầy sao',
   item_rainbowcoat: 'vỏ cầu vồng',
-  classicLook: 'Kiểu cổ điển',
 
   placePicks: 'Dalga chọn lọc',
   placePicksHint: 'Tuyển chọn kỹ, có lịch phát sóng và tên bài hát',

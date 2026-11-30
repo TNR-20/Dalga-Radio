@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: "3.13"
       - name: Build the site and fetch program guides
-        run: python tools/build_static.py site --home pixel
+        run: python tools/build_static.py site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

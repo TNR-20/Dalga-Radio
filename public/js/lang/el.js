@@ -184,7 +184,6 @@ export default {
   item_gold: 'χρυσή βαφή',
   item_stars: 'αύρα από αστέρια',
   item_rainbowcoat: 'βαφή ουράνιου τόξου',
-  classicLook: 'Κλασική εμφάνιση',
 
   placePicks: 'Επιλογές Dalga',
   placePicksHint: 'Διαλεγμένοι με το χέρι, με πρόγραμμα και τίτλους τραγουδιών',

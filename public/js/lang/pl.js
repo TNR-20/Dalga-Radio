@@ -184,7 +184,6 @@ export default {
   item_gold: 'złoty lakier',
   item_stars: 'gwiezdna aura',
   item_rainbowcoat: 'tęczowy lakier',
-  classicLook: 'Klasyczny wygląd',
 
   placePicks: 'Dalga poleca',
   placePicksHint: 'Wybrane ręcznie, z ramówką i tytułami piosenek',

@@ -218,7 +218,6 @@ const EN = {
   item_gold: 'a golden coat',
   item_stars: 'a starry aura',
   item_rainbowcoat: 'a rainbow coat',
-  classicLook: 'Classic look',
 
   placePicks: 'Dalga picks',
   placePicksHint: 'Hand-picked, with program guides and song titles',

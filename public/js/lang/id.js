@@ -180,7 +180,6 @@ export default {
   item_gold: 'lapisan emas',
   item_stars: 'aura bintang',
   item_rainbowcoat: 'lapisan pelangi',
-  classicLook: 'Tampilan klasik',
 
   placePicks: 'Pilihan Dalga',
   placePicksHint: 'Dipilih langsung, lengkap dengan jadwal acara dan judul lagu',

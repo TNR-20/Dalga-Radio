@@ -502,7 +502,7 @@
 }
 [data-skin="pixel"][data-contrast="high"] .scene-notes { background: #000000; box-shadow: inset 0 0 0 3px #FFFFFF; }
 
-/* the random-station button sits where the classic page has its website link */
+/* the random-station button, beside the sleep timer */
 @media (max-width: 760px) {
   [data-skin="pixel"] #randomBtn { grid-column: 3; grid-row: 1; align-self: center; }
 }
