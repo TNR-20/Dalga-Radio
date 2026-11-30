@@ -82,9 +82,13 @@ STATIC_IMPORT_RE = re.compile(r"""(?:\bfrom\s*|\bimport\s+)(['"])(\.{1,2}/[^'"\n
 # a page's own scripts and styles: src="js/…", href="css/…" (relative: the pages use <base href="/"> or sit at /)
 PAGE_ASSET_RE = re.compile(r"""((?:src|href)=")((?:js|css)/[^"?#]+\.(?:js|css))(")""")
 ENTRY = "js/pixel/main.js"
+# Scripts and styles: their addresses change with their content (?v=, tools/build_static.py). Browsers keep them a
+# day and Cloudflare's cache ten minutes, not a year: right as a deploy spreads, a request for a new address can still
+# reach the old files (2026-11-30 the old pixel.css got cached for a year under the new version), and a short life
+# lets such a slip heal by itself. Repeat visits within the day still load them from the browser.
 CACHE_HEADERS = ("# scripts and styles: their addresses change with their content (?v=, tools/build_static.py)\n"
-                 "/js/*\n  Cache-Control: public, max-age=31536000, immutable\n"
-                 "/css/*\n  Cache-Control: public, max-age=31536000, immutable\n")
+                 "/js/*\n  Cache-Control: public, max-age=86400\n  Cloudflare-CDN-Cache-Control: max-age=600\n"
+                 "/css/*\n  Cache-Control: public, max-age=86400\n  Cloudflare-CDN-Cache-Control: max-age=600\n")
 
 
 def asset_files(out):
@@ -107,11 +111,12 @@ def static_imports(out, rel):
 def version_assets(out):
     """Long caching for scripts and styles, safely: every address of a script or style gets ?v=<content hash>, so a
     changed file has a new address and a browser never keeps an old one. That covers the modules' imports of each
-    other (static and import()), the pages' <script>/<link> tags, and _headers lets browsers keep them a year.
-    The pages themselves stay max-age=0, so they always point at the current files. Every page that runs the app
-    also lists the app's modules as modulepreload, so the browser fetches them all at once instead of discovering
-    them three imports deep. server.py serves public/ as it is: none of this applies there."""
-    digest = hashlib.sha256()
+    other (static and import()), the pages' <script>/<link> tags, and _headers lets browsers keep them a day
+    (CACHE_HEADERS says why not longer). The pages themselves stay max-age=0, so they always point at the current
+    files. Every page that runs the app also lists the app's modules as modulepreload, so the browser fetches them
+    all at once instead of discovering them three imports deep. server.py serves public/ as it is: none of this
+    applies there. The cache rules are part of the version too, so changing them gives every file a fresh address."""
+    digest = hashlib.sha256(CACHE_HEADERS.encode())
     for path in asset_files(out):
         digest.update(os.path.relpath(path, out).replace(os.sep, "/").encode())
         with open(path, "rb") as fh:
