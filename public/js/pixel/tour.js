@@ -2,7 +2,7 @@
 //   a hello card in the middle of the scene ("Let's go" or Skip), then five short steps. Each dims the page around
 //   one lit thing, with a card beside it. Getting started goes country → category → station (the user's order,
 //   2026-11-30, "so that it will be more easy to get started"):
-//   1. A country: the one shown is yours; Change country opens the list. Next keeps it.
+//   1. A country: the one shown is yours (tap it, or Next, to keep it); Change country opens the list.
 //   2. A category: tap one, or Next keeps All.
 //   3. A station: the shelves are lit, the card is docked at the bottom; any record starts it.
 //   Starting a station any other way at any of these (Play, the keyboard) also counts and jumps ahead.
@@ -202,8 +202,12 @@ export function startTour({ player, now }) {
       html: `${count(1)}<p class="tour-text">${t('tourCountry')}</p><p class="tour-sub">${t('tourCountrySub')}</p>${nextBtn()}` },
     category, go => {
       const dlg = $('placeDialog'), closed = () => setTimeout(go, 120);
+      // tapping your own country (the station count beside Change country) keeps it and moves on
+      const row = $('places'), mine = e => { if (e.target.closest('.place-here')) setTimeout(go, 120); };
       dlg.addEventListener('close', closed);
-      return () => dlg.removeEventListener('close', closed);
+      row.addEventListener('click', mine);
+      row.classList.add('tour-tap');
+      return () => { dlg.removeEventListener('close', closed); row.removeEventListener('click', mine); row.classList.remove('tour-tap'); };
     });
   }
   // ---- 2. a category: tap one, or Next keeps All

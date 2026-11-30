@@ -967,9 +967,14 @@ function openSearch(open) {
 
 // ------------------------------------------------------------------ actions
 
-function selectStation(st, { play = true } = {}) {
+// The die's trail: Previous after a roll goes back to the station before it (and after several rolls, back through
+// them one by one), not to a neighbour in a list the rolled station isn't in. Picking any other way starts it over.
+const rolled = [];   // { from: station, to: station id }, newest last
+
+function selectStation(st, { play = true, keepRolls = false } = {}) {
   if (!st) return;
   const changed = state.current?.id !== st.id;
+  if (changed && !keepRolls) rolled.length = 0;
   state.current = st;
   syncSaved();
   keepExtra(st);
@@ -1051,6 +1056,7 @@ async function resumeOnOpen() {
 function step(dir) {
   const st = state.current;
   if (!st) return;
+  if (dir < 0 && rolled.at(-1)?.to === st.id) { selectStation(rolled.pop().from, { keepRolls: true }); return; }
   const visible = $$('#list .rec').map(el => stationById(el.dataset.id)).filter(Boolean);
   let list = visible.some(s => s.id === st.id) ? visible : null;
   list ??= st.region === 'search' ? (state.search.results || [])
@@ -1109,7 +1115,9 @@ async function playRandom() {
     }
     if (!st) { st = randomOnScreen(); code = null; }
     if (!st) return;
-    selectStation(st);
+    const from = state.current;
+    selectStation(st, { keepRolls: true });
+    if (from && from.id !== st.id) { rolled.push({ from, to: st.id }); if (rolled.length > 30) rolled.shift(); }
     track('random_station', { ...statsOf(st), random_country: code || 'on_screen' });
   } finally {
     rolling = false;
@@ -1632,6 +1640,8 @@ export const dalga = {
   setArtwork(fn) { artworkFor = fn; updateMediaSession(); },
   /** fn(code, others) → a promise that settles when the die's country pick has been shown; fn(null) hides it. */
   setRandomShow(fn) { randomShow = fn; },
+  /** The station Previous goes back to after a roll of the die, or null. */
+  rolledFrom() { const r = rolled.at(-1); return r && r.to === state.current?.id ? r.from : null; },
   now() {
     const st = state.current;
     const info = st ? onAirFor(st) : null;

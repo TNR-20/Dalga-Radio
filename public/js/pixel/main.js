@@ -209,7 +209,8 @@ function stationNames() {
   const recs = [...document.querySelectorAll('#list .rec')];
   const i = st ? recs.findIndex(el => el.dataset.id === st.id) : -1;
   const name = el => el.querySelector('.rec-name')?.textContent.trim() || '';
-  const prev = i >= 0 && recs.length > 1 ? name(recs[(i - 1 + recs.length) % recs.length]) : '';
+  const back = dalga.rolledFrom();   // after the die, Previous goes back to the station before the roll
+  const prev = back ? back.name : i >= 0 && recs.length > 1 ? name(recs[(i - 1 + recs.length) % recs.length]) : '';
   const next = i >= 0 && recs.length > 1 ? name(recs[(i + 1) % recs.length]) : '';
   for (const [id, btn, text, key, fallback] of [['prevName', 'prevBtn', prev, 'pxPrev', 'prev'], ['nextName', 'nextBtn', next, 'pxNext', 'nextStation']]) {
     if ($(id).textContent !== text) $(id).textContent = text;
