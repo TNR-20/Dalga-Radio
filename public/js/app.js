@@ -1062,14 +1062,58 @@ function step(dir) {
 }
 
 /** A random record from the ones on screen (this tab and genre): never the current one, and not one played lately if there are others. */
-function playRandom() {
+/** A random pick from the shelves on screen: the die's fallback when the directory can't be reached. */
+function randomOnScreen() {
   const onScreen = $$('#list .rec').map(el => stationById(el.dataset.id)).filter(Boolean);
   const pool = [...new Map((onScreen.length ? onScreen : listFor(state.tab)).map(s => [s.id, s])).values()]
     .filter(s => s.id !== state.current?.id);
-  if (!pool.length) return;
   const fresh = pool.filter(s => !state.recent.includes(s.id));
   const from = fresh.length ? fresh : pool;
-  selectStation(from[Math.floor(Math.random() * from.length)]);
+  return from.length ? from[Math.floor(Math.random() * from.length)] : null;
+}
+
+const pickOne = list => list[Math.floor(Math.random() * list.length)];
+
+/** One of a country's stations: its hand-picked ones and its 40 most listened (the most likely to be on air). */
+async function randomIn(code) {
+  let stations = state.atlas.get(code)?.stations;
+  if (!stations?.length) {
+    const data = await backend.browse({ country: code, offset: '0', limit: '200' });
+    stations = data.stations;
+    if (!state.atlas.get(code)?.stations) state.atlas.set(code, { stations, next: data.next });
+  }
+  const all = [...state.stations.filter(s => s.country === code), ...stations.slice(0, 40)]
+    .filter(s => s.id !== state.current?.id);
+  const fresh = all.filter(s => !state.recent.includes(s.id));
+  return (fresh.length ? fresh : all).length ? pickOne(fresh.length ? fresh : all) : null;
+}
+
+// The die: a random country of the world, then a random station there. A skin can show the country being picked
+// (the pixel page spins through flags); the station plays once that has landed and the country's list is in.
+let randomShow = null;
+let rolling = false;
+async function playRandom() {
+  if (rolling) return;
+  rolling = true;
+  try {
+    let countries = state.countries;
+    if (!countries) { try { countries = (await backend.countries()).countries; } catch { countries = []; } }
+    const here = state.current?.country;
+    const codes = countries.filter(c => c.count >= 5 && isCountry(c.code) && c.code !== here).map(c => c.code);
+    let st = null, code = null;
+    for (let tries = 0; tries < 4 && codes.length && !st; tries++) {
+      code = codes.splice(Math.floor(Math.random() * codes.length), 1)[0];
+      const show = randomShow ? randomShow(code, tries === 0 ? codes : []) : null;   // a second try lands straight away
+      try { [st] = await Promise.all([randomIn(code), show]); } catch (err) { console.warn(err); await show; }
+      if (!st && randomShow) randomShow(null);   // that country had nothing playable: the card goes, another is tried
+    }
+    if (!st) { st = randomOnScreen(); code = null; }
+    if (!st) return;
+    selectStation(st);
+    track('random_station', { ...statsOf(st), random_country: code || 'on_screen' });
+  } finally {
+    rolling = false;
+  }
 }
 
 function toggleFav(st) {
@@ -1586,6 +1630,8 @@ export const dalga = {
   player,
   /** fn(station, { track, program }) → MediaMetadata artwork for the lock screen, or null for the Dalga logo. */
   setArtwork(fn) { artworkFor = fn; updateMediaSession(); },
+  /** fn(code, others) → a promise that settles when the die's country pick has been shown; fn(null) hides it. */
+  setRandomShow(fn) { randomShow = fn; },
   now() {
     const st = state.current;
     const info = st ? onAirFor(st) : null;

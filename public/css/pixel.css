@@ -411,6 +411,29 @@
 @media (min-width: 1800px) { [data-skin="pixel"] .ad-rail { --w: 300px; } }
 [data-skin="pixel"] .ad-rail.ad-cramped { display: none; }   /* its ad came in wider than the margin now has room for (ads.js) */
 
+/* ---------------------------------------------------------------- the die's country roulette, over the scene */
+
+[data-skin="pixel"] .roulette {
+  position: absolute; left: 50%; top: 50%; z-index: 3;
+  transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  min-width: 150px; max-width: calc(100% - 24px);
+  padding: 10px 16px 12px;
+  background: var(--bubble); color: var(--bubble-ink);
+  box-shadow: 0 -3px 0 0 var(--bubble-ink), 0 3px 0 0 var(--bubble-ink), -3px 0 0 0 var(--bubble-ink), 3px 0 0 0 var(--bubble-ink),
+    7px 7px 0 0 rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+[data-skin="pixel"] .roulette[hidden] { display: none; }
+[data-skin="pixel"] .scene-wrap.picking .scene-cap { visibility: hidden; }
+[data-skin="pixel"] .rl-label { font: 600 11px/1 var(--f-tag); letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.72; }
+[data-skin="pixel"] .rl-body { display: flex; align-items: center; gap: 10px; max-width: 100%; }
+[data-skin="pixel"] .rl-flag { flex: none; width: 48px; height: 36px; image-rendering: pixelated; box-shadow: 0 0 0 3px var(--bubble-ink); }
+[data-skin="pixel"] .rl-name { font: 400 28px/1 var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+[data-skin="pixel"] .roulette.landed .rl-body { animation: rl-land 0.4s steps(4) both; }
+@keyframes rl-land { 0% { transform: none; } 40% { transform: translateY(-4px) scale(1.18); } 100% { transform: none; } }
+[data-skin="pixel"]:not([data-motion="full"]) .roulette.landed .rl-body { animation: none; }
+
 /* ---------------------------------------------------------------- responsive */
 
 @media (max-width: 1100px) {
@@ -433,6 +456,8 @@
   [data-skin="pixel"] .scene-notes { top: 6px; right: 6px; height: 28px; padding: 0 8px 0 6px; font-size: 13px; }
   [data-skin="pixel"] .about { padding: 16px 16px 14px; }
   [data-skin="pixel"] .about h2 { font-size: 28px; }
+  [data-skin="pixel"] .rl-name { font-size: 22px; }
+  [data-skin="pixel"] .rl-flag { width: 40px; height: 30px; }
   [data-skin="pixel"] .wardrobe-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 9px; }
   [data-skin="pixel"] .item canvas { width: 68px; height: 52px; }
   [data-skin="pixel"] .cap-body { font-size: 14px; }

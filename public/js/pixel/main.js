@@ -315,6 +315,62 @@ const scene = startScene({
 });
 renderNotes(store.get());
 
+// ---- the die's country roulette: a card over the scene flicks through flags and country names, slowing down,
+// and lands on the country the random station comes from (the station starts once it has landed and its list is
+// in, so the wait for it is part of the show). Calm motion: a few slow flicks. Still: the country, straight away.
+{
+  const FLAG_SVG = code => `https://cdn.jsdelivr.net/npm/flag-icons@7.6.0/flags/4x3/${code.toLowerCase()}.svg`;
+  const card = document.createElement('div');
+  card.className = 'roulette';
+  card.hidden = true;
+  card.setAttribute('aria-hidden', 'true');   // the flicking names aren't read out; the landing is (below)
+  card.innerHTML = '<span class="rl-label"></span><span class="rl-body"><canvas class="rl-flag" width="16" height="12"></canvas><span class="rl-name"></span></span>';
+  $('sceneWrap').append(card);
+  const flagCv = card.querySelector('.rl-flag'), fg = flagCv.getContext('2d'), nameEl = card.querySelector('.rl-name');
+  const flags = new Map();   // code → its flag image, loading or loaded
+  const flagImg = code => {
+    if (!flags.has(code)) { const img = new Image(); img.decoding = 'async'; img.src = FLAG_SVG(code); flags.set(code, img); }
+    return flags.get(code);
+  };
+  let shown = '', seq = 0, hideTimer = 0;
+  // the flag is drawn 16×12 and shown four times bigger, so it comes out in pixels like the rest of the scene
+  const paint = code => {
+    shown = code;
+    const img = flagImg(code);
+    const draw = () => { if (shown === code) { fg.clearRect(0, 0, 16, 12); fg.drawImage(img, 0, 0, 16, 12); } };
+    if (img.complete && img.naturalWidth) draw();
+    else { fg.fillStyle = '#9A8E7C'; fg.fillRect(0, 0, 16, 12); img.addEventListener('load', draw, { once: true }); }
+    nameEl.textContent = words.country(code);
+  };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  dalga.setRandomShow(async (code, others = []) => {
+    const mine = ++seq;
+    clearTimeout(hideTimer);
+    const wrap = $('sceneWrap');
+    const hide = () => { card.hidden = true; wrap.classList.remove('picking'); };
+    if (!code) { hide(); return; }
+    const m = motionNow();
+    const steps = m === 'still' ? [] : m === 'calm' ? [160, 230, 320] : [55, 55, 60, 70, 85, 105, 130, 165, 210, 270];
+    const flicks = steps.map(() => (others.length ? others[Math.floor(Math.random() * others.length)] : code));
+    flicks.forEach(flagImg); flagImg(code);   // all the flags start loading now
+    card.querySelector('.rl-label').textContent = t('randomStation');
+    card.classList.remove('landed');
+    card.hidden = false;
+    wrap.classList.add('picking');   // the scene's own captions wait while it spins
+    for (let i = 0; i < steps.length; i++) {
+      if (mine !== seq) return;
+      paint(flicks[i]);
+      await wait(steps[i]);
+    }
+    if (mine !== seq) return;
+    paint(code);
+    void card.offsetWidth;
+    card.classList.add('landed');
+    if (display.speak) { const live = $('capLive'); live.textContent = ''; setTimeout(() => { live.textContent = `${t('randomStation')}: ${words.country(code)}`; }, 60); }
+    hideTimer = setTimeout(() => { if (mine === seq) hide(); }, 1900);
+  });
+}
+
 // ---- the bar at the bottom of a phone shows a window onto the scene, around the little radio, so it's clear
 // that it is the player and that the picture goes on up there. It copies the scene ten times a second while shown,
 // right after the scene draws (so it starts again with the scene's loop when a phone comes back from the lock screen).
