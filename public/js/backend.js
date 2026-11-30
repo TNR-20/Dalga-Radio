@@ -408,8 +408,24 @@ async function rbSearch(params) {
   return { stations: rbStations(rows, 'search') };
 }
 
+// Lists saved in the site by the build (tools/seo.py, write_directory): each country's first page of stations, the
+// world's, and the country list. They come from this site, compressed (about 20 KB, where Radio Browser sends the
+// same list as about 250 KB from two other servers). Used while under two days old; older ones (no deploy since)
+// and missing ones fall back to asking Radio Browser live. They hold https streams only, like an https page asks for.
+const SAVED_PAGE = 200;
+const SAVED_MAX_AGE = 2 * 86400;
+async function savedList(name) {
+  try {
+    const data = await getJSON(`data/directory/${name}.json`);
+    if (Date.now() / 1000 - data.updated < SAVED_MAX_AGE) return data;
+  } catch {}
+  return null;
+}
+
 async function rbCountries() {
   return kept('countries', 12 * 3600, async () => {
+    const saved = await savedList('countries');
+    if (saved?.countries?.length) return { countries: saved.countries };
     const totals = new Map();
     for (const r of await rbGet('/json/countries', { hidebroken: 'true' })) {
       const code = String(r.iso_3166_1 || '').toUpperCase();
@@ -429,6 +445,10 @@ async function rbBrowse(params) {
   const country = String(params.country || '').toUpperCase();
   if (/^[A-Z]{2}$/.test(country)) q.countrycode = country;
   return kept('browse:' + JSON.stringify(q), 1800, async () => {
+    if (!offset && limit === SAVED_PAGE) {
+      const saved = await savedList(q.countrycode || 'world');
+      if (saved?.stations) return { stations: saved.stations, next: saved.next ?? null };
+    }
     const rows = await rbGet('/json/stations/search', q);
     return { stations: rbStations(rows, 'atlas'), next: rows.length >= limit ? offset + limit : null };
   });

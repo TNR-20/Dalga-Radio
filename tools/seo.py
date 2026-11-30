@@ -16,6 +16,10 @@ stations (TOP_STATIONS) that play in a browser (https). Also writes sitemap.xml,
 404.html (the app, with a "not found" note, so unknown addresses answer 404 instead of the
 home page) and _headers (keeps the *.pages.dev copies out of search results).
 
+The station lists it downloads for these pages (each country's 200 most listened https stations) are also saved for
+the app itself as data/directory/<CC>.json, world.json and countries.json (write_directory): the page reads those
+instead of asking Radio Browser, while they're under two days old (js/backend.js).
+
 Also the plain text pages every site with ads needs, in English and Turkish: /privacy/ (/tr/gizlilik/) and
 /about/ (/tr/hakkinda/), linked from the footer.
 
@@ -47,7 +51,9 @@ import server  # noqa: E402
 
 SITE_NAME = "Dalga Playful Radio"
 TOP_STATIONS = 20        # directory stations per country that get a page of their own
-FETCH_PER_COUNTRY = 60   # rows asked for, before dropping duplicates and non-https streams
+SEO_ROWS = 60            # of those, the rows the pages are chosen from (before dropping duplicates and non-https)
+LIST_LIMIT = 200         # rows asked for per country: the app's first page of a country (loadPlace in app.js)
+LIST_DIR = ("data", "directory")   # where the saved lists go (read by js/backend.js, savedList)
 MORE_LINKS = 12          # "more radio from ..." links on a station page
 HOME_COUNTRIES = 24      # countries linked from the home page
 OG_IMAGE = "og-image.png"
@@ -380,7 +386,7 @@ def fetch_directory(codes, workers=8):
     """{country code: [Radio Browser rows]} for each country's most listened https stations."""
     def one(code):
         query = {"countrycode": code, "hidebroken": "true", "is_https": "true", "order": "clickcount",
-                 "reverse": "true", "limit": FETCH_PER_COUNTRY}
+                 "reverse": "true", "limit": LIST_LIMIT}
         for attempt in range(3):
             try:
                 return code, server.rb_get("/json/stations/search", query), None
@@ -403,6 +409,35 @@ def fetch_directory(codes, workers=8):
     return out
 
 
+def write_directory(out, countries, rows_by_country):
+    """Each country's first page of stations as the app shows it, plus the world's and the country list, saved in
+    the site: the page reads these from its own address (about 20 KB compressed) instead of downloading the same
+    list from Radio Browser, which sends it uncompressed (about 250 KB) from a second and third server.
+    js/backend.js uses them while they are under two days old; after that (no deploy since), and for any country
+    missing here, it asks Radio Browser live again. Same trimming as the app (server.rb_stations), https only."""
+    folder = os.path.join(out, *LIST_DIR)
+    os.makedirs(folder, exist_ok=True)
+    now = int(time.time())
+
+    def save(name, data):
+        with open(os.path.join(folder, name + ".json"), "w", encoding="utf-8", newline="\n") as fh:
+            json.dump({"updated": now, **data}, fh, ensure_ascii=False, separators=(",", ":"))
+
+    def page(rows):
+        stations = [st for st in server.rb_stations(rows, "atlas") if st["stream"].startswith("https://")]
+        return {"stations": stations, "next": LIST_LIMIT if len(rows) >= LIST_LIMIT else None}
+
+    for code, rows in rows_by_country.items():
+        save(code, page(rows))
+    try:   # the World tab's "most listened" list; without it the page simply asks live
+        save("world", page(server.rb_get("/json/stations/search", {
+            "hidebroken": "true", "is_https": "true", "order": "clickcount", "reverse": "true", "limit": LIST_LIMIT})))
+    except Exception as exc:
+        print("  seo: no saved world list:", repr(exc)[:80])
+    save("countries", {"countries": countries})
+    print(f"Directory: {len(rows_by_country)} country lists (+ world, countries) in {'/'.join(LIST_DIR)}/")
+
+
 def build_model(handpicked, countries, rows_by_country, names, limit=None):
     """Countries (most stations first) with the stations that get a page."""
     picks_by_country = {}
@@ -413,7 +448,7 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None):
         code = c["code"]
         if code not in names:
             continue
-        rows = rows_by_country.get(code) or []
+        rows = (rows_by_country.get(code) or [])[:SEO_ROWS]
         info = {r["stationuuid"]: r for r in rows}
         directory = server.rb_stations(rows, "atlas")
         picks = picks_by_country.get(code, [])
@@ -642,6 +677,7 @@ def write(out, site, handpicked, limit=None):
     countries = server.countries()
     codes = [c["code"] for c in countries if c["code"] in names][: (limit or None)]
     rows = fetch_directory(codes)
+    write_directory(out, countries, rows)
     model = build_model(handpicked, [c for c in countries if c["code"] in codes], rows, names, limit)
     with open(os.path.join(out, "index.html"), encoding="utf-8") as fh:
         template = adsense_head(fh.read())
