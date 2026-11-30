@@ -79,7 +79,7 @@ T = {
     "en": {
         "locale": "en_US",
         "home_title": f"{SITE_NAME} — Listen to Live Radio from Around the World",
-        "home_desc": ("Free live radio from Türkiye and {n} countries in a playful pixel player: pick a station and "
+        "home_desc": ("Free live radio from {n} countries in a playful pixel player: pick a station and "
                       "listen, with program guides and the song playing now on many stations. Nothing to install."),
         "home_h2": "Live radio from around the world",
         "home_p": ("Dalga Playful Radio plays radio stations from {n} countries, streamed straight from each station: "
@@ -89,7 +89,7 @@ T = {
         "all_countries": "All {n} countries",
         "handpicked": "Hand-picked stations",
         "index_title": f"Radio by Country — Live Stations from {{n}} Countries | {SITE_NAME}",
-        "index_desc": "Live radio from {n} countries, from Türkiye to the United States. Pick a country to see its most listened stations and listen free in your browser.",
+        "index_desc": "Live radio from {n} countries, from Brazil to Japan. Pick a country to see its most listened stations and listen free in your browser.",
         "index_h2": "Radio by country",
         "index_p": "Live radio from {n} countries. Each country page starts with its most listened stations; the player above plays any of them.",
         "radio_by_country": "Radio by country",
@@ -130,8 +130,8 @@ T = {
     },
     "tr": {
         "locale": "tr_TR",
-        "home_title": f"{SITE_NAME} — Canlı Radyo Dinle, Türkiye ve Dünya Radyoları",
-        "home_desc": ("Türkiye ve {n} ülkeden canlı radyo, eğlenceli bir piksel radyoda: istasyonu seç, dinle. "
+        "home_title": f"{SITE_NAME} — Canlı Radyo Dinle, Dünya Radyoları",
+        "home_desc": ("{n} ülkeden canlı radyo, eğlenceli bir piksel radyoda: istasyonu seç, dinle. "
                       "Birçok istasyonda yayın akışı ve çalan şarkı. Ücretsiz, kurulum yok."),
         "home_h2": "Dünyanın her yerinden canlı radyo",
         "home_p": ("Dalga Playful Radio, {n} ülkeden radyo istasyonlarını doğrudan istasyonun kendi yayınından çalar: "
@@ -141,7 +141,7 @@ T = {
         "all_countries": "{n} ülkenin hepsi",
         "handpicked": "Seçme istasyonlar",
         "index_title": f"Ülkelere Göre Radyolar — {{n}} Ülkeden Canlı Radyo | {SITE_NAME}",
-        "index_desc": "Türkiye'den Amerika'ya {n} ülkeden canlı radyo. Bir ülke seç, en çok dinlenen istasyonlarını gör, tarayıcında ücretsiz dinle.",
+        "index_desc": "Brezilya'dan Japonya'ya {n} ülkeden canlı radyo. Bir ülke seç, en çok dinlenen istasyonlarını gör, tarayıcında ücretsiz dinle.",
         "index_h2": "Ülkelere göre radyolar",
         "index_p": "{n} ülkeden canlı radyo. Her ülke sayfası en çok dinlenen istasyonlarla başlar; yukarıdaki çalar hepsini çalar.",
         "radio_by_country": "Ülkelere göre radyolar",
@@ -235,7 +235,7 @@ DOCS = {
         "about_desc": ("Dalga Playful Radio is a free website for live radio from {n} countries, drawn in pixels. How it "
                        "works, where the stations and program guides come from, and how to get in touch."),
         "about": """<h1 id="aboutTitle">About Dalga</h1>
-<p>Dalga Playful Radio is a free website for listening to live radio from Türkiye and {n} countries, drawn in pixels. Pick a station and it plays: no sign-up, nothing to install.</p>
+<p>Dalga Playful Radio is a free website for listening to live radio from {n} countries, drawn in pixels. Pick a station and it plays: no sign-up, nothing to install.</p>
 <h3>How it works</h3>
 <ul>
 <li>Stations play straight from their own streams. Dalga doesn't record, store or change them.</li>
@@ -298,7 +298,7 @@ DOCS = {
         "about_desc": ("Dalga Playful Radio, {n} ülkeden canlı radyoyu piksel çizimlerle dinleyebileceğin ücretsiz bir site. "
                        "Nasıl çalışır, istasyonlar ve yayın akışları nereden gelir, bize nasıl ulaşırsın."),
         "about": """<h1 id="aboutTitle">Dalga hakkında</h1>
-<p>Dalga Playful Radio, Türkiye ve {n} ülkeden canlı radyoyu piksel çizimlerle dinleyebileceğin ücretsiz bir web sitesi. Bir istasyon seç, hemen çalsın: üyelik yok, kurulum yok.</p>
+<p>Dalga Playful Radio, {n} ülkeden canlı radyoyu piksel çizimlerle dinleyebileceğin ücretsiz bir web sitesi. Bir istasyon seç, hemen çalsın: üyelik yok, kurulum yok.</p>
 <h3>Nasıl çalışır</h3>
 <ul>
 <li>İstasyonlar doğrudan kendi yayınlarından çalar. Dalga yayınları kaydetmez, saklamaz, değiştirmez.</li>
