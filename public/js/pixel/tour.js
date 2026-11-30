@@ -8,9 +8,11 @@
 //   Starting a station any other way at any of these (Play, the keyboard) also counts and jumps ahead.
 //   4. The living picture and 5. the favorite star are only shown, never required: Next / Done, tapping the thing
 //      itself or tapping anywhere outside moves on.
-//   The last card points at the die: "Feeling lucky?" (not a step of its own: no count, Done or a roll ends it).
+//   Later, not straight away (the user's wish): after DICE_AFTER of listening, once the die is on screen, a card
+//   lights it: "Feeling lucky?". A roll, Done or a tap outside ends it; someone who rolls it before then never sees it.
 //   It gives nothing (no notes: the user didn't want the outfits unlocking any faster).
 //   It shows once, only to new visitors (nothing played, saved or collected yet); Skip or Escape ends it for good.
+//   dalga:tour: 'dice' while the die card is still to come, then 'done' (or 'skipped').
 
 import { t, getLang } from '../i18n.js';
 import { icon } from './sprites.js';
@@ -18,15 +20,19 @@ import { stage } from './reveal.js';
 
 const KEY = 'dalga:tour';
 const STEPS = 5;
+const TRYING = new URLSearchParams(location.search).has('tour');   // ?tour: the whole tour again, to try it out
+// listening before the die card comes (20 s when trying it out with ?tour)
+const DICE_AFTER = TRYING ? 20000 : 90000;
 
-/** Someone who has played, saved or collected anything before, or has seen the tour, doesn't get it
- *  (unless the address asks for it with ?tour, to try it out). */
-function seenBefore() {
-  if (new URLSearchParams(location.search).has('tour')) return false;
+/** 'tour' for a new visitor (nothing played, saved or collected yet), 'dice' while only the die card is to come,
+ *  otherwise null. */
+function tourMode() {
+  if (TRYING) return 'tour';
   try {
-    if (localStorage.getItem(KEY)) return true;
-    return ['last', 'recent', 'favs', 'notes'].some(k => localStorage.getItem('dalga:' + k) != null);
-  } catch { return true; }
+    const k = localStorage.getItem(KEY);
+    if (k) return k === 'dice' ? 'dice' : null;
+    return ['last', 'recent', 'favs', 'notes'].some(k => localStorage.getItem('dalga:' + k) != null) ? null : 'tour';
+  } catch { return null; }
 }
 
 // the little radio for the hello card: the scene's own sprite, cropped to it, drawn in big pixels by CSS
@@ -50,19 +56,24 @@ function heroCanvas() {
 
 /** player: the app's player (its 'state' events); now(): what's selected. */
 export function startTour({ player, now }) {
-  if (seenBefore()) return;
+  const mode = tourMode();
+  if (!mode) return;
+  let phase = mode;
   const $ = id => document.getElementById(id);
   const wrap = $('sceneWrap');
   const make = (cls, html = '') => { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; return e; };
   const fmt = n => new Intl.NumberFormat(getLang()).format(n);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-  // the dimmed page with one lit thing: a frame around it (its box-shadow dims everything else), four see-through
-  // blocks over the rest so a stray tap doesn't start something else, and the card that says what this is
-  const hole = make('tour-hole tour-off'), blocks = [0, 1, 2, 3].map(() => make('tour-block')), card = make('tour-card');
+  // the dimmed page with one lit thing: four dim blocks around it (they also keep a stray tap from starting
+  // something else), a thin frame around the lit thing, and the card that says what this is. The dimming used to be
+  // the frame's own box-shadow, spread 300vmax and pulsing: on phones that was an enormous surface repainted every
+  // frame, and the scene's canvas could stop drawing after the tour (2026-11-30). Now nothing is bigger than the screen.
+  const hole = make('tour-hole tour-off'), blocks = [0, 1, 2, 3].map(() => make('tour-block tour-off')), card = make('tour-card');
+  const dim = on => { for (const e of [hole, ...blocks]) e.classList.toggle('tour-off', !on); };
   card.setAttribute('role', 'dialog');
   card.setAttribute('aria-label', t('tourLabel'));
-  let cur = null, raf = 0, stop = null, over = false;
+  let cur = null, raf = 0, stop = null, over = false, keys = false;
 
   // The frame and the card glide to each new place instead of jumping (the user asked for smoother, 2026-11-30).
   // They move in page coordinates, so scrolling carries them exactly and they only travel between targets;
@@ -80,15 +91,14 @@ export function startTour({ player, now }) {
     const sx = scrollX, sy = scrollY;
     const goal = { x: r.left - p + sx, y: r.top - p + sy, w: r.width + p * 2, h: r.height + p * 2 };
     boxAt = boxAt ? mix(boxAt, goal, k) : goal;
-    const x = boxAt.x - sx, y = boxAt.y - sy, w = boxAt.w, h = boxAt.h;
+    // whole pixels, so the four blocks meet without seams
+    const x = Math.round(boxAt.x - sx), y = Math.round(boxAt.y - sy), w = Math.round(boxAt.w), h = Math.round(boxAt.h);
     Object.assign(hole.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px` });
-    if (!cur.free) {
-      const [top, bottom, left, right] = blocks;
-      Object.assign(top.style, { left: '0', top: '0', width: '100%', height: `${Math.max(0, y)}px` });
-      Object.assign(bottom.style, { left: '0', top: `${y + h}px`, width: '100%', height: `${Math.max(0, H - y - h)}px` });
-      Object.assign(left.style, { left: '0', top: `${y}px`, width: `${Math.max(0, x)}px`, height: `${h}px` });
-      Object.assign(right.style, { left: `${x + w}px`, top: `${y}px`, width: `${Math.max(0, W - x - w)}px`, height: `${h}px` });
-    }
+    const [top, bottom, left, right] = blocks;
+    Object.assign(top.style, { left: '0', top: '0', width: '100%', height: `${Math.max(0, y)}px` });
+    Object.assign(bottom.style, { left: '0', top: `${y + h}px`, width: '100%', height: `${Math.max(0, H - y - h)}px` });
+    Object.assign(left.style, { left: '0', top: `${y}px`, width: `${Math.max(0, x)}px`, height: `${h}px` });
+    Object.assign(right.style, { left: `${x + w}px`, top: `${y}px`, width: `${Math.max(0, W - x - w)}px`, height: `${h}px` });
     card.classList.remove('up', 'down');
     if (cur.dock) { card.style.left = card.style.top = ''; cardAt = null; return; }
     const cw = card.offsetWidth, ch = card.offsetHeight;
@@ -130,18 +140,18 @@ export function startTour({ player, now }) {
 
   function show(step) {
     stop?.(); stop = null;
+    if (!keys) { addEventListener('keydown', onKey, true); keys = true; }
     cur = step;
     card.className = 'tour-card' + (step.cls ? ' ' + step.cls : '');
     card.innerHTML = step.html;
     void card.offsetWidth;
     card.classList.add('tour-in');   // each new card fades in and rises a little
     card.querySelector('.tour-skip')?.addEventListener('click', () => end('skipped'));
-    for (const e of blocks) e.hidden = !!step.free;
     wrap.classList.toggle('touring', !step.dock);   // the radio's own captions wait while a card sits on the scene
     if (!card.isConnected) {
       document.body.append(hole, ...blocks, card);
-      requestAnimationFrame(() => requestAnimationFrame(() => hole.classList.toggle('tour-off', !!cur?.free)));   // the first dimming fades in
-    } else hole.classList.toggle('tour-off', !!step.free);
+      requestAnimationFrame(() => requestAnimationFrame(() => dim(!cur?.free)));   // the first dimming fades in
+    } else dim(!step.free);
     if (!raf) raf = requestAnimationFrame(frame);
     if (step.focus) card.querySelector(step.focus)?.focus({ preventScroll: true });
   }
@@ -150,17 +160,18 @@ export function startTour({ player, now }) {
   function end(how) {
     if (over) return;
     over = true;
-    try { localStorage.setItem(KEY, how); } catch {}
+    const next = phase === 'tour' && how === 'done' ? 'dice' : phase === 'dice' ? 'done' : how;
+    try { localStorage.setItem(KEY, next); } catch {}
     stop?.(); stop = null;
-    for (const e of blocks) e.remove();
-    hole.classList.add('tour-off');
+    dim(false);   // (taps go through the fading blocks at once)
     card.classList.add('tour-out');
-    setTimeout(() => { cancelAnimationFrame(raf); raf = 0; hole.remove(); card.remove(); }, 300);
+    setTimeout(() => { cancelAnimationFrame(raf); raf = 0; for (const e of [hole, ...blocks, card]) e.remove(); }, 300);
     wrap.classList.remove('touring');
     removeEventListener('keydown', onKey, true);
+    keys = false;
+    if (next === 'dice') diceLater();
   }
   const onKey = e => { if (e.key === 'Escape' && cur && !over) { e.preventDefault(); end('skipped'); } };
-  addEventListener('keydown', onKey, true);
 
   // a state change from the player, until stop() is called
   const onState = fn => {
@@ -260,20 +271,43 @@ export function startTour({ player, now }) {
   }
   function star() {
     const fav = $('favBtn');
-    if (!fav || fav.hidden) return done();
-    showOnly({ el: () => fav, btn: `${t('tourNext')} ${icon('next', 12)}`,
-      html: `${count(5)}<p class="tour-text">${t('tourFav')}</p><p class="tour-sub">${t('tourFavSub')}</p>` }, done);
+    if (!fav || fav.hidden) return end('done');
+    showOnly({ el: () => fav, btn: t('tourDone'),
+      html: `${count(5)}<p class="tour-text">${t('tourFav')}</p><p class="tour-sub">${t('tourFavSub')}</p>` }, () => end('done'));
   }
 
-  // ---- the last word points at the die: rolling it, Done or a tap outside ends the tour
-  function done() {
-    if (over) return;
+  // ---- later, the die: after DICE_AFTER of listening (only while a station plays and the page is in front), once
+  // the die is on screen and no dialog is open, a card lights it. Rolling it before then means it isn't needed.
+  function diceLater() {
+    phase = 'dice';
+    const die = $('randomBtn');
+    if (!die) return;
+    let heard = 0, last = performance.now(), timer = 0;
+    const self = () => { clearInterval(timer); try { localStorage.setItem(KEY, 'done'); } catch {} };
+    die.addEventListener('click', self, { once: true });
+    timer = setInterval(() => {
+      const at = performance.now(), dt = at - last;
+      last = at;
+      if (player.state === 'playing' && !document.hidden) heard += dt;
+      if (heard < DICE_AFTER) return;
+      const r = die.getBoundingClientRect();
+      if (document.hidden || !r.width || r.top < 0 || r.bottom > innerHeight || document.querySelector('dialog[open]')) return;
+      clearInterval(timer);
+      die.removeEventListener('click', self);
+      over = false;
+      boxAt = cardAt = null;   // it appears where the die is, without gliding in from the last step
+      dice();
+    }, 1000);
+  }
+  // the die card: rolling it, Done or a tap outside ends it
+  function dice() {
     const die = $('randomBtn');
     if (!die || !die.offsetWidth) return end('done');
-    showOnly({ el: () => die, btn: t('tourDone'), delay: 0,   // a roll fades the tour out at once, so its roulette shows in full
+    showOnly({ el: () => die, btn: t('tourDone'), delay: 0,   // a roll fades the card out at once, so its roulette shows in full
       html: `<p class="tour-text">${t('tourDice')}</p><p class="tour-sub">${t('tourDiceSub')}</p>` }, () => end('done'));
   }
 
+  if (mode === 'dice') { diceLater(); return; }
   // the hello waits until the shelves are in, so the page under it has settled
   let tries = 0;
   (function wait() {

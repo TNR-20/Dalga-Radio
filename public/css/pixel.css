@@ -647,23 +647,28 @@
 }
 
 /* ---------------------------------------------------------------- the first-visit tour (js/pixel/tour.js)
-   The page dims around one lit thing (the frame's own box-shadow does the dimming), see-through blocks over the rest,
-   and a paper card in the radio's colours beside it ("Tuning in" and the last word dim nothing).
+   The page dims around one lit thing: four dim blocks around it (never a giant box-shadow: on phones that repainted
+   an enormous surface every frame and the scene could stop drawing), a thin frame, and a paper card in the radio's
+   colours beside it ("Tuning in" dims nothing).
    Calm and Still motion stop the blinking frame with every other animation. */
 
 [data-skin="pixel"] { --tour-scrim: rgba(11, 5, 4, 0.78); }
 [data-skin="pixel"][data-theme="light"] { --tour-scrim: rgba(31, 26, 22, 0.62); }
-[data-skin="pixel"] .tour-block { position: fixed; z-index: 79; }
+[data-skin="pixel"] .tour-block { position: fixed; z-index: 79; background: var(--tour-scrim); transition: opacity 0.3s ease; }
 [data-skin="pixel"] .tour-hole {
   position: fixed; z-index: 80; pointer-events: none;
-  --lit: #F2B23E;
-  box-shadow: 0 -4px 0 0 var(--lit), 0 4px 0 0 var(--lit), -4px 0 0 0 var(--lit), 4px 0 0 0 var(--lit), 0 0 0 300vmax var(--tour-scrim);
-  animation: tour-lit 1.4s ease-in-out infinite alternate;
+  box-shadow: 0 -4px 0 0 #F2B23E, 0 4px 0 0 #F2B23E, -4px 0 0 0 #F2B23E, 4px 0 0 0 #F2B23E;
   transition: opacity 0.3s ease;
 }
-/* the frame breathes between mustard and paper (softly: the user asked for smooth, not snapping) */
-@keyframes tour-lit { to { box-shadow: 0 -4px 0 0 #FFF6D8, 0 4px 0 0 #FFF6D8, -4px 0 0 0 #FFF6D8, 4px 0 0 0 #FFF6D8, 0 0 0 300vmax var(--tour-scrim); } }
-[data-skin="pixel"] .tour-hole.tour-off { opacity: 0; }
+/* the frame breathes between mustard and paper (softly: the user asked for smooth, not snapping): a paper frame on
+   top fades in and out, which only changes opacity, so nothing is repainted */
+[data-skin="pixel"] .tour-hole::after {
+  content: ""; position: absolute; inset: 0;
+  box-shadow: 0 -4px 0 0 #FFF6D8, 0 4px 0 0 #FFF6D8, -4px 0 0 0 #FFF6D8, 4px 0 0 0 #FFF6D8;
+  opacity: 0; animation: tour-lit 1.4s ease-in-out infinite alternate;
+}
+@keyframes tour-lit { to { opacity: 1; } }
+[data-skin="pixel"] :is(.tour-hole, .tour-block).tour-off { opacity: 0; pointer-events: none; }
 /* each new card fades in and rises a little (translate, so the docked card's centring transform stays); the last fades out */
 [data-skin="pixel"] .tour-card.tour-in { animation: tour-in 0.32s cubic-bezier(0.2, 0.8, 0.3, 1) both; }
 @keyframes tour-in { from { opacity: 0; translate: 0 10px; } }
@@ -711,8 +716,9 @@
 [data-skin="pixel"] .places.tour-tap .place-here { cursor: pointer; }
 /* while a card sits on the scene, the radio's own speech bubble waits */
 [data-skin="pixel"] .scene-wrap.touring .scene-cap { visibility: hidden; }
-[data-skin="pixel"]:is([data-motion="calm"], [data-motion="still"]) .tour-hole { --lit: #F2B23E; }
-[data-skin="pixel"][data-contrast="high"] .tour-hole { box-shadow: 0 -4px 0 0 #FFD400, 0 4px 0 0 #FFD400, -4px 0 0 0 #FFD400, 4px 0 0 0 #FFD400, 0 0 0 300vmax rgba(0, 0, 0, 0.85); animation: none; }
+[data-skin="pixel"][data-contrast="high"] .tour-hole { box-shadow: 0 -4px 0 0 #FFD400, 0 4px 0 0 #FFD400, -4px 0 0 0 #FFD400, 4px 0 0 0 #FFD400; }
+[data-skin="pixel"][data-contrast="high"] .tour-hole::after { display: none; }
+[data-skin="pixel"][data-contrast="high"] .tour-block { background: rgba(0, 0, 0, 0.85); }
 [data-skin="pixel"][data-contrast="high"] :is(.tour-top, .tour-skip, .tour-sub, .tour-hi p) { color: #000000; }
 @media (max-width: 760px) {
   [data-skin="pixel"] .tour-text { font-size: 28px; }
