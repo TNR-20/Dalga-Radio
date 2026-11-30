@@ -23,8 +23,9 @@ instead of asking Radio Browser, while they're under two days old (js/backend.js
 Also the plain text pages every site with ads needs, in English and Turkish: /privacy/ (/tr/gizlilik/) and
 /about/ (/tr/hakkinda/), linked from the footer.
 
-Ads (Google AdSense, since 2026-11-30): every page gets the AdSense script in its <head> (that is how AdSense
-recognises the site and shows its consent message in the EEA, UK and Switzerland). The app pages also get the
+Ads (Google AdSense, since 2026-11-30): the app pages and the privacy pages get the AdSense script in their <head>
+(that is how AdSense recognises the site and shows its consent message in the EEA, UK and Switzerland; the privacy
+pages' "Change your cookie choices" button reopens that message), every page the account tag. The app pages also get the
 ad boxes and js/ads.js, which fills them: one tall ad in each empty margin beside the player on wide screens,
 one in the "about" text on narrower ones. The text pages and the 404 page carry no ads. Local runs
 (server.py) never see any of it.
@@ -562,11 +563,14 @@ def about(inner):
 
 # ------------------------------------------------------------------ ads
 
+ADSENSE_SCRIPT = (f'  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" '
+                  'crossorigin="anonymous"></script>\n')
+
+
 def adsense_head(template):
-    """The AdSense script (and the account tag) in every page's <head>."""
-    tags = (f'<meta name="google-adsense-account" content="{ADSENSE_CLIENT}">\n'
-            f'  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" '
-            'crossorigin="anonymous"></script>\n')
+    """The AdSense script (and the account tag) in every page's <head>. Pages without ads drop the script again
+    (Writer.page), except the privacy pages: their "Change your cookie choices" button needs it."""
+    tags = f'<meta name="google-adsense-account" content="{ADSENSE_CLIENT}">\n' + ADSENSE_SCRIPT
     assert "</head>" in template
     return template.replace("</head>", "  " + tags + "</head>", 1)
 
@@ -649,6 +653,11 @@ class Writer:
         if h1:
             page = page.replace('<h1 class="station" id="stationName" dir="auto">Dalga</h1>',
                                 f'<h1 class="station" id="stationName" dir="auto">{esc(h1)}</h1>', 1)
+        if (doc or not ads) and 'id="consentBtn"' not in about_html:
+            # no ad boxes here (the 404 and the about pages), so no ad script either; the account tag stays.
+            # The privacy pages keep it: their button reopens Google's consent message, which comes with it.
+            assert ADSENSE_SCRIPT in page
+            page = page.replace(ADSENSE_SCRIPT, "", 1)
         if doc:
             page = doc_body(page, about_html, lang)
         else:
@@ -820,7 +829,9 @@ def write(out, site, handpicked, limit=None):
            file=os.path.join(out, "404.html"), ads=False)   # AdSense allows no ads on error pages
 
     # ---- the text pages: privacy policy and about, in both languages
-    mail = f'<a href="mailto:{CONTACT}">{CONTACT}</a>'
+    # email_off: Cloudflare's email obfuscation (Scrape Shield) would otherwise swap the link for a /cdn-cgi/ address
+    # that only works with its script, and is a broken link for everything else
+    mail = f'<!--email_off--><a href="mailto:{CONTACT}">{CONTACT}</a><!--/email_off-->'
     for lang, D in DOCS.items():
         def fill(text, lang=lang):
             for key, value in {"{mail}": mail, "{date}": POLICY_DATE[lang], "{n}": str(n),
