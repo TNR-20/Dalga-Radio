@@ -1,9 +1,13 @@
 // The first-visit tour (the user chose this design on 2026-11-30, after trying several in a mock):
-//   a hello card in the middle of the scene ("Let's go" or Skip), then three short steps.
-//   1. Pick any station: nothing is dimmed or blocked, a card docked at the bottom of the screen says it, and any
-//      way of starting a station counts (a record, World, search, the die, Play on a station's own page).
-//   2. The living picture and 3. the favorite star are only shown, never required: the page dims around the one
-//      lit thing, and Next / Done, tapping the thing itself or tapping anywhere outside moves on.
+//   a hello card in the middle of the scene ("Let's go" or Skip), then five short steps. Each dims the page around
+//   one lit thing, with a card beside it. Getting started goes country → category → station (the user's order,
+//   2026-11-30, "so that it will be more easy to get started"):
+//   1. A country: the one shown is yours; Change country opens the list. Next keeps it.
+//   2. A category: tap one, or Next keeps All.
+//   3. A station: the shelves are lit, the card is docked at the bottom; any record starts it.
+//   Starting a station any other way at any of these (Play, the keyboard) also counts and jumps ahead.
+//   4. The living picture and 5. the favorite star are only shown, never required: Next / Done, tapping the thing
+//      itself or tapping anywhere outside moves on.
 //   It ends with "All set!" and gives nothing (no notes: the user didn't want the outfits unlocking any faster).
 //   It shows once, only to new visitors (nothing played, saved or collected yet); Skip or Escape ends it for good.
 
@@ -12,7 +16,7 @@ import { icon } from './sprites.js';
 import { stage } from './reveal.js';
 
 const KEY = 'dalga:tour';
-const STEPS = 3;
+const STEPS = 5;
 
 /** Someone who has played, saved or collected anything before, or has seen the tour, doesn't get it
  *  (unless the address asks for it with ?tour, to try it out). */
@@ -54,19 +58,30 @@ export function startTour({ player, now }) {
 
   // the dimmed page with one lit thing: a frame around it (its box-shadow dims everything else), four see-through
   // blocks over the rest so a stray tap doesn't start something else, and the card that says what this is
-  const hole = make('tour-hole'), blocks = [0, 1, 2, 3].map(() => make('tour-block')), card = make('tour-card');
+  const hole = make('tour-hole tour-off'), blocks = [0, 1, 2, 3].map(() => make('tour-block')), card = make('tour-card');
   card.setAttribute('role', 'dialog');
   card.setAttribute('aria-label', t('tourLabel'));
   let cur = null, raf = 0, stop = null, over = false;
 
-  function frame() {
+  // The frame and the card glide to each new place instead of jumping (the user asked for smoother, 2026-11-30).
+  // They move in page coordinates, so scrolling carries them exactly and they only travel between targets;
+  // each frame closes ~1 - e^(-dt/85ms) of the gap (about a quarter second). Still motion: they jump.
+  let lastT = 0, boxAt = null, cardAt = null;
+  const mix = (a, b, k) => { const o = {}; for (const q in b) o[q] = Math.abs(b[q] - a[q]) < 0.5 ? b[q] : a[q] + (b[q] - a[q]) * k; return o; };
+  function frame(now) {
     raf = requestAnimationFrame(frame);
+    const dt = lastT ? Math.min(64, now - lastT) : 16;
+    lastT = now;
+    const k = document.documentElement.dataset.motion === 'still' ? 1 : 1 - Math.exp(-dt / 85);
     const target = cur?.el();
     if (!target || !target.isConnected) return;
-    const r = target.getBoundingClientRect(), p = 8, W = innerWidth, H = innerHeight;
-    const x = r.left - p, y = r.top - p, w = r.width + p * 2, h = r.height + p * 2;
+    const r = cur.kids ? kidsRect(target) : target.getBoundingClientRect(), p = 8, W = innerWidth, H = innerHeight;
+    const sx = scrollX, sy = scrollY;
+    const goal = { x: r.left - p + sx, y: r.top - p + sy, w: r.width + p * 2, h: r.height + p * 2 };
+    boxAt = boxAt ? mix(boxAt, goal, k) : goal;
+    const x = boxAt.x - sx, y = boxAt.y - sy, w = boxAt.w, h = boxAt.h;
+    Object.assign(hole.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px` });
     if (!cur.free) {
-      Object.assign(hole.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px` });
       const [top, bottom, left, right] = blocks;
       Object.assign(top.style, { left: '0', top: '0', width: '100%', height: `${Math.max(0, y)}px` });
       Object.assign(bottom.style, { left: '0', top: `${y + h}px`, width: '100%', height: `${Math.max(0, H - y - h)}px` });
@@ -74,22 +89,42 @@ export function startTour({ player, now }) {
       Object.assign(right.style, { left: `${x + w}px`, top: `${y}px`, width: `${Math.max(0, W - x - w)}px`, height: `${h}px` });
     }
     card.classList.remove('up', 'down');
-    if (cur.dock) { card.style.left = card.style.top = ''; return; }
+    if (cur.dock) { card.style.left = card.style.top = ''; cardAt = null; return; }
     const cw = card.offsetWidth, ch = card.offsetHeight;
+    // where the card goes, from where the thing really is (the frame may still be on its way)
+    const rx = r.left - p, ry = r.top - p, rh = r.height + p * 2;
+    let cl, ct;
     if (cur.center) {
-      card.style.left = `${r.left + (r.width - cw) / 2}px`;
-      card.style.top = `${r.top + (r.height - ch) / 2}px`;
-      return;
+      cl = r.left + (r.width - cw) / 2;
+      ct = r.top + (r.height - ch) / 2;
+    } else {
+      // beside it, with the tail pointing at it: above a small thing when there's room, else below
+      const pt = cur.point?.()?.getBoundingClientRect();
+      const cx = pt && pt.width ? pt.left + pt.width / 2 : r.left + r.width / 2;
+      cl = clamp(cx - cw / 2, 12, W - cw - 12);
+      const above = r.height < 140 && ry - 24 - ch > 8;
+      card.classList.add(above ? 'down' : 'up');
+      ct = above ? ry - 24 - ch : Math.min(ry + rh + 24, H - ch - 8);
+      card.style.setProperty('--tail', `${clamp(cx - cl - 10, 16, cw - 34)}px`);
     }
-    // beside it, with the tail pointing at it: above a small thing when there's room, else below
-    const cx = r.left + r.width / 2;
-    const left = clamp(cx - cw / 2, 12, W - cw - 12);
-    const fitsAbove = y - 24 - ch > 8;
-    const above = r.height < 140 && fitsAbove;
-    card.classList.add(above ? 'down' : 'up');
-    card.style.left = `${left}px`;
-    card.style.top = `${above ? y - 24 - ch : Math.min(y + h + 24, H - ch - 8)}px`;
-    card.style.setProperty('--tail', `${clamp(cx - left - 10, 16, cw - 34)}px`);
+    const cgoal = { x: cl + sx, y: ct + sy };
+    cardAt = cardAt ? mix(cardAt, cgoal, k) : cgoal;
+    card.style.left = `${cardAt.x - sx}px`;
+    card.style.top = `${cardAt.y - sy}px`;
+  }
+
+  // the buttons in a row, not the whole row: their union, kept inside the row (on a phone it scrolls sideways)
+  function kidsRect(row) {
+    const box = row.getBoundingClientRect();
+    let l = Infinity, tp = Infinity, rt = -Infinity, b = -Infinity;
+    for (const k of row.children) {
+      const q = k.getBoundingClientRect();
+      if (!q.width) continue;
+      l = Math.min(l, q.left); tp = Math.min(tp, q.top); rt = Math.max(rt, q.right); b = Math.max(b, q.bottom);
+    }
+    if (l === Infinity) return box;
+    l = Math.max(l, box.left); rt = Math.min(rt, box.right);
+    return { left: l, top: tp, right: rt, bottom: b, width: rt - l, height: b - tp };
   }
 
   function show(step) {
@@ -97,11 +132,16 @@ export function startTour({ player, now }) {
     cur = step;
     card.className = 'tour-card' + (step.cls ? ' ' + step.cls : '');
     card.innerHTML = step.html;
+    void card.offsetWidth;
+    card.classList.add('tour-in');   // each new card fades in and rises a little
     card.querySelector('.tour-skip')?.addEventListener('click', () => end('skipped'));
-    for (const e of [hole, ...blocks]) e.hidden = !!step.free;
+    for (const e of blocks) e.hidden = !!step.free;
     wrap.classList.toggle('touring', !step.dock);   // the radio's own captions wait while a card sits on the scene
-    if (!card.isConnected) document.body.append(hole, ...blocks, card);
-    if (!raf) frame();
+    if (!card.isConnected) {
+      document.body.append(hole, ...blocks, card);
+      requestAnimationFrame(() => requestAnimationFrame(() => hole.classList.toggle('tour-off', !!cur?.free)));   // the first dimming fades in
+    } else hole.classList.toggle('tour-off', !!step.free);
+    if (!raf) raf = requestAnimationFrame(frame);
     if (step.focus) card.querySelector(step.focus)?.focus({ preventScroll: true });
   }
   const count = n => `<div class="tour-top"><span>${fmt(n)} / ${fmt(STEPS)}</span><button class="tour-skip" type="button">${t('tourSkip')}</button></div>`;
@@ -110,13 +150,15 @@ export function startTour({ player, now }) {
     if (over) return;
     over = true;
     try { localStorage.setItem(KEY, how); } catch {}
-    stop?.(); stop = null; cur = null;
-    cancelAnimationFrame(raf); raf = 0;
-    for (const e of [hole, ...blocks, card]) e.remove();
+    stop?.(); stop = null;
+    for (const e of blocks) e.remove();
+    hole.classList.add('tour-off');
+    card.classList.add('tour-out');
+    setTimeout(() => { cancelAnimationFrame(raf); raf = 0; hole.remove(); card.remove(); }, 300);
     wrap.classList.remove('touring');
     removeEventListener('keydown', onKey, true);
   }
-  const onKey = e => { if (e.key === 'Escape' && cur) { e.preventDefault(); end('skipped'); } };
+  const onKey = e => { if (e.key === 'Escape' && cur && !over) { e.preventDefault(); end('skipped'); } };
   addEventListener('keydown', onKey, true);
 
   // a state change from the player, until stop() is called
@@ -132,21 +174,57 @@ export function startTour({ player, now }) {
       <div class="tour-hi"><span class="tour-hero"></span><div><h3>${t('tourHi')}</h3><p>${t('tourIntro')}</p></div></div>
       <div class="tour-act"><button class="tour-skip" type="button">${t('tourSkip')}</button><button class="tour-go" type="button">${t('tourGo')} ${icon('next', 14)}</button></div>` });
     card.querySelector('.tour-hero').replaceWith(heroCanvas());
-    card.querySelector('.tour-go').addEventListener('click', pick);
-    stop = onState(s => { if (s === 'loading' || s === 'playing') tuning(s); });
+    card.querySelector('.tour-go').addEventListener('click', country);
+    stop = onState(s => { if (busy(s)) tuning(s); });
   }
 
-  // ---- 1. pick any station: the page stays free; the card is docked at the bottom of the screen
-  function pick() {
-    const chosen = !!now().station;   // a station's own page: its Play is right there
-    if (!chosen) {
-      const head = document.querySelector('.browse-head');
-      if (head) scrollTo({ top: Math.max(0, head.getBoundingClientRect().top + scrollY - 12), behavior: 'smooth' });
-    }
-    show({ el: () => document.querySelector('.browse-head'), free: true, dock: true, cls: 'tour-dock', html: `${count(1)}
-      <p class="tour-text">${t('tourPick')} <span class="tour-down">${icon('arrow', 18)}</span></p>
-      <p class="tour-sub">${t(chosen ? 'tourPickPlay' : 'tourPickSub')}</p>` });
-    stop = onState(s => { if (s === 'loading' || s === 'playing') tuning(s); });
+  const busy = s => s === 'loading' || s === 'playing';
+  const scrollNear = (el, from) => { if (el) scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + scrollY - from), behavior: 'smooth' }); };
+  const nextBtn = () => `<div class="tour-act"><button class="tour-go" type="button">${t('tourNext')} ${icon('next', 12)}</button></div>`;
+  // a getting-started step: moves on with Next, with the step's own action, or straight to "tuning in" if a station starts
+  function startStep(step, next, listen) {
+    let gone = false;
+    const go = () => { if (gone || over) return; gone = true; next(); };
+    show(step);
+    card.querySelector('.tour-go')?.addEventListener('click', go);
+    const offAction = listen ? listen(go) : null;
+    const offState = onState(s => { if (busy(s)) tuning(s); });
+    stop = () => { offAction?.(); offState(); };
+  }
+
+  // ---- 1. a country: yours is shown; Change country opens the list, and closing it moves on
+  function country() {
+    const bar = $('places');
+    if (!bar || bar.hidden || !bar.children.length) return category();
+    scrollNear(bar, innerHeight * 0.42);
+    startStep({ el: () => $('places'), kids: true, point: () => $('places').querySelector('.place-all'), focus: '.tour-go',
+      html: `${count(1)}<p class="tour-text">${t('tourCountry')}</p><p class="tour-sub">${t('tourCountrySub')}</p>${nextBtn()}` },
+    category, go => {
+      const dlg = $('placeDialog'), closed = () => setTimeout(go, 120);
+      dlg.addEventListener('close', closed);
+      return () => dlg.removeEventListener('close', closed);
+    });
+  }
+  // ---- 2. a category: tap one, or Next keeps All
+  function category() {
+    if (over) return;
+    const cats = $('cats');
+    if (!cats || !cats.children.length) return station();
+    scrollNear(cats, innerHeight * 0.5);
+    startStep({ el: () => $('cats'), kids: true, focus: '.tour-go',
+      html: `${count(2)}<p class="tour-text">${t('tourCat')}</p><p class="tour-sub">${t('tourCatSub')}</p>${nextBtn()}` },
+    station, go => {
+      const picked = e => { if (e.target.closest('.cat')) setTimeout(go, 180); };
+      cats.addEventListener('click', picked);
+      return () => cats.removeEventListener('click', picked);
+    });
+  }
+  // ---- 3. a station: the shelves are lit, the card is docked at the bottom of the screen
+  function station() {
+    if (over) return;
+    scrollNear($('list'), 72);
+    startStep({ el: () => $('list'), dock: true, cls: 'tour-dock',
+      html: `${count(3)}<p class="tour-text">${t('tourStation')}</p><p class="tour-sub">${t('tourStationSub')}</p>` }, () => {});
   }
   // while it connects: a word on the scene, nothing dimmed; a station that doesn't answer sends you back to step 1
   function tuning(s) {
@@ -155,7 +233,7 @@ export function startTour({ player, now }) {
     show({ el: () => wrap, free: true, center: true, html: `<p class="tour-text">${t('tourTuning')}</p>` });
     stop = onState(st => {
       if (st === 'playing') { stop?.(); stop = null; setTimeout(picture, 700); }
-      if (st === 'error') pick();
+      if (st === 'error') station();
     });
   }
 
@@ -173,13 +251,13 @@ export function startTour({ player, now }) {
   function picture() {
     if (over) return;
     showOnly({ el: () => wrap, ev: 'pointerdown', btn: `${t('tourNext')} ${icon('next', 12)}`,
-      html: `${count(2)}<p class="tour-text">${t('tourScene')}</p><p class="tour-sub">${t('tourSceneSub')}</p>` }, star);
+      html: `${count(4)}<p class="tour-text">${t('tourScene')}</p><p class="tour-sub">${t('tourSceneSub')}</p>` }, star);
   }
   function star() {
     const fav = $('favBtn');
     if (!fav || fav.hidden) return done();
     showOnly({ el: () => fav, btn: t('tourDone'),
-      html: `${count(3)}<p class="tour-text">${t('tourFav')}</p><p class="tour-sub">${t('tourFavSub')}</p>` }, done);
+      html: `${count(5)}<p class="tour-text">${t('tourFav')}</p><p class="tour-sub">${t('tourFavSub')}</p>` }, done);
   }
 
   // ---- done: a last word in the middle of the scene
