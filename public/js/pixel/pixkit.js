@@ -2,6 +2,17 @@
 // listen to the stream, the sky, sprites, the little radio itself and country flags.
 
 export const FPS = 20;
+
+/** How far a prop has turned (or travelled) when its speed follows the music. The speed eases towards `rate` and
+ *  the turning adds up frame by frame, so it speeds up and slows down smoothly. (Working it out as time × a speed
+ *  that changes every frame made windmills and the roller coaster leap about.) Keeps its state on the prop. */
+export function turned(p, t, rate, ease = 0.04) {
+  const dt = p.lastT == null ? 0 : Math.min(0.25, Math.max(0, t - p.lastT));
+  p.lastT = t;
+  p.rate = p.rate == null ? rate : p.rate + (rate - p.rate) * ease;
+  p.phase = (p.phase || 0) + p.rate * dt;
+  return p.phase;
+}
 export const H = 80;
 export const CW = 64;   // the world is generated in 64-pixel chunks
 export const PAR = { far: 0.1, mid: 0.3, near: 0.62, ground: 1, front: 1.35 };

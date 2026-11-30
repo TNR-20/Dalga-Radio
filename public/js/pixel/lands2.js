@@ -1,7 +1,7 @@
 // More places, from all over the world. Many are picked by the station's country
 // (a Japanese station takes the radio down a neon alley, a Kenyan one on safari), the rest by genre.
 
-import { CW, H, bayer, noise, terrain, pick, tod, drawText, canRender, drawPerson, personLook, drawFlag } from './pixkit.js';
+import { CW, H, bayer, noise, terrain, pick, tod, drawText, canRender, drawPerson, personLook, drawFlag, turned } from './pixkit.js';
 import { LANDS, drawWater, skyline, glowDown, mountains, hills, smokeProp, STEPPE_PAL } from './lands.js';
 
 const NEON = ['#FF3A8A', '#3AE8FF', '#F2E23A', '#8A5AFF', '#3AFF8A', '#FF8A3A'];
@@ -423,7 +423,7 @@ LANDS.train = {
     mill(px, sx, p, J, c, e, t) {
       px.rect(sx - 1, p.y, 3, 14, c.night ? '#6A6A78' : '#E8E0D0');
       if (p.boost > 0) { p.boost--; p.spin = (p.spin || 0) + 0.3; }
-      const a = t * (0.8 + e.level * 2) + (p.spin || 0);
+      const a = turned(p, t, 0.5 + e.level * 0.9) + (p.spin || 0);
       for (let k = 0; k < 4; k++) { const ang = a + k * Math.PI / 2; px.line(sx, p.y, sx + Math.round(Math.cos(ang) * 8), p.y + Math.round(Math.sin(ang) * 8), c.night ? '#8A8A9A' : '#F4F4F4'); }
     },
   },
@@ -459,7 +459,7 @@ LANDS.fair = {
         if (c.phase !== 'day') px.set(x, y - 1, (k + e.beats) % 2 ? '#FFF1B0' : pal[k % 5]);
       }
     },
-    coaster(px, sx, p, J, c, e, t) { const x = Math.round((t * (20 + e.level * 30)) % CW), y = Math.round(44 + Math.sin(x / 10) * 10); px.rect(sx + x - 3, y - 3, 7, 3, '#F2B23E'); px.set(sx + x - 2, y - 4, '#E2B48A'); px.set(sx + x + 1, y - 4, '#E2B48A'); },
+    coaster(px, sx, p, J, c, e, t) { const x = Math.round(turned(p, t, 12 + e.level * 10) % CW), y = Math.round(44 + Math.sin(x / 10) * 10); px.rect(sx + x - 3, y - 3, 7, 3, '#F2B23E'); px.set(sx + x - 2, y - 4, '#E2B48A'); px.set(sx + x + 1, y - 4, '#E2B48A'); },
     carousel(px, sx, p, J, c, e, t) { for (let k = 0; k < 5; k++) { const x = sx + 3 + k * 8, y = 58 + Math.round(Math.sin(t * 2 + k) * 2); px.rect(x + 1, 54, 1, 14, '#C9A04A'); px.rect(x - 1, y, 5, 3, ['#F4F4F4', '#F2B23E', '#E2553A'][k % 3]); px.set(x - 2, y - 1, '#F4F4F4'); } },
     bulbs(px, sx, p, J, c, e) { const pal = ['#E2553A', '#F2B23E', '#3AA197', '#5A8AE0']; for (let x = 0; x < CW; x += 4) { const d = (x - 32) / 32; px.set(sx + x, Math.round(50 + (1 - d * d) * 5), c.phase === 'day' ? '#C8C0B0' : pal[(x / 4 + e.beats) % 4]); } },
   },

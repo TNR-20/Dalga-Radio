@@ -574,10 +574,10 @@
   [data-skin="pixel"] #randomBtn { grid-column: auto; grid-row: auto; }
 }
 
-/* the die: hops on hover like the logo; pressed, it rolls: up, a quarter turn at a time, and down.
-   steps(1) holds each pose, so it moves in pixel-game jumps (the faces change in main.js, every 90 ms). */
+/* the die: hops on hover like the logo; pressed, it rolls, as smoothly as its bounce: it crouches, springs up
+   turning once while its faces flick (main.js, every 110 ms), lands on its new face with a squash and rebounds. */
 [data-skin="pixel"] #randomBtn:hover [data-icon] { animation: px-hop 0.4s steps(2); }
-[data-skin="pixel"] #randomBtn.rolling [data-icon] { animation: px-roll 0.45s steps(1, end); }
+[data-skin="pixel"] #randomBtn.rolling [data-icon] { animation: px-roll 0.85s both; }
 /* the die hops now and then, so it gets noticed: about every 45 s while you listen (the first one ~25 s after the
    page opens), and every 5 s before anything has played: there's a whole world in it. Never while hovered or
    rolling; Calm and Still motion turn it off with every other animation. */
@@ -601,11 +601,12 @@
   99.64% { transform: scale(1.12, 0.86); animation-timing-function: ease-out; }
   99.84% { transform: translateY(-2px) scale(0.98, 1.02); animation-timing-function: ease-in-out; }
 }
-@keyframes px-roll {
-  0% { transform: translateY(-4px) rotate(0deg); }
-  20% { transform: translateY(-10px) rotate(90deg); }
-  40% { transform: translateY(-12px) rotate(180deg); }
-  60% { transform: translateY(-8px) rotate(270deg); }
-  80% { transform: translateY(-3px) rotate(360deg); }
-  100% { transform: none; }
+@keyframes px-roll {   /* the same three functions in every step, so the turn goes all the way round */
+  0% { transform: translateY(0) rotate(0deg) scale(1, 1); animation-timing-function: ease-out; }
+  14% { transform: translateY(0) rotate(-12deg) scale(1.14, 0.82); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  48% { transform: translateY(-15px) rotate(200deg) scale(0.95, 1.06); animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); }
+  60% { transform: translateY(-16px) rotate(275deg) scale(1, 1); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  78% { transform: translateY(0) rotate(360deg) scale(1.14, 0.86); animation-timing-function: ease-out; }
+  90% { transform: translateY(-2px) rotate(360deg) scale(0.98, 1.02); animation-timing-function: ease-in-out; }
+  100% { transform: translateY(0) rotate(360deg) scale(1, 1); }
 }

@@ -4,7 +4,7 @@
 // Most bring their own way to travel: RIDES[mode](px, J, k) draws the radio and what it rides, and returns
 // { top, box? } (journey.js calls it). EXTRAS[extra] draws something the radio carries on foot.
 
-import { CW, H, bayer, noise, terrain, pick, tod, drawPerson, personLook, BALLOON, DEER } from './pixkit.js';
+import { CW, H, bayer, noise, terrain, pick, tod, drawPerson, personLook, BALLOON, DEER, turned } from './pixkit.js';
 import { LANDS, drawWater } from './lands.js';
 
 export const RIDES = {};
@@ -810,7 +810,7 @@ LANDS.island = {
       px.rect(sx - 3, p.y - 12, 7, 12, white); px.rect(sx - 1, p.y - 4, 2, 4, c.night ? '#F2C25E' : '#2A5AB8');
       for (let j = 0; j < 4; j++) px.rect(sx - 3 + j, p.y - 13 - j, 7 - j * 2, 1, thatch);
       if (p.boost > 0) { p.boost--; p.spin = (p.spin || 0) + 0.3; }
-      const a = t * (0.6 + e.level * 1.6) + (p.spin || 0);
+      const a = turned(p, t, 0.45 + e.level * 0.8) + (p.spin || 0);
       for (let k = 0; k < 6; k++) { const ang = a + k * Math.PI / 3, ex = sx + 4 + Math.round(Math.cos(ang) * 9), ey = p.y - 12 + Math.round(Math.sin(ang) * 9); px.line(sx + 4, p.y - 12, ex, ey, '#5A4A3A'); px.set(ex, ey, white); }
     },
   },
@@ -886,7 +886,7 @@ LANDS.fields = {
       for (let j = 0; j < 18; j++) px.rect(sx - 3 - Math.floor(j / 6), p.y - 18 + j, 7 + Math.floor(j / 6) * 2, 1, body);
       px.rect(sx - 2, p.y - 21, 5, 3, body); px.set(sx, p.y - 4, c.night ? '#F2C25E' : '#2A2A2A');
       if (p.boost > 0) { p.boost--; p.spin = (p.spin || 0) + 0.3; }
-      const a = t * (0.5 + e.level * 1.5) + (p.spin || 0);
+      const a = turned(p, t, 0.4 + e.level * 0.75) + (p.spin || 0);
       for (let k = 0; k < 4; k++) { const ang = a + k * Math.PI / 2, ex = sx + Math.round(Math.cos(ang) * 12), ey = p.y - 19 + Math.round(Math.sin(ang) * 12); px.line(sx, p.y - 19, ex, ey, sail); px.line(sx + Math.round(Math.cos(ang + 0.25) * 4), p.y - 19 + Math.round(Math.sin(ang + 0.25) * 4), ex + Math.round(Math.cos(ang + 1.6) * 2), ey + Math.round(Math.sin(ang + 1.6) * 2), sail); }
     },
   },

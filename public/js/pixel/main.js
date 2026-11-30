@@ -192,11 +192,11 @@ die?.addEventListener('click', () => {
   void die.offsetWidth;   // restart the animation on a quick second press
   die.classList.add('rolling');
   let k = 0;
-  rolling = setInterval(() => {
-    if (++k < 5) return face(1 + Math.floor(Math.random() * 6));
+  rolling = setInterval(() => {   // faces flick while it's in the air; the last one shows as it lands (~0.66 s)
+    if (++k < 6) return face(1 + Math.floor(Math.random() * 6));
     clearInterval(rolling);
     face(land);
-  }, 90);
+  }, 110);
 });
 // after a roll the hover hop waits until the pointer has left, so it doesn't bounce again straight away
 die?.addEventListener('animationend', e => { if (e.animationName === 'px-roll' && !die.matches(':hover')) die.classList.remove('rolling'); });
