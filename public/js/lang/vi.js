@@ -264,6 +264,7 @@ export default {
 
   footDir: 'Danh bạ đài của hơn 200 quốc gia:',
   footData: 'Lịch phát sóng và tên bài hát lấy từ nguồn công khai của từng đài.',
+  footAbout: 'Giới thiệu Dalga', footPrivacy: 'Quyền riêng tư', adLabel: 'Quảng cáo',
   errStation: '{name} hiện không phản hồi. Hãy thử đài khác.',
   reconnecting: 'Mất tín hiệu — đang kết nối lại…',
   autoplayBlocked: 'Nhấn phát để bắt đầu nghe.',

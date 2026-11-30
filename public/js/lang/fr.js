@@ -268,6 +268,7 @@ export default {
 
   footDir: 'Annuaire des stations de plus de 200 pays :',
   footData: 'Les programmes et les titres viennent des flux publics de chaque station.',
+  footAbout: 'À propos de Dalga', footPrivacy: 'Confidentialité', adLabel: 'Publicités',
   errStation: '{name} ne répond pas pour le moment. Essaie une autre station.',
   reconnecting: 'Signal perdu — reconnexion…',
   autoplayBlocked: 'Appuie sur lecture pour commencer l’écoute.',

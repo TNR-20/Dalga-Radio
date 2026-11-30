@@ -266,6 +266,7 @@ export default {
 
   footDir: 'Kanalkatalog för 200+ länder:',
   footData: 'Tablåer och låttitlar kommer från varje kanals öppna flöden.',
+  footAbout: 'Om Dalga', footPrivacy: 'Integritet', adLabel: 'Annonser',
   errStation: '{name} svarar inte just nu. Prova en annan kanal.',
   reconnecting: 'Signalen bröts — ansluter igen…',
   autoplayBlocked: 'Tryck på spela för att börja lyssna.',

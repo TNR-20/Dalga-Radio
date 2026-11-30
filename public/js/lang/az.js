@@ -264,6 +264,7 @@ export default {
 
   footDir: '200+ ölkənin radio kataloqu:',
   footData: 'Yayım proqramları və mahnı adları hər radionun açıq mənbələrindən gəlir.',
+  footAbout: 'Dalga haqqında', footPrivacy: 'Məxfilik siyasəti', adLabel: 'Reklamlar',
   errStation: '{name} hazırda cavab vermir. Başqa radio yoxla.',
   reconnecting: 'Siqnal kəsildi — yenidən qoşulur…',
   autoplayBlocked: 'Dinləmək üçün oxut düyməsinə bas.',

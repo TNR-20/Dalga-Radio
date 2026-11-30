@@ -267,6 +267,7 @@ export default {
 
   footDir: 'Senderverzeichnis für über 200 Länder:',
   footData: 'Programme und Songtitel kommen aus den öffentlichen Feeds der Sender.',
+  footAbout: 'Über Dalga', footPrivacy: 'Datenschutz', adLabel: 'Anzeigen',
   errStation: '{name} antwortet gerade nicht. Versuch es mit einem anderen Sender.',
   reconnecting: 'Signal unterbrochen – verbinde neu…',
   autoplayBlocked: 'Drücke auf Play, um zuzuhören.',

@@ -1379,8 +1379,17 @@ function fillIcons(root = document) {
   for (const el of root.querySelectorAll('[data-icon]')) el.innerHTML = icon(el.dataset.icon, Number(el.dataset.size) || 18);
 }
 
+/** The footer's About and Privacy pages exist in English and Turkish: Turkish speakers get theirs. */
+function renderFootLinks() {
+  for (const a of document.querySelectorAll('[data-href-tr]')) {
+    a.dataset.hrefEn ??= a.getAttribute('href');
+    a.setAttribute('href', getLang() === 'tr' ? a.dataset.hrefTr : a.dataset.hrefEn);
+  }
+}
+
 function renderAll() {
   applyI18n();
+  renderFootLinks();
   $('#langLabel').textContent = getLang().toUpperCase();
   renderThemeBtn();
   renderBrowse();

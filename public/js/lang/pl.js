@@ -274,6 +274,7 @@ export default {
 
   footDir: 'Katalog stacji z ponad 200 krajów:',
   footData: 'Ramówki i tytuły piosenek pochodzą z publicznych źródeł każdej stacji.',
+  footAbout: 'O Dalga', footPrivacy: 'Prywatność', adLabel: 'Reklamy',
   errStation: '{name} teraz nie odpowiada. Spróbuj innej stacji.',
   reconnecting: 'Sygnał zerwany — łączę ponownie…',
   autoplayBlocked: 'Naciśnij „Graj”, żeby zacząć słuchać.',

@@ -264,6 +264,7 @@ export default {
 
   footDir: '200+ ülkenin radyo dizini:',
   footData: 'Yayın akışı ve şarkı bilgileri radyoların herkese açık kaynaklarından gelir.',
+  footAbout: 'Dalga hakkında', footPrivacy: 'Gizlilik politikası', adLabel: 'Reklamlar',
   errStation: '{name} şu an yanıt vermiyor. Başka bir radyo dene.',
   reconnecting: 'Sinyal koptu — yeniden bağlanıyor…',
   autoplayBlocked: 'Dinlemek için çal tuşuna bas.',

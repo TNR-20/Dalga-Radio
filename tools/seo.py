@@ -16,6 +16,15 @@ stations (TOP_STATIONS) that play in a browser (https). Also writes sitemap.xml,
 404.html (the app, with a "not found" note, so unknown addresses answer 404 instead of the
 home page) and _headers (keeps the *.pages.dev copies out of search results).
 
+Also the plain text pages every site with ads needs, in English and Turkish: /privacy/ (/tr/gizlilik/) and
+/about/ (/tr/hakkinda/), linked from the footer.
+
+Ads (Google AdSense, since 2026-11-30): every page gets the AdSense script in its <head> (that is how AdSense
+recognises the site and shows its consent message in the EEA, UK and Switzerland). The app pages also get the
+ad boxes and js/ads.js, which fills them: one tall ad in each empty margin beside the player on wide screens,
+one in the "about" text on narrower ones. The text pages and the 404 page carry no ads. Local runs
+(server.py) never see any of it.
+
 Turkish lines never attach a suffix to a {country} or {name}: the phrasing works around it.
 """
 import html
@@ -40,6 +49,11 @@ HOME_COUNTRIES = 24      # countries linked from the home page
 OG_IMAGE = "og-image.png"
 NAMES_FILE = os.path.join(ROOT, "data", "country_names.json")
 EN_SLUG = {"TR": "turkey"}   # what English speakers search for
+# Google AdSense publisher: the owner's AdSense account (the same one as Search Console). public/ads.txt names it
+# too; the ad unit ids live in public/js/ads.js.
+ADSENSE_CLIENT = "ca-pub-9236645995870114"
+CONTACT = "tanerapps20@gmail.com"   # shown on the privacy and about pages (the owner's choice)
+POLICY_DATE = {"en": "30 November 2026", "tr": "30 Kasım 2026"}
 
 esc = lambda s: html.escape(str(s), quote=True)  # noqa: E731
 
@@ -105,6 +119,10 @@ T = {
         "nf_h2": "This page isn't here",
         "nf_p": ("It may have moved, or the station has left the directory. The radio still works: pick a station "
                  "above, or browse by country."),
+        "ad_label": "Advertisements",
+        "doc_back": "Listen to the radio",
+        "about_link": "About Dalga",
+        "privacy_link": "Privacy policy",
     },
     "tr": {
         "locale": "tr_TR",
@@ -152,6 +170,133 @@ T = {
         "nf_title": f"Sayfa bulunamadı | {SITE_NAME}",
         "nf_h2": "Bu sayfa burada değil",
         "nf_p": "Taşınmış ya da istasyon rehberden çıkmış olabilir. Radyo çalışıyor: yukarıdan bir istasyon seç ya da ülkelere göz at.",
+        "ad_label": "Reklamlar",
+        "doc_back": "Radyoyu dinle",
+        "about_link": "Dalga hakkında",
+        "privacy_link": "Gizlilik politikası",
+    },
+}
+
+# ------------------------------------------------------------------ the text pages (privacy policy, about)
+# Plain HTML per language. {mail} is the contact link, {n} the number of countries, {privacy}/{index} addresses.
+
+PRIVACY_PATH = {"en": "/privacy/", "tr": "/tr/gizlilik/"}
+ABOUT_PATH = {"en": "/about/", "tr": "/tr/hakkinda/"}
+
+DOCS = {
+    "en": {
+        "privacy_title": f"Privacy Policy | {SITE_NAME}",
+        "privacy_desc": ("What Dalga Playful Radio keeps (only settings in your own browser), which services your browser "
+                         "talks to when you listen, and how Google AdSense ads and cookies work on dalgaradio.com."),
+        "privacy": """<h1 id="aboutTitle">Privacy policy</h1>
+<p class="doc-date">Last updated: {date}</p>
+<p>Dalga Playful Radio (dalgaradio.com) is a free website for listening to radio stations from around the world. This page explains what the site keeps, what other services see when you use it, and how ads work here. Questions are welcome at {mail}.</p>
+<h3>No account, nothing to sign up for</h3>
+<p>Dalga has no accounts, sign-up or newsletter. We don't ask for your name, email address or location.</p>
+<h3>What stays in your browser</h3>
+<p>Your settings are saved in your own browser's local storage, so they are still there on your next visit: language, theme and display choices, volume, favorite and recently played stations, the country you picked, and the notes and outfits your little radio collects. They never leave your device and we can't see them. Clearing this site's data in your browser removes them.</p>
+<h3>Services your browser talks to</h3>
+<p>To play radio, your browser connects to other services directly. Like any website, each of them sees your IP address and basic browser details:</p>
+<ul>
+<li>The radio stations themselves: the sound comes straight from each station's own stream server or streaming provider.</li>
+<li><a href="https://www.radio-browser.info/" target="_blank" rel="noopener">Radio Browser</a>, the open station directory, for station lists and search.</li>
+<li>Stations' public program guide and song title feeds (for example SomaFM, KEXP, NTS, Radio France and ABC), to show what's on.</li>
+<li>Cloudflare, which hosts dalgaradio.com and runs the small helpers that fetch station logos and some program guides. Cloudflare may keep short-lived logs for security and reliability.</li>
+<li>Google Fonts and jsDelivr, which deliver the site's fonts, country flags and a streaming library.</li>
+</ul>
+<p>Dalga doesn't use analytics or tracking scripts of its own.</p>
+<h3>Ads</h3>
+<p>Dalga is free because of ads from Google AdSense. They appear beside the player on wide screens and under the station information on smaller ones. They are never inside the player and don't play sound.</p>
+<ul>
+<li>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.</li>
+<li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet.</li>
+<li>You can opt out of personalised advertising in Google's <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Ads Settings</a>. You can also opt out of some other vendors' cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">www.aboutads.info</a> (in Europe, <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener">www.youronlinechoices.eu</a>).</li>
+<li>Google explains <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how it uses information from sites that use its services</a>.</li>
+</ul>
+<p>If you opt out, you may still see ads, but they won't be personalised.</p>
+<h3>Your choices in Europe, the UK and Switzerland</h3>
+<p>If you visit from the European Economic Area, the United Kingdom or Switzerland, Google's consent message (a certified consent management platform) first asks whether ads may use cookies and personal data. Ads use them for personalisation only if you agree, and you can change your answer at any time.</p>
+<button type="button" class="pillbtn" id="consentBtn" hidden>Change your cookie choices</button>
+<h3>Children</h3>
+<p>Dalga is a site for a general audience and isn't directed at children under 13 (16 in some countries). We don't knowingly collect personal information from children.</p>
+<h3>Changes and contact</h3>
+<p>If this policy changes, the new version will be on this page with a new date. For questions or requests, email {mail}.</p>""",
+        "about_title": f"About {SITE_NAME} — Free Live Radio in Pixels",
+        "about_desc": ("Dalga Playful Radio is a free website for live radio from {n} countries, drawn in pixels. How it "
+                       "works, where the stations and program guides come from, and how to get in touch."),
+        "about": """<h1 id="aboutTitle">About Dalga</h1>
+<p>Dalga Playful Radio is a free website for listening to live radio from Türkiye and {n} countries, drawn in pixels. Pick a station and it plays: no sign-up, nothing to install.</p>
+<h3>How it works</h3>
+<ul>
+<li>Stations play straight from their own streams. Dalga doesn't record, store or change them.</li>
+<li>The stations come from <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">Radio Browser</a>, an open directory run by its community, plus a hand-picked selection.</li>
+<li>Program guides and song titles come from each station's public feeds, so what you see is what the station publishes.</li>
+<li>A little pixel world above the player moves with the music and changes with where the station is.</li>
+</ul>
+<h3>Free, with a few ads</h3>
+<p>Dalga is free to use. To keep it that way, it shows a few ads from Google AdSense: beside the player on wide screens, and under the station information on smaller ones. They are never inside the player and never play sound. The <a href="{privacy}">privacy policy</a> explains how ads use cookies.</p>
+<h3>Stations</h3>
+<p>Missing a station, or found one that doesn't play? Most stations come from Radio Browser, where anyone can add or fix one at <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>. For anything else, write to us.</p>
+<h3>Contact</h3>
+<p>Email: {mail}</p>
+<p><a class="about-more" href="{index}">Radio by country ›</a></p>""",
+    },
+    "tr": {
+        "privacy_title": f"Gizlilik Politikası | {SITE_NAME}",
+        "privacy_desc": ("Dalga Playful Radio neleri saklar (yalnızca kendi tarayıcındaki ayarlar), dinlerken tarayıcın "
+                         "hangi hizmetlere bağlanır, dalgaradio.com'da Google AdSense reklamları ve çerezler nasıl çalışır."),
+        "privacy": """<h1 id="aboutTitle">Gizlilik politikası</h1>
+<p class="doc-date">Son güncelleme: {date}</p>
+<p>Dalga Playful Radio (dalgaradio.com), dünyanın dört bir yanından radyo dinlemek için ücretsiz bir web sitesi. Bu sayfa sitenin neleri sakladığını, siteyi kullanırken başka hizmetlerin neleri gördüğünü ve reklamların burada nasıl çalıştığını anlatır. Soruların için: {mail}.</p>
+<h3>Hesap yok, üyelik yok</h3>
+<p>Dalga'da hesap, üyelik ya da bülten yok. Adını, e-posta adresini ya da konumunu sormayız.</p>
+<h3>Tarayıcında kalanlar</h3>
+<p>Ayarların, bir sonraki ziyaretinde de yerinde olsun diye kendi tarayıcının yerel depolamasına kaydedilir: dil, tema ve görünüm seçimlerin, ses düzeyi, favori ve son dinlediğin radyolar, seçtiğin ülke, küçük radyonun topladığı notalar ve kıyafetler. Bunlar cihazından hiç çıkmaz, biz göremeyiz. Tarayıcında bu sitenin verilerini silersen bunlar da silinir.</p>
+<h3>Tarayıcının bağlandığı hizmetler</h3>
+<p>Radyo çalmak için tarayıcın başka hizmetlere doğrudan bağlanır. Her web sitesinde olduğu gibi, bunların her biri IP adresini ve temel tarayıcı bilgilerini görür:</p>
+<ul>
+<li>Radyo istasyonlarının kendisi: ses doğrudan her istasyonun kendi yayın sunucusundan ya da yayın sağlayıcısından gelir.</li>
+<li>İstasyon listeleri ve arama için açık istasyon rehberi <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">Radio Browser</a>.</li>
+<li>Şu an ne çaldığını göstermek için istasyonların herkese açık yayın akışı ve şarkı bilgisi kaynakları (örneğin SomaFM, KEXP, NTS, Radio France ve ABC).</li>
+<li>Cloudflare: dalgaradio.com'u barındırır, istasyon logolarını ve bazı yayın akışlarını getiren küçük yardımcıları çalıştırır. Güvenlik ve sorunsuz çalışma için kısa süreli kayıtlar tutabilir.</li>
+<li>Google Fonts ve jsDelivr: sitenin yazı tiplerini, ülke bayraklarını ve bir yayın kitaplığını sunar.</li>
+</ul>
+<p>Dalga'nın kendine ait bir analiz ya da izleme kodu yok.</p>
+<h3>Reklamlar</h3>
+<p>Dalga'nın ücretsiz olmasını Google AdSense reklamları sağlıyor. Reklamlar geniş ekranlarda çaların yanında, küçük ekranlarda istasyon bilgilerinin altında görünür. Hiçbir zaman çaların içinde olmaz ve ses çalmaz.</p>
+<ul>
+<li>Google dahil üçüncü taraf sağlayıcılar, bu siteye ya da başka sitelere önceki ziyaretlerine göre reklam göstermek için çerez kullanır.</li>
+<li>Google'ın reklam çerezlerini kullanması, Google'ın ve iş ortaklarının sana bu siteye ve/veya internetteki başka sitelere yaptığın ziyaretlere göre reklam göstermesini sağlar.</li>
+<li>Kişiselleştirilmiş reklamları Google'ın <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Reklam Ayarları</a> sayfasından kapatabilirsin. Bazı başka sağlayıcıların kişiselleştirilmiş reklam çerezlerini de <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">www.aboutads.info</a> adresinden (Avrupa'da <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener">www.youronlinechoices.eu</a>) kapatabilirsin.</li>
+<li>Google, <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">hizmetlerini kullanan sitelerden gelen bilgileri nasıl kullandığını</a> anlatıyor.</li>
+</ul>
+<p>Kapatsan da reklam görebilirsin, ama bunlar kişiselleştirilmiş olmaz.</p>
+<h3>Avrupa, Birleşik Krallık ve İsviçre'deki seçimlerin</h3>
+<p>Avrupa Ekonomik Alanı, Birleşik Krallık ya da İsviçre'den giriyorsan, Google'ın onay mesajı (sertifikalı bir onay yönetim platformu) önce reklamların çerez ve kişisel veri kullanıp kullanamayacağını sorar. Reklamlar bunları kişiselleştirme için ancak sen kabul edersen kullanır; cevabını istediğin zaman değiştirebilirsin.</p>
+<button type="button" class="pillbtn" id="consentBtn" hidden>Çerez seçimlerini değiştir</button>
+<h3>Çocuklar</h3>
+<p>Dalga genel kitleye yönelik bir sitedir; 13 yaşından (bazı ülkelerde 16) küçük çocuklara yönelik değildir. Çocuklardan bilerek kişisel bilgi toplamayız.</p>
+<h3>Değişiklikler ve iletişim</h3>
+<p>Bu politika değişirse yeni hali, yeni tarihiyle bu sayfada olur. Soruların ve isteklerin için e-posta: {mail}.</p>""",
+        "about_title": f"{SITE_NAME} Hakkında — Ücretsiz Canlı Radyo, Piksel Piksel",
+        "about_desc": ("Dalga Playful Radio, {n} ülkeden canlı radyoyu piksel çizimlerle dinleyebileceğin ücretsiz bir site. "
+                       "Nasıl çalışır, istasyonlar ve yayın akışları nereden gelir, bize nasıl ulaşırsın."),
+        "about": """<h1 id="aboutTitle">Dalga hakkında</h1>
+<p>Dalga Playful Radio, Türkiye ve {n} ülkeden canlı radyoyu piksel çizimlerle dinleyebileceğin ücretsiz bir web sitesi. Bir istasyon seç, hemen çalsın: üyelik yok, kurulum yok.</p>
+<h3>Nasıl çalışır</h3>
+<ul>
+<li>İstasyonlar doğrudan kendi yayınlarından çalar. Dalga yayınları kaydetmez, saklamaz, değiştirmez.</li>
+<li>İstasyonlar, topluluğu tarafından yürütülen açık rehber <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">Radio Browser</a>'dan ve elle seçilmiş bir listeden gelir.</li>
+<li>Yayın akışları ve şarkı bilgileri istasyonların herkese açık kaynaklarından gelir; yani gördüğün, istasyonun yayımladığıdır.</li>
+<li>Çaların üstündeki küçük piksel dünya müzikle birlikte hareket eder, istasyonun ülkesine göre değişir.</li>
+</ul>
+<h3>Ücretsiz, birkaç reklamla</h3>
+<p>Dalga'yı kullanmak ücretsiz. Böyle kalsın diye Google AdSense'ten birkaç reklam gösterir: geniş ekranlarda çaların yanında, küçük ekranlarda istasyon bilgilerinin altında. Reklamlar hiçbir zaman çaların içinde olmaz ve ses çalmaz. Reklamların çerezleri nasıl kullandığını <a href="{privacy}">gizlilik politikası</a> anlatıyor.</p>
+<h3>İstasyonlar</h3>
+<p>Aradığın bir istasyon yok mu, ya da çalmayan bir istasyon mu buldun? İstasyonların çoğu Radio Browser'dan gelir; herkes <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a> adresinde istasyon ekleyip düzeltebilir. Başka her şey için bize yaz.</p>
+<h3>İletişim</h3>
+<p>E-posta: {mail}</p>
+<p><a class="about-more" href="{index}">Ülkelere göre radyolar ›</a></p>""",
     },
 }
 
@@ -364,6 +509,50 @@ def about(inner):
     return f'<section class="about" aria-labelledby="aboutTitle">\n{inner}\n</section>\n'
 
 
+# ------------------------------------------------------------------ ads
+
+def adsense_head(template):
+    """The AdSense script (and the account tag) in every page's <head>."""
+    tags = (f'<meta name="google-adsense-account" content="{ADSENSE_CLIENT}">\n'
+            f'  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" '
+            'crossorigin="anonymous"></script>\n')
+    assert "</head>" in template
+    return template.replace("</head>", "  " + tags + "</head>", 1)
+
+
+def ad_box(lang, kind):
+    """Empty ad boxes; js/ads.js puts the ad in when the box is on screen. The label follows the UI language."""
+    label = f'<p class="ad-label" data-i18n="adLabel">{esc(T[lang]["ad_label"])}</p>'
+    if kind == "about":
+        return f'<div class="ad-slot ad-about" data-slot="about">{label}</div>\n'
+    return "".join(f'<aside class="ad-slot ad-rail ad-rail-{side}" data-slot="rail">{label}</aside>\n' for side in "lr")
+
+
+def with_about_ad(about_html, lang):
+    """One ad in the about text: after its first paragraphs (before the first list heading)."""
+    box = ad_box(lang, "about")
+    for mark in ("<h3", '<p class="about-lang"', "\n</section>"):
+        if mark in about_html:
+            return about_html.replace(mark, box + mark, 1)
+    return about_html
+
+
+def doc_body(page, inner, lang):
+    """A text page: the header (logo, and a way back to the radio instead of the player's buttons), one card of
+    text and a footer. No player, no ads; js/doc.js draws the logo."""
+    L, home = T[lang], home_path(lang)
+    assert '<a class="brand" href="./">' in page
+    page = page.replace('<a class="brand" href="./">', f'<a class="brand" href="{home}">', 1)
+    page, found = re.subn(r'<nav class="top-nav".*?</nav>', f'<a class="doc-back" href="{home}">{esc(L["doc_back"])} ›</a>',
+                          page, count=1, flags=re.S)
+    assert found == 1
+    start, end = page.index("</header>") + len("</header>"), page.index("</body>")
+    foot = (f'<footer class="foot"><a href="{ABOUT_PATH[lang]}">{esc(L["about_link"])}</a> · '
+            f'<a href="{PRIVACY_PATH[lang]}">{esc(L["privacy_link"])}</a> · <a href="{home}">dalgaradio.com</a></footer>')
+    return (page[:start] + f'\n\n  <main class="about doc" aria-labelledby="aboutTitle">\n{inner}\n  </main>\n\n  {foot}\n</div>\n'
+            '<script type="module" src="js/doc.js"></script>\n' + page[end:])
+
+
 # ------------------------------------------------------------------ the page itself
 
 class Writer:
@@ -372,7 +561,7 @@ class Writer:
         self.urls = []
 
     def page(self, path, *, lang, title, desc, about_html, alternates=None, route=None, ld=(), h1=None,
-             robots=None, file=None, sitemap=True):
+             robots=None, file=None, sitemap=True, ads=True, doc=False):
         page = self.template
         page = page.replace('<html lang="en"', f'<html lang="{lang}"' + (f' data-page-lang="{lang}"' if lang != "en" else ""), 1)
         page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <base href="/">', 1)
@@ -409,8 +598,19 @@ class Writer:
         if h1:
             page = page.replace('<h1 class="station" id="stationName" dir="auto">Dalga</h1>',
                                 f'<h1 class="station" id="stationName" dir="auto">{esc(h1)}</h1>', 1)
-        assert '<footer class="foot">' in page
-        page = page.replace('<footer class="foot">', about_html + '  <footer class="foot">', 1)
+        if doc:
+            page = doc_body(page, about_html, lang)
+        else:
+            if ads:
+                about_html = with_about_ad(about_html, lang)
+                # the rails hang beside the app (after it in the page), and js/ads.js fills the boxes
+                page, found = re.subn(r"(</footer>\s*</div>\n)", lambda m: m.group(1) + ad_box(lang, "rail"), page, count=1)
+                assert found == 1, "no end of the app to put the side ads after"
+                main_js = '<script type="module" src="js/pixel/main.js"></script>'
+                assert main_js in page
+                page = page.replace(main_js, main_js + '\n<script type="module" src="js/ads.js"></script>', 1)
+            assert '<footer class="foot">' in page
+            page = page.replace('<footer class="foot">', about_html + '  <footer class="foot">', 1)
         target = file or os.path.join(self.out, *[p for p in path.split("/") if p], "index.html")
         os.makedirs(os.path.dirname(target), exist_ok=True)
         with open(target, "w", encoding="utf-8", newline="\n") as fh:
@@ -428,7 +628,7 @@ def write(out, site, handpicked, limit=None):
     rows = fetch_directory(codes)
     model = build_model(handpicked, [c for c in countries if c["code"] in codes], rows, names, limit)
     with open(os.path.join(out, "index.html"), encoding="utf-8") as fh:
-        template = fh.read()
+        template = adsense_head(fh.read())
     w = Writer(out, site, template)
     n = len(model)
     by_alpha = {lang: sorted(model, key=lambda c: unicodedata.normalize("NFKD", c["name"][lang]).lower()) for lang in T}
@@ -565,7 +765,21 @@ def write(out, site, handpicked, limit=None):
              + link_list([(L["home"], "/", ""), (L["radio_by_country"], index_path("en"), ""),
                           ("Türkçe", "/tr/", "")], "links"))
     w.page(None, lang="en", title=L["nf_title"], desc=L["nf_p"], about_html=about(inner), robots="noindex",
-           file=os.path.join(out, "404.html"))
+           file=os.path.join(out, "404.html"), ads=False)   # AdSense allows no ads on error pages
+
+    # ---- the text pages: privacy policy and about, in both languages
+    mail = f'<a href="mailto:{CONTACT}">{CONTACT}</a>'
+    for lang, D in DOCS.items():
+        def fill(text, lang=lang):
+            for key, value in {"{mail}": mail, "{date}": POLICY_DATE[lang], "{n}": str(n),
+                               "{privacy}": PRIVACY_PATH[lang], "{index}": index_path(lang)}.items():
+                text = text.replace(key, value)
+            return text
+        w.page(PRIVACY_PATH[lang], lang=lang, title=D["privacy_title"], desc=clip(D["privacy_desc"], 170),
+               about_html=fill(D["privacy"]), alternates=PRIVACY_PATH, doc=True)
+        w.page(ABOUT_PATH[lang], lang=lang, title=D["about_title"], desc=clip(fill(D["about_desc"]), 170),
+               about_html=fill(D["about"]), alternates=ABOUT_PATH, doc=True)
+        pages += 2
 
     # ---- sitemap, robots, headers
     today = time.strftime("%Y-%m-%d", time.gmtime())

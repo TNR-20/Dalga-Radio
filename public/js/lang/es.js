@@ -268,6 +268,7 @@ export default {
 
   footDir: 'Directorio de emisoras de más de 200 países:',
   footData: 'La programación y los títulos de las canciones vienen de las fuentes públicas de cada emisora.',
+  footAbout: 'Acerca de Dalga', footPrivacy: 'Privacidad', adLabel: 'Anuncios',
   errStation: '{name} no responde en este momento. Prueba otra emisora.',
   reconnecting: 'Se cortó la señal — reconectando…',
   autoplayBlocked: 'Presiona reproducir para empezar a escuchar.',

@@ -266,6 +266,7 @@ export default {
 
   footDir: 'Elenco delle radio di oltre 200 paesi:',
   footData: 'Palinsesti e titoli delle canzoni arrivano dai feed pubblici di ogni radio.',
+  footAbout: 'Informazioni su Dalga', footPrivacy: 'Privacy', adLabel: 'Annunci',
   errStation: '{name} non risponde in questo momento. Prova un’altra radio.',
   reconnecting: 'Segnale perso — riconnessione…',
   autoplayBlocked: 'Premi play per iniziare ad ascoltare.',

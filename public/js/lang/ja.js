@@ -264,6 +264,7 @@ export default {
 
   footDir: '200以上の国の放送局ディレクトリ：',
   footData: '番組表と曲名は、各放送局の公開フィードから取得しています。',
+  footAbout: 'Dalgaについて', footPrivacy: 'プライバシー', adLabel: '広告',
   errStation: '{name}は現在応答していません。ほかの放送局を試してください。',
   reconnecting: '電波が途切れました。再接続中…',
   autoplayBlocked: '再生ボタンを押して聴きはじめましょう。',

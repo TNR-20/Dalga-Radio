@@ -264,6 +264,7 @@ export default {
 
   footDir: 'Direktori stasiun dari 200+ negara:',
   footData: 'Jadwal acara dan judul lagu berasal dari feed publik tiap stasiun.',
+  footAbout: 'Tentang Dalga', footPrivacy: 'Kebijakan privasi', adLabel: 'Iklan',
   errStation: '{name} sedang tidak merespons. Coba stasiun lain.',
   reconnecting: 'Sinyal terputus — menyambungkan ulang…',
   autoplayBlocked: 'Tekan putar untuk mulai mendengarkan.',

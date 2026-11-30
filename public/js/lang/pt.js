@@ -268,6 +268,7 @@ export default {
 
   footDir: 'Diretório de rádios de mais de 200 países:',
   footData: 'A programação e os nomes das músicas vêm dos dados públicos de cada rádio.',
+  footAbout: 'Sobre o Dalga', footPrivacy: 'Privacidade', adLabel: 'Anúncios',
   errStation: '{name} não está respondendo agora. Tente outra rádio.',
   reconnecting: 'O sinal caiu — reconectando…',
   autoplayBlocked: 'Aperte o play para começar a ouvir.',

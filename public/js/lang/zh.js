@@ -264,6 +264,7 @@ export default {
 
   footDir: '覆盖 200 多个国家的电台目录：',
   footData: '节目单和歌曲名来自各电台的公开数据源。',
+  footAbout: '关于 Dalga', footPrivacy: '隐私政策', adLabel: '广告',
   errStation: '{name} 暂时没有响应，换个电台试试吧。',
   reconnecting: '信号中断，正在重新连接…',
   autoplayBlocked: '按下播放键开始收听。',

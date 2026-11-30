@@ -264,6 +264,7 @@ export default {
 
   footDir: '200개 이상 나라의 방송국 목록:',
   footData: '편성표와 곡 제목은 각 방송국의 공개 피드에서 가져와요.',
+  footAbout: 'Dalga 소개', footPrivacy: '개인정보처리방침', adLabel: '광고',
   errStation: '{name}에서 지금 응답이 없어요. 다른 방송국을 들어 보세요.',
   reconnecting: '신호가 끊겼어요 — 다시 연결하는 중…',
   autoplayBlocked: '재생 버튼을 눌러 들어 보세요.',

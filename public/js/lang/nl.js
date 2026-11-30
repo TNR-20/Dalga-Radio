@@ -266,6 +266,7 @@ export default {
 
   footDir: 'Zendergids voor 200+ landen:',
   footData: 'Programmagidsen en titels komen uit de openbare feeds van elke zender.',
+  footAbout: 'Over Dalga', footPrivacy: 'Privacy', adLabel: 'Advertenties',
   errStation: '{name} reageert nu niet. Probeer een andere zender.',
   reconnecting: 'Signaal weg — opnieuw verbinden…',
   autoplayBlocked: 'Druk op afspelen om te gaan luisteren.',
