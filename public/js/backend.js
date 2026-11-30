@@ -42,6 +42,31 @@ function cached(key, ttl, fn) {
   return promise;
 }
 
+/** Like cached(), and also kept in this tab's sessionStorage for the next page: every country and station has a
+ *  page of its own (tools/seo.py), and each one would otherwise download the same directory lists again.
+ *  Radio Browser sends them uncompressed (a country's 200 stations are about 250 KB); what's kept is the
+ *  trimmed result, a fraction of that. Kept no longer than `ttl`, and only for this tab. */
+const KEEP = 'dalga:rb:';
+function kept(key, ttl, fn) {
+  if (!memo.has(key)) {
+    try {
+      const hit = JSON.parse(sessionStorage.getItem(KEEP + key) || 'null');
+      if (hit && Date.now() - hit.at < ttl * 1000) memo.set(key, { at: hit.at, promise: Promise.resolve(hit.v) });
+    } catch {}
+  }
+  return cached(key, ttl, async () => {
+    const value = await fn();
+    const item = JSON.stringify({ at: Date.now(), v: value });
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try { sessionStorage.setItem(KEEP + key, item); break; } catch {
+        // full (or not allowed): drop the lists kept so far and try once more
+        try { for (const k of Object.keys(sessionStorage)) if (k.startsWith(KEEP)) sessionStorage.removeItem(k); } catch { break; }
+      }
+    }
+    return value;
+  });
+}
+
 const splitSpec = spec => {
   const i = spec.indexOf(':');
   return i < 0 ? [spec, ''] : [spec.slice(0, i), spec.slice(i + 1)];
@@ -301,14 +326,16 @@ const RB_FALLBACK = ['de1.api.radio-browser.info', 'de2.api.radio-browser.info',
 const secureOnly = () => location.protocol === 'https:';
 
 function rbServers() {
-  return cached('rb:servers', 86400, async () => {
-    try {
-      const list = await getJSON('https://all.api.radio-browser.info/json/servers');
-      const names = [...new Set(list.map(s => s.name).filter(Boolean))];
-      // spread the load: start at a random server, keep the rest as fallbacks
-      for (let i = names.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [names[i], names[j]] = [names[j], names[i]]; }
-      if (names.length) return names;
-    } catch {}
+  return kept('servers', 86400, async () => {
+    const list = await getJSON('https://all.api.radio-browser.info/json/servers');
+    const names = [...new Set(list.map(s => s.name).filter(Boolean))];
+    // spread the load: start at a random server, keep the rest as fallbacks
+    for (let i = names.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [names[i], names[j]] = [names[j], names[i]]; }
+    if (!names.length) throw new Error('Radio Browser lists no servers');
+    return names;
+  }).catch(() => {
+    // the known servers, for the rest of this page (not kept: the next page asks for the list again)
+    memo.set('servers', { at: Date.now(), promise: Promise.resolve(RB_FALLBACK) });
     return RB_FALLBACK;
   });
 }
@@ -382,7 +409,7 @@ async function rbSearch(params) {
 }
 
 async function rbCountries() {
-  return cached('rb:countries', 12 * 3600, async () => {
+  return kept('countries', 12 * 3600, async () => {
     const totals = new Map();
     for (const r of await rbGet('/json/countries', { hidebroken: 'true' })) {
       const code = String(r.iso_3166_1 || '').toUpperCase();
@@ -401,6 +428,8 @@ async function rbBrowse(params) {
   const q = rbQuery({ limit: String(limit), offset: String(offset) });
   const country = String(params.country || '').toUpperCase();
   if (/^[A-Z]{2}$/.test(country)) q.countrycode = country;
-  const rows = await cached('rb:' + JSON.stringify(q), 1800, () => rbGet('/json/stations/search', q));
-  return { stations: rbStations(rows, 'atlas'), next: rows.length >= limit ? offset + limit : null };
+  return kept('browse:' + JSON.stringify(q), 1800, async () => {
+    const rows = await rbGet('/json/stations/search', q);
+    return { stations: rbStations(rows, 'atlas'), next: rows.length >= limit ? offset + limit : null };
+  });
 }
