@@ -211,7 +211,8 @@ function stationNames() {
   const name = el => el.querySelector('.rec-name')?.textContent.trim() || '';
   const back = dalga.rolledFrom();   // after the die, Previous goes back to the station before the roll
   const prev = back ? back.name : i >= 0 && recs.length > 1 ? name(recs[(i - 1 + recs.length) % recs.length]) : '';
-  const next = i >= 0 && recs.length > 1 ? name(recs[(i + 1) % recs.length]) : '';
+  const fwd = dalga.rolledTo();   // and Next forward again to the rolled one
+  const next = fwd ? fwd.name : i >= 0 && recs.length > 1 ? name(recs[(i + 1) % recs.length]) : '';
   for (const [id, btn, text, key, fallback] of [['prevName', 'prevBtn', prev, 'pxPrev', 'prev'], ['nextName', 'nextBtn', next, 'pxNext', 'nextStation']]) {
     if ($(id).textContent !== text) $(id).textContent = text;
     const aria = text ? t(key, { name: text }) : t(fallback);
@@ -221,7 +222,7 @@ function stationNames() {
   $('prevName').title = prev; $('nextName').title = next;
 }
 setInterval(stationNames, 1000);
-$('list').addEventListener('click', () => setTimeout(stationNames, 80));
+for (const id of ['list', 'prevBtn', 'nextBtn']) $(id).addEventListener('click', () => setTimeout(stationNames, 80));
 
 // ---- the notes counter and the wardrobe
 const wardrobe = $('wardrobe');
