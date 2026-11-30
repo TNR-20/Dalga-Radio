@@ -581,19 +581,25 @@
 /* the die hops now and then, so it gets noticed: about every 45 s while you listen (the first one ~25 s after the
    page opens), and every 5 s before anything has played: there's a whole world in it. Never while hovered or
    rolling; Calm and Still motion turn it off with every other animation. */
-[data-skin="pixel"] #randomBtn:not(:hover):not(.rolling) [data-icon] { animation: px-nudge-rare 45s steps(1, end) -19.5s infinite; }
-[data-skin="pixel"] .player[data-state="idle"] #randomBtn:not(:hover):not(.rolling) [data-icon] { animation: px-nudge 5s steps(1, end) 2s infinite; }
-@keyframes px-nudge {
-  0%, 84%, 100% { transform: none; }
-  86% { transform: translateY(-5px) rotate(-15deg); }
-  89% { transform: translateY(-7px) rotate(10deg); }
-  92% { transform: translateY(-3px) rotate(-5deg); }
+/* The hop is a smooth 0.9 s bounce (the user picked it over a pixel-stepped one that looked too quick): it crouches,
+   springs up with a tilt, lands with a squash and a tiny rebound. It squashes from its feet. */
+[data-skin="pixel"] #randomBtn:not(:hover):not(.rolling) [data-icon] { transform-origin: 50% 100%; animation: px-nudge-rare 45s -19.5s infinite; }
+[data-skin="pixel"] .player[data-state="idle"] #randomBtn:not(:hover):not(.rolling) [data-icon] { animation: px-nudge 5s 2s infinite; }
+@keyframes px-nudge {   /* the bounce in the last 0.9 s of 5 */
+  0%, 82%, 100% { transform: none; animation-timing-function: ease-out; }
+  84.52% { transform: scale(1.12, 0.84); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  90.1% { transform: translateY(-11px) rotate(-10deg) scale(0.94, 1.08); animation-timing-function: ease-in-out; }
+  93.16% { transform: translateY(-12px) rotate(7deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  96.76% { transform: scale(1.12, 0.86); animation-timing-function: ease-out; }
+  98.56% { transform: translateY(-2px) scale(0.98, 1.02); animation-timing-function: ease-in-out; }
 }
-@keyframes px-nudge-rare {   /* the same hop, squeezed into the last half second of 45 */
-  0%, 98.8%, 100% { transform: none; }
-  99.0% { transform: translateY(-5px) rotate(-15deg); }
-  99.3% { transform: translateY(-7px) rotate(10deg); }
-  99.6% { transform: translateY(-3px) rotate(-5deg); }
+@keyframes px-nudge-rare {   /* the same bounce in the last 0.9 s of 45 */
+  0%, 98%, 100% { transform: none; animation-timing-function: ease-out; }
+  98.28% { transform: scale(1.12, 0.84); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  98.9% { transform: translateY(-11px) rotate(-10deg) scale(0.94, 1.08); animation-timing-function: ease-in-out; }
+  99.24% { transform: translateY(-12px) rotate(7deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6); }
+  99.64% { transform: scale(1.12, 0.86); animation-timing-function: ease-out; }
+  99.84% { transform: translateY(-2px) scale(0.98, 1.02); animation-timing-function: ease-in-out; }
 }
 @keyframes px-roll {
   0% { transform: translateY(-4px) rotate(0deg); }
