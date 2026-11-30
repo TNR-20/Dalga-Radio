@@ -8,6 +8,7 @@ import { startScene, ITEMS, previewItem } from './journey.js';
 import { outfitFor, canRender } from './pixkit.js';
 import { icon } from './sprites.js';
 import { coverDataURL } from './cover.js';
+import { startTour } from './tour.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('scene');
@@ -316,6 +317,9 @@ const scene = startScene({
   },
 });
 renderNotes(store.get());
+
+// ---- the first-visit tour (tour.js): new visitors only, once
+startTour({ player: dalga.player, now: dalga.now });
 
 // ---- off air: once the scene has gone dark around the radio (journey.js), a card drops in saying the station isn't
 // answering, with the die to roll for another one. It goes when anything plays again.

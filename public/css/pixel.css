@@ -645,3 +645,75 @@
   90% { transform: translateY(-2px) rotate(360deg) scale(0.98, 1.02); animation-timing-function: ease-in-out; }
   100% { transform: translateY(0) rotate(360deg) scale(1, 1); }
 }
+
+/* ---------------------------------------------------------------- the first-visit tour (js/pixel/tour.js)
+   The page dims around one lit thing (the frame's own box-shadow does the dimming), see-through blocks over the rest,
+   and a paper card in the radio's colours beside it. Step 1 dims nothing: its card is docked at the bottom.
+   Calm and Still motion stop the blinking frame and the bobbing arrow with every other animation. */
+
+[data-skin="pixel"] { --tour-scrim: rgba(11, 5, 4, 0.78); }
+[data-skin="pixel"][data-theme="light"] { --tour-scrim: rgba(31, 26, 22, 0.62); }
+[data-skin="pixel"] .tour-block { position: fixed; z-index: 79; }
+[data-skin="pixel"] .tour-hole {
+  position: fixed; z-index: 80; pointer-events: none;
+  --lit: #F2B23E;
+  box-shadow: 0 -4px 0 0 var(--lit), 0 4px 0 0 var(--lit), -4px 0 0 0 var(--lit), 4px 0 0 0 var(--lit), 0 0 0 300vmax var(--tour-scrim);
+  animation: tour-lit 1s steps(1) infinite;
+}
+@keyframes tour-lit { 50% { --lit: #FFF6D8; box-shadow: 0 -4px 0 0 #FFF6D8, 0 4px 0 0 #FFF6D8, -4px 0 0 0 #FFF6D8, 4px 0 0 0 #FFF6D8, 0 0 0 300vmax var(--tour-scrim); } }
+[data-skin="pixel"] .tour-card {
+  position: fixed; z-index: 83; width: max-content; max-width: min(360px, calc(100vw - 24px));
+  padding: 12px 18px 16px; background: var(--bubble); color: var(--bubble-ink);
+  box-shadow: 0 -3px 0 0 var(--bubble-ink), 0 3px 0 0 var(--bubble-ink), -3px 0 0 0 var(--bubble-ink), 3px 0 0 0 var(--bubble-ink), 8px 8px 0 0 rgba(0, 0, 0, 0.5);
+}
+/* its tail: two stepped pixels pointing at the lit thing */
+[data-skin="pixel"] .tour-card::before, [data-skin="pixel"] .tour-card::after {
+  content: ""; position: absolute; display: none; width: 6px; height: 6px; background: var(--bubble);
+  box-shadow: 0 -3px 0 0 var(--bubble-ink), 0 3px 0 0 var(--bubble-ink), -3px 0 0 0 var(--bubble-ink), 3px 0 0 0 var(--bubble-ink);
+}
+[data-skin="pixel"] .tour-card:is(.up, .down)::before, [data-skin="pixel"] .tour-card:is(.up, .down)::after { display: block; }
+[data-skin="pixel"] .tour-card.up::before { top: -12px; left: var(--tail, 30px); }
+[data-skin="pixel"] .tour-card.up::after { top: -20px; left: calc(var(--tail, 30px) + 8px); }
+[data-skin="pixel"] .tour-card.down::before { bottom: -12px; left: var(--tail, 30px); }
+[data-skin="pixel"] .tour-card.down::after { bottom: -20px; left: calc(var(--tail, 30px) + 8px); }
+[data-skin="pixel"] .tour-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; font: 600 13px var(--f-tag); color: #5A5047; font-variant-numeric: tabular-nums; }
+[data-skin="pixel"] .tour-skip {
+  border: 0; background: none; padding: 6px 0; color: #5A5047; font: 600 13px var(--f-tag); cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px;
+}
+[data-skin="pixel"] .tour-text { margin: 4px 0 0; font: 400 34px/1 var(--f-display); }
+[data-skin="pixel"] .tour-sub { margin: 6px 0 0; font: 600 15px/1.3 var(--f-ui); color: #5A5047; }
+[data-skin="pixel"] .tour-act { display: flex; align-items: center; justify-content: flex-end; gap: 18px; margin-top: 12px; }
+[data-skin="pixel"] .tour-go {
+  display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border: 0; clip-path: var(--notch);
+  background: var(--bubble-ink); color: var(--bubble); font: 600 16px var(--f-ui); cursor: pointer;
+}
+[data-skin="pixel"] .tour-go svg { display: block; }
+[data-skin="pixel"][dir="rtl"] .tour-go svg { transform: scaleX(-1); }
+[data-skin="pixel"] .tour-go:focus-visible { outline-color: var(--bubble); }
+/* the hello: the little radio beside two lines */
+[data-skin="pixel"] .tour-hello { padding: 16px 18px; }
+[data-skin="pixel"] .tour-hi { display: flex; align-items: center; gap: 14px; }
+[data-skin="pixel"] .tour-hi canvas { flex: none; width: 72px; height: 72px; image-rendering: pixelated; image-rendering: crisp-edges; }
+[data-skin="pixel"] .tour-hi h3 { margin: 0; font: 400 32px/1 var(--f-display); }
+[data-skin="pixel"] .tour-hi p { margin: 4px 0 0; font: 600 16px/1.3 var(--f-ui); color: #5A5047; }
+/* step 1: docked at the bottom of the screen, an arrow bobbing down at the stations */
+[data-skin="pixel"] .tour-card.tour-dock { left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); transform: translateX(-50%); }
+[data-skin="pixel"] .tour-dock .tour-text { display: flex; align-items: center; gap: 10px; }
+[data-skin="pixel"] .tour-down { display: inline-flex; animation: tour-bob 0.9s steps(2) infinite; }
+[data-skin="pixel"] .tour-down svg { display: block; transform: rotate(90deg); }
+@keyframes tour-bob { 50% { transform: translateY(5px); } }
+[data-skin="pixel"] .tour-end { display: flex; align-items: center; gap: 10px; margin: 2px 0 0; }
+[data-skin="pixel"] .tour-end svg { color: var(--bubble-mark); }
+/* while a card sits on the scene, the radio's own speech bubble waits */
+[data-skin="pixel"] .scene-wrap.touring .scene-cap { visibility: hidden; }
+[data-skin="pixel"]:is([data-motion="calm"], [data-motion="still"]) .tour-hole { --lit: #F2B23E; }
+[data-skin="pixel"][data-contrast="high"] .tour-hole { box-shadow: 0 -4px 0 0 #FFD400, 0 4px 0 0 #FFD400, -4px 0 0 0 #FFD400, 4px 0 0 0 #FFD400, 0 0 0 300vmax rgba(0, 0, 0, 0.85); animation: none; }
+[data-skin="pixel"][data-contrast="high"] :is(.tour-top, .tour-skip, .tour-sub, .tour-hi p) { color: #000000; }
+@media (max-width: 760px) {
+  [data-skin="pixel"] .tour-text { font-size: 28px; }
+  [data-skin="pixel"] .tour-card.tour-dock { bottom: calc(10px + env(safe-area-inset-bottom)); width: calc(100vw - 24px); }
+  [data-skin="pixel"] .tour-hi canvas { width: 54px; height: 54px; }
+  [data-skin="pixel"] .tour-hi h3 { font-size: 26px; }
+  [data-skin="pixel"] .tour-hi p { font-size: 14px; }
+}

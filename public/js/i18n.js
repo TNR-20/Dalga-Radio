@@ -319,6 +319,23 @@ const EN = {
   homeTitle: 'Choose your country',
   homeSet: 'Your first tab now shows stations from {country}.',
   languageTitle: 'Choose a language',
+  // the first-visit tour (js/pixel/tour.js)
+  tourLabel: 'Welcome tour',
+  tourHi: 'Hi! I’m the little radio.',
+  tourIntro: 'Let me show you around.',
+  tourGo: 'Let’s go',
+  tourSkip: 'Skip',
+  tourPick: 'Pick any station',
+  tourPickSub: 'Any genre, any country. Tap a record, or search.',
+  tourPickPlay: 'Press play, or pick any other station.',
+  tourTuning: 'Tuning in…',
+  tourScene: 'A living picture',
+  tourSceneSub: 'It moves with the music. Tap it anytime.',
+  tourNext: 'Next',
+  tourFav: 'Save favorites',
+  tourFavSub: 'Tap ★ on any station you like.',
+  tourDone: 'Done',
+  tourEnd: 'All set! Enjoy the music.',
 };
 
 // Every language Dalga speaks, by its own name. English is built in and fills any gap;
