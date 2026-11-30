@@ -971,11 +971,30 @@ function togglePlay() {
 // The pixel page picks up where the listener left off: the station from last time plays as soon as it opens.
 const resumes = pixelSkin;
 
+// Other Dalga tabs: a page that opens while another tab is playing doesn't start a second stream. It asks, and a
+// playing tab answers; the new page then stays on its station, paused, until its play button is pressed.
+const otherTabs = 'BroadcastChannel' in window ? new BroadcastChannel('dalga:playing') : null;
+otherTabs?.addEventListener('message', e => {
+  if (e.data === 'anyone playing?' && (player.state === 'playing' || player.state === 'loading')) otherTabs.postMessage('playing');
+});
+function anotherTabPlays() {
+  if (!otherTabs) return Promise.resolve(false);
+  return new Promise(resolve => {
+    const heard = e => { if (e.data === 'playing') done(true); };
+    const done = yes => { clearTimeout(timer); otherTabs.removeEventListener('message', heard); resolve(yes); };
+    const timer = setTimeout(() => done(false), 200);   // (a playing tab answers within a few ms, even in the background)
+    otherTabs.addEventListener('message', heard);
+    otherTabs.postMessage('anyone playing?');
+  });
+}
+
 /** Plays the current station on opening the page. Browsers let a page start sound by itself only once it has
  *  been used for listening a few times; until then the listener's first click, tap or key starts it, unless
- *  that already played something (a station, the play button). */
-function resumeOnOpen() {
+ *  that already played something (a station, the play button). Not while another Dalga tab is playing. */
+async function resumeOnOpen() {
   if (!state.current || (player.state === 'playing' && !audio.paused)) return;
+  if (await anotherTabPlays()) return;
+  if (player.state === 'playing' || player.state === 'loading') return;   // (play was pressed meanwhile)
   const events = ['click', 'keydown', 'touchstart', 'touchmove', 'touchend'];
   let moved = false;
   const go = e => {
