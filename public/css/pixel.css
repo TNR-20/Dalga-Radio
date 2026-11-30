@@ -565,9 +565,26 @@
 }
 [data-skin="pixel"][data-contrast="high"] .scene-notes { background: #000000; box-shadow: inset 0 0 0 3px #FFFFFF; }
 
-/* the random-station button, beside the sleep timer */
+/* the random-station button, beside the sleep timer: a teal tile with its own drop shadow, like the play button,
+   so the fun one is easy to find. The ink follows the theme so the die keeps its contrast (cream on the light
+   page's deep teal, near-black on the dark page's bright teal). */
+[data-skin="pixel"] #randomBtn {
+  --die-ink: #F6ECD8;
+  width: 48px; min-width: 48px; height: 48px;
+  margin: 3px 9px 9px 6px;
+  padding: 0;
+  border-radius: 0;
+  background: var(--teal);
+  color: var(--die-ink);
+  box-shadow: var(--edge), 6px 3px 0 0 var(--shadow), 3px 6px 0 0 var(--shadow);
+}
+[data-theme="dark"][data-skin="pixel"] #randomBtn { --die-ink: #1F1A16; }
+[data-skin="pixel"][data-contrast="high"] #randomBtn { --die-ink: #000000; }
+[data-skin="pixel"] #randomBtn:hover { background: var(--teal); filter: brightness(1.1); }
+[data-skin="pixel"] #randomBtn:active { transform: translate(3px, 3px); box-shadow: var(--edge); }
 @media (max-width: 760px) {
-  [data-skin="pixel"] #randomBtn { grid-column: 3; grid-row: 1; align-self: center; }
+  [data-skin="pixel"] .controls { grid-template-columns: 52px 1fr 52px; }
+  [data-skin="pixel"] #randomBtn { grid-column: 3; grid-row: 1; align-self: center; justify-self: end; width: 44px; min-width: 44px; height: 44px; margin: 0 6px 6px 0; }
 }
 @media (orientation: landscape) and (max-height: 520px) {
   [data-skin="pixel"] #randomBtn { grid-column: auto; grid-row: auto; }
@@ -577,6 +594,14 @@
    steps(1) holds each pose, so it moves in pixel-game jumps (the faces change in main.js, every 90 ms). */
 [data-skin="pixel"] #randomBtn:hover [data-icon] { animation: px-hop 0.4s steps(2); }
 [data-skin="pixel"] #randomBtn.rolling [data-icon] { animation: px-roll 0.45s steps(1, end); }
+/* while nothing plays, the die gives a little hop now and then: there's a whole world in it */
+[data-skin="pixel"] .player[data-state="idle"] #randomBtn:not(:hover):not(.rolling) [data-icon] { animation: px-nudge 5s steps(1, end) 2s infinite; }
+@keyframes px-nudge {
+  0%, 84%, 100% { transform: none; }
+  86% { transform: translateY(-5px) rotate(-15deg); }
+  89% { transform: translateY(-7px) rotate(10deg); }
+  92% { transform: translateY(-3px) rotate(-5deg); }
+}
 @keyframes px-roll {
   0% { transform: translateY(-4px) rotate(0deg); }
   20% { transform: translateY(-10px) rotate(90deg); }

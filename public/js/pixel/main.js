@@ -406,5 +406,6 @@ dalga.setArtwork((st, { track }) => {
   return [{ src: covers.get(key), sizes: '512x512', type: 'image/png' }, PLAIN_COVER];
 });
 
-document.addEventListener('dalga:lang', () => { renderNotes(store.get()); renderDisplay(); setTimeout(stationNames, 50); });
+if (die) die.title = t('randomStation');   // the die says what it does on hover
+document.addEventListener('dalga:lang', () => { renderNotes(store.get()); renderDisplay(); setTimeout(stationNames, 50); if (die) die.title = t('randomStation'); });
 stationNames();
