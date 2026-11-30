@@ -834,6 +834,34 @@ new IntersectionObserver(([e]) => { playerVisible = e.isIntersecting; renderMini
 mini.addEventListener('animationend', () => mini.classList.remove('bump'));
 // back up to the player: all the way to the top, so the page's name shows above it too
 const showPlayer = () => scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+
+/** Fully on screen, in what's left of the screen around a phone's keyboard? */
+function onScreen(el) {
+  if (!el) return true;
+  const r = el.getBoundingClientRect(), vv = window.visualViewport;
+  const top = vv ? vv.offsetTop : 0, bottom = top + (vv ? vv.height : innerHeight);
+  return r.top >= top && r.bottom <= bottom;
+}
+
+/** After a pick, scroll up unless the station's name and the play button are already in view. A sliver of the
+ *  player card isn't enough (that used to count). Picked from search on a phone, the keyboard closes first:
+ *  the page resizes as it goes, which would cut a smooth scroll short, so the scroll waits for it. */
+function revealPlayer() {
+  const go = () => { if (!onScreen($('#stationName')) || !onScreen($('#playBtn'))) showPlayer(); };
+  const field = document.activeElement?.matches?.('input, textarea') ? document.activeElement : null;
+  if (!field) { go(); return; }
+  field.blur();
+  if (!matchMedia('(pointer: coarse)').matches || !window.visualViewport) { go(); return; }
+  let done = false;
+  const settle = () => {
+    if (done) return;
+    done = true;
+    visualViewport.removeEventListener('resize', settle);
+    setTimeout(go, 60);
+  };
+  visualViewport.addEventListener('resize', settle);
+  setTimeout(settle, 450);   // no keyboard was open after all
+}
 compact.addEventListener('change', renderMini);
 phone.addEventListener('change', renderList);
 new ResizeObserver(() => { if (!phone.matches && shelfCols() !== lastCols) renderList(); }).observe($('#list'));
@@ -1305,9 +1333,9 @@ $('#list').addEventListener('click', e => {
   if (!rec) return;
   const st = stationById(rec.dataset.id);
   if (!st) return;
-  if (state.current?.id === st.id && player.state !== 'error') { togglePlay(); return; }
+  if (state.current?.id === st.id && player.state !== 'error') { togglePlay(); if (pixelSkin) revealPlayer(); return; }
   selectStation(st);
-  if (pixelSkin && !playerVisible) showPlayer();   // a station picked further down: up to the player, so it's seen
+  if (pixelSkin) revealPlayer();   // a station picked further down (or from search): up to the player, so it's seen
 });
 
 $('#tabs').addEventListener('click', e => {
