@@ -320,8 +320,8 @@ def playlist_entries(body):
 
 def stream_check(url, hosts):
     """Open the stream, read its headers and a few KB, close. -> what was seen."""
-    deadline = time.monotonic() + STREAM_TIME
     with hosts.slot(url):
+        deadline = time.monotonic() + STREAM_TIME    # from the connection on, not the wait for a slot
         try:
             resp = raw_get(url, deadline)
         except ssl.SSLCertVerificationError:
@@ -373,8 +373,8 @@ def page_get(url, limit, seconds, hosts):
     """GET a page or a small file with urllib, at most `limit` bytes in `seconds`. A stream is never read."""
     safe = iri(url)
     server.ensure_public_host(urlsplit(safe).hostname)
-    deadline = time.monotonic() + seconds
     with hosts.slot(safe):
+        deadline = time.monotonic() + seconds
         tls = None
         req = Request(safe, headers={"User-Agent": server.UA, "Accept": "text/html,application/xhtml+xml,*/*;q=0.8",
                                      "Accept-Language": "en"})
