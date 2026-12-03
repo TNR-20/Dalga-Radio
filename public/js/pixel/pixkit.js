@@ -252,12 +252,7 @@ export class Ears {
 
 // ---------------------------------------------------------------- sky
 
-export function phaseOf(hour) {
-  if (hour >= 5 && hour < 7) return 'dawn';
-  if (hour >= 7 && hour < 17.5) return 'day';
-  if (hour >= 17.5 && hour < 20) return 'dusk';
-  return 'night';
-}
+export { phaseOf } from './phase.js';   // (dawn, day, dusk, night: shared with the app's brain)
 export const SKY = {
   night: ['#0B0A1A', '#121030', '#1B1840', '#272252'],
   dawn: ['#1E1A40', '#5B3A6B', '#C2607A', '#F2A65A'],
