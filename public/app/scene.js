@@ -138,7 +138,8 @@ function receive(msg) {
       if ('scale' in msg) S.display.scale = msg.scale;
       applyDisplay();
       if (msg.station?.country) loadPlaces(msg.station.country);
-      if (msg.lang && msg.lang !== getLang()) setLang(msg.lang).then(start); else start();
+      // always: i18n.js guesses a language at load but keeps the English words until setLang loads that language's
+      setLang(msg.lang || getLang()).then(start, start);
       if (msg.pick) receive({ ...msg.pick, type: 'pick' });
       break;
     }

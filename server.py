@@ -965,9 +965,15 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 
+class Server(ThreadingHTTPServer):
+    # Python's listen backlog is 5; Chrome asks for the page's 30-odd modules at once, and the ones that didn't fit were
+    # dropped (a reload that sometimes never started)
+    request_queue_size = 64
+    daemon_threads = True
+
+
 def main():
-    server = ThreadingHTTPServer((HOST, PORT), Handler)
-    server.daemon_threads = True
+    server = Server((HOST, PORT), Handler)
     url = f"http://{'127.0.0.1' if HOST in ('0.0.0.0', '') else HOST}:{PORT}"
     log(f"Dalga radio is on the air at {url}  (Ctrl+C to stop)")
     if "--open" in sys.argv:
