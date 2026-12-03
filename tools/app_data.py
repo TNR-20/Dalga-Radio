@@ -13,7 +13,7 @@ plus three fields: `genre` (icons.js genreOf), `shelf` (shelves.js categoryOf: t
 `checked` (the station check says it may be listed; false until that check exists). Hand-picked ones have `pick`.
 
 `level` in config.json is "all" (every station) or "checked" (only the checked ones). It only ever narrows, and lives
-here rather than in the app, so a narrower catalogue never needs an app update (PLAN §2, §5.4).
+here rather than in the app, so a narrower catalogue never needs an app update.
 
 The shelf rules stay in one place: TAG_RULES and LABELS are read from public/js/icons.js and CATS from
 public/js/shelves.js, and genre_of() below follows genreOf() line by line, so the website, the app's brain and this
