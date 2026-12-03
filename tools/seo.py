@@ -687,6 +687,10 @@ def write(out, site, handpicked, limit=None):
     codes = [c["code"] for c in countries if c["code"] in names][: (limit or None)]
     rows = fetch_directory(codes)
     write_directory(out, countries, rows)
+    # the iOS app's station data (/app/v1/): every working station of every country, with its shelf (tools/app_data.py)
+    import app_data
+    app_codes = list(dict.fromkeys([c["code"] for c in countries] + sorted({s["country"] for s in handpicked if s.get("country")})))
+    app_data.write(out, handpicked, countries, app_codes[: (limit or None)], fallback_rows=rows)
     model = build_model(handpicked, [c for c in countries if c["code"] in codes], rows, names, limit)
     with open(os.path.join(out, "index.html"), encoding="utf-8") as fh:
         template = adsense_head(fh.read())
