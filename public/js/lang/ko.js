@@ -328,6 +328,8 @@ export default {
   tourCatSub: '전체로 둬도 돼요.',
   tourStation: '방송국을 골라 보세요',
   tourStationSub: '레코드를 누르면 재생돼요.',
+  tourPlay: '재생을 눌러 보세요',
+  tourPlaySub: '브라우저는 먼저 한 번 눌러야 소리가 나요.',
   tourTuning: '연결 중…',
   tourScene: '당신의 장난꾸러기 라디오',
   tourSceneSub: '음악에 맞춰 움직여요. 언제든 눌러서 상호작용해 보세요.',

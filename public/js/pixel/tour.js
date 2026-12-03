@@ -11,6 +11,10 @@
 //   Later, not straight away (the user's wish): after DICE_AFTER of listening, once the die is on screen, a card
 //   lights it: "Feeling lucky?". A roll, Done or a tap outside ends it; someone who rolls it before then never sees it.
 //   It gives nothing (no notes: the user didn't want the outfits unlocking any faster).
+//   Someone who comes in on a station's own link is there to listen to it (the user, 2026-12-03), so there's no hello
+//   and no getting started. When the browser wants a tap before any sound, step 1 lights Play ("Tap play"; it takes
+//   the place of the toast); once the station plays, 4 and 5 follow, counted 2 / 3 and 3 / 3. If it plays by itself,
+//   only 4 and 5 (1 / 2 and 2 / 2). The die card comes later as usual.
 //   It shows once, only to new visitors (nothing played, saved or collected yet). It can't be skipped (the user's
 //   choice, 2026-11-30): no Skip, and Escape doesn't end it. The one required step is picking a station, so if the
 //   shelves never come (no connection), the tour ends by itself rather than hold the page.
@@ -56,11 +60,13 @@ function heroCanvas() {
   return c;
 }
 
-/** player: the app's player (its 'state' events); now(): what's selected. */
-export function startTour({ player, now }) {
+/** player: the app's player (its 'state' events); now(): what's selected; linked: the page is a station's own link;
+ *  askForPlay(fn): lets the tour show "tap play" instead of the app's toast (fn() → true when it did). */
+export function startTour({ player, now, linked = false, askForPlay = null }) {
   const mode = tourMode();
   if (!mode) return;
   let phase = mode;
+  let skip = linked ? 3 : 0;   // the steps not shown before the scene: a station link leaves out getting started
   const $ = id => document.getElementById(id);
   const wrap = $('sceneWrap');
   const make = (cls, html = '') => { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; return e; };
@@ -90,7 +96,7 @@ export function startTour({ player, now }) {
     const k = document.documentElement.dataset.motion === 'still' ? 1 : 1 - Math.exp(-dt / 85);
     const target = cur?.el();
     if (!target || !target.isConnected) return;
-    const r = cur.kids ? kidsRect(target) : target.getBoundingClientRect(), p = 8, W = innerWidth, H = innerHeight;
+    const r = cur.rect ? cur.rect() : cur.kids ? kidsRect(target) : target.getBoundingClientRect(), p = 8, W = innerWidth, H = innerHeight;
     const sx = scrollX, sy = scrollY;
     const goal = { x: r.left - p + sx, y: r.top - p + sy, w: r.width + p * 2, h: r.height + p * 2 };
     boxAt = boxAt ? mix(boxAt, goal, k) : goal;
@@ -112,11 +118,13 @@ export function startTour({ player, now }) {
       cl = r.left + (r.width - cw) / 2;
       ct = r.top + (r.height - ch) / 2;
     } else {
-      // beside it, with the tail pointing at it: above a small thing when there's room, else below
+      // beside it, with the tail pointing at it: above a small thing when there's room, else below (or above after all
+      // when only that keeps it off the lit thing)
       const pt = cur.point?.()?.getBoundingClientRect();
       const cx = pt && pt.width ? pt.left + pt.width / 2 : r.left + r.width / 2;
       cl = clamp(cx - cw / 2, 12, W - cw - 12);
-      const above = r.height < 140 && ry - 24 - ch > 8;
+      const fitsAbove = ry - 24 - ch > 8, fitsBelow = ry + rh + 24 + ch <= H - 8;
+      const above = fitsAbove && (r.height < 140 || !fitsBelow);
       card.classList.add(above ? 'down' : 'up');
       ct = above ? ry - 24 - ch : Math.min(ry + rh + 24, H - ch - 8);
       card.style.setProperty('--tail', `${clamp(cx - cl - 10, 16, cw - 34)}px`);
@@ -125,6 +133,17 @@ export function startTour({ player, now }) {
     cardAt = cardAt ? mix(cardAt, cgoal, k) : cgoal;
     card.style.left = `${cardAt.x - sx}px`;
     card.style.top = `${cardAt.y - sy}px`;
+  }
+
+  // the box around several things (the station and its play buttons)
+  function around(...els) {
+    let l = Infinity, tp = Infinity, rt = -Infinity, b = -Infinity;
+    for (const e of els) {
+      const q = e?.getBoundingClientRect();
+      if (!q?.width) continue;
+      l = Math.min(l, q.left); tp = Math.min(tp, q.top); rt = Math.max(rt, q.right); b = Math.max(b, q.bottom);
+    }
+    return l === Infinity ? els[0].getBoundingClientRect() : { left: l, top: tp, right: rt, bottom: b, width: rt - l, height: b - tp };
   }
 
   // the buttons in a row, not the whole row: their union, kept inside the row (on a phone it scrolls sideways)
@@ -158,7 +177,7 @@ export function startTour({ player, now }) {
     if (!raf) raf = requestAnimationFrame(frame);
     if (step.focus) card.querySelector(step.focus)?.focus({ preventScroll: true });
   }
-  const count = n => `<div class="tour-top"><span>${fmt(n)} / ${fmt(STEPS)}</span></div>`;
+  const count = n => `<div class="tour-top"><span>${fmt(n - skip)} / ${fmt(STEPS - skip)}</span></div>`;
 
   function end(how) {
     if (over) return;
@@ -259,6 +278,17 @@ export function startTour({ player, now }) {
     const off = stop;
     stop = () => { clearInterval(watch); off?.(); };
   }
+  // ---- (a station's own link) the station is lit, its record, name and place with the play buttons (so it's clear
+  // what will play; the user, 2026-12-03), and the card points at Play: it starts the station, and so does a tap
+  // anywhere (app.js resumeOnOpen). On a phone that box also holds Sleep and the die, on a computer the volume too.
+  function play() {
+    if (over) return;
+    again = play;
+    skip = 2;
+    const lit = () => around($('discCanvas'), $('tag'), $('stationName'), $('favBtn'), $('line'), $('playBtn').closest('.transport-wrap'));
+    startStep({ el: () => $('playBtn'), rect: lit, point: () => $('playBtn'),
+      html: `${count(3)}<p class="tour-text">${t('tourPlay')}</p><p class="tour-sub">${t('tourPlaySub')}</p>` }, () => {});
+  }
   // while it connects: a word on the scene, nothing dimmed; a station that doesn't answer sends you back to step 1
   function tuning(s) {
     stop?.(); stop = null;
@@ -333,6 +363,19 @@ export function startTour({ player, now }) {
   document.addEventListener('dalga:lang', () => { if (cur && !over) again?.(); });
 
   if (mode === 'dice') { diceLater(); return; }
+  // a station's own link: if the browser wants a tap first, Play is step 1; once it plays, the scene and the star
+  if (linked) {
+    const heard = () => { stop?.(); stop = null; askForPlay?.(null); setTimeout(picture, 700); };
+    askForPlay?.(() => {
+      askForPlay(null);   // once: a later refusal is the toast's again
+      if (over || cur) return false;
+      play();
+      return true;
+    });
+    if (player.state === 'playing') heard();
+    else stop = onState(s => { if (s === 'playing') heard(); });
+    return;
+  }
   // the hello waits until the shelves are in, so the page under it has settled
   let tries = 0;
   (function wait() {

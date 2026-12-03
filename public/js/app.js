@@ -1310,7 +1310,10 @@ player.addEventListener('failed', () => {
   if (state.current) track('station_error', statsOf(state.current));
 });
 player.addEventListener('reconnecting', () => toast(t('reconnecting')));
-player.addEventListener('autoplay-blocked', () => toast(t('autoplayBlocked')));
+// the browser wants a tap before any sound: a toast says so, unless the skin shows it its own way (the tour's first
+// step on a station's own link)
+let askForPlay = null;
+player.addEventListener('autoplay-blocked', () => { if (!askForPlay?.()) toast(t('autoplayBlocked')); });
 
 // ------------------------------------------------------------------ UI wiring
 
@@ -1621,8 +1624,12 @@ boot();
 // A read-only view for alternative skins: the pixel page draws its scene from this.
 export const dalga = {
   player,
+  /** A page made for one station or country (tools/seo.py): {station}, {country} or {world}; {} for the home page. */
+  route: ROUTE,
   /** fn(station, { track, program }) → MediaMetadata artwork for the lock screen, or null for the Dalga logo. */
   setArtwork(fn) { artworkFor = fn; updateMediaSession(); },
+  /** fn() → true when it has shown that the browser wants a tap to start (instead of the toast); null for the toast. */
+  setAskForPlay(fn) { askForPlay = fn; },
   /** fn(code, others) → a promise that settles when the die's country pick has been shown; fn(null) hides it. */
   setRandomShow(fn) { randomShow = fn; },
   /** The station Previous goes back to after a roll of the die, or null. */

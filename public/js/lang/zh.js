@@ -328,6 +328,8 @@ export default {
   tourCatSub: '或者保留全部。',
   tourStation: '选一个电台',
   tourStationSub: '点一张唱片就能收听。',
+  tourPlay: '点一下播放',
+  tourPlaySub: '浏览器需要你先点一下。',
   tourTuning: '连接中…',
   tourScene: '你的俏皮小收音机',
   tourSceneSub: '它会跟着音乐动起来，随时点击互动。',
