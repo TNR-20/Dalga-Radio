@@ -1,0 +1,230 @@
+<!doctype html>
+<!-- A fake "native" panel for trying the app's scene page (scene.html) in a browser: it plays the iOS app's part of
+     the bridge (scene.js lists the messages), with the brain (brain.js) picking places "with the screen off".
+     Run python3 server.py, then open http://127.0.0.1:8080/app/panel.html. Not part of the website. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dalga scene · fake native panel</title>
+<style>
+  :root { color-scheme: light dark; --bg: #F4EDE0; --ink: #1F1A16; --line: #CBB99A; --card: #FFF9EE; --ok: #2E7D4F; --bad: #B23A22; --mute: #7A6A58; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1A1210; --ink: #F3E6CC; --line: #4A3226; --card: #23120E; --ok: #7BC89A; --bad: #F08A70; --mute: #A8957E; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+  header { padding: 10px 16px; border-bottom: 1px solid var(--line); display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  header h1 { font-size: 16px; margin: 0; }
+  header .now { color: var(--mute); }
+  main { display: grid; grid-template-columns: minmax(0, auto) minmax(320px, 1fr); gap: 16px; padding: 16px; align-items: start; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .device { background: #000; padding: 10px; border-radius: 18px; display: inline-block; }
+  iframe { display: block; border: 0; background: #0B0A1A; width: 393px; height: 260px; }
+  .controls { display: grid; gap: 10px; }
+  fieldset { border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 8px 10px 10px; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+  legend { font-weight: 600; padding: 0 4px; }
+  input[type=text], input[type=number], select { font: inherit; padding: 3px 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: inherit; }
+  input[type=text] { min-width: 220px; flex: 1; }
+  button { font: inherit; padding: 3px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: inherit; cursor: pointer; }
+  button[aria-pressed=true] { background: var(--ink); color: var(--bg); }
+  label { display: inline-flex; gap: 4px; align-items: center; }
+  .result { font-weight: 600; }
+  .pass { color: var(--ok); } .fail { color: var(--bad); }
+  #log { grid-column: 1 / -1; height: 260px; overflow: auto; margin: 0; padding: 8px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; font: 12px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+  #log .in { color: var(--ok); } #log .out { color: var(--mute); }
+</style>
+</head>
+<body>
+<header><h1>Scene bridge · fake native panel</h1><span class="now" id="now">waiting for the scene…</span></header>
+<main>
+  <div>
+    <div class="device"><iframe id="frame" src="scene.html" title="The app's scene"></iframe></div>
+    <p><label>Width <select id="width"><option value="393">iPhone 393</option><option value="320">iPhone SE 320</option><option value="430">iPhone Pro Max 430</option><option value="820">iPad 820</option></select></label>
+      <label><input type="checkbox" id="autoHeight" checked> fit height to the canvas</label></p>
+  </div>
+  <div class="controls">
+    <fieldset><legend>Station</legend>
+      <select id="station"></select><button id="sendStation">Send</button>
+      <button id="random">🎲 Random (roulette + station)</button>
+    </fieldset>
+    <fieldset><legend>Title</legend>
+      <input type="text" id="title" value="Yağmur — Sezen Aksu"><button id="sendTitle">Send song</button><button id="sendShow">Send as show</button><button id="clearTitle">None</button>
+    </fieldset>
+    <fieldset><legend>Playback</legend>
+      <span id="states"></span>
+      <label>Volume <input type="range" id="volume" min="0" max="1" step="0.05" value="0.8"></label>
+      <label><input type="checkbox" id="muted"> muted</label>
+    </fieldset>
+    <fieldset><legend>Audio level from the app</legend>
+      <label><input type="radio" name="audio" value="off"> none (scene makes up a beat)</label>
+      <label><input type="radio" name="audio" value="spectrum" checked> fake spectrum, 20/s</label>
+      <label><input type="radio" name="audio" value="level"> level only</label>
+    </fieldset>
+    <fieldset><legend>Favorite, sleep, notes, outfit</legend>
+      <label><input type="checkbox" id="fav"> favorite</label>
+      <button data-sleep="6">Sleep 6 min</button><button data-sleep="1">Sleep 1 min</button><button data-sleep="0">Sleep off</button>
+      <label>Notes <input type="number" id="notes" value="0" min="0" style="width: 90px"></label><button id="sendNotes">Send</button>
+      <select id="outfit"><option value="">outfit: auto (latest unlocked)</option></select>
+    </fieldset>
+    <fieldset><legend>Display and language</legend>
+      <select id="theme"><option>dark</option><option>light</option></select>
+      <select id="motion"><option>full</option><option>calm</option><option>still</option></select>
+      <select id="text"><option>readable</option><option>pixel</option></select>
+      <select id="size"><option>m</option><option>l</option><option>xl</option></select>
+      <select id="scale"><option value="0">scale auto</option><option value="2">scale 2</option><option value="3">scale 3</option><option value="4">scale 4</option></select>
+      <label><input type="checkbox" id="contrast"> high contrast</label>
+      <label><input type="checkbox" id="speak"> page reads captions</label>
+      <label><input type="checkbox" id="chip" checked> notes chip</label>
+      <select id="lang"></select>
+    </fieldset>
+    <fieldset><legend>Screen off: the brain picks</legend>
+      <label><input type="checkbox" id="visible" checked> scene visible</label>
+      <button id="asleep">Song changes while the scene sleeps</button>
+      <span class="result" id="asleepResult"></span>
+    </fieldset>
+    <fieldset><legend>Ask</legend>
+      <button id="askHero">Where's the radio?</button><button id="askSize">Size</button>
+      <label><input type="checkbox" id="quiet" checked> hide audio/size in the log</label>
+    </fieldset>
+  </div>
+  <pre id="log"></pre>
+</main>
+<script type="module">
+import * as brain from './brain.js';
+import { LANGS } from '../js/i18n.js';
+import { ITEMS } from '../js/pixel/pixkit.js';
+
+const $ = id => document.getElementById(id);
+const frame = $('frame');
+const logEl = $('log');
+
+// ---- the log
+function log(dir, msg) {
+  if ($('quiet').checked && ['audio', 'size'].includes(msg.type)) return;
+  const line = document.createElement('div');
+  line.className = dir === '←' ? 'in' : 'out';
+  line.textContent = `${new Date().toLocaleTimeString()} ${dir} ${JSON.stringify(msg)}`;
+  logEl.append(line);
+  while (logEl.childNodes.length > 300) logEl.firstChild.remove();
+  logEl.scrollTop = logEl.scrollHeight;
+}
+function send(msg) { frame.contentWindow.postMessage({ dalga: msg }, '*'); log('→', msg); }
+
+// ---- what the "app" knows
+const SAMPLES = [
+  { id: 'demo-ankara', name: 'Radyo Ankara', country: 'TR', city: 'Ankara', genres: ['pop'] },
+  { id: 'demo-istanbul', name: 'İstanbul FM', country: 'TR', city: 'İstanbul', genres: ['pop'] },
+  { id: 'demo-munich', name: 'Radio München', country: 'DE', city: 'München', genres: ['chill'] },
+  { id: 'demo-miami', name: 'Miami Salsa', country: 'US', city: 'Miami, Florida', genres: ['latin'] },
+  { id: 'demo-tokyo', name: 'Tokyo Jazz', country: 'JP', city: 'Tokyo', genres: ['jazz'] },
+  { id: 'demo-nowhere', name: 'Somewhere Radio', country: '', city: '', genres: [] },
+];
+const app = { station: SAMPLES[0], track: null, program: null, state: 'playing', volume: 0.8, muted: false, fav: false, sleep: null, notes: 0, outfit: {}, seen: [], chapter: 0, prev: null };
+let stations = SAMPLES;
+const fillStations = () => { $('station').innerHTML = stations.map((s, i) => `<option value="${i}">${s.name} · ${s.country || '—'} ${s.city || ''}</option>`).join(''); };
+fillStations();
+fetch('/api/stations').then(r => r.json()).then(d => { stations = [...SAMPLES, ...d.stations]; fillStations(); }).catch(() => {});
+$('lang').innerHTML = LANGS.map(([code, name]) => `<option value="${code}">${name}</option>`).join('');
+$('outfit').innerHTML += ITEMS.map(it => `<option value="${it.slot}:${it.id}">${it.slot}: ${it.id} (${it.at})</option>`).join('');
+$('states').innerHTML = ['idle', 'loading', 'playing', 'paused', 'error'].map(s => `<button data-state="${s}">${s}</button>`).join(' ');
+const markState = () => document.querySelectorAll('[data-state]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.state === app.state)));
+markState();
+
+const display = () => ({
+  theme: $('theme').value, motion: $('motion').value, text: $('text').value, size: $('size').value, scale: +$('scale').value,
+  contrast: $('contrast').checked, speak: $('speak').checked, chip: $('chip').checked,
+});
+function init() {
+  send({ type: 'init', station: app.station, track: app.track, program: app.program, state: app.state, volume: app.volume, muted: app.muted,
+    fav: app.fav, sleep: app.sleep, notes: app.notes, outfit: app.outfit, seen: app.seen, visible: $('visible').checked, display: display(), lang: $('lang').value });
+}
+function setStation(st) {
+  app.station = st; app.track = null; app.program = null; app.chapter = 0; app.prev = null;
+  send({ type: 'station', station: st });
+  brain.ready(st.country);
+}
+const readTitle = () => { const [a, b] = $('title').value.split(' — '); return b ? { artist: b.trim(), title: a.trim() } : { title: a.trim() }; };
+
+// ---- messages from the scene
+addEventListener('message', e => {
+  if (e.source !== frame.contentWindow || !e.data?.dalga) return;
+  const m = e.data.dalga;
+  log('←', m);
+  if (m.type === 'ready') init();
+  if (m.type === 'size' && $('autoHeight').checked) frame.style.height = Math.max(120, m.height) + 'px';
+  if (m.type === 'notes') { app.notes = m.count; $('notes').value = m.count; }
+  if (m.type === 'outfit') app.outfit = m.outfit;
+  if (m.type === 'place') {
+    if (app.prev !== null || app.chapter > 0) app.chapter++;
+    app.prev = m.land; app.seen = brain.remember(app.seen, m.land);
+    $('now').textContent = `now: ${m.land} · ${m.phase}${m.why ? ` · because “${m.why}”` : ''} · ${app.station?.name || ''}`;
+    if (waiting) { const ok = m.land === waiting; $('asleepResult').textContent = ok ? `PASS: the scene went to ${m.land}` : `FAIL: brain said ${waiting}, scene went to ${m.land}`; $('asleepResult').className = 'result ' + (ok ? 'pass' : 'fail'); waiting = null; }
+  }
+  if (m.type === 'action' && m.action === 'random') roll();
+  if (m.type === 'action' && m.action === 'wardrobe') alert('The app would open its wardrobe sheet here.');
+});
+
+// ---- controls
+$('sendStation').onclick = () => setStation(stations[+$('station').value]);
+$('sendTitle').onclick = () => { app.track = readTitle(); app.program = null; send({ type: 'title', track: app.track, program: null }); };
+$('sendShow').onclick = () => { app.track = null; app.program = { title: $('title').value }; send({ type: 'title', track: null, program: app.program }); };
+$('clearTitle').onclick = () => { app.track = null; app.program = null; send({ type: 'title', track: null, program: null }); };
+$('states').onclick = e => { const s = e.target.dataset.state; if (!s) return; app.state = s; markState(); send({ type: 'playback', state: s }); };
+$('volume').oninput = () => { app.volume = +$('volume').value; send({ type: 'volume', volume: app.volume, muted: app.muted }); };
+$('muted').onchange = () => { app.muted = $('muted').checked; send({ type: 'volume', volume: app.volume, muted: app.muted }); };
+$('fav').onchange = () => { app.fav = $('fav').checked; send({ type: 'fav', fav: app.fav }); };
+document.querySelectorAll('[data-sleep]').forEach(b => { b.onclick = () => { const m = +b.dataset.sleep; app.sleep = m ? Date.now() + m * 60000 : null; send({ type: 'sleep', until: app.sleep }); }; });
+$('sendNotes').onclick = () => { app.notes = +$('notes').value; send({ type: 'notes', count: app.notes }); };
+$('outfit').onchange = () => { const v = $('outfit').value; if (!v) app.outfit = {}; else { const [slot, id] = v.split(':'); app.outfit = { ...app.outfit, [slot]: id }; } send({ type: 'outfit', outfit: app.outfit }); };
+for (const id of ['theme', 'motion', 'text', 'size', 'scale', 'contrast', 'speak', 'chip']) $(id).onchange = () => send({ type: 'display', ...display() });
+$('lang').onchange = () => send({ type: 'lang', lang: $('lang').value });
+$('visible').onchange = () => send({ type: 'visible', on: $('visible').checked });
+$('askHero').onclick = () => send({ type: 'ask', what: 'hero' });
+$('askSize').onclick = () => send({ type: 'ask', what: 'size' });
+$('width').onchange = () => { frame.style.width = $('width').value + 'px'; };
+
+// the die: the roulette over the scene, then a random station from another country
+function roll() {
+  const pool = stations.filter(s => s.country && s.id !== app.station?.id);
+  const st = pool[Math.floor(Math.random() * pool.length)];
+  const others = [...new Set(stations.map(s => s.country).filter(Boolean))];
+  send({ type: 'roulette', code: st.country, others });
+  setTimeout(() => setStation(st), 1400);
+}
+$('random').onclick = roll;
+
+// the screen goes off, the song changes, the brain picks the place (for the Lock Screen); the scene, back on screen,
+// must go to that same place
+let waiting = null;
+const TITLES = ['Deniz ve Martı', 'Rainy Night in Tokyo', 'Kar Yağıyor', 'Safari Groove', 'Cappadocia Dreams', 'Just a Song', 'Coffee in Paris', 'Space Oddity'];
+$('asleep').onclick = async () => {
+  $('visible').checked = false; send({ type: 'visible', on: false });
+  const fresh = TITLES.filter(t => t !== app.track?.title), track = { title: fresh[Math.floor(Math.random() * fresh.length)] };
+  await brain.ready(app.station.country);
+  const pick = brain.pick({ station: app.station, track }, app.chapter + 1, app.prev, app.seen);
+  app.track = track; app.program = null;
+  send({ type: 'title', track, program: null });
+  send({ type: 'pick', land: pick.land, why: pick.why, mood: pick.mood });
+  waiting = pick.land;
+  $('asleepResult').textContent = `brain: “${track.title}” → ${pick.land} (${pick.phase}); waking the scene…`;
+  $('asleepResult').className = 'result';
+  setTimeout(() => { $('visible').checked = true; send({ type: 'visible', on: true }); }, 1200);
+};
+
+// a fake audio signal, ~20 times a second: a kick on the beat at 118 bpm, some mids and highs
+let t0 = performance.now();
+setInterval(() => {
+  const mode = document.querySelector('input[name=audio]:checked').value;
+  if (mode === 'off' || app.state !== 'playing') return;
+  const t = (performance.now() - t0) / 1000, beat = (t * 118 / 60) % 1, kick = Math.max(0, 1 - beat * 4);
+  if (mode === 'level') { send({ type: 'audio', level: 0.35 + kick * 0.5 }); return; }
+  const n = 128, spec = new Array(n);
+  for (let i = 0; i < n; i++) {
+    const f = i / n, base = f < 0.03 ? 120 + kick * 130 : f < 0.2 ? 110 + Math.sin(t * 7 + i) * 40 : 70 * (1 - f) + Math.random() * 30;
+    spec[i] = Math.max(0, Math.min(255, Math.round(base)));
+  }
+  send({ type: 'audio', spectrum: spec, sampleRate: 48000 });
+}, 50);
+</script>
+</body>
+</html>
