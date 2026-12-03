@@ -3,14 +3,15 @@ The iOS app's station data, written into the built site at /app/v1/ (tools/seo.p
 directory lists, so it runs in every Cloudflare build). The app downloads it into its own database, searches it
 offline, and refreshes it in the background.
 
-    /app/v1/config.json          { version, updated, level, countries, stations, checked }
+    /app/v1/config.json          { version, updated, level, countries, stations, checked, checkedOn }
     /app/v1/countries.json       { updated, countries: [{ code, name, stations, picks, checked }] }  most stations first
     /app/v1/stations/<CC>.json   { updated, country, stations: [station, …] }  hand-picked first, then most listened
     /app/v1/removals.json        { updated, stations: [{ id, reason, since }] }  taken out of the app's list
 
 A station looks like the website's own (data/stations.json, or a directory station as server.rb_stations makes it),
 plus three fields: `genre` (icons.js genreOf), `shelf` (shelves.js categoryOf: the record-shop shelf it goes on) and
-`checked` (the station check says it may be listed; false until that check exists). Hand-picked ones have `pick`.
+`checked` (it passed the station check: its id is in data/checked.json, which tools/station_check.py writes; the date
+of that check is `checkedOn` in config.json). Hand-picked ones have `pick`.
 
 `level` in config.json is "all" (every station) or "checked" (only the checked ones). It only ever narrows, and lives
 here rather than in the app, so a narrower catalogue never needs an app update.
@@ -40,6 +41,7 @@ APP_DIR = ("app", "v1")
 VERSION = 1
 LEVEL = "all"            # "all" or "checked": which stations the app lists (it only ever narrows)
 PER_COUNTRY = 100000     # every working station of a country (the biggest, the USA, has about 12,000)
+CHECKED_FILE = os.path.join(ROOT, "data", "checked.json")   # the ids that passed the station check
 ICONS_JS = os.path.join(server.PUBLIC, "js", "icons.js")
 SHELVES_JS = os.path.join(server.PUBLIC, "js", "shelves.js")
 
@@ -152,10 +154,20 @@ def fetch_all(codes, workers=6):
 
 # ------------------------------------------------------------------ writing it
 
-def record(st, shelves, pick=False):
+def load_checked(path=CHECKED_FILE):
+    """(the set of station ids that passed the station check, the date of that check), or (empty, None)."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+        return set(data["stations"]), data.get("date")
+    except FileNotFoundError:
+        return set(), None
+
+
+def record(st, shelves, pick=False, checked=frozenset()):
     genre = shelves.genre_of(st)
     rec = {k: v for k, v in st.items() if k not in ("uuid", "region") or pick}
-    rec.update(genre=genre, shelf=shelves.shelf_of_station(st, genre), checked=False)
+    rec.update(genre=genre, shelf=shelves.shelf_of_station(st, genre), checked=st.get("id") in checked)
     if pick:
         rec["pick"] = True
     return rec
@@ -168,6 +180,7 @@ def write(out, handpicked, countries, codes, fallback_rows=None):
     what it has), but the website build goes on."""
     started = time.time()
     shelves = Shelves()
+    checked, checked_on = load_checked()
     names = {c["code"]: c["name"] for c in countries}   # Radio Browser's ("The Russian Federation"), unless…
     try:   # …the site's own English names have it (the app shows names in its own language anyway)
         with open(os.path.join(ROOT, "data", "country_names.json"), encoding="utf-8") as fh:
@@ -195,8 +208,8 @@ def write(out, handpicked, countries, codes, fallback_rows=None):
         if rows is None:
             rows = (fallback_rows or {}).get(code) or []
             partial.append(code)
-        picks = [record(st, shelves, pick=True) for st in picks_by_country.get(code, [])]
-        listed = [record(st, shelves) for st in server.rb_stations(rows, "app")]
+        picks = [record(st, shelves, pick=True, checked=checked) for st in picks_by_country.get(code, [])]
+        listed = [record(st, shelves, checked=checked) for st in server.rb_stations(rows, "app")]
         stations = picks + listed
         if not stations:
             continue
@@ -208,9 +221,10 @@ def write(out, handpicked, countries, codes, fallback_rows=None):
     save("countries", {"countries": summary})
     save("removals", {"stations": []})
     config = {"version": VERSION, "level": LEVEL, "countries": len(summary), "stations": total,
-              "checked": sum(c["checked"] for c in summary)}
+              "checked": sum(c["checked"] for c in summary), "checkedOn": checked_on}
     if partial:
         config["partial"] = partial   # these countries only have the website's first 200 this time
     save("config", config)
-    print(f"App data: {total:,} stations in {len(summary)} countries in {'/'.join(APP_DIR)}/"
-          f"{f' ({len(partial)} only partly: {partial[:5]})' if partial else ''}, {time.time() - started:.0f} s")
+    print(f"App data: {total:,} stations ({config['checked']:,} checked) in {len(summary)} countries in "
+          f"{'/'.join(APP_DIR)}/{f' ({len(partial)} only partly: {partial[:5]})' if partial else ''}, "
+          f"{time.time() - started:.0f} s")
