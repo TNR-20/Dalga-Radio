@@ -19,6 +19,9 @@ The shelf rules stay in one place: TAG_RULES and LABELS are read from public/js/
 public/js/shelves.js, and genre_of() below follows genreOf() line by line, so the website, the app's brain and this
 data put a station on the same shelf. Unlike the website's directory lists (https only, the first 200), this is
 every working station: the app can play plain http streams.
+
+The BBC's stations are left out of the app's list (is_bbc() below); the website keeps them. check() reads the
+written files back and stops the build if one ever gets in. `python3 tools/test_app_data.py` tries both offline.
 """
 
 import gzip
@@ -28,7 +31,7 @@ import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -107,6 +110,49 @@ class Shelves:
 
     def shelf_of_station(self, st, genre):
         return self.shelf_of.get(genre, "other")
+
+
+# ------------------------------------------------------------------ the BBC stays out of the app
+
+# Known by the station's addresses, not its name: a stream or homepage on one of the BBC's own domains, the BBC's own
+# stream path (…/live/ww/bbc_radio_two/… on Akamai, for listings with no BBC homepage), or a BBC program guide
+# ("schedule": "bbc:…"). So "Radio BBC News Haiti" (its own site) stays, and so do US public stations that carry the
+# World Service on their own streams (WRVO, VPR, KWGS…).
+BBC_DOMAINS = ("bbc.co.uk", "bbci.co.uk", "bbc.com", "bbcmedia.co.uk")
+BBC_STREAM_PATH = re.compile(r"/live/(?:ww|uk)/bbc_", re.I)
+
+
+def _host(url):
+    try:
+        return (urlsplit(str(url or "").strip()).hostname or "").lower().rstrip(".")
+    except ValueError:
+        return ""
+
+
+def is_bbc(st):
+    stream, homepage, schedule = (str(st.get(key) or "") for key in ("stream", "homepage", "schedule"))
+    if "bbc" not in (stream + homepage + schedule).lower():   # most stations: every rule below needs "bbc"
+        return False
+    if schedule.split(":")[0] == "bbc":
+        return True
+    for url in (stream, homepage):
+        host = _host(url)
+        if any(host == d or host.endswith("." + d) for d in BBC_DOMAINS):
+            return True
+    return bool(BBC_STREAM_PATH.search(stream))
+
+
+def check(folder):
+    """Read the written station files back: stop the build if a BBC station is in them (the last good data stays)."""
+    found = []
+    stations_dir = os.path.join(folder, "stations")
+    for name in sorted(os.listdir(stations_dir)):
+        with open(os.path.join(stations_dir, name), encoding="utf-8") as fh:
+            found += [f"{st.get('country')} {st.get('name')} ({st.get('id')})" for st in json.load(fh)["stations"]
+                      if is_bbc(st)]
+    if found:
+        raise SystemExit(f"app data: {len(found)} BBC stations got into {'/'.join(APP_DIR)}/, which must leave them "
+                         f"out: {', '.join(found[:5])}")
 
 
 # ------------------------------------------------------------------ the directory
@@ -189,14 +235,16 @@ def write(out, handpicked, countries, codes, fallback_rows=None):
     picks_by_country = {}
     for st in handpicked:
         picks_by_country.setdefault(st.get("country") or "", []).append(st)
-    summary, total, partial = [], 0, []
+    summary, total, partial, bbc = [], 0, [], []
     for code in codes:
         rows = rows_by_country.get(code)
         if rows is None:
             rows = (fallback_rows or {}).get(code) or []
             partial.append(code)
-        picks = [record(st, shelves, pick=True) for st in picks_by_country.get(code, [])]
-        listed = [record(st, shelves) for st in server.rb_stations(rows, "app")]
+        picks, listed = picks_by_country.get(code, []), server.rb_stations(rows, "app")
+        bbc += [st for st in picks + listed if is_bbc(st)]
+        picks = [record(st, shelves, pick=True) for st in picks if not is_bbc(st)]
+        listed = [record(st, shelves) for st in listed if not is_bbc(st)]
         stations = picks + listed
         if not stations:
             continue
@@ -212,5 +260,8 @@ def write(out, handpicked, countries, codes, fallback_rows=None):
     if partial:
         config["partial"] = partial   # these countries only have the website's first 200 this time
     save("config", config)
+    check(folder)
     print(f"App data: {total:,} stations in {len(summary)} countries in {'/'.join(APP_DIR)}/"
-          f"{f' ({len(partial)} only partly: {partial[:5]})' if partial else ''}, {time.time() - started:.0f} s")
+          f"{f' ({len(partial)} only partly: {partial[:5]})' if partial else ''}, {time.time() - started:.0f} s; "
+          f"{len(bbc)} BBC stations left out (the website keeps them)")
+    return bbc
