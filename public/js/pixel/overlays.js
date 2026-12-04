@@ -39,9 +39,11 @@ const readTime = c => {
  * scene's box, `canvas` the scene, `notes` the notes counter it keeps clear of, `live` the screen readers' polite
  * region; `hero()` says where the radio is (startScene's hero()), `speak()` whether to read captions aloud, and
  * `said(c, label)` (optional) hears every caption as it shows (the app passes it on to VoiceOver).
- * Returns { caption(kind, text, why, extra), place() }: place() puts the bubble beside the radio again (after a resize).
+ * `sign()` (optional, the app's) says where the place sign is (startScene's sign()): while it drives by, a place caption
+ * that came with it (`how.sign`) is only said, and the song goes up in the sky in one line, off the sign.
+ * Returns { caption(kind, text, why, extra, how), place() }: place() puts the bubble beside the radio again (after a resize).
  */
-export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speakOn, said }) {
+export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speakOn, said, sign = null }) {
   const cap = { el, queue: [], timer: 0, showing: false, restY: null };
   const part = id => el.querySelector('#' + id);
   /** Put the bubble beside the radio's head, inside the scene, never over the radio itself. */
@@ -49,6 +51,19 @@ export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speak
     if (!cap.showing) return;
     const el = cap.el, hb = hero();
     const W = wrap.clientWidth, Hh = wrap.clientHeight;
+    el.classList.toggle('sky', !!cap.sky);
+    if (cap.sky) {   // (the app) while the place sign drives by: one line up in the sky, left of the notes counter
+      const nb = notes, chip = nb.offsetWidth > 0;
+      el.classList.remove('tail-down'); el.classList.add('no-tail');
+      el.style.maxWidth = `${(chip ? nb.offsetLeft - 8 : W - 6) - 12}px`;
+      el.style.left = '6px';
+      let top = chip ? nb.offsetTop - 3 : 6;
+      const sg = sign?.();   // a sign high up (space, under the sea) would be covered: the bubble goes to the bottom edge
+      if (sg && canvas.offsetWidth && top + el.offsetHeight + 4 > canvas.offsetTop + sg.top * canvas.offsetWidth / sg.W) top = Hh - el.offsetHeight - 12;
+      el.style.top = `${top}px`;
+      cap.placed = true;
+      return;
+    }
     if (!hb || !canvas.offsetWidth) {   // mid-transition there's no radio to point at: keep the bubble where it is, try again shortly
       if (!cap.placed) {   // for now: top left, under the notes counter
         const nb = notes;
@@ -116,8 +131,9 @@ export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speak
     cap.el.classList.toggle('has-item', !!item);
     if (item) { const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); previewItem(cv, item); part('capIcon').replaceChildren(cv); }
     else part('capIcon').innerHTML = icon(CAP_ICON[next.kind] || 'note', 18);
+    cap.sky = !!(sign && (next.kind === 'song' || next.kind === 'show') && sign());
     const label = t(CAP_LABEL[next.kind]);
-    part('capLabel').textContent = label;
+    part('capLabel').textContent = cap.sky ? '' : label;
     part('capText').textContent = next.text;
     part('capWhy').textContent = next.why ? t('capBecause', { word: next.why }) : '';
     cap.el.hidden = false;
@@ -132,8 +148,13 @@ export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speak
     clearTimeout(cap.timer);
     cap.timer = setTimeout(showNext, readTime({ ...next, item }));
   }
-  function caption(kind, text, why = null, extra = null) {
+  function caption(kind, text, why = null, extra = null, how = null) {
     if (!text) return;
+    if (how?.sign && sign) {   // (the app) the sign shows the place: it's said, not shown in a bubble
+      const c = { kind, text, why }, label = t(CAP_LABEL[kind]);
+      speak(c, label); said?.(c, label);
+      return;
+    }
     if (kind !== 'unlock') cap.queue = cap.queue.filter(c => c.kind !== kind);
     cap.queue = cap.queue.slice(-3);
     cap.queue.push({ kind, text, why, item: kind === 'unlock' ? extra : null });

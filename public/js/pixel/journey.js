@@ -98,10 +98,11 @@ class Journey {
     this.purge();
     this.story = null; this.nextStory = this.t + 16 + rand(8);
     if (!a.sid) return;
-    if (newStation && a.ctx.place) this.hooks.caption('place', a.ctx.place, null, a.ctx.flag);
+    const sign = newStation && !this.L.still && !this.L.noSign && canRender(a.ctx.place);
+    if (sign) this.signs.push({ wx: this.cam + this.W * 0.85 });
+    if (newStation && a.ctx.place) this.hooks.caption('place', a.ctx.place, null, a.ctx.flag, { sign });   // (with a sign, the app only says it)
     if (a.ctx.title) this.hooks.caption('song', a.ctx.title, a.why);
     else if (a.ctx.show) this.hooks.caption('show', a.ctx.show, a.why);
-    if (newStation && !this.L.still && !this.L.noSign && canRender(a.ctx.place)) this.signs.push({ wx: this.cam + this.W * 0.85 });
     this.cheer = 14; this.say('note', 40);
   }
   purge() {
@@ -1144,6 +1145,13 @@ export function startScene({ canvas, wrap, discCanvas, getNow, player, labelOf, 
     setNotes(n) { if (J) { J.count = n; J.refreshWear(); } },
     /** Where the little radio is, in canvas pixels, and the canvas size: the speech bubble goes next to it. */
     hero() { return J?.heroBox && (!J.trans || J.transKind === 'iris') ? { ...J.heroBox, W, H } : null; },   // (on the wave it rides elsewhere)
+    /** The place sign while it's in view, in canvas pixels (top is its board's top), and the canvas size; else null. */
+    sign() {
+      const s = J?.signs[0];
+      if (!s || !J.ctx?.place) return null;
+      const x = Math.round(s.wx - J.cam), w = textWidth(J.ctx.place) + 18;
+      return x < W && x + w > 0 ? { x, w, top: Math.max(4, J.L.G - 30) - 1, W, H } : null;
+    },
   };
 }
 
