@@ -29,6 +29,7 @@ export const words = {
 const CAP_ICON = { song: 'note', show: 'antenna', place: 'globe', unlock: 'star', story: 'star' };
 const CAP_LABEL = { song: 'capSong', show: 'capShow', place: 'capPlace', unlock: 'capUnlock', story: 'capStory' };
 const SPOKEN = new Set(['song', 'show', 'place', 'unlock']);   // stories would be too chatty read aloud
+const SKY = new Set(['song', 'show']);   // (the app) what goes up in the sky while the place sign drives by
 const readTime = c => {
   const n = (c.text + ' ' + (c.why || '')).length;
   return Math.min(11000, Math.max(c.kind === 'song' || c.kind === 'show' || c.item ? 6000 : 4500, 3500 + n * 55));
@@ -40,18 +41,33 @@ const readTime = c => {
  * region; `hero()` says where the radio is (startScene's hero()), `speak()` whether to read captions aloud, and
  * `said(c, label)` (optional) hears every caption as it shows (the app passes it on to VoiceOver).
  * `sign()` (optional, the app's) says where the place sign is (startScene's sign()): while it drives by, a place caption
- * that came with it (`how.sign`) is only said, and the song goes up in the sky in one line, off the sign.
+ * that came with it (`how.sign`) is only said, and the song goes up in the sky in one line, off the sign; once the sign
+ * has gone by, it comes down beside the radio again.
  * Returns { caption(kind, text, why, extra, how), place() }: place() puts the bubble beside the radio again (after a resize).
  */
 export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speakOn, said, sign = null }) {
-  const cap = { el, queue: [], timer: 0, showing: false, restY: null };
+  const cap = { el, queue: [], timer: 0, showing: false, restY: null, sky: false };
   const part = id => el.querySelector('#' + id);
+  /** (the app) Is the place sign in view under a song or show? Then the bubble is one line up in the sky, with no label. */
+  const skyNow = () => !!(sign && SKY.has(cap.kind) && sign());
+  function setSky(on) {
+    cap.sky = on;
+    cap.el.classList.toggle('sky', on);
+    part('capLabel').textContent = on ? '' : cap.label;
+  }
+  /** (the app) The sign drives on, or a new chapter clears it: look every 300 ms, and move the bubble when it changes. */
+  function follow() {
+    clearTimeout(cap.watch);
+    if (!cap.showing || !sign || !SKY.has(cap.kind)) return;
+    if (skyNow() !== cap.sky) placeCap();
+    cap.watch = setTimeout(follow, 300);
+  }
   /** Put the bubble beside the radio's head, inside the scene, never over the radio itself. */
   function placeCap() {
     if (!cap.showing) return;
     const el = cap.el, hb = hero();
     const W = wrap.clientWidth, Hh = wrap.clientHeight;
-    el.classList.toggle('sky', !!cap.sky);
+    if (skyNow() !== cap.sky) { setSky(!cap.sky); cap.placed = false; cap.restY = null; }
     if (cap.sky) {   // (the app) while the place sign drives by: one line up in the sky, left of the notes counter
       const nb = notes, chip = nb.offsetWidth > 0;
       el.classList.remove('tail-down'); el.classList.add('no-tail');
@@ -131,9 +147,9 @@ export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speak
     cap.el.classList.toggle('has-item', !!item);
     if (item) { const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); previewItem(cv, item); part('capIcon').replaceChildren(cv); }
     else part('capIcon').innerHTML = icon(CAP_ICON[next.kind] || 'note', 18);
-    cap.sky = !!(sign && (next.kind === 'song' || next.kind === 'show') && sign());
     const label = t(CAP_LABEL[next.kind]);
-    part('capLabel').textContent = cap.sky ? '' : label;
+    cap.kind = next.kind; cap.label = label;
+    setSky(skyNow());
     part('capText').textContent = next.text;
     part('capWhy').textContent = next.why ? t('capBecause', { word: next.why }) : '';
     cap.el.hidden = false;
@@ -143,6 +159,7 @@ export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speak
     requestAnimationFrame(() => cap.el.classList.remove('out'));
     setTimeout(placeCap, 250);
     setTimeout(placeCap, 700);
+    follow();
     speak(next, label);
     said?.(next, label);
     clearTimeout(cap.timer);
