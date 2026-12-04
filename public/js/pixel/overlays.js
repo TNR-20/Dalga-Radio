@@ -29,7 +29,7 @@ export const words = {
 const CAP_ICON = { song: 'note', show: 'antenna', place: 'globe', unlock: 'star', story: 'star' };
 const CAP_LABEL = { song: 'capSong', show: 'capShow', place: 'capPlace', unlock: 'capUnlock', story: 'capStory' };
 const SPOKEN = new Set(['song', 'show', 'place', 'unlock']);   // stories would be too chatty read aloud
-const SKY = new Set(['song', 'show']);   // (the app) what goes up in the sky while the place sign drives by
+const TUNE = new Set(['song', 'show']);   // (the app) what goes up in the sky while the place sign drives by, and keeps short
 const readTime = c => {
   const n = (c.text + ' ' + (c.why || '')).length;
   return Math.min(11000, Math.max(c.kind === 'song' || c.kind === 'show' || c.item ? 6000 : 4500, 3500 + n * 55));
@@ -42,14 +42,15 @@ const readTime = c => {
  * `said(c, label)` (optional) hears every caption as it shows (the app passes it on to VoiceOver).
  * `sign()` (optional, the app's) says where the place sign is (startScene's sign()): while it drives by, a place caption
  * that came with it (`how.sign`) is only said, and the song goes up in the sky in one line, off the sign; once the sign
- * has gone by, it comes down beside the radio again.
+ * has gone by, it comes down beside the radio again. `short` (the app's): a song or show keeps to two lines and half the
+ * scene's width (the whole title is under the scene; the .cap-line clamp is in app/scene.html).
  * Returns { caption(kind, text, why, extra, how), place() }: place() puts the bubble beside the radio again (after a resize).
  */
-export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speakOn, said, sign = null }) {
+export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speakOn, said, sign = null, short = false }) {
   const cap = { el, queue: [], timer: 0, showing: false, restY: null, sky: false };
   const part = id => el.querySelector('#' + id);
   /** (the app) Is the place sign in view under a song or show? Then the bubble is one line up in the sky, with no label. */
-  const skyNow = () => !!(sign && SKY.has(cap.kind) && sign());
+  const skyNow = () => !!(sign && TUNE.has(cap.kind) && sign());
   function setSky(on) {
     cap.sky = on;
     cap.el.classList.toggle('sky', on);
@@ -58,7 +59,7 @@ export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speak
   /** (the app) The sign drives on, or a new chapter clears it: look every 300 ms, and move the bubble when it changes. */
   function follow() {
     clearTimeout(cap.watch);
-    if (!cap.showing || !sign || !SKY.has(cap.kind)) return;
+    if (!cap.showing || !sign || !TUNE.has(cap.kind)) return;
     if (skyNow() !== cap.sky) placeCap();
     cap.watch = setTimeout(follow, 300);
   }
@@ -67,6 +68,7 @@ export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speak
     if (!cap.showing) return;
     const el = cap.el, hb = hero();
     const W = wrap.clientWidth, Hh = wrap.clientHeight;
+    const cw = short && TUNE.has(cap.kind) ? Math.max(200, Math.round(W / 2)) : Infinity;   // (the app) half the scene, for a song
     if (skyNow() !== cap.sky) { setSky(!cap.sky); cap.placed = false; cap.restY = null; }
     if (cap.sky) {   // (the app) while the place sign drives by: one line up in the sky, left of the notes counter
       const nb = notes, chip = nb.offsetWidth > 0;
@@ -84,7 +86,7 @@ export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speak
       if (!cap.placed) {   // for now: top left, under the notes counter
         const nb = notes;
         el.classList.remove('tail-down'); el.classList.add('no-tail');
-        el.style.maxWidth = `${W - 30}px`; el.style.left = '12px'; el.style.top = `${nb.offsetTop + nb.offsetHeight + 6}px`;
+        el.style.maxWidth = `${Math.min(W - 30, cw)}px`; el.style.left = '12px'; el.style.top = `${nb.offsetTop + nb.offsetHeight + 6}px`;
       }
       clearTimeout(cap.retry);
       cap.retry = setTimeout(placeCap, 300);
@@ -102,7 +104,7 @@ export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speak
     el.classList.remove('no-tail', 'tail-down');
     if (room < 230) {   // a narrow scene: above the radio, across the width, the tail pointing down at it
       const tryAbove = maxW => {
-        el.style.maxWidth = `${maxW}px`;
+        el.style.maxWidth = `${Math.min(maxW, cw)}px`;
         el.style.left = '12px';
         const h = el.offsetHeight, w = el.offsetWidth;
         return { w, top: Math.round(head - 8 * k - h - 14) };
@@ -117,17 +119,17 @@ export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speak
       }
       if (room < 150) {   // no room above or beside: across the top, under the counter
         el.classList.add('no-tail');
-        el.style.maxWidth = `${W - 30}px`;
+        el.style.maxWidth = `${Math.min(W - 30, cw)}px`;
         el.style.top = `${nBottom}px`;
         return;
       }
     }
-    el.style.maxWidth = `${Math.min(340, room)}px`;
+    el.style.maxWidth = `${Math.min(340, room, cw)}px`;
     el.style.left = `${left}px`;
     let h = el.offsetHeight, w = el.offsetWidth;
     let top = Math.round(Math.max(10, Math.min(head - 26, Hh - h - 12)));
     if (hitsNotes(left, top, w)) {
-      if (nLeft - left >= 180) { el.style.maxWidth = `${nLeft - left}px`; h = el.offsetHeight; top = Math.round(Math.max(10, Math.min(head - 26, Hh - h - 12))); }
+      if (nLeft - left >= 180) { el.style.maxWidth = `${Math.min(nLeft - left, cw)}px`; h = el.offsetHeight; top = Math.round(Math.max(10, Math.min(head - 26, Hh - h - 12))); }
       else top = Math.min(Math.max(top, nBottom), Hh - h - 8);
     }
     el.style.top = `${top}px`;
@@ -145,6 +147,7 @@ export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speak
     // a new item shows its picture: the radio wearing it
     const item = next.item && ITEMS.find(i => i.id === next.item);
     cap.el.classList.toggle('has-item', !!item);
+    cap.el.classList.toggle('short', short && TUNE.has(next.kind));
     if (item) { const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); previewItem(cv, item); part('capIcon').replaceChildren(cv); }
     else part('capIcon').innerHTML = icon(CAP_ICON[next.kind] || 'note', 18);
     const label = t(CAP_LABEL[next.kind]);

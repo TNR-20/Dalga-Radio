@@ -106,6 +106,7 @@ const captions = makeCaptions({
   hero: () => scene?.hero() || null, speak: () => S.display.speak,
   said: (c, label) => send('caption', { kind: c.kind, text: c.text, why: c.why || null, item: c.item || null, label }),
   sign: () => scene?.sign() || null,   // while the place sign drives by, the song goes up in the sky in one line
+  short: true,   // a song keeps to two lines: the whole title is under the scene
 });
 const showOffAir = makeOffAir({ wrap, roll: () => send('action', { action: 'random' }) });
 const roulette = makeRoulette({

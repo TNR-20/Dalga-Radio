@@ -21,6 +21,10 @@
     [data-skin="pixel"] .scene-cap.sky { padding: 6px 10px 7px 8px; }
     [data-skin="pixel"] .scene-cap.sky .cap-body { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     [data-skin="pixel"] .scene-cap.sky .cap-why { display: none; }
+    /* a song or show keeps to two lines and its reason to one, with "…": the whole title is under the scene (overlays.js: short) */
+    [data-skin="pixel"] .scene-cap.short:not(.sky) .cap-line { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+    [data-skin="pixel"] .scene-cap.short .cap-why { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    [data-skin="pixel"] .scene-cap.short .cap-label::after { white-space: normal; }   /* the line may break after "Now playing:" */
   </style>
 </head>
 <body>
@@ -29,7 +33,7 @@
     <button type="button" class="scene-notes" id="notesBtn" aria-haspopup="dialog" data-i18n-aria="notesBtn"><span id="notesIcon"></span><span id="notesCount">0</span></button>
     <div class="scene-cap" id="sceneCap" aria-hidden="true" hidden>
       <span class="cap-icon" id="capIcon"></span>
-      <span class="cap-body"><span class="cap-label" id="capLabel"></span><span class="cap-text" id="capText"></span><span class="cap-why" id="capWhy"></span></span>
+      <span class="cap-body"><span class="cap-line"><span class="cap-label" id="capLabel"></span><span class="cap-text" id="capText"></span></span><span class="cap-why" id="capWhy"></span></span>
     </div>
   </div>
   <div class="px-sr" id="capLive" aria-live="polite" aria-atomic="true"></div>
