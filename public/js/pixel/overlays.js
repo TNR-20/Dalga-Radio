@@ -47,7 +47,7 @@ const readTime = c => {
  * Returns { caption(kind, text, why, extra, how), place() }: place() puts the bubble beside the radio again (after a resize).
  */
 export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speakOn, said, sign = null, short = false }) {
-  const cap = { el, queue: [], timer: 0, showing: false, restY: null, sky: false };
+  const cap = { el, queue: [], timer: 0, showing: false, restY: null, sky: false, held: false, now: null };
   const part = id => el.querySelector('#' + id);
   /** (the app) Is the place sign in view under a song or show? Then the bubble is one line up in the sky, with no label. */
   const skyNow = () => !!(sign && TUNE.has(cap.kind) && sign());
@@ -141,7 +141,10 @@ export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speak
     setTimeout(() => { live.textContent = `${label}: ${c.text}${c.why ? '. ' + t('capBecause', { word: c.why }) : ''}`; }, 60);
   }
   function showNext() {
-    const next = cap.queue.shift();
+    // while held (an unlock, journey.js), only the unlock's own line shows; the rest waits its turn
+    const i = cap.held ? cap.queue.findIndex(c => c.kind === 'unlock') : 0;
+    const next = i < 0 ? null : cap.queue.splice(i, 1)[0];
+    cap.now = next;
     if (!next) { cap.showing = false; cap.el.classList.add('out'); setTimeout(() => { if (!cap.showing) cap.el.hidden = true; }, 300); return; }
     cap.showing = true;
     // a new item shows its picture: the radio wearing it
@@ -180,9 +183,16 @@ export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speak
     cap.queue.push({ kind, text, why, item: kind === 'unlock' ? extra : null });
     if (!cap.showing) showNext();
   }
+  /** Hold the captions (on) while the radio unlocks something and just after; the line on show goes back to wait. */
+  function hold(on) {
+    if (cap.held === on) return;
+    cap.held = on;
+    if (on && cap.showing && cap.now?.kind !== 'unlock') { clearTimeout(cap.timer); cap.queue.unshift(cap.now); showNext(); }
+    else if (!on && !cap.showing) showNext();
+  }
   cap.el.addEventListener('click', () => { clearTimeout(cap.timer); showNext(); });
   addEventListener('resize', () => placeCap());
-  return { caption, place: placeCap };
+  return { caption, place: placeCap, hold };
 }
 
 // ---- off air: once the scene has gone dark around the radio (journey.js), a card drops in saying the station isn't

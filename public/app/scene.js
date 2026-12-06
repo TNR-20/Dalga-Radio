@@ -212,6 +212,7 @@ function start() {
       },
       words, count: renderNotes,
       revealing: on => { wrap.classList.toggle('revealing', on); send('revealing', { on }); },
+      quiet: on => captions.hold(on),
       motion: () => S.display.motion,
       offAir: st => { showOffAir(st); send('offAir', { station: st?.id || null }); },
       resting: () => false,
