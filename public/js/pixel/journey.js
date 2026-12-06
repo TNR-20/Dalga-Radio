@@ -21,6 +21,11 @@ import { sceneHour } from './phase.js';
 import { STORIES } from './stories.js';
 import './stories2.js';
 import { makeReveal, drawReveal, skipReveal, outlineItem } from './reveal.js';
+
+// When the radio unlocks something, the place holds still while the reveal plays (nothing new starts: no notes, events,
+// stories or weather, and a new song waits to take it somewhere), then comes back a little at a time, so the new thing
+// has a quiet moment of its own: seconds after the reveal ends that notes, then words, then the rest come back.
+const CALM = { notes: 2, words: 3.5, world: 6 };
 import { EVENTS, EVENT_OK } from './events.js';
 import { recordGrid } from './sprites.js';
 import { logoSrc, logoArt, wantLogo } from './logos.js';
@@ -67,7 +72,7 @@ class Journey {
     this.vol = undefined; this.volFlash = 0; this.muted = false; this.mono = 0; this.shake = 0;
     this.fav = null; this.favStation = null; this.sleepUntil = null;
     this.walkers = []; this.story = null; this.nextStory = 18; this.lastStory = null; this.t = 0;
-    this.reveals = []; this.reveal = null; this.spot = null;
+    this.reveals = []; this.reveal = null; this.spot = null; this.calmFrom = -1e9; this.hushed = false;
     this.seen = loadSeen();
   }
   get mx() { return Math.round(this.W * 0.28); }
@@ -98,10 +103,11 @@ class Journey {
     this.purge();
     this.story = null; this.nextStory = this.t + 16 + rand(8);
     if (!a.sid) return;
-    if (newStation && a.ctx.place) this.hooks.caption('place', a.ctx.place, null, a.ctx.flag);
+    const sign = newStation && !this.L.still && !this.L.noSign && canRender(a.ctx.place);
+    if (sign) this.signs.push({ wx: this.cam + this.W * 0.85 });
+    if (newStation && a.ctx.place) this.hooks.caption('place', a.ctx.place, null, a.ctx.flag, { sign });   // (with a sign, the app only says it)
     if (a.ctx.title) this.hooks.caption('song', a.ctx.title, a.why);
     else if (a.ctx.show) this.hooks.caption('show', a.ctx.show, a.why);
-    if (newStation && !this.L.still && !this.L.noSign && canRender(a.ctx.place)) this.signs.push({ wx: this.cam + this.W * 0.85 });
     this.cheer = 14; this.say('note', 40);
   }
   purge() {
@@ -242,8 +248,13 @@ class Journey {
   kick() { if (!this.ball.flying) { this.ball = { ...this.ball, flying: true, vx: 2.4, vy: -2.6 }; this.say('!', 20); } }
 
   // ---- each frame
+  /** While a reveal plays, and for CALM[what] seconds after it, `what` waits (notes, words or the world). */
+  quiet(t, what) { return !!this.reveal || this.reveals.length > 0 || t < this.calmFrom + CALM[what]; }
+
   update(info, e, t, reduced, player) {
     this.f++; this.t = t;
+    const hush = this.quiet(t, 'words');   // the captions wait too, all but the unlock's own (overlays.js)
+    if (hush !== this.hushed) { this.hushed = hush; this.hooks.quiet?.(hush); }
     const f = this.f, playing = info.state === 'playing';
     this.state = info.state;
     // Off air: the whole scene reacts first (a jolt, the world stops and its colours drain away, startScene below;
@@ -259,7 +270,7 @@ class Journey {
       const first = this.stationId === undefined;
       this.stationId = sid; this.chapter = 0; this.chapterKey = key;
       this.go(this.choose(info, 0), info, first || reduced ? 'now' : 'wave');
-    } else if (key !== this.chapterKey) {
+    } else if (key !== this.chapterKey && !this.quiet(t, 'world')) {
       this.chapterKey = key; this.chapter++;
       this.go(this.choose(info, this.chapter), info, reduced ? 'now' : 'iris');
     }
@@ -303,19 +314,19 @@ class Journey {
       }
       if (e.onset) this.mouth = 4;
       if (this.land === 'tower' && e.onset && Math.random() < 0.08) this.throwPlane();
-      if (e.beat && f - this.lastCoin > 9 && this.coins.length < 5 && !this.trans && !this.reveal && this.heroBox && !this.muted) {
+      if (e.beat && f - this.lastCoin > 9 && this.coins.length < 5 && !this.trans && !this.quiet(t, 'notes') && this.heroBox && !this.muted) {
         const high = Math.random() < 0.3;
         this.coins.push({ wx: this.cam + this.W + 6, y: this.heroBox.y + (high ? -12 : 2) + rand(-2, 3), gold: Math.random() < (high ? 0.2 : 0.05), ph: rand(6) });
         this.lastCoin = f;
       }
-      if (t > this.nextEvent && !this.trans) {
+      if (t > this.nextEvent && !this.trans && !this.quiet(t, 'world')) {
         const pool = L.events.filter(k => !EVENT_OK[k] || EVENT_OK[k](this.ctx));
         if (pool.length) { const ev = EVENTS[pick(Math.random, pool)](this, this.ctx); ev.land = true; this.events.push(ev); }
         this.nextEvent = t + rand(10, 22) * (v < 0.25 ? 1.6 : 1);
       }
-      if (L.outdoor && t > this.weather.next && !this.story?.weather) this.changeWeather(e);
+      if (L.outdoor && t > this.weather.next && !this.story?.weather && !this.quiet(t, 'world')) this.changeWeather(e);
       if (this.story) { if (!this.story.step(this, this.ctx, e, t)) { this.story.end?.(this, this.ctx); this.story = null; this.nextStory = t + rand(24, 42); } }
-      else if (t > this.nextStory && !this.trans && this.arrivedAt) this.startStory(t);
+      else if (t > this.nextStory && !this.trans && this.arrivedAt && !this.quiet(t, 'world')) this.startStory(t);
       if (this.ctx.mood?.love && f % 30 === 0) this.parts.push({ x: rand(this.W), y: H, vx: rand(-0.2, 0.2), vy: -0.4, g: 0, life: 0, max: 120, c: '#FF8AA8', heart: true });
     } else if (t > this.nextEvent - 4) this.nextEvent = t + 4;
 
@@ -327,7 +338,11 @@ class Journey {
     if (this.sleepUntil && f % 200 === 0 && playing) this.say('z', 30);
     this.rings = this.rings.filter(r => (r.r += 1.4) < r.max);
     this.events = this.events.filter(ev => ev.step(this, this.ctx, e, t));
-    if (!this.reveal && this.reveals.length && !this.trans) { const r = this.reveals.shift(); this.reveal = makeReveal(r.item, r.before, r.after, t); this.hooks.revealing?.(true); }
+    if (!this.reveal && this.reveals.length && !this.trans) {
+      const r = this.reveals.shift(); this.reveal = makeReveal(r.item, r.before, r.after, t); this.hooks.revealing?.(true);
+      this.story?.end?.(this, this.ctx); this.story = null;   // nothing goes on under the reveal
+      this.events = this.events.filter(ev => !ev.land); this.coins = [];
+    }
   }
 
   /** Something happens on the way: a story fitting this place (and the time of day) starts, with a caption. */
@@ -405,7 +420,13 @@ class Journey {
       const it = this.reveal.item;
       this.spot = { slot: it.slot, id: it.id, until: t + 3.5 };
       this.reveal = null;
-      if (!this.reveals.length) this.hooks.revealing?.(false);
+      this.hooks.caption?.('unlock', this.words.unlocked(it.id), null, it.id);   // as the scene comes back, so it's read whole
+      if (!this.reveals.length) {
+        this.hooks.revealing?.(false);
+        this.calmFrom = t;
+        this.nextEvent = Math.max(this.nextEvent, t + CALM.world + rand(2, 6));
+        this.nextStory = Math.max(this.nextStory, t + CALM.world + rand(6, 12));
+      }
     }
     if (this.trans > 0) (this.transKind === 'iris' ? this.drawIris : this.drawWave).call(this, px, t);
     this.post(px);
@@ -1027,7 +1048,7 @@ function makeSpinner(canvas) {
 // ---------------------------------------------------------------- the loop
 
 // getNow() → { station, state, track, program, category, genre, fav, sleep }; player: volume, muted, spectrum(), sampleRate;
-// store: notes and outfit; hooks: caption, words, count, revealing, motion, offAir, resting (main.js), and for the app's
+// store: notes and outfit; hooks: caption, words, count, revealing, quiet, motion, offAir, resting (main.js), and for the app's
 // scene page (app/scene.js) choose (it picks the place instead of picker.js), place (each arrival), scale (the pixel
 // size for a width) and paused (out of sight: no frames). discCanvas (the record that spins in the player) may be null.
 export function startScene({ canvas, wrap, discCanvas, getNow, player, labelOf, describe, store, hooks }) {
@@ -1144,6 +1165,13 @@ export function startScene({ canvas, wrap, discCanvas, getNow, player, labelOf, 
     setNotes(n) { if (J) { J.count = n; J.refreshWear(); } },
     /** Where the little radio is, in canvas pixels, and the canvas size: the speech bubble goes next to it. */
     hero() { return J?.heroBox && (!J.trans || J.transKind === 'iris') ? { ...J.heroBox, W, H } : null; },   // (on the wave it rides elsewhere)
+    /** The place sign while it's in view, in canvas pixels (top is its board's top), and the canvas size; else null. */
+    sign() {
+      const s = J?.signs[0];
+      if (!s || !J.ctx?.place) return null;
+      const x = Math.round(s.wx - J.cam), w = textWidth(J.ctx.place) + 18;
+      return x < W && x + w > 0 ? { x, w, top: Math.max(4, J.L.G - 30) - 1, W, H } : null;
+    },
   };
 }
 

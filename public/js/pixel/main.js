@@ -192,7 +192,7 @@ const scene = startScene({
   labelOf,
   store,
   hooks: {
-    caption, words, count: renderNotes, revealing: on => $('sceneWrap').classList.toggle('revealing', on), motion: motionNow,
+    caption, words, count: renderNotes, revealing: on => $('sceneWrap').classList.toggle('revealing', on), quiet: on => captions.hold(on), motion: motionNow,
     // off air: after the scene has reacted, the off-air card comes up (st = null: something plays again, it goes)
     offAir: st => showOffAir(st),
     // out of view, the scene may rest when no station plays (a playing one sends captions, read aloud too) and the

@@ -105,6 +105,8 @@ const captions = makeCaptions({
   el: $('sceneCap'), wrap, canvas, notes: $('notesBtn'), live: $('capLive'),
   hero: () => scene?.hero() || null, speak: () => S.display.speak,
   said: (c, label) => send('caption', { kind: c.kind, text: c.text, why: c.why || null, item: c.item || null, label }),
+  sign: () => scene?.sign() || null,   // while the place sign drives by, the song goes up in the sky in one line
+  short: true,   // a song keeps to two lines: the whole title is under the scene
 });
 const showOffAir = makeOffAir({ wrap, roll: () => send('action', { action: 'random' }) });
 const roulette = makeRoulette({
@@ -204,12 +206,13 @@ function start() {
     },
     describe: name => t('sceneLabel', { scene: t('scene_' + name) }),
     hooks: {
-      caption: (kind, text, why, extra) => {
-        captions.caption(kind, text, why, extra);
+      caption: (kind, text, why, extra, how) => {
+        captions.caption(kind, text, why, extra, how);
         if (kind === 'unlock' && extra) { send('unlock', { item: extra }); send('haptic', { style: 'success' }); }
       },
       words, count: renderNotes,
       revealing: on => { wrap.classList.toggle('revealing', on); send('revealing', { on }); },
+      quiet: on => captions.hold(on),
       motion: () => S.display.motion,
       offAir: st => { showOffAir(st); send('offAir', { station: st?.id || null }); },
       resting: () => false,
