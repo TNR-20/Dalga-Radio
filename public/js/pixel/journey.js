@@ -73,6 +73,7 @@ class Journey {
     this.fav = null; this.favStation = null; this.sleepUntil = null;
     this.walkers = []; this.story = null; this.nextStory = 18; this.lastStory = null; this.t = 0;
     this.reveals = []; this.reveal = null; this.spot = null; this.calmFrom = -1e9; this.hushed = false;
+    this.pops = [];   // the +n over a caught note (drawPops)
     this.seen = loadSeen();
   }
   get mx() { return Math.round(this.W * 0.28); }
@@ -161,6 +162,27 @@ class Journey {
   rocket(x) { this.parts.push({ x, y: H - 10, vx: rand(-0.2, 0.2), vy: -2.2, g: 0.035, life: 0, max: 24, c: '#FFE8B0', rocket: true }); }
   throwPlane(delay = 0) { const hb = this.heroBox; if (hb) this.planes.push({ x: hb.x + 10, y: hb.y + 4, vx: 1.1, vy: -0.5, life: -delay }); }
   say(icon, frames = 40) { this.bubble = { icon, life: frames }; }
+  // Every note that comes floats up as +n where it was caught, in gold: +1, a gold one +5; notes that come together add
+  // up (a story's gift of three is +3). Caught at the radio, high or low, the +n goes above its head, clear of the
+  // sparkle, and only one fits there: a later catch takes its place (notes come on the beat, and a column of +1s on
+  // the radio's head would read as nothing).
+  pop(note) {
+    const hb = this.heroBox, n = note.gold ? 5 : 1, last = this.pops[this.pops.length - 1];
+    const radio = !!hb && note.x > hb.x - 10 && note.x < hb.x + hb.w + 10 && note.y > hb.y - 20 && note.y < hb.y + hb.h + 4;
+    const near = q => (radio && q.radio) || (Math.abs(note.x - q.x) < 24 && Math.abs(note.y - q.y) < 16);
+    if (last && last.life < 4 && near(last)) { last.n += n; return; }
+    this.pops = this.pops.filter(q => !near(q));
+    this.pops.push({ x: note.x, y: note.y, n, life: 0, radio });
+  }
+  drawPops(px) {
+    for (const p of this.pops) {
+      if (++p.life < 4 || this.reveal || this.trans) continue;   // just after the notes burst out; not over a reveal
+      if (p.y0 == null) p.y0 = p.radio && this.heroBox ? this.heroBox.y - 13 : p.y - 8;
+      const s = `+${p.n}`, w = textWidth(s);
+      drawText(px, s, Math.round(clamp(p.x - w / 2 + 3, 2, this.W - w - 2)), Math.round(Math.max(8, p.y0) - Math.min(8, (p.life - 4) / 3)), '#F2B23E', '#1F1A16');
+    }
+    this.pops = this.pops.filter(p => p.life < 30);
+  }
   giveNotes(n, x, y) { for (let i = 0; i < n; i++) this.collect({ x: x + i * 3, y, gold: false }); }
 
   collect(note) {
@@ -168,6 +190,7 @@ class Journey {
     this.count += note.gold ? 5 : 1;
     this.store.set(this.count);
     this.burst(note.x, note.y, 'sparkle', note.gold ? 14 : 7);
+    this.pop(note);
     const got = ITEMS.filter(it => before < it.at && this.count >= it.at);
     if (got.length) {
       // something new to wear: put it on straight away, and give it a moment of its own (reveal.js),
@@ -416,6 +439,7 @@ class Journey {
     if (this.flash > 0) { if (!this.calm) px.dither(0, 0, W, H, '#C8C8E8', 0.22); this.flash--; }
     this.drawParticles(px);
     this.drawGoal(px);
+    this.drawPops(px);
     if (this.reveal && !drawReveal(px, this, this.reveal, t)) {
       const it = this.reveal.item;
       this.spot = { slot: it.slot, id: it.id, until: t + 3.5 };
