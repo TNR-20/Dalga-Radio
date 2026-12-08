@@ -332,6 +332,8 @@ export default {
   tourCatSub: 'Ou garde-les toutes.',
   tourStation: 'Choisis une station',
   tourStationSub: 'Touche un disque pour l’écouter.',
+  tourPlay: 'Touche lecture',
+  tourPlaySub: 'Ton navigateur a besoin d’un premier geste.',
   tourTuning: 'Connexion…',
   tourScene: 'Ta radio joueuse',
   tourSceneSub: 'Elle bouge avec la musique. Touche-la pour interagir quand tu veux.',

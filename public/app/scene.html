@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- The iOS app's scene: the pixel page's little world on its own, in one long-lived WKWebView, driven by the app over a
+     bridge (scene.js says how). Not part of the website (tools/build_static.py leaves public/app/ out); try it in a
+     browser with the fake native panel, panel.html. The app bundles these files with the fonts below, for offline. -->
+<html lang="en" data-theme="dark" data-skin="pixel" data-text="readable" data-motion="full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="robots" content="noindex">
+  <title>Dalga scene</title>
+  <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@400;500;600;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/pixel.css">
+  <style>
+    /* the scene fills the web view, edge to edge: no frame, no notch, no page around it */
+    html, body { height: 100%; margin: 0; overflow: hidden; background: #0B0A1A; }
+    body { padding: 0; min-height: 0; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+    [data-skin="pixel"] .scene-wrap { height: 100%; min-height: 0; border: 0; clip-path: none; align-items: center; }
+    [data-skin="pixel"] .scene-wrap.no-chip .scene-notes { display: none; }
+    /* while the place sign drives by, the song is one line up in the sky (overlays.js: cap.sky) */
+    [data-skin="pixel"] .scene-cap.sky { padding: 6px 10px 7px 8px; }
+    [data-skin="pixel"] .scene-cap.sky .cap-body { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    [data-skin="pixel"] .scene-cap.sky .cap-why { display: none; }
+    /* a song or show keeps to two lines and its reason to one, with "…": the whole title is under the scene (overlays.js: short) */
+    [data-skin="pixel"] .scene-cap.short:not(.sky) .cap-line { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+    [data-skin="pixel"] .scene-cap.short .cap-why { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    [data-skin="pixel"] .scene-cap.short .cap-label::after { white-space: normal; }   /* the line may break after "Now playing:" */
+  </style>
+</head>
+<body>
+  <div class="scene-wrap" id="sceneWrap">
+    <canvas class="scene" id="scene" role="img" aria-label=""></canvas>
+    <button type="button" class="scene-notes" id="notesBtn" aria-haspopup="dialog" data-i18n-aria="notesBtn"><span id="notesIcon"></span><span id="notesCount">0</span></button>
+    <div class="scene-cap" id="sceneCap" aria-hidden="true" hidden>
+      <span class="cap-icon" id="capIcon"></span>
+      <span class="cap-body"><span class="cap-line"><span class="cap-label" id="capLabel"></span><span class="cap-text" id="capText"></span></span><span class="cap-why" id="capWhy"></span></span>
+    </div>
+  </div>
+  <div class="px-sr" id="capLive" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="scene.js"></script>
+</body>
+</html>

@@ -328,6 +328,8 @@ export default {
   tourCatSub: 'Atau biarkan semua.',
   tourStation: 'Pilih stasiun',
   tourStationSub: 'Ketuk piringan hitam untuk mendengarkan.',
+  tourPlay: 'Ketuk putar',
+  tourPlaySub: 'Browsermu perlu satu ketukan dulu.',
   tourTuning: 'Menyambungkan…',
   tourScene: 'Radio ceriamu',
   tourSceneSub: 'Ia bergerak mengikuti musik. Ketuk untuk berinteraksi kapan saja.',

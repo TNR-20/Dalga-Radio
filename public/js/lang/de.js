@@ -331,6 +331,8 @@ export default {
   tourCatSub: 'Oder behalte alle.',
   tourStation: 'Wähle einen Sender',
   tourStationSub: 'Tippe auf eine Platte, um sie zu hören.',
+  tourPlay: 'Tippe auf Play',
+  tourPlaySub: 'Dein Browser braucht zuerst einen Tipp.',
   tourTuning: 'Verbinde…',
   tourScene: 'Dein verspieltes Radio',
   tourSceneSub: 'Es bewegt sich mit der Musik. Tippe jederzeit, um damit zu interagieren.',

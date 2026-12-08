@@ -332,6 +332,8 @@ export default {
   tourCatSub: 'O déjalas todas.',
   tourStation: 'Elige una emisora',
   tourStationSub: 'Toca un disco para escucharlo.',
+  tourPlay: 'Toca reproducir',
+  tourPlaySub: 'Tu navegador necesita un toque primero.',
   tourTuning: 'Sintonizando…',
   tourScene: 'Tu radio juguetona',
   tourSceneSub: 'Se mueve con la música. Tócala para interactuar cuando quieras.',

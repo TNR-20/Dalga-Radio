@@ -1,6 +1,7 @@
 // When the radio unlocks something new, it gets a moment of its own:
 //   the scene dims, the new thing appears big on a card ("NEW!"), next to a magnified copy of the radio;
-//   it flies over and lands exactly where it goes, the radio cheers, and the scene comes back.
+//   it flies over and lands exactly where it goes, the radio cheers, and the scene comes back, saying what it got
+//   (journey.js holds the place still meanwhile, and brings it back slowly).
 // Afterwards the real radio blinks an outline around the new thing for a few seconds, so you can find it.
 // Tap during the reveal to skip ahead.
 
@@ -132,7 +133,6 @@ export function drawReveal(px, J, r, t) {
   const landed = p >= T.land;
   if (landed && !r.landed) {
     r.landed = true;
-    J.hooks.caption?.('unlock', J.words.unlocked(r.item.id), null, r.item.id);
     const tx = st.x + (box.x + box.w / 2) * S, ty = st.y + (box.y + box.h / 2) * S;
     for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2; r.sparks.push({ x: tx, y: ty, vx: Math.cos(a) * rand(0.8, 1.8), vy: Math.sin(a) * rand(0.8, 1.8), life: 0, max: rand(12, 20) }); }
   }

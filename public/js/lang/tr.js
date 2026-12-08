@@ -328,6 +328,8 @@ export default {
   tourCatSub: 'Ya da hepsi kalsın.',
   tourStation: 'Bir radyo seç',
   tourStationSub: 'Çalmak için bir plağa dokun.',
+  tourPlay: 'Çal tuşuna dokun',
+  tourPlaySub: 'Tarayıcın önce bir dokunuş istiyor.',
   tourTuning: 'Bağlanıyor…',
   tourScene: 'Oyunbaz radyon',
   tourSceneSub: 'Müzikle birlikte hareket eder. Etkileşim için istediğin zaman dokun.',

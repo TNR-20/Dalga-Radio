@@ -46,7 +46,9 @@ def prepare(out):
         if not os.path.isfile(os.path.join(out, MARKER)) and os.listdir(out):
             sys.exit(f"{out} exists and wasn't made by this script; pick another folder.")
         shutil.rmtree(out)
-    shutil.copytree(server.PUBLIC, out)
+    # public/app/ holds the iOS app's own pages (its scene, the brain, the test panel, the sprite exporter): the app
+    # bundles them, the website doesn't serve them. (The app's station data, /app/v1/, is written by tools/seo.py.)
+    shutil.copytree(server.PUBLIC, out, ignore=lambda folder, names: ["app"] if os.path.samefile(folder, server.PUBLIC) else [])
     marker = '<meta name="dalga-static" content="1">'   # tells backend.js there is no server
     path = os.path.join(out, "index.html")
     with open(path, encoding="utf-8") as fh:

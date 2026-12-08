@@ -1,0 +1,156 @@
+<!doctype html>
+<!-- The sprite exporter: the little radio, its 34 items, the records and every place by day, dusk and night, drawn by
+     the website's own pixel code into PNG sheets for the iOS app (widgets, the Lock Screen picture, the app icon), plus
+     sprites.json saying where each sprite is. Like tools/og_card.html, but it imports the real modules.
+       Save them:  python3 tools/export_sprites.py [folder]     (headless Chrome; default export/sprites/)
+       Look:       python3 server.py, then http://127.0.0.1:8080/app/sprites.html  (each sheet has a download link)
+     Options in the address: ?w=200 (place width in pixels), ?dawn (dawn too), ?seed=1 (the random details).
+     Everything is 1 pixel per pixel, transparent around the radio, items and records: scale it up with no smoothing.
+     Not part of the website (tools/build_static.py leaves public/app/ out). -->
+<html lang="en" data-skin="pixel" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Dalga sprites</title>
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/pixel.css">
+<style>
+  body { padding: 20px; font: 14px/1.4 system-ui, sans-serif; }
+  h1 { font-size: 18px; margin: 0 0 4px; } h2 { font-size: 15px; margin: 22px 0 6px; }
+  .sheet { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+  .sheet canvas { image-rendering: pixelated; background: repeating-conic-gradient(#3a3030 0 25%, #2a2222 0 50%) 0 0 / 12px 12px; }
+  .meta { color: var(--ink-2, #A8957E); }
+  a { color: #F2B23E; }
+</style>
+</head>
+<body>
+<h1>Dalga sprites</h1>
+<p class="meta" id="status">Drawing…</p>
+<div id="sheets"></div>
+<script type="module">
+import { renderStill, previewItem, ITEMS } from '../js/pixel/journey.js';
+import { LANDS } from '../js/pixel/lands.js';
+import { heroSprite, MOX, MOY, H } from '../js/pixel/pixkit.js';
+import { recordGrid, hash } from '../js/pixel/sprites.js';
+import { LABELS, labelOf } from '../js/icons.js';
+import { CATS } from '../js/shelves.js';
+
+const params = new URLSearchParams(location.search);
+const PLACE_W = Math.max(96, Math.min(480, +params.get('w') || 200));
+const PHASES = { ...(params.has('dawn') ? { dawn: 6.2 } : {}), day: 12, dusk: 18.6, night: 23 };
+const SEED = +params.get('seed') || 1;
+
+// the scene's details (clouds, passers-by, birds…) are random: a fixed seed makes every export the same
+function seeded(seed) {
+  let a = seed >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const realRandom = Math.random;
+const withSeed = (seed, fn) => { Math.random = seeded(seed); try { return fn(); } finally { Math.random = realRandom; } };
+
+// ---- sheets: sprites packed in rows, each with its place in sprites.json
+const files = {}, index = { version: 1, scale: 1, sheets: {} };
+function sheet(name, cells, cols, { note = '', meta = {} } = {}) {
+  const cw = Math.max(...cells.map(c => c.canvas.width)), ch = Math.max(...cells.map(c => c.canvas.height));
+  const rows = Math.ceil(cells.length / cols);
+  const cv = document.createElement('canvas');
+  cv.width = cw * Math.min(cols, cells.length); cv.height = ch * rows;
+  const g = cv.getContext('2d');
+  const sprites = {};
+  cells.forEach((c, i) => {
+    const x = (i % cols) * cw, y = Math.floor(i / cols) * ch;
+    g.drawImage(c.canvas, x, y);
+    sprites[c.id] = { x, y, w: c.canvas.width, h: c.canvas.height, ...c.meta };
+  });
+  const file = `${name}.png`;
+  files[file] = cv.toDataURL('image/png');
+  index.sheets[name] = { file, note, ...meta, sprites };
+  // on the page, three times bigger
+  const box = document.createElement('section');
+  box.innerHTML = `<h2>${name}.png <span class="meta">${cv.width}×${cv.height} · ${cells.length} sprites${note ? ' · ' + note : ''}</span> <a download="${file}" href="${files[file]}">download</a></h2>`;
+  const view = document.createElement('div');
+  view.className = 'sheet';
+  cv.style.width = cv.width * 3 + 'px';
+  view.append(cv);
+  box.append(view);
+  document.getElementById('sheets').append(box);
+}
+const bufCanvas = px => {   // a Px buffer (pixkit) → canvas
+  const cv = document.createElement('canvas');
+  cv.width = px.w; cv.height = px.h;
+  const g = cv.getContext('2d'), im = g.createImageData(px.w, px.h);
+  new Uint32Array(im.data.buffer).set(px.buf);
+  g.putImageData(im, 0, 0);
+  return cv;
+};
+const gridCanvas = (grid, colours) => {   // a recordGrid (colour or token per pixel) → canvas
+  const cv = document.createElement('canvas');
+  cv.width = grid[0].length; cv.height = grid.length;
+  const g = cv.getContext('2d');
+  grid.forEach((row, y) => row.forEach((c, x) => { if (c == null) return; g.fillStyle = c.startsWith('k:') ? colours[c] : c; g.fillRect(x, y, 1, 1); }));
+  return cv;
+};
+
+// ---- the little radio: poses, 19×22 each (its body starts at MOX, MOY inside the frame)
+const POSES = {
+  stand: { pose: 'stand', frame: 0 }, step: { pose: 'stand', frame: 1 }, walk: { pose: 'walk', frame: 0 }, walk2: { pose: 'walk', frame: 1 },
+  cheer: { pose: 'stand', cheer: true }, sing: { pose: 'stand', mouth: 'o' }, shh: { pose: 'stand', mouth: 'shh' }, blink: { pose: 'stand', blink: true },
+  sit: { pose: 'sit' }, asleep: { pose: 'sit', sleep: true, hat: 'nightcap' }, nightcap: { pose: 'stand', hat: 'nightcap' },
+};
+sheet('radio', Object.entries(POSES).map(([id, o]) => ({ id, canvas: bufCanvas(heroSprite({ wear: {}, tick: 0, ...o })) })), 11,
+  { note: 'the plain radio', meta: { origin: { x: MOX, y: MOY }, body: { w: 11, h: 11 } } });
+
+// ---- the 34 items: the radio wearing each (the wardrobe's 34×26 tile), and each one locked (a dark silhouette)
+sheet('items', ITEMS.map(it => { const cv = document.createElement('canvas'); previewItem(cv, it); return { id: it.id, canvas: cv, meta: { slot: it.slot, at: it.at } }; }), 9,
+  { note: 'the radio wearing each item', meta: { order: ITEMS.map(i => i.id) } });
+sheet('items-locked', ITEMS.map(it => { const cv = document.createElement('canvas'); previewItem(cv, it, true); return { id: it.id, canvas: cv }; }), 9,
+  { note: 'locked: a silhouette' });
+// and the radio's body with one item on (19×22, as in the scene), for drawing an outfit item by item
+sheet('wear', ITEMS.map(it => ({ id: it.id, canvas: bufCanvas(heroSprite({ pose: 'stand', wear: { [it.slot]: it.id }, tick: 6, frame: 0 })), meta: { slot: it.slot } })), 9,
+  { note: 'standing, one item each (trails, pets and auras are drawn beside it in the scene)' });
+
+// ---- the records: every label (genre, and the plain antenna ones) × the five label patterns, night and day
+const plain = [];
+for (let i = 0; i < 400 && plain.length < 8; i++) { const l = labelOf({ id: 'plain-' + i, name: '' }); if (!plain.some(p => p.bg === l.bg)) plain.push(l); }
+const labels = [...Object.entries(LABELS).map(([id, l]) => [id, l]), ...plain.map((l, i) => [`plain${i}`, l])];
+const patternSeed = p => { for (let i = 0; ; i++) if (hash('rec' + i) % 5 === p) return 'rec' + i; };
+for (const theme of ['dark', 'light']) {
+  document.documentElement.dataset.theme = theme;
+  const css = getComputedStyle(document.documentElement), v = name => css.getPropertyValue(name).trim();
+  const colours = { 'k:pv': v('--pv'), 'k:pg': v('--pg'), 'k:ps': v('--ps'), 'k:pS': v('--pS'), 'k:pe': v('--pe'), 'k:ph': v('--paper'), 'k:pr': v('--tomato') };
+  const cells = [];
+  for (const [id, label] of labels) for (let p = 0; p < 5; p++) {
+    cells.push({ id: `${id}.${p}`, canvas: gridCanvas(recordGrid(36, label, { seed: patternSeed(p), pad: 4 }), colours), meta: { label: id, pattern: p, bg: label.bg, fg: label.fg, icon: label.icon } });
+  }
+  sheet(`records-${theme === 'dark' ? 'night' : 'day'}`, cells, 5, {
+    note: `the records as the shelves draw them (${theme} theme; the hole shows the paper)`,
+    meta: { pattern: 'FNV-1a 32 of the station id, % 5 (sprites.js hash)', plain: 'stations with no genre: icons.js labelOf picks one of the plain labels', shelves: Object.fromEntries(CATS.map(c => [c.id, c.disc])) },
+  });
+}
+document.documentElement.dataset.theme = 'dark';
+
+// ---- every place by day, dusk and night, with the plain radio, W×80 (where the radio is: hero)
+const lands = Object.keys(LANDS);
+for (const [phase, hour] of Object.entries(PHASES)) {
+  const cells = lands.map((land, i) => withSeed(SEED * 1000 + i, () => {
+    const cv = document.createElement('canvas');
+    const J = renderStill(cv, land, { W: PLACE_W, hour, frames: 60, country: '', flag: '', city: '', name: 'Dalga', title: '', level: 0.6 });
+    return { id: land, canvas: cv, meta: { hero: J.heroBox ? { x: J.heroBox.x, y: J.heroBox.y, w: J.heroBox.w, h: J.heroBox.h } : null } };
+  }));
+  sheet(`places-${phase}`, cells, 4, { note: `${lands.length} places at ${hour}:00, ${PLACE_W}×${H}`, meta: { hour, W: PLACE_W, H } });
+}
+
+index.places = lands;
+index.items = ITEMS.map(({ id, slot, at }) => ({ id, slot, at }));
+files['sprites.json'] = 'data:application/json;base64,' + btoa(unescape(encodeURIComponent(JSON.stringify(index, null, 1))));
+const out = document.createElement('script');
+out.type = 'application/json'; out.id = 'sprites-out';
+out.textContent = JSON.stringify(files);
+document.body.append(out);
+document.getElementById('status').innerHTML = `${Object.keys(files).length - 1} sheets and <a download="sprites.json" href="${files['sprites.json']}">sprites.json</a>. Save them all with <code>python3 tools/export_sprites.py</code>.`;
+document.body.dataset.done = '1';
+// tools/export_sprites.py asks for them (?save): hand them back to it
+if (params.has('save')) fetch('/__sprites', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(files) });
+</script>
+</body>
+</html>

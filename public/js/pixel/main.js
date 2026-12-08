@@ -5,7 +5,8 @@ import { dalga } from '../app.js';
 import { labelOf } from '../icons.js';
 import { t, getLang } from '../i18n.js';
 import { startScene, ITEMS, previewItem } from './journey.js';
-import { outfitFor, canRender } from './pixkit.js';
+import { makeCaptions, makeOffAir, makeRoulette, words } from './overlays.js';
+import { outfitFor } from './pixkit.js';
 import { icon } from './sprites.js';
 import { coverDataURL } from './cover.js';
 import { startTour } from './tour.js';
@@ -23,113 +24,12 @@ const store = {
   setOutfit(o) { try { localStorage.setItem('dalga:outfit', JSON.stringify(o)); } catch {} },
 };
 
-// ---- what the little radio says: a speech bubble beside it in the scene, one at a time.
-// It never covers the radio; long lines stay up longer; tap it to move on. Screen readers hear song changes and new items.
-const cap = { el: $('sceneCap'), queue: [], timer: 0, showing: false, restY: null };
-const CAP_ICON = { song: 'note', show: 'antenna', place: 'globe', unlock: 'star', story: 'star' };
-const CAP_LABEL = { song: 'capSong', show: 'capShow', place: 'capPlace', unlock: 'capUnlock', story: 'capStory' };
-const SPOKEN = new Set(['song', 'show', 'place', 'unlock']);   // stories would be too chatty read aloud
-const readTime = c => {
-  const n = (c.text + ' ' + (c.why || '')).length;
-  return Math.min(11000, Math.max(c.kind === 'song' || c.kind === 'show' || c.item ? 6000 : 4500, 3500 + n * 55));
-};
-/** Put the bubble beside the radio's head, inside the scene, never over the radio itself. */
-function placeCap() {
-  if (!cap.showing) return;
-  const el = cap.el, wrap = $('sceneWrap'), hb = scene.hero();
-  const W = wrap.clientWidth, Hh = wrap.clientHeight;
-  if (!hb || !canvas.offsetWidth) {   // mid-transition there's no radio to point at: keep the bubble where it is, try again shortly
-    if (!cap.placed) {   // for now: top left, under the notes counter
-      const nb = $('notesBtn');
-      el.classList.remove('tail-down'); el.classList.add('no-tail');
-      el.style.maxWidth = `${W - 30}px`; el.style.left = '12px'; el.style.top = `${nb.offsetTop + nb.offsetHeight + 6}px`;
-    }
-    clearTimeout(cap.retry);
-    cap.retry = setTimeout(placeCap, 300);
-    return;
-  }
-  cap.placed = true;
-  const k = canvas.offsetWidth / hb.W;
-  cap.restY = Math.max(cap.restY ?? -1e9, hb.y);   // the radio hops on the beat: lean on where it rests
-  const right = canvas.offsetLeft + (hb.x + hb.w) * k, head = canvas.offsetTop + cap.restY * k;
-  const mid = canvas.offsetLeft + (hb.x + hb.w / 2) * k;
-  const left = Math.round(right + 16), room = W - left - 14;
-  // the notes counter lives in the top-right corner: the bubble keeps clear of it
-  const nb = $('notesBtn'), nLeft = nb.offsetLeft - 8, nBottom = nb.offsetTop + nb.offsetHeight + 6;
-  const hitsNotes = (x, y, w) => y < nBottom && x + w > nLeft;
-  el.classList.remove('no-tail', 'tail-down');
-  if (room < 230) {   // a narrow scene: above the radio, across the width, the tail pointing down at it
-    const tryAbove = maxW => {
-      el.style.maxWidth = `${maxW}px`;
-      el.style.left = '12px';
-      const h = el.offsetHeight, w = el.offsetWidth;
-      return { w, top: Math.round(head - 8 * k - h - 14) };
-    };
-    let a = tryAbove(W - 30);
-    if (hitsNotes(12, a.top, a.w) && nLeft - 18 >= 150) a = tryAbove(nLeft - 18);   // narrower, to the left of the counter
-    if (a.top >= 4 && !hitsNotes(12, a.top, a.w)) {
-      el.classList.add('tail-down');
-      el.style.top = `${a.top}px`;
-      el.style.setProperty('--tail-x', `${Math.round(Math.max(14, Math.min(a.w - 24, mid - 15)))}px`);
-      return;
-    }
-    if (room < 150) {   // no room above or beside: across the top, under the counter
-      el.classList.add('no-tail');
-      el.style.maxWidth = `${W - 30}px`;
-      el.style.top = `${nBottom}px`;
-      return;
-    }
-  }
-  el.style.maxWidth = `${Math.min(340, room)}px`;
-  el.style.left = `${left}px`;
-  let h = el.offsetHeight, w = el.offsetWidth;
-  let top = Math.round(Math.max(10, Math.min(head - 26, Hh - h - 12)));
-  if (hitsNotes(left, top, w)) {
-    if (nLeft - left >= 180) { el.style.maxWidth = `${nLeft - left}px`; h = el.offsetHeight; top = Math.round(Math.max(10, Math.min(head - 26, Hh - h - 12))); }
-    else top = Math.min(Math.max(top, nBottom), Hh - h - 8);
-  }
-  el.style.top = `${top}px`;
-  el.style.setProperty('--tail', `${Math.round(Math.max(8, Math.min(h - 22, head - top + 2)))}px`);
-}
-function speak(c, label) {
-  if (!display.speak || !SPOKEN.has(c.kind)) return;
-  const live = $('capLive');
-  live.textContent = '';
-  setTimeout(() => { live.textContent = `${label}: ${c.text}${c.why ? '. ' + t('capBecause', { word: c.why }) : ''}`; }, 60);
-}
-function showNext() {
-  const next = cap.queue.shift();
-  if (!next) { cap.showing = false; cap.el.classList.add('out'); setTimeout(() => { if (!cap.showing) cap.el.hidden = true; }, 300); return; }
-  cap.showing = true;
-  // a new item shows its picture: the radio wearing it
-  const item = next.item && ITEMS.find(i => i.id === next.item);
-  cap.el.classList.toggle('has-item', !!item);
-  if (item) { const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); previewItem(cv, item); $('capIcon').replaceChildren(cv); }
-  else $('capIcon').innerHTML = icon(CAP_ICON[next.kind] || 'note', 18);
-  const label = t(CAP_LABEL[next.kind]);
-  $('capLabel').textContent = label;
-  $('capText').textContent = next.text;
-  $('capWhy').textContent = next.why ? t('capBecause', { word: next.why }) : '';
-  cap.el.hidden = false;
-  cap.restY = null;
-  cap.placed = false;
-  placeCap();
-  requestAnimationFrame(() => cap.el.classList.remove('out'));
-  setTimeout(placeCap, 250);
-  setTimeout(placeCap, 700);
-  speak(next, label);
-  clearTimeout(cap.timer);
-  cap.timer = setTimeout(showNext, readTime({ ...next, item }));
-}
-function caption(kind, text, why = null, extra = null) {
-  if (!text) return;
-  if (kind !== 'unlock') cap.queue = cap.queue.filter(c => c.kind !== kind);
-  cap.queue = cap.queue.slice(-3);
-  cap.queue.push({ kind, text, why, item: kind === 'unlock' ? extra : null });
-  if (!cap.showing) showNext();
-}
-cap.el.addEventListener('click', () => { clearTimeout(cap.timer); showNext(); });
-addEventListener('resize', () => placeCap());
+// ---- what the little radio says: a speech bubble beside it in the scene, one at a time (overlays.js).
+const captions = makeCaptions({
+  el: $('sceneCap'), wrap: $('sceneWrap'), canvas, notes: $('notesBtn'), live: $('capLive'),
+  hero: () => scene.hero(), speak: () => display.speak,
+});
+const caption = captions.caption, placeCap = captions.place;
 
 // ---- the Display menu (Aa): text, text size, motion, high contrast, captions read aloud. Kept in the browser.
 const reducedMq = matchMedia('(prefers-reduced-motion: reduce)');
@@ -281,21 +181,7 @@ $('notesBtn').addEventListener('click', () => {
   wardrobe.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' });
 });
 
-let regions = null;
-// words painted into the scene: the tiny pixel font only has Latin letters, so other scripts paint the English word
-const painted = (key, en) => { const s = t(key); return canRender(s) ? s : en; };
-const words = {
-  get onAir() { return painted('pxOnAir', 'ON AIR'); },
-  get live() { return painted('pxLive', 'LIVE'); },
-  get goal() { return painted('pxGoal', 'GOAL!'); },
-  get newTag() { return painted('pxNewTag', 'NEW!'); },
-  unlocked: id => t('pxNew', { item: itemName(id) }),
-  story: (key, vars) => t('story_' + key, vars),
-  country(code) {
-    if (!code) return '';
-    try { if (!regions || regions.lang !== getLang()) regions = { lang: getLang(), names: new Intl.DisplayNames([getLang()], { type: 'region' }) }; return regions.names.of(code) || code; } catch { return code; }
-  },
-};
+// words painted into the scene and said in its captions: overlays.js
 
 const scene = startScene({
   canvas,
@@ -306,7 +192,7 @@ const scene = startScene({
   labelOf,
   store,
   hooks: {
-    caption, words, count: renderNotes, revealing: on => $('sceneWrap').classList.toggle('revealing', on), motion: motionNow,
+    caption, words, count: renderNotes, revealing: on => $('sceneWrap').classList.toggle('revealing', on), quiet: on => captions.hold(on), motion: motionNow,
     // off air: after the scene has reacted, the off-air card comes up (st = null: something plays again, it goes)
     offAir: st => showOffAir(st),
     // out of view, the scene may rest when no station plays (a playing one sends captions, read aloud too) and the
@@ -320,86 +206,19 @@ const scene = startScene({
 });
 renderNotes(store.get());
 
-// ---- the first-visit tour (tour.js): new visitors only, once
-startTour({ player: dalga.player, now: dalga.now });
+// ---- the first-visit tour (tour.js): new visitors only, once; a station's own link gets the short one
+startTour({ player: dalga.player, now: dalga.now, linked: Boolean(dalga.route.station), askForPlay: dalga.setAskForPlay });
 
 // ---- off air: once the scene has gone dark around the radio (journey.js), a card drops in saying the station isn't
-// answering, with the die to roll for another one. It goes when anything plays again.
-const offCard = document.createElement('div');
-offCard.className = 'offair';
-offCard.hidden = true;
-offCard.setAttribute('role', 'status');
-offCard.innerHTML = '<span class="off-label"></span><span class="off-title" dir="auto"></span><button type="button" class="off-roll"><span class="off-die"></span><span class="off-word"></span></button>';
-$('sceneWrap').append(offCard);
-offCard.querySelector('.off-roll').addEventListener('click', () => { offCard.hidden = true; $('randomBtn').click(); });
-function showOffAir(st) {
-  if (!st) { offCard.hidden = true; return; }
-  offCard.querySelector('.off-label').textContent = t('tagOffline');
-  offCard.querySelector('.off-title').textContent = t('offAirTitle', { name: st.name });
-  offCard.querySelector('.off-die').innerHTML = icon('dice', 22);
-  offCard.querySelector('.off-word').textContent = t('randomStation');
-  offCard.classList.remove('in');
-  offCard.hidden = false;
-  void offCard.offsetWidth;
-  offCard.classList.add('in');
-}
-dalga.player.addEventListener('state', e => { if (e.detail.state !== 'error') offCard.hidden = true; });
+// answering, with the die to roll for another one (overlays.js). It goes when anything plays again.
+const showOffAir = makeOffAir({ wrap: $('sceneWrap'), roll: () => $('randomBtn').click() });
+dalga.player.addEventListener('state', e => { if (e.detail.state !== 'error') showOffAir(null); });
 
-// ---- the die's country roulette: a card over the scene flicks through flags and country names, slowing down,
-// and lands on the country the random station comes from (the station starts once it has landed and its list is
-// in, so the wait for it is part of the show). Calm motion: a few slow flicks. Still: the country, straight away.
-{
-  const FLAG_SVG = code => `https://cdn.jsdelivr.net/npm/flag-icons@7.6.0/flags/4x3/${code.toLowerCase()}.svg`;
-  const card = document.createElement('div');
-  card.className = 'roulette';
-  card.hidden = true;
-  card.setAttribute('aria-hidden', 'true');   // the flicking names aren't read out; the landing is (below)
-  card.innerHTML = '<span class="rl-label"></span><span class="rl-body"><canvas class="rl-flag" width="16" height="12"></canvas><span class="rl-name"></span></span>';
-  $('sceneWrap').append(card);
-  const flagCv = card.querySelector('.rl-flag'), fg = flagCv.getContext('2d'), nameEl = card.querySelector('.rl-name');
-  const flags = new Map();   // code → its flag image, loading or loaded
-  const flagImg = code => {
-    if (!flags.has(code)) { const img = new Image(); img.decoding = 'async'; img.src = FLAG_SVG(code); flags.set(code, img); }
-    return flags.get(code);
-  };
-  let shown = '', seq = 0, hideTimer = 0;
-  // the flag is drawn 16×12 and shown four times bigger, so it comes out in pixels like the rest of the scene
-  const paint = code => {
-    shown = code;
-    const img = flagImg(code);
-    const draw = () => { if (shown === code) { fg.clearRect(0, 0, 16, 12); fg.drawImage(img, 0, 0, 16, 12); } };
-    if (img.complete && img.naturalWidth) draw();
-    else { fg.fillStyle = '#9A8E7C'; fg.fillRect(0, 0, 16, 12); img.addEventListener('load', draw, { once: true }); }
-    nameEl.textContent = words.country(code);
-  };
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-  dalga.setRandomShow(async (code, others = []) => {
-    const mine = ++seq;
-    clearTimeout(hideTimer);
-    const wrap = $('sceneWrap');
-    const hide = () => { card.hidden = true; wrap.classList.remove('picking'); };
-    if (!code) { hide(); return; }
-    const m = motionNow();
-    const steps = m === 'still' ? [] : m === 'calm' ? [160, 230, 320] : [55, 55, 60, 70, 85, 105, 130, 165, 210, 270];
-    const flicks = steps.map(() => (others.length ? others[Math.floor(Math.random() * others.length)] : code));
-    flicks.forEach(flagImg); flagImg(code);   // all the flags start loading now
-    card.querySelector('.rl-label').textContent = t('randomStation');
-    card.classList.remove('landed');
-    card.hidden = false;
-    wrap.classList.add('picking');   // the scene's own captions wait while it spins
-    for (let i = 0; i < steps.length; i++) {
-      if (mine !== seq) return;
-      paint(flicks[i]);
-      await wait(steps[i]);
-    }
-    if (mine !== seq) return;
-    paint(code);
-    void card.offsetWidth;
-    card.classList.add('landed');
-    if (display.speak) { const live = $('capLive'); live.textContent = ''; setTimeout(() => { live.textContent = `${t('randomStation')}: ${words.country(code)}`; }, 60); }
-    hideTimer = setTimeout(() => { if (mine === seq) hide(); }, 1900);
-  });
-}
+// ---- the die's country roulette: a card over the scene flicks through flags and country names and lands on the
+// country the random station comes from (overlays.js)
+dalga.setRandomShow(makeRoulette({
+  wrap: $('sceneWrap'), motion: motionNow, country: code => words.country(code), speak: () => display.speak, live: $('capLive'),
+}));
 
 // ---- the bar at the bottom of a phone shows a window onto the scene, around the little radio, so it's clear
 // that it is the player and that the picture goes on up there. It copies the scene ten times a second while shown,

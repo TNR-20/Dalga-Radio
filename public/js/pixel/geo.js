@@ -123,6 +123,12 @@ export function loadPlaces(country) {
     for (const k of placeCache.keys()) if (k.startsWith(country + '|')) placeCache.delete(k);
   }).catch(() => { HAS.delete(country); delete LOADING[country]; }));
 }
+/** Hand a country's table in directly (`table` is its file's default export), for a host that can't import() the
+ *  file, like the app's brain in JavaScriptCore. Like loadPlaces, but at once. */
+export function addPlaces(country, table) {
+  HAS.add(country); LOADED[country] = table; delete TABLES[country];
+  for (const k of placeCache.keys()) if (k.startsWith(country + '|')) placeCache.delete(k);
+}
 // the big cities: a station there doesn't drive a tractor through the fields, even if its region is farmland
 // (matched as the name the station gives: "Madrid" is the city, "Comunidad de Madrid" the region with its fields)
 const METRO_LIST = {
