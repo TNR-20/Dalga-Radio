@@ -356,7 +356,8 @@
   font: 400 15px/1.55 var(--f-ui);
   color: var(--ink);
 }
-[data-skin="pixel"] .about h2 { margin: 6px 0 8px; font: 400 34px/1 var(--f-display); }
+/* the about heading is the page's <h1> where no station has a page (home, countries), an <h2> under a station's name */
+[data-skin="pixel"] .about h2, [data-skin="pixel"] section.about h1 { margin: 6px 0 8px; font: 400 34px/1 var(--f-display); }
 [data-skin="pixel"] .about h3 {
   margin: 20px 0 8px;
   font: 600 13px/1.2 var(--f-tag);
@@ -487,7 +488,7 @@
   [data-skin="pixel"] .brand-tag { font-size: 12px; }
   [data-skin="pixel"] .scene-notes { top: 6px; right: 6px; height: 28px; padding: 0 8px 0 6px; font-size: 13px; }
   [data-skin="pixel"] .about { padding: 16px 16px 14px; }
-  [data-skin="pixel"] .about h2 { font-size: 28px; }
+  [data-skin="pixel"] .about h2, [data-skin="pixel"] section.about h1 { font-size: 28px; }
   [data-skin="pixel"] .rl-name { font-size: 22px; }
   [data-skin="pixel"] .offair { padding: 9px 14px 11px; gap: 6px; }
   [data-skin="pixel"] .off-title { font-size: 19px; }
