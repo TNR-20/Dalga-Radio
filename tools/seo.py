@@ -38,6 +38,7 @@ privacy pages below describe them: keep the two in step with what public/js/stat
 
 Turkish lines never attach a suffix to a {country} or {name}: the phrasing works around it.
 """
+import hashlib
 import html
 import json
 import os
@@ -704,11 +705,11 @@ def pages_from_paths(paths, names):
 
 def previous_pages(site, names):
     """What the live site publishes now: ({code: {"slug": {lang: slug}, "stations": {slug: uuid, "pick" or None}}},
-    {gone path: [where it points, since]})."""
+    {gone path: [where it points, since]}, {path: [hash of its text, the day that last changed]})."""
     raw = fetch_live(f"{site}/{'/'.join(STATE_PATH)}")
     if raw is not None:
         data = json.loads(raw)
-        return data.get("countries", {}), data.get("gone", {})
+        return data.get("countries", {}), data.get("gone", {}), data.get("changed", {})
     # the first build that keeps pages: the addresses in the live sitemap (no uuids: build_model finds the stations
     # by name), and the ones Search Console listed as lost before pages were kept (LOST_FILE)
     paths = []
@@ -719,7 +720,7 @@ def previous_pages(site, names):
         with open(LOST_FILE, encoding="utf-8") as fh:
             paths += [urlsplit(line.strip()).path for line in fh if line.strip() and not line.startswith("#")]
     print(f"  seo: no {'/'.join(STATE_PATH)} online yet; earlier pages from the sitemap ({len(paths)} addresses)")
-    return pages_from_paths(paths, names), {}
+    return pages_from_paths(paths, names), {}, {}
 
 
 def fetch_by_uuid(uuids):
@@ -910,9 +911,14 @@ class Writer:
         self.out, self.site, self.template = out, site.rstrip("/"), template
         self.urls = []
         self.paths = set()   # every address that is a page
+        self.hashes = {}     # address -> hash of what search engines read there (for the sitemap's lastmod)
 
     def page(self, path, *, lang, title, desc, about_html, alternates=None, route=None, ld=(), h1=None,
              robots=None, file=None, sitemap=True, ads=True, doc=False):
+        if path:   # the page's own text, not the app around it (that changes with every release) nor the route's
+            # stream addresses (some carry a token that changes daily)
+            text = json.dumps([title, desc, h1, about_html, list(ld), alternates], ensure_ascii=False, sort_keys=True)
+            self.hashes[path] = hashlib.sha256(text.encode()).hexdigest()[:12]
         page = self.template
         page = page.replace('<html lang="en"', f'<html lang="{lang}"' + (f' data-page-lang="{lang}"' if lang != "en" else ""), 1)
         page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <base href="/">', 1)
@@ -998,7 +1004,7 @@ def write(out, site, handpicked, limit=None):
     app_codes = list(dict.fromkeys([c["code"] for c in countries] + sorted({s["country"] for s in handpicked if s.get("country")})))
     app_data.write(out, handpicked, countries, app_codes[: (limit or None)], fallback_rows=rows)
     # the pages the live site has now: they stay while their station is on air, the others redirect (gone_pages)
-    prev, gone = previous_pages(site.rstrip("/"), names)
+    prev, gone, changed = previous_pages(site.rstrip("/"), names)
     unchecked = (set(codes) - set(rows)) | ({code for code in prev if code not in codes} if limit else set())
     listed = {code: {r["stationuuid"] for r in rows[code]} for code in rows}
     missing = {uuid for code, e in prev.items() if code in rows for uuid in e.get("stations", {}).values()
@@ -1091,11 +1097,15 @@ def write(out, site, handpicked, limit=None):
                    route={"country": c["code"], **({"lang": lang} if lang != "en" else {})})
             pages += 1
 
-        for si, s in enumerate(c["stations"]):
+        # "more radio from": the next stations by address, not by today's ranking, so the links (and with them the
+        # page's lastmod) only change when a station comes or goes; every page still gets MORE_LINKS links in
+        by_slug = sorted(c["stations"], key=lambda o: o["slug"])
+        for s in c["stations"]:
             st, row = s["st"], s["row"]
             langs = station_langs(c)
             alts = {lang: station_path(c, s, lang) for lang in langs}
-            ring = c["stations"][si + 1:] + c["stations"][:si]
+            si = by_slug.index(s)
+            ring = by_slug[si + 1:] + by_slug[:si]
             for lang in langs:
                 L = T[lang]
                 country, place, name = c["name"][lang], place_of(st, c, lang), st["name"]
@@ -1174,9 +1184,12 @@ def write(out, site, handpicked, limit=None):
     for c in model:
         state[c["code"]] = {"slug": c["slug"], "stations": {s["slug"]: "pick" if s["pick"] else s["st"]["uuid"]
                                                              for s in c["stations"]}}
+    # the day each page's text last changed (the sitemap's lastmod): kept from the last build while the text is the same
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    changed = {path: (changed[path] if changed.get(path, [None])[0] == h else [h, today]) for path, h in w.hashes.items()}
     with open(os.path.join(out, *STATE_PATH), "w", encoding="utf-8", newline="\n") as fh:
-        json.dump({"updated": int(time.time()), "countries": state, "gone": gone}, fh, ensure_ascii=False,
-                  separators=(",", ":"), sort_keys=True)
+        json.dump({"updated": int(time.time()), "countries": state, "gone": gone, "changed": changed}, fh,
+                  ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     with open(os.path.join(out, "_redirects"), "a", encoding="utf-8", newline="\n") as fh:
         fh.write("# search pages that are gone: to their country (tools/seo.py, gone_pages)\n")
         fh.writelines(f"{path} {to} 301\n" for path, (to, _) in sorted(gone.items()))
@@ -1185,11 +1198,10 @@ def write(out, site, handpicked, limit=None):
           f"{len(extra)} stations looked up by uuid")
 
     # ---- sitemap, robots, headers
-    today = time.strftime("%Y-%m-%d", time.gmtime())
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for url in w.urls:
-            fh.write(f"  <url><loc>{esc(url)}</loc><lastmod>{today}</lastmod></url>\n")
+            fh.write(f"  <url><loc>{esc(url)}</loc><lastmod>{changed[url[len(w.site):]][1]}</lastmod></url>\n")
         fh.write("</urlset>\n")
     with open(os.path.join(out, "robots.txt"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {w.site}/sitemap.xml\n")
