@@ -99,8 +99,8 @@ T = {
     "en": {
         "locale": "en_US",
         "home_title": f"{SITE_NAME} — Free Live Radio from Around the World",
-        "home_desc": ("Free live radio from {n} countries in a playful pixel player: pick a station and "
-                      "listen, with program guides and the song playing now on many stations. Nothing to install."),
+        "home_desc": ("Free live radio from {n} countries in a playful pixel player. Pick a station and listen, "
+                      "with program guides and the song playing now. Nothing to install."),
         "home_h2": "Live radio from around the world",
         "home_p": ("Dalga Playful Radio plays radio stations from {n} countries, streamed straight from each station: "
                    "free, with no sign-up and nothing to install. A little pixel world above the player moves with "
@@ -117,7 +117,9 @@ T = {
         "country_title": (f"Radio Stations in {{country}} — Listen Live Online | {BRAND}",
                           f"Radio Stations in {{country}} — Listen Live | {BRAND}",
                           f"Radio in {{country}} — Listen Live | {BRAND}", f"Radio in {{country}} | {BRAND}"),
-        "country_desc": "Listen to {top} and more live radio from {country}, free in your browser. The most listened stations first, by genre and city.",
+        # descriptions: whole sentences, the longest that fits DESC_MAX (longest)
+        "country_desc": "Listen to {top} and more live radio from {country}, free in your browser.",
+        "country_desc2": " The most listened stations first, by genre and city.",
         "country_h2": "Radio in {country}",
         "country_p": "The most listened stations in {country} right now: {top}.",
         "country_genres": " Popular here: {genres}.",
@@ -130,6 +132,7 @@ T = {
                           f"{{name}}{{live}} — Listen Online | {BRAND}", f"{{name}}{{live}} | {BRAND}"),
         "live": " Live",
         "station_desc": "Listen to {name} live from {place}{what}. Free in your browser, nothing to install{extra}.",
+        "station_desc_short": "Listen to {name} live from {place}{what}. Free, nothing to install{extra}.",
         "station_what": ": {what}",
         "station_extra_guide": ", with the program guide",
         "station_extra_song": " and the song playing now",
@@ -172,7 +175,8 @@ T = {
         "index_p": "{n} ülkeden canlı radyo. Her ülke sayfası en çok dinlenen istasyonlarla başlar; yukarıdaki çalar hepsini çalar.",
         "radio_by_country": "Ülkelere göre radyolar",
         "country_title": (f"{{country}} Radyoları — Canlı Radyo Dinle | {BRAND}", f"{{country}} Radyoları | {BRAND}"),
-        "country_desc": "{top} ve diğer {country} radyoları canlı: tarayıcında ücretsiz dinle. En çok dinlenenler başta, türe ve şehre göre.",
+        "country_desc": "{top} ve diğer {country} radyoları canlı: tarayıcında ücretsiz dinle.",
+        "country_desc2": " En çok dinlenenler başta, türe ve şehre göre.",
         "country_h2": "{country} radyoları",
         "country_p": "Şu an en çok dinlenen {country} radyoları: {top}.",
         "country_genres": " Burada sevilenler: {genres}.",
@@ -183,6 +187,7 @@ T = {
         "station_title": (f"{{name}}{{live}} Dinle — Online Radyo | {BRAND}", f"{{name}}{{live}} Dinle | {BRAND}"),
         "live": " Canlı",
         "station_desc": "{name} canlı yayını, {place}{what}. Tarayıcında ücretsiz dinle, kurulum yok{extra}.",
+        "station_desc_short": "{name} canlı yayını, {place}{what}. Ücretsiz dinle, kurulum yok{extra}.",
         "station_what": ": {what}",
         "station_extra_guide": "; yayın akışı da burada",
         "station_extra_song": ", çalan şarkıyla birlikte",
@@ -272,8 +277,8 @@ DOCS = {
 <h3>Changes and contact</h3>
 <p>If this policy changes, the new version will be on this page with a new date. For questions or requests, email {mail}.</p>""",
         "about_title": f"About {SITE_NAME} — Free Live Radio in Pixels",
-        "about_desc": ("Dalga Playful Radio is a free website for live radio from {n} countries, drawn in pixels. How it "
-                       "works, where the stations and program guides come from, and how to get in touch."),
+        "about_desc": ("Dalga Playful Radio: free live radio from {n} countries, drawn in pixels. How it works, where the "
+                       "stations come from, and how to get in touch."),
         "about": """<h1 id="aboutTitle">About Dalga</h1>
 <p>Dalga Playful Radio is a free website for listening to live radio from {n} countries, drawn in pixels. Pick a station and it plays: no sign-up, nothing to install.</p>
 <h3>How it works</h3>
@@ -293,8 +298,8 @@ DOCS = {
     },
     "tr": {
         "privacy_title": f"Gizlilik Politikası | {SITE_NAME}",
-        "privacy_desc": ("Dalga Playful Radio ve iPhone ile iPad uygulaması neleri saklar, hangi hizmetlere bağlanır, kullanım "
-                         "nasıl sayılır, Google AdSense reklamları ve çerezler nasıl çalışır."),
+        "privacy_desc": ("Dalga Playful Radio ve iPhone ile iPad uygulaması neleri saklar, hangi hizmetlere bağlanır, "
+                         "kullanım nasıl sayılır, reklamlar ve çerezler nasıl çalışır."),
         "privacy": """<h1 id="aboutTitle">Gizlilik politikası</h1>
 <p class="doc-date">Son güncelleme: {date}</p>
 <p>Dalga Playful Radio (dalgaradio.com), dünyanın dört bir yanından radyo dinlemek için ücretsiz bir web sitesi. Bu sayfa sitenin neleri sakladığını, siteyi kullanırken başka hizmetlerin neleri gördüğünü ve reklamların burada nasıl çalıştığını anlatır. iPhone ve iPad için Dalga uygulamasının kendi bölümü aşağıda. Soruların için: {mail}.</p>
@@ -348,8 +353,8 @@ DOCS = {
 <h3>Değişiklikler ve iletişim</h3>
 <p>Bu politika değişirse yeni hali, yeni tarihiyle bu sayfada olur. Soruların ve isteklerin için e-posta: {mail}.</p>""",
         "about_title": f"{SITE_NAME} Hakkında — Ücretsiz Canlı Radyo",
-        "about_desc": ("Dalga Playful Radio, {n} ülkeden canlı radyoyu piksel çizimlerle dinleyebileceğin ücretsiz bir site. "
-                       "Nasıl çalışır, istasyonlar ve yayın akışları nereden gelir, bize nasıl ulaşırsın."),
+        "about_desc": ("Dalga Playful Radio: {n} ülkeden ücretsiz canlı radyo, piksel çizimlerle. Nasıl çalışır, "
+                       "istasyonlar nereden gelir, bize nasıl ulaşırsın."),
         "about": """<h1 id="aboutTitle">Dalga hakkında</h1>
 <p>Dalga Playful Radio, {n} ülkeden canlı radyoyu piksel çizimlerle dinleyebileceğin ücretsiz bir web sitesi. Bir istasyon seç, hemen çalsın: üyelik yok, kurulum yok.</p>
 <h3>Nasıl çalışır</h3>
@@ -456,6 +461,14 @@ def fit(options, limit=TITLE_MAX, **values):
         if len(text) <= limit:
             return text
     return text
+
+
+def longest(options, limit=DESC_MAX):
+    """The longest of `options` (whole sentences) that fits `limit`: as much as a search result shows, never cut.
+    If none fits, the shortest, cut at a word (clip) as a last resort."""
+    options = [re.sub(r"\s+", " ", o).strip() for o in options]
+    fitting = [o for o in options if len(o) <= limit]
+    return max(fitting, key=len) if fitting else clip(min(options, key=len), limit)
 
 
 def title_name(name):
@@ -1021,7 +1034,7 @@ def write(out, site, handpicked, limit=None):
                  + f'\n<p><a class="about-more" href="{index_path(lang)}">{esc(L["all_countries"].format(n=n))} ›</a></p>\n'
                  f'<h3>{esc(L["handpicked"])}</h3>\n' + link_list(picks, "links links-cols")
                  + "\n" + lang_link(lang, homes["tr" if lang == "en" else "en"]))
-        w.page(homes[lang], lang=lang, title=L["home_title"], desc=clip(L["home_desc"].format(n=n), 170),
+        w.page(homes[lang], lang=lang, title=L["home_title"], desc=longest([L["home_desc"].format(n=n)]),
                about_html=about(inner), alternates=homes, ld=[site_ld(lang)],
                route={"lang": lang} if lang != "en" else None,
                file=os.path.join(out, "index.html") if lang == "en" else None)
@@ -1035,7 +1048,7 @@ def write(out, site, handpicked, limit=None):
                  + link_list([(c["name"][lang], country_path(c, lang), f'{c["count"]:,}'.replace(",", "." if lang == "tr" else ","))
                               for c in by_alpha[lang]], "links links-cols")
                  + "\n" + lang_link(lang, indexes["tr" if lang == "en" else "en"]))
-        w.page(indexes[lang], lang=lang, title=L["index_title"].format(n=n), desc=clip(L["index_desc"].format(n=n)),
+        w.page(indexes[lang], lang=lang, title=L["index_title"].format(n=n), desc=longest([L["index_desc"].format(n=n)]),
                about_html=about(inner), alternates=indexes, ld=[crumbs_ld(trail, w.site)],
                route={"world": True, **({"lang": lang} if lang != "en" else {})})
         pages += 1
@@ -1072,7 +1085,8 @@ def write(out, site, handpicked, limit=None):
                      + f'\n<p><a class="about-more" href="{indexes[lang]}">{esc(L["all_countries"].format(n=n))} ›</a></p>\n'
                      + lang_link(lang, alt_country["tr" if lang == "en" else "en"]))
             w.page(alt_country[lang], lang=lang, title=fit(L["country_title"], country=country),
-                   desc=clip(L["country_desc"].format(top=", ".join(top), country=country)),
+                   desc=longest([L["country_desc"].format(top=", ".join(top[:k]), country=country) + more
+                                 for k in (3, 2, 1) for more in (L["country_desc2"], "")]),
                    about_html=about(inner), alternates=alt_country, ld=[crumbs_ld(trail, w.site)],
                    route={"country": c["code"], **({"lang": lang} if lang != "en" else {})})
             pages += 1
@@ -1088,9 +1102,13 @@ def write(out, site, handpicked, limit=None):
                 tags = tags_of(s, lang)
                 tagline = (st.get("tagline_tr") if lang == "tr" else None) or st.get("tagline") or ""
                 guide, song = has_guide(st), has_song(st)
-                what = tagline or ", ".join(tags[:3])
-                extra = (L["station_extra_guide"] if guide else "") + (L["station_extra_song"] if song else "")
-                desc = L["station_desc"].format(name=name, place=place, what=L["station_what"].format(what=what) if what else "", extra=extra)
+                whats = [tagline.rstrip(". ")] if tagline else []
+                whats += [", ".join(tags[:k]) for k in (3, 2, 1) if len(tags) >= k] + [""]
+                extras = {(L["station_extra_guide"] if g else "") + (L["station_extra_song"] if so else "")
+                          for g in {guide, False} for so in {song, False}}
+                desc = longest([L[key].format(name=title_name(name), place=pl, what=L["station_what"].format(what=wh) if wh else "", extra=ex)
+                                for key in ("station_desc", "station_desc_short") for pl in {place, country}
+                                for wh in whats for ex in extras])
                 if s["pick"] and tagline:
                     p = L["station_p_handpicked"].format(name=name, place=place, genres=join_words(tags[:2], lang) or "radio", tagline=tagline)
                 elif tags:
@@ -1121,7 +1139,7 @@ def write(out, site, handpicked, limit=None):
                 route_st = {"id": st["id"]} if s["pick"] else st
                 live = "" if re.search(rf"(?<!\w){L['live'].strip()}(?!\w)", name, re.I) else L["live"]   # "BBC Radio 5 Live"
                 w.page(alts[lang], lang=lang, title=fit(L["station_title"], name=title_name(name), live=live, country=country),
-                       desc=clip(desc), about_html=about(inner), alternates=alts if len(langs) > 1 else None,
+                       desc=desc, about_html=about(inner), alternates=alts if len(langs) > 1 else None,
                        ld=[crumbs_ld(trail, w.site)], h1=name,
                        route={"station": route_st, **({"lang": lang} if lang != "en" else {})})
                 pages += 1
@@ -1144,9 +1162,9 @@ def write(out, site, handpicked, limit=None):
                                "{privacy}": PRIVACY_PATH[lang], "{index}": index_path(lang)}.items():
                 text = text.replace(key, value)
             return text
-        w.page(PRIVACY_PATH[lang], lang=lang, title=D["privacy_title"], desc=clip(D["privacy_desc"], 170),
+        w.page(PRIVACY_PATH[lang], lang=lang, title=D["privacy_title"], desc=longest([D["privacy_desc"]]),
                about_html=fill(D["privacy"]), alternates=PRIVACY_PATH, doc=True)
-        w.page(ABOUT_PATH[lang], lang=lang, title=D["about_title"], desc=clip(fill(D["about_desc"]), 170),
+        w.page(ABOUT_PATH[lang], lang=lang, title=D["about_title"], desc=longest([fill(D["about_desc"])]),
                about_html=fill(D["about"]), alternates=ABOUT_PATH, doc=True)
         pages += 2
 
