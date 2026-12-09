@@ -56,6 +56,9 @@ import server  # noqa: E402
 import translit  # noqa: E402
 
 SITE_NAME = "Dalga Playful Radio"
+BRAND = "Dalga"          # the name at the end of a page's title: the full SITE_NAME takes 21 of its ~60 characters
+TITLE_MAX = 60           # what a search result shows of a title, about; titles pick the longest wording that fits
+DESC_MAX = 155           # and of a description
 TOP_STATIONS = 20        # directory stations per country that get a page of their own
 SEO_ROWS = 60            # of those, the rows the pages are chosen from (before dropping duplicates and non-https)
 LIST_LIMIT = 200         # rows asked for per country: the app's first page of a country (loadPlace in app.js)
@@ -95,7 +98,7 @@ GENRE = {   # hand-picked genre keys -> words
 T = {
     "en": {
         "locale": "en_US",
-        "home_title": f"{SITE_NAME} — Listen to Live Radio from Around the World",
+        "home_title": f"{SITE_NAME} — Free Live Radio from Around the World",
         "home_desc": ("Free live radio from {n} countries in a playful pixel player: pick a station and "
                       "listen, with program guides and the song playing now on many stations. Nothing to install."),
         "home_h2": "Live radio from around the world",
@@ -105,12 +108,15 @@ T = {
         "popular_countries": "Popular countries",
         "all_countries": "All {n} countries",
         "handpicked": "Hand-picked stations",
-        "index_title": f"Radio by Country — Live Stations from {{n}} Countries | {SITE_NAME}",
+        "index_title": f"Radio by Country — Live Stations from {{n}} Countries | {BRAND}",
         "index_desc": "Live radio from {n} countries, from Brazil to Japan. Pick a country to see its most listened stations and listen free in your browser.",
         "index_h2": "Radio by country",
         "index_p": "Live radio from {n} countries. Each country page starts with its most listened stations; the player above plays any of them.",
         "radio_by_country": "Radio by country",
-        "country_title": f"Radio Stations in {{country}} — Listen Live Online | {SITE_NAME}",
+        # titles: the first that fits TITLE_MAX (fit); the station's name and "live" always come first
+        "country_title": (f"Radio Stations in {{country}} — Listen Live Online | {BRAND}",
+                          f"Radio Stations in {{country}} — Listen Live | {BRAND}",
+                          f"Radio in {{country}} — Listen Live | {BRAND}", f"Radio in {{country}} | {BRAND}"),
         "country_desc": "Listen to {top} and more live radio from {country}, free in your browser. The most listened stations first, by genre and city.",
         "country_h2": "Radio in {country}",
         "country_p": "The most listened stations in {country} right now: {top}.",
@@ -119,7 +125,10 @@ T = {
                        "uses, lists {count} stations from {country}; the player shows the ones a browser can play."),
         "country_list": "Stations from {country}",
         "more_countries": "More countries",
-        "station_title": f"Listen to {{name}} Live — {{country}} | {SITE_NAME}",
+        "station_title": (f"{{name}}{{live}} — Listen Online, {{country}} | {BRAND}",
+                          f"{{name}}{{live}} — {{country}} | {BRAND}",
+                          f"{{name}}{{live}} — Listen Online | {BRAND}", f"{{name}}{{live}} | {BRAND}"),
+        "live": " Live",
         "station_desc": "Listen to {name} live from {place}{what}. Free in your browser, nothing to install{extra}.",
         "station_what": ": {what}",
         "station_extra_guide": ", with the program guide",
@@ -157,12 +166,12 @@ T = {
         "popular_countries": "Popüler ülkeler",
         "all_countries": "{n} ülkenin hepsi",
         "handpicked": "Seçme istasyonlar",
-        "index_title": f"Ülkelere Göre Radyolar — {{n}} Ülkeden Canlı Radyo | {SITE_NAME}",
+        "index_title": f"Ülkelere Göre Radyolar — {{n}} Ülkeden Canlı Radyo | {BRAND}",
         "index_desc": "Brezilya'dan Japonya'ya {n} ülkeden canlı radyo. Bir ülke seç, en çok dinlenen istasyonlarını gör, tarayıcında ücretsiz dinle.",
         "index_h2": "Ülkelere göre radyolar",
         "index_p": "{n} ülkeden canlı radyo. Her ülke sayfası en çok dinlenen istasyonlarla başlar; yukarıdaki çalar hepsini çalar.",
         "radio_by_country": "Ülkelere göre radyolar",
-        "country_title": f"{{country}} Radyoları — Canlı Radyo Dinle | {SITE_NAME}",
+        "country_title": (f"{{country}} Radyoları — Canlı Radyo Dinle | {BRAND}", f"{{country}} Radyoları | {BRAND}"),
         "country_desc": "{top} ve diğer {country} radyoları canlı: tarayıcında ücretsiz dinle. En çok dinlenenler başta, türe ve şehre göre.",
         "country_h2": "{country} radyoları",
         "country_p": "Şu an en çok dinlenen {country} radyoları: {top}.",
@@ -171,7 +180,8 @@ T = {
                        "rehberi Radio Browser, ülke için {count} istasyon listeliyor; çalar, tarayıcının çalabildiklerini gösterir."),
         "country_list": "{country} istasyonları",
         "more_countries": "Diğer ülkeler",
-        "station_title": f"{{name}} Canlı Dinle — Online Radyo | {SITE_NAME}",
+        "station_title": (f"{{name}}{{live}} Dinle — Online Radyo | {BRAND}", f"{{name}}{{live}} Dinle | {BRAND}"),
+        "live": " Canlı",
         "station_desc": "{name} canlı yayını, {place}{what}. Tarayıcında ücretsiz dinle, kurulum yok{extra}.",
         "station_what": ": {what}",
         "station_extra_guide": "; yayın akışı da burada",
@@ -337,7 +347,7 @@ DOCS = {
 <p>Dalga genel kitleye yönelik bir sitedir; 13 yaşından (bazı ülkelerde 16) küçük çocuklara yönelik değildir. Çocuklardan bilerek kişisel bilgi toplamayız.</p>
 <h3>Değişiklikler ve iletişim</h3>
 <p>Bu politika değişirse yeni hali, yeni tarihiyle bu sayfada olur. Soruların ve isteklerin için e-posta: {mail}.</p>""",
-        "about_title": f"{SITE_NAME} Hakkında — Ücretsiz Canlı Radyo, Piksel Piksel",
+        "about_title": f"{SITE_NAME} Hakkında — Ücretsiz Canlı Radyo",
         "about_desc": ("Dalga Playful Radio, {n} ülkeden canlı radyoyu piksel çizimlerle dinleyebileceğin ücretsiz bir site. "
                        "Nasıl çalışır, istasyonlar ve yayın akışları nereden gelir, bize nasıl ulaşırsın."),
         "about": """<h1 id="aboutTitle">Dalga hakkında</h1>
@@ -437,6 +447,20 @@ def clip(text, limit=160):
         return text
     cut = text[:limit - 1].rsplit(" ", 1)[0].rstrip(",;:—-")
     return cut + "…"
+
+
+def fit(options, limit=TITLE_MAX, **values):
+    """The first of `options` (templates, longest wording first) that fits `limit` once filled in; else the last."""
+    for option in options:
+        text = re.sub(r"\s+", " ", option.format(**values)).strip()
+        if len(text) <= limit:
+            return text
+    return text
+
+
+def title_name(name):
+    """A station's name for a title: directory names come with stray spaces and bars ("  Radio Mix 360   |")."""
+    return re.sub(r"\s+", " ", str(name)).strip(" |-–—•·")
 
 
 def nice_tag(tag):
@@ -1047,7 +1071,7 @@ def write(out, site, handpicked, limit=None):
                      + link_list([(o["name"][lang], country_path(o, lang), "") for o in others], "links links-cols")
                      + f'\n<p><a class="about-more" href="{indexes[lang]}">{esc(L["all_countries"].format(n=n))} ›</a></p>\n'
                      + lang_link(lang, alt_country["tr" if lang == "en" else "en"]))
-            w.page(alt_country[lang], lang=lang, title=L["country_title"].format(country=country),
+            w.page(alt_country[lang], lang=lang, title=fit(L["country_title"], country=country),
                    desc=clip(L["country_desc"].format(top=", ".join(top), country=country)),
                    about_html=about(inner), alternates=alt_country, ld=[crumbs_ld(trail, w.site)],
                    route={"country": c["code"], **({"lang": lang} if lang != "en" else {})})
@@ -1095,7 +1119,8 @@ def write(out, site, handpicked, limit=None):
                          + (f'<h3>{esc(L["more_from"].format(country=country))}</h3>\n' + link_list(more, "links links-cols") if more else "")
                          + (lang_link(lang, alts["tr" if lang == "en" else "en"]) if len(langs) > 1 else ""))
                 route_st = {"id": st["id"]} if s["pick"] else st
-                w.page(alts[lang], lang=lang, title=L["station_title"].format(name=name, country=country),
+                live = "" if re.search(rf"(?<!\w){L['live'].strip()}(?!\w)", name, re.I) else L["live"]   # "BBC Radio 5 Live"
+                w.page(alts[lang], lang=lang, title=fit(L["station_title"], name=title_name(name), live=live, country=country),
                        desc=clip(desc), about_html=about(inner), alternates=alts if len(langs) > 1 else None,
                        ld=[crumbs_ld(trail, w.site)], h1=name,
                        route={"station": route_st, **({"lang": lang} if lang != "en" else {})})
