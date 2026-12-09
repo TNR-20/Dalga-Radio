@@ -72,6 +72,7 @@ GONE_DAYS = 400          # how long an address that is gone keeps its redirect
 GONE_MAX = 1900          # and how many at most (Cloudflare Pages takes 2,000 lines in _redirects)
 HOME_COUNTRIES = 24      # countries linked from the home page
 OG_IMAGE = "og-image.png"
+LOGO = ("apple-touch-icon.png", 180)   # the little radio: the Organization's logo in the home page's structured data
 NAMES_FILE = os.path.join(ROOT, "data", "country_names.json")
 EN_SLUG = {"TR": "turkey"}   # what English speakers search for
 # Google AdSense publisher: the owner's AdSense account (the same one as Search Console). public/ads.txt names it
@@ -842,6 +843,35 @@ def crumbs_ld(items, site):
         for i, (label, href) in enumerate(items)]}
 
 
+def org_ld(site):
+    """Who runs the site, next to the home page's WebSite. No sameAs: Dalga has no profiles elsewhere yet."""
+    return {"@context": "https://schema.org", "@type": "Organization", "@id": f"{site}/#organization", "name": SITE_NAME,
+            "alternateName": "Dalga", "url": f"{site}/", "email": CONTACT,
+            "logo": {"@type": "ImageObject", "url": f"{site}/{LOGO[0]}", "width": LOGO[1], "height": LOGO[1]}}
+
+
+def station_ld(s, c, row, page_url, lang):
+    """The station a page is about, as schema.org's RadioStation, with only what the directory (or our own list)
+    says: its name, where it is, its website, its tags and language, and for hand-picked ones our line about it."""
+    st = s["st"]
+    item = {"@context": "https://schema.org", "@type": "RadioStation", "@id": f"{page_url}#station", "name": st["name"],
+            "mainEntityOfPage": page_url,
+            "address": {"@type": "PostalAddress", "addressCountry": c["code"],
+                        **({"addressLocality": st["city"]} if st.get("city") else {})}}
+    if (st.get("homepage") or "").startswith(("http://", "https://")):
+        item["url"] = item["sameAs"] = st["homepage"]
+    tagline = (st.get("tagline_tr") if lang == "tr" else None) or st.get("tagline")
+    if tagline:
+        item["description"] = tagline
+    tags = tags_of(s, lang)
+    if tags:
+        item["keywords"] = ", ".join(tags)
+    languages = [x.strip().title() for x in (row.get("language") or "").split(",")[:3] if x.strip()]
+    if languages:
+        item["knowsLanguage"] = languages
+    return item
+
+
 def link_list(links, cls="links"):
     items = "".join(f'<li><a href="{esc(h)}">{esc(t)}</a>{f" <small>{esc(m)}</small>" if m else ""}</li>'
                     for t, h, m in links)
@@ -1018,7 +1048,8 @@ def write(out, site, handpicked, limit=None):
     n = len(model)
     by_alpha = {lang: sorted(model, key=lambda c: unicodedata.normalize("NFKD", c["name"][lang]).lower()) for lang in T}
     site_ld = lambda lang: {"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME,  # noqa: E731
-                            "alternateName": ["Dalga", "dalgaradio.com"], "url": w.site + "/", "inLanguage": lang}
+                            "alternateName": ["Dalga", "dalgaradio.com"], "url": w.site + "/", "inLanguage": lang,
+                            "publisher": {"@id": f"{w.site}/#organization"}}
     # hand-picked stations for the home page, taking turns between countries so it isn't all one country
     queues = [[(c, s) for s in c["stations"] if s["pick"]] for c in model]
     picks_pages = []
@@ -1041,7 +1072,7 @@ def write(out, site, handpicked, limit=None):
                  f'<h3>{esc(L["handpicked"])}</h3>\n' + link_list(picks, "links links-cols")
                  + "\n" + lang_link(lang, homes["tr" if lang == "en" else "en"]))
         w.page(homes[lang], lang=lang, title=L["home_title"], desc=longest([L["home_desc"].format(n=n)]),
-               about_html=about(inner), alternates=homes, ld=[site_ld(lang)],
+               about_html=about(inner), alternates=homes, ld=[site_ld(lang), org_ld(w.site)],
                route={"lang": lang} if lang != "en" else None,
                file=os.path.join(out, "index.html") if lang == "en" else None)
         pages += 1
@@ -1150,7 +1181,7 @@ def write(out, site, handpicked, limit=None):
                 live = "" if re.search(rf"(?<!\w){L['live'].strip()}(?!\w)", name, re.I) else L["live"]   # "BBC Radio 5 Live"
                 w.page(alts[lang], lang=lang, title=fit(L["station_title"], name=title_name(name), live=live, country=country),
                        desc=desc, about_html=about(inner), alternates=alts if len(langs) > 1 else None,
-                       ld=[crumbs_ld(trail, w.site)], h1=name,
+                       ld=[crumbs_ld(trail, w.site), station_ld(s, c, row, w.site + alts[lang], lang)], h1=name,
                        route={"station": route_st, **({"lang": lang} if lang != "en" else {})})
                 pages += 1
 
