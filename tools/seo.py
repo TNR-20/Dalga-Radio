@@ -53,6 +53,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 import server  # noqa: E402
+import translit  # noqa: E402
 
 SITE_NAME = "Dalga Playful Radio"
 TOP_STATIONS = 20        # directory stations per country that get a page of their own
@@ -362,11 +363,51 @@ PREFIX = {"en": "", "tr": "/tr"}
 RADIO = {"en": "radio", "tr": "radyo"}
 
 
-def slugify(text):
+def latin_slug(text, whole_words=False):
+    """The address part made from the Latin letters and digits of `text` (letters of other scripts drop out)."""
     text = str(text).replace("ı", "i").replace("İ", "I").replace("ß", "ss").replace("æ", "ae").replace("ø", "o")
     text = text.replace("ł", "l").replace("Ł", "L").replace("đ", "d").replace("&", " and ")
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:60].strip("-")
+    slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    if whole_words and len(slug) > 60:
+        return slug[:61].rsplit("-", 1)[0]
+    return slug[:60].strip("-")
+
+
+# words that alone don't tell one station from another: an address of only these (or of digits) says nothing
+GENERIC = {"radio", "radyo", "fm", "am", "live", "mix", "hit", "hits", "music", "news", "online", "stereo", "the",
+           "and", "tv", "station", "channel", "web", "net", "plus", "top", "hd", "aac", "mp3", "kbps", "com"}
+
+
+def has_words(slug):
+    """Does an address say which station it is: a part with 3+ letters that isn't in GENERIC, or a call sign with
+    digits in it (ac878)?"""
+    for part in slug.split("-"):
+        letters = sum(ch.isalpha() for ch in part)
+        if part not in GENERIC and (letters >= 3 or (letters >= 2 and len(part) - letters >= 2)):
+            return True
+    return False
+
+
+def slugify(text, country=""):
+    """An address part for a name. Names in other scripts are written in Latin letters (tools/translit.py):
+    /radio/russia/russkoe-radio/, not /radio/russia/station-033fe547/. A name that already has its own Latin
+    words next to the other script ("Annaba عنابة", "Radio Svoboda (Радіо Свобода)") keeps just those."""
+    plain = latin_slug(text)
+    letters = [ch for ch in str(text) if ch.isalpha()]
+    others = [ch for ch in letters if translit.foreign(ch)]
+    if not others or (len(others) <= 0.6 * len(letters) and has_words(plain)):
+        return plain
+    kana = any(translit._script(ch) == "KANA" for ch in others)   # Chinese characters in a Japanese name: not Mandarin
+    return latin_slug(translit.latin(text, han=not kana and country != "JP"), whole_words=True) or plain
+
+
+def weak_slug(slug, uuid):
+    """An address made before names in other scripts were transliterated, with no word in it: station-63688c44,
+    /7/, /fm/ (and the same with a -<uuid> ending that kept two apart)."""
+    if slug.endswith("-" + uuid[:6]):
+        slug = slug[:-7]
+    return slug == f"station-{uuid[:8]}" or not has_words(slug)
 
 
 def norm_name(name):
@@ -510,6 +551,7 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
         entry = {"code": code, "count": c["count"], "name": {"en": en, "tr": tr}, "slug": country_slugs(code, names),
                  "stations": [], "listed": []}
         used_slugs, used_uuids, taken = set(), set(), {base_name(p["name"]) for p in picks}
+        entry["moved"] = {}   # {earlier address: new one}: pages that move to an address with words (weak_slug)
         for p in picks:
             slug = slugify(p["id"])
             used_slugs.add(slug)
@@ -524,12 +566,27 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
 
         before = earlier.get(code) or {}
         slug_of = {uuid: slug for slug, uuid in before.items() if uuid and uuid != "pick"}
+
+        def place(st, old=None):
+            """The address for a station: the one it had (`old`), unless that has no words and its name now gives
+            one, then the page moves (the old address redirects to it: gone_pages). A new address never takes one
+            an earlier page of another station had."""
+            new = slugify(st["name"], code) or f"station-{st['uuid'][:8]}"
+            if old and (new == old or not weak_slug(old, st["uuid"]) or not any(map(translit.foreign, st["name"]))
+                        or (weak_slug(new, st["uuid"]) and old != f"station-{st['uuid'][:8]}")):
+                return old   # (any letters beat station-<uuid>; otherwise a move must bring a word)
+            if new in used_slugs or before.get(new) not in (None, st["uuid"]):
+                new = f"{new}-{st['uuid'][:6]}"
+            if old:
+                entry["moved"][old] = new
+            return new
+
         top = 0
         for st in directory:
             entry["listed"].append(st)
             if top >= TOP_STATIONS or base_name(st["name"]) in taken or not page_worthy(st["name"]):
                 continue
-            slug = slug_of.get(st["uuid"]) or slugify(st["name"]) or f"station-{st['uuid'][:8]}"
+            slug = place(st, slug_of.get(st["uuid"]))
             if slug in used_slugs:
                 slug = f"{slug}-{st['uuid'][:6]}"
             add(st, slug)
@@ -543,8 +600,9 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
             for r in every:
                 st = as_station(r)
                 if st:
-                    for key in (slugify(st["name"]), f"station-{st['uuid'][:8]}", f"{slugify(st['name'])}-{st['uuid'][:6]}"):
-                        by_slug.setdefault(key, st)
+                    for name in (latin_slug(st["name"]), slugify(st["name"], code)):
+                        for key in (name, f"station-{st['uuid'][:8]}", f"{name}-{st['uuid'][:6]}"):
+                            by_slug.setdefault(key, st)
         kept = []
         for slug, uuid in before.items():
             if slug in used_slugs or uuid == "pick":
@@ -558,7 +616,7 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
             if len(entry["stations"]) - len(picks) >= MAX_PAGES:
                 break
             if slug not in used_slugs and st["uuid"] not in used_uuids and base_name(st["name"]) not in taken:
-                add(st, slug, kept=True)
+                add(st, place(st, slug), kept=True)
         model.append(entry)
         if limit and len(model) >= limit:
             break
@@ -569,7 +627,9 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
 # Each build saves the station and country pages it made (STATE_PATH, served with the site) and the next one reads
 # that back from the live site. A station page stays while its station is in the directory, even after it drops
 # out of its country's TOP_STATIONS (build_model), and an address that does go answers with a redirect to its
-# country instead of a 404 (gone_pages), so what search engines have indexed doesn't come and go.
+# country instead of a 404 (gone_pages), so what search engines have indexed doesn't come and go. The one planned
+# exception: a page whose address has no words in it (station-63688c44, /7/, made before names in other scripts were
+# transliterated) moves to its name's address, and the old one redirects to the new page (build_model, place).
 
 def fetch_live(url):
     """A file from the live site; None if it isn't there (404). Any other trouble fails the build after a few tries,
@@ -642,9 +702,11 @@ def fetch_by_uuid(uuids):
 
 
 def gone_pages(prev, gone, model, built, unchecked):
-    """Earlier addresses this build has no page for, each pointing at its country (or every country, when the
-    country is gone too): {path: [to, since]}. A page that comes back stops being one; each stays GONE_DAYS, since
-    search engines keep trying an old address for months, and the newest GONE_MAX fit in _redirects."""
+    """Earlier addresses this build has no page for: {path: [to, since]}. A page that moved to an address with words
+    (build_model, entry["moved"]) points at its new address; the others at their country, or at every country when
+    the country is gone too. Where a redirect's target has gone since, it points one step up (a station's country),
+    so there are no chains and no redirects to nothing. A page that comes back stops being one; each stays GONE_DAYS,
+    since search engines keep trying an old address for months, and the newest GONE_MAX fit in _redirects."""
     today = time.strftime("%Y-%m-%d", time.gmtime())
     by_code = {c["code"]: c for c in model}
     out = {path: list(v) for path, v in gone.items()}
@@ -652,20 +714,26 @@ def gone_pages(prev, gone, model, built, unchecked):
         if code in unchecked:   # Radio Browser didn't answer for it, or a --seo-limit build left it out
             continue
         c = by_code.get(code)
+        moved = (c or {}).get("moved", {})
         for lang in T:
             old = f"{PREFIX[lang]}/{RADIO[lang]}/{e['slug'][lang]}/"
             to = country_path(c, lang) if c else index_path(lang)
             out.setdefault(old, [to, today])
             if lang == "en" or code == "TR":   # station_langs
                 for slug in e.get("stations", {}):
-                    out.setdefault(f"{old}{slug}/", [to, today])
+                    if slug in moved:
+                        out[f"{old}{slug}/"] = [f"{to}{moved[slug]}/", today]
+                    else:
+                        out.setdefault(f"{old}{slug}/", [to, today])
     oldest = time.strftime("%Y-%m-%d", time.gmtime(time.time() - GONE_DAYS * 86400))
     waiting = {f"{PREFIX[lang]}/{RADIO[lang]}/{prev[code]['slug'][lang]}/" for code in unchecked if code in prev for lang in T}
     result = {}
     for path, (to, since) in sorted(out.items(), key=lambda kv: kv[1][1], reverse=True):
         if path in built or since < oldest or len(result) >= GONE_MAX:
             continue
-        if to not in built and to not in waiting:   # its country is gone as well
+        while to not in built and to not in waiting and to.count("/") > 2:   # gone as well: one step up
+            to = to[:to.rstrip("/").rfind("/") + 1]
+        if to not in built and to not in waiting:
             to = index_path("tr" if path.startswith("/tr/") else "en")
         result[path] = [to, since]
     return result
