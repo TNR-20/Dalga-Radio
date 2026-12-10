@@ -177,6 +177,18 @@ GENRE = {   # hand-picked genre keys -> words
            "classical": "nhạc cổ điển", "world": "nhạc thế giới", "electronic": "nhạc điện tử", "folk": "dân ca",
            "chill": "thư giãn", "hiphop": "hip-hop", "dance": "dance", "oldies": "nhạc xưa",
            "turkish-classical": "nhạc cổ điển Thổ Nhĩ Kỳ", "arabesk": "arabesk"},
+    "hi": {"pop": "पॉप", "talk": "टॉक", "jazz": "जैज़", "news": "समाचार", "rock": "रॉक", "eclectic": "मिला-जुला संगीत",
+           "classical": "शास्त्रीय संगीत", "world": "विश्व संगीत", "electronic": "इलेक्ट्रॉनिक संगीत", "folk": "लोक संगीत",
+           "chill": "चिल", "hiphop": "हिप-हॉप", "dance": "डांस", "oldies": "पुराने गाने",
+           "turkish-classical": "तुर्की शास्त्रीय संगीत", "arabesk": "अरबेस्क"},
+    "fa": {"pop": "پاپ", "talk": "گفتگو", "jazz": "جاز", "news": "خبر", "rock": "راک", "eclectic": "موسیقی متنوع",
+           "classical": "موسیقی کلاسیک", "world": "موسیقی ملل", "electronic": "موسیقی الکترونیک", "folk": "موسیقی محلی",
+           "chill": "موسیقی آرام", "hiphop": "هیپ‌هاپ", "dance": "دنس", "oldies": "آهنگ‌های قدیمی",
+           "turkish-classical": "موسیقی کلاسیک ترکی", "arabesk": "عربسک"},
+    "az": {"pop": "pop", "talk": "söhbət", "jazz": "caz", "news": "xəbərlər", "rock": "rok", "eclectic": "qarışıq musiqi",
+           "classical": "klassik musiqi", "world": "dünya musiqisi", "electronic": "elektron musiqi", "folk": "xalq musiqisi",
+           "chill": "sakit musiqi", "hiphop": "hip-hop", "dance": "dans", "oldies": "köhnə mahnılar",
+           "turkish-classical": "türk klassik musiqisi", "arabesk": "ərəbəsk"},
 }
 
 T = {
@@ -1617,11 +1629,186 @@ T = {
         "home": "Trang chủ",
         "ad_label": "Quảng cáo",
     },
+    # Hindi as the app speaks it (public/js/lang/hi.js: polite "आप" forms, "स्टेशन", "प्रोग्राम गाइड"). Names don't
+    # change before "के"/"का", so every line can say "{country} के स्टेशन". Addresses use the English names.
+    "hi": {
+        "locale": "hi_IN",
+        "en_slugs": True,
+        "thousands": ",", "and": " और ",
+        "place_in_parens": True,
+        "home_title": f"{SITE_NAME} — दुनिया भर का मुफ़्त ऑनलाइन रेडियो",
+        "home_desc": ("{n} देशों का लाइव रेडियो, एक मज़ेदार पिक्सेल प्लेयर में। स्टेशन चुनें और सुनें, प्रोग्राम गाइड और अभी "
+                      "बज रहे गाने के साथ। कुछ भी इंस्टॉल नहीं करना।"),
+        "home_h2": "दुनिया भर का लाइव रेडियो",
+        "home_p": ("Dalga Playful Radio {n} देशों के रेडियो स्टेशन सीधे हर स्टेशन की अपनी स्ट्रीम से चलाता है: मुफ़्त, बिना "
+                   "रजिस्ट्रेशन और बिना कुछ इंस्टॉल किए। प्लेयर के ऊपर की छोटी-सी पिक्सेल दुनिया संगीत के साथ झूमती है और "
+                   "स्टेशन कहाँ का है, उसके हिसाब से बदलती है। “चलाएँ” दबाएँ या किसी देश से शुरुआत करें।"),
+        "popular_countries": "लोकप्रिय देश",
+        "all_countries": "सभी देश ({n})",
+        "handpicked": "चुने हुए स्टेशन",
+        "index_title": f"देश के अनुसार रेडियो — {{n}} देशों के लाइव स्टेशन | {BRAND}",
+        "index_desc": ("{n} देशों का लाइव रेडियो, ब्राज़ील से जापान तक। कोई देश चुनें, सबसे ज़्यादा सुने जाने वाले स्टेशन "
+                       "देखें और ब्राउज़र में मुफ़्त सुनें।"),
+        "index_h2": "देश के अनुसार रेडियो",
+        "index_p": ("{n} देशों का लाइव रेडियो। हर देश का पेज सबसे ज़्यादा सुने जाने वाले स्टेशनों से शुरू होता है; ऊपर का "
+                    "प्लेयर सभी को चलाता है।"),
+        "radio_by_country": "देश के अनुसार रेडियो",
+        "country_title": (f"{{country}} रेडियो ऑनलाइन — मुफ़्त सुनें | {BRAND}", f"{{country}} रेडियो ऑनलाइन | {BRAND}",
+                          f"{{country}} रेडियो | {BRAND}", "{country} रेडियो"),
+        "country_desc": "{top} और {country} के दूसरे रेडियो स्टेशन ऑनलाइन सुनें, ब्राउज़र में मुफ़्त।",
+        "country_desc2": " सबसे ज़्यादा सुने जाने वाले पहले, शैली और शहर के साथ।",
+        "country_h2": "{country} के रेडियो स्टेशन",
+        "country_p": "{country} के सबसे ज़्यादा सुने जाने वाले स्टेशन अभी: {top}।",
+        "country_genres": " लोकप्रिय शैलियाँ: {genres}।",
+        "country_p2": ("लाइव सुनने के लिए ऊपर की सूची से कोई स्टेशन चुनें। Radio Browser में, जो स्टेशनों की खुली डायरेक्टरी "
+                       "है और जिसे Dalga इस्तेमाल करता है, इस देश के {count} स्टेशन हैं; प्लेयर वे स्टेशन दिखाता है जिन्हें "
+                       "ब्राउज़र चला सकता है।"),
+        "country_list": "{country} के स्टेशन",
+        "more_countries": "दूसरे देश",
+        "station_title": (f"{{name}} — ऑनलाइन सुनें, {{country}} | {BRAND}", f"{{name}} — {{country}} | {BRAND}",
+                          f"{{name}} — ऑनलाइन रेडियो | {BRAND}", f"{{name}} | {BRAND}", "{name}"),
+        "live": "",
+        "station_desc": "{name} ऑनलाइन सुनें ({place}){what}। ब्राउज़र में मुफ़्त, बिना कुछ इंस्टॉल किए{extra}।",
+        "station_desc_short": "{name} ऑनलाइन सुनें ({place}){what}। मुफ़्त, बिना इंस्टॉल किए{extra}।",
+        "station_what": ": {what}",
+        "station_extra_guide": ", साथ में प्रोग्राम गाइड",
+        "station_extra_song": " और अभी बजता गाना",
+        "station_extra_song_alone": ", साथ में अभी बजता गाना",
+        "station_h2": "{name} के बारे में",
+        "station_p_tags": "{name} एक रेडियो स्टेशन है ({place})। श्रोताओं के टैग: {tags}।",
+        "station_p_plain": "{name} एक रेडियो स्टेशन है ({place})।",
+        "station_p_handpicked": "{name} एक रेडियो स्टेशन है ({place}): {tagline}। शैलियाँ: {genres}।",
+        "station_p_play": ("लाइव सुनने के लिए ऊपर “चलाएँ” दबाएँ। Dalga Playful Radio स्टेशन की अपनी स्ट्रीम चलाता है, मुफ़्त "
+                           "और बिना कुछ इंस्टॉल किए{extra}।"),
+        "station_play_guide": "; प्रोग्राम गाइड बताता है कि अभी क्या चल रहा है और आगे क्या आएगा",
+        "f_country": "देश", "f_city": "शहर", "f_genres": "शैलियाँ", "f_language": "भाषा",
+        "f_stream": "फ़ॉर्मेट", "f_site": "वेबसाइट", "official_site": "आधिकारिक वेबसाइट",
+        "more_from": "{country} के और स्टेशन",
+        "home": "होम",
+        "ad_label": "विज्ञापन",
+    },
+    # Persian as the app speaks it (public/js/lang/fa.js: "تو", "ایستگاه", "برنامه‌ی پخش"), right to left like Arabic.
+    # The ezafe joins a name without changing it ("ایستگاه‌های {country}"). Addresses use the English names.
+    "fa": {
+        "locale": "fa_IR",
+        "rtl": True, "en_slugs": True,
+        "thousands": ",", "and": " و ", "comma": "، ",
+        "place_in_parens": True,
+        "home_title": f"{SITE_NAME} — رادیو آنلاین رایگان از سراسر جهان",
+        "home_desc": ("رادیوی زنده از {n} کشور در یک پخش‌کننده‌ی پیکسلی بامزه. ایستگاهی انتخاب کن و گوش بده، با برنامه‌ی پخش "
+                      "و آهنگی که پخش می‌شود. بدون نصب."),
+        "home_h2": "رادیوی زنده از سراسر جهان",
+        "home_p": ("Dalga Playful Radio ایستگاه‌های رادیویی {n} کشور را مستقیم از جریان پخش خود هر ایستگاه پخش می‌کند: "
+                   "رایگان، بدون ثبت‌نام و بدون نصب. دنیای پیکسلی کوچکی بالای پخش‌کننده با موسیقی تکان می‌خورد و بسته به "
+                   "اینکه ایستگاه از کجاست تغییر می‌کند. «پخش» را بزن یا از یک کشور شروع کن."),
+        "popular_countries": "کشورهای محبوب",
+        "all_countries": "همه‌ی کشورها ({n})",
+        "handpicked": "ایستگاه‌های دست‌چین",
+        "index_title": f"رادیو بر اساس کشور — ایستگاه‌های زنده از {{n}} کشور | {BRAND}",
+        "index_desc": ("رادیوی زنده از {n} کشور، از برزیل تا ژاپن. کشوری انتخاب کن تا پرشنونده‌ترین ایستگاه‌هایش را ببینی و "
+                       "رایگان در مرورگرت گوش بدهی."),
+        "index_h2": "رادیو بر اساس کشور",
+        "index_p": ("رادیوی زنده از {n} کشور. صفحه‌ی هر کشور با پرشنونده‌ترین ایستگاه‌ها شروع می‌شود؛ پخش‌کننده‌ی بالای صفحه "
+                    "همه را پخش می‌کند."),
+        "radio_by_country": "رادیو بر اساس کشور",
+        "country_title": (f"رادیو {{country}} آنلاین — رایگان گوش بده | {BRAND}", f"رادیو {{country}} آنلاین | {BRAND}",
+                          f"رادیو {{country}} | {BRAND}", "رادیو {country}"),
+        "country_desc": "{top} و ایستگاه‌های دیگر {country} را آنلاین و رایگان در مرورگرت گوش بده.",
+        "country_desc2": " پرشنونده‌ترین‌ها اول، با سبک و شهر.",
+        "country_h2": "ایستگاه‌های رادیویی {country}",
+        "country_p": "پرشنونده‌ترین ایستگاه‌های {country} در حال حاضر: {top}.",
+        "country_genres": " سبک‌های محبوب: {genres}.",
+        "country_p2": ("یک ایستگاه را از فهرست بالا انتخاب کن تا زنده گوش بدهی. در Radio Browser، فهرست باز ایستگاه‌ها که "
+                       "Dalga از آن استفاده می‌کند، {count} ایستگاه از این کشور ثبت شده است؛ پخش‌کننده آن‌هایی را نشان "
+                       "می‌دهد که مرورگر می‌تواند پخش کند."),
+        "country_list": "ایستگاه‌های {country}",
+        "more_countries": "کشورهای دیگر",
+        "station_title": (f"{{name}} — آنلاین گوش بده، {{country}} | {BRAND}", f"{{name}} — {{country}} | {BRAND}",
+                          f"{{name}} — رادیو آنلاین | {BRAND}", f"{{name}} | {BRAND}", "{name}"),
+        "live": "",
+        "station_desc": "{name} را آنلاین گوش بده ({place}){what}. رایگان در مرورگرت، بدون نصب{extra}.",
+        "station_desc_short": "{name} را آنلاین گوش بده ({place}){what}. رایگان و بدون نصب{extra}.",
+        "station_what": ": {what}",
+        "station_extra_guide": "، با برنامه‌ی پخش",
+        "station_extra_song": " و آهنگی که الان پخش می‌شود",
+        "station_extra_song_alone": "، با آهنگی که الان پخش می‌شود",
+        "station_h2": "درباره‌ی {name}",
+        "station_p_tags": "{name} یک ایستگاه رادیویی است ({place}). برچسب‌های شنوندگان: {tags}.",
+        "station_p_plain": "{name} یک ایستگاه رادیویی است ({place}).",
+        "station_p_handpicked": "{name} یک ایستگاه رادیویی است ({place}): {tagline}. سبک‌ها: {genres}.",
+        "station_p_play": ("برای گوش دادن زنده، «پخش» را در بالا بزن. Dalga Playful Radio جریان پخش خود ایستگاه را پخش "
+                           "می‌کند، رایگان و بدون نصب{extra}."),
+        "station_play_guide": "؛ برنامه‌ی پخش نشان می‌دهد الان چه پخش می‌شود و بعد چه می‌آید",
+        "f_country": "کشور", "f_city": "شهر", "f_genres": "سبک‌ها", "f_language": "زبان",
+        "f_stream": "فرمت", "f_site": "وب‌سایت", "official_site": "وب‌سایت رسمی",
+        "more_from": "ایستگاه‌های دیگر {country}",
+        "home": "خانه",
+        "ad_label": "تبلیغات",
+    },
+    # Azerbaijani as the app speaks it (public/js/lang/az.js: "sən", "radio/stansiya", "Oxut"). Suffixes follow vowel
+    # harmony, so no line puts one on a country's or a station's name ("{country}: onlayn radio").
+    "az": {
+        "locale": "az_AZ",
+        "thousands": ".", "and": " və ",
+        "place_in_parens": True,   # taglines keep their capital: most start with a name ("Azərbaycanın…", "Bakıdan…")
+        "slug_letters": {"ə": "e", "Ə": "E"},
+        "home_title": f"{SITE_NAME} — Bütün dünyadan pulsuz onlayn radio",
+        "home_desc": ("{n} ölkədən canlı radio, əyləncəli piksel pleyerdə. Stansiya seç və dinlə, yayım proqramı və indi "
+                      "səslənən mahnı ilə. Heç nə quraşdırmaq lazım deyil."),
+        "home_h2": "Bütün dünyadan canlı radio",
+        "home_p": ("Dalga Playful Radio {n} ölkənin radio stansiyalarını birbaşa hər stansiyanın öz yayımından səsləndirir: "
+                   "pulsuz, qeydiyyatsız və quraşdırmadan. Pleyerin üstündəki balaca piksel dünya musiqi ilə hərəkət edir və "
+                   "stansiyanın haradan olmasına görə dəyişir. “Oxut” düyməsini bas və ya bir ölkədən başla."),
+        "popular_countries": "Populyar ölkələr",
+        "all_countries": "Bütün ölkələr ({n})",
+        "handpicked": "Seçilmiş stansiyalar",
+        "index_title": f"Ölkələr üzrə radio — {{n}} ölkədən canlı stansiyalar | {BRAND}",
+        "index_desc": ("{n} ölkədən canlı radio, Braziliyadan Yaponiyaya qədər. Ölkə seç, ən çox dinlənən stansiyaları gör və "
+                       "brauzerdə pulsuz dinlə."),
+        "index_h2": "Ölkələr üzrə radio",
+        "index_p": ("{n} ölkədən canlı radio. Hər ölkənin səhifəsi ən çox dinlənən stansiyalarla başlayır; yuxarıdakı pleyer "
+                    "hamısını səsləndirir."),
+        "radio_by_country": "Ölkələr üzrə radio",
+        "country_title": (f"{{country}}: onlayn radio — pulsuz dinlə | {BRAND}", f"{{country}}: onlayn radio | {BRAND}",
+                          f"{{country}}: radio | {BRAND}", "{country}: radio"),
+        "country_desc": "{country}: {top} və digər radio stansiyalarını onlayn, brauzerdə pulsuz dinlə.",
+        "country_desc2": " Ən çox dinlənənlər əvvəldə, janr və şəhərlə.",
+        "country_h2": "Onlayn radio: {country}",
+        "country_p": "Hazırda ən çox dinlənən stansiyalar: {top}.",
+        "country_genres": " Populyar janrlar: {genres}.",
+        "country_p2": ("Canlı dinləmək üçün yuxarıdakı siyahıdan bir stansiya seç. Stansiyalar açıq kataloq olan Radio "
+                       "Browser-dən gəlir, orada bu ölkədən {count} stansiya var; pleyer brauzerin səsləndirə bildiklərini "
+                       "göstərir."),
+        "country_list": "Bu ölkənin stansiyaları",
+        "more_countries": "Digər ölkələr",
+        "station_title": (f"{{name}} — onlayn dinlə, {{country}} | {BRAND}", f"{{name}} — {{country}} | {BRAND}",
+                          f"{{name}} — onlayn radio | {BRAND}", f"{{name}} | {BRAND}", "{name}"),
+        "live": "",
+        "station_desc": "{name} onlayn ({place}){what}. Brauzerdə pulsuz dinlə, quraşdırmadan{extra}.",
+        "station_desc_short": "{name} onlayn ({place}){what}. Pulsuz dinlə{extra}.",
+        "station_what": ": {what}",
+        "station_extra_guide": ". Yayım proqramı da var",
+        "station_extra_song": " və indi səslənən mahnı görünür",
+        "station_extra_song_alone": ". İndi səslənən mahnı da görünür",
+        "station_h2": "Stansiya haqqında: {name}",
+        "station_p_tags": "{name} — radio stansiyası ({place}). Dinləyici teqləri: {tags}.",
+        "station_p_plain": "{name} — radio stansiyası ({place}).",
+        "station_p_handpicked": "{name} — radio stansiyası ({place}): {tagline}. Janrlar: {genres}.",
+        "station_p_play": ("Canlı dinləmək üçün yuxarıdakı “Oxut” düyməsini bas. Dalga Playful Radio stansiyanın öz yayımını "
+                           "səsləndirir, pulsuz və quraşdırmadan{extra}."),
+        "station_play_guide": "; yayım proqramı indi nəyin səsləndiyini və sonra nəyin gələcəyini göstərir",
+        "f_country": "Ölkə", "f_city": "Şəhər", "f_genres": "Janrlar", "f_language": "Dil",
+        "f_stream": "Format", "f_site": "Sayt", "official_site": "Rəsmi sayt",
+        "more_from": "Bu ölkədən daha çox stansiya",
+        "home": "Ana səhifə",
+        "ad_label": "Reklamlar",
+    },
 }
 LANG_NAME = {"en": "English", "tr": "Türkçe", "es": "Español", "pt": "Português", "sv": "Svenska", "ar": "العربية",
              "fr": "Français", "de": "Deutsch", "it": "Italiano", "nl": "Nederlands", "ja": "日本語", "ko": "한국어",
              "zh": "中文", "ru": "Русский", "uk": "Українська",
-             "pl": "Polski", "el": "Ελληνικά", "id": "Bahasa Indonesia", "vi": "Tiếng Việt"}   # each in its own words, for the language links
+             "pl": "Polski", "el": "Ελληνικά", "id": "Bahasa Indonesia", "vi": "Tiếng Việt",
+             "hi": "हिन्दी", "fa": "فارسی", "az": "Azərbaycanca"}   # each in its own words, for the language links
 # countries whose stations get pages in their language too (besides English); the rest have English station pages
 COUNTRY_LANG = {"TR": "tr", **dict.fromkeys("AR BO CL CO CR CU DO EC ES GQ GT HN MX NI PA PE PR PY SV UY VE".split(), "es"),
                 **dict.fromkeys("BR PT AO MZ CV GW ST TL".split(), "pt"), **dict.fromkeys("SE AX".split(), "sv"),
@@ -1634,7 +1821,7 @@ COUNTRY_LANG = {"TR": "tr", **dict.fromkeys("AR BO CL CO CR CU DO EC ES GQ GT HN
                 **dict.fromkeys("NL SR AW CW SX BQ".split(), "nl"), "BE": ("nl", "fr"), "JP": "ja",
                 **dict.fromkeys("KR KP".split(), "ko"), **dict.fromkeys("CN TW HK MO SG".split(), "zh"),
                 **dict.fromkeys("RU BY KZ KG".split(), "ru"), "UA": "uk", "PL": "pl", **dict.fromkeys("GR CY".split(), "el"),
-                "ID": "id", "VN": "vi"}
+                "ID": "id", "VN": "vi", "IN": "hi", **dict.fromkeys("IR AF".split(), "fa"), "AZ": "az"}
 
 # ------------------------------------------------------------------ the text pages (privacy policy, about)
 # Plain HTML per language. {mail} is the contact link, {n} the number of countries, {privacy}/{index} addresses.
@@ -1797,7 +1984,7 @@ DOCS = {
     },
 }
 
-OTHER_LANGS = "es pt sv ar fr de it nl ja ko zh ru uk pl el id vi".split()   # all under /<lang>/radio/
+OTHER_LANGS = "es pt sv ar fr de it nl ja ko zh ru uk pl el id vi hi fa az".split()   # all under /<lang>/radio/
 PREFIX = {"en": "", "tr": "/tr", **{lang: f"/{lang}" for lang in OTHER_LANGS}}
 RADIO = {"en": "radio", "tr": "radyo", **dict.fromkeys(OTHER_LANGS, "radio")}
 
