@@ -11,8 +11,9 @@ its own title, description, canonical address and language alternates, and a sho
     /radio/<country>/              a country's stations      /tr/radyo/<ülke>/          the same, in Turkish
     /radio/<country>/<station>/    one station               /tr/radyo/turkiye/<istasyon>/  Turkish stations, in Turkish
 
-Spanish the same way under /es/ (/es/radio/<país>/), with station pages for the Spanish-speaking countries'
-stations (/es/radio/colombia/<emisora>/). Each language: its line in T, GENRE and PREFIX/RADIO, its country names
+Spanish, Portuguese and Swedish the same way under /es/, /pt/ and /sv/ (/es/radio/<país>/), with station pages
+for the stations of the countries that speak them (/es/radio/colombia/<emisora>/, /pt/radio/brasil/…,
+/sv/radio/sverige/…). Each language: its line in T, GENRE and PREFIX/RADIO, its country names
 (data/country_names.json), and COUNTRY_LANG for the countries whose stations get pages in it. A station's address
 ends the same in every language.
 
@@ -104,6 +105,16 @@ GENRE = {   # hand-picked genre keys -> words
            "eclectic": "música variada", "classical": "música clásica", "world": "músicas del mundo",
            "electronic": "música electrónica", "folk": "música folclórica", "chill": "chill", "hiphop": "hip-hop",
            "dance": "dance", "oldies": "éxitos de siempre", "turkish-classical": "música clásica turca",
+           "arabesk": "arabesk"},
+    "pt": {"pop": "pop", "talk": "programas falados", "jazz": "jazz", "news": "notícias", "rock": "rock",
+           "eclectic": "música variada", "classical": "música clássica", "world": "músicas do mundo",
+           "electronic": "música eletrônica", "folk": "música tradicional", "chill": "chill", "hiphop": "hip-hop",
+           "dance": "dance", "oldies": "sucessos antigos", "turkish-classical": "música clássica turca",
+           "arabesk": "arabesk"},
+    "sv": {"pop": "pop", "talk": "prat", "jazz": "jazz", "news": "nyheter", "rock": "rock",
+           "eclectic": "blandad musik", "classical": "klassisk musik", "world": "världsmusik",
+           "electronic": "elektronisk musik", "folk": "folkmusik", "chill": "lugn musik", "hiphop": "hiphop",
+           "dance": "dansmusik", "oldies": "gamla hits", "turkish-classical": "turkisk konstmusik",
            "arabesk": "arabesk"},
 }
 
@@ -284,11 +295,138 @@ T = {
         "home": "Inicio",
         "ad_label": "Anuncios",
     },
+    # Portuguese as the app speaks it (public/js/lang/pt.js: Brazilian, "você", "rádio"); Portugal says "em direto"
+    # where Brazil says "ao vivo". No line puts a preposition or article before {country} or {place} (it depends on
+    # the name: "do Brasil", "de Portugal", "da Alemanha"): the lines ending in _of use {of} for the countries in
+    # "of" (country_lines), the others go without ("Rádios ao vivo: Gana", "(Rio de Janeiro, Brasil)").
+    "pt": {
+        "locale": "pt_BR",
+        "thousands": ".", "and": " e ",
+        "tagline_lower": True,
+        "place_in_parens": True,
+        "of": {**dict.fromkeys("BR CA CL CY EC EG GB IR JP MA MX PA PE PY UY".split(), "do"),
+               **dict.fromkeys("AR AT AU BE BG BO CH CN CO CR CZ DE DK DO EE ES FI FR GR GT GW HR HU ID IE IN IS IT "
+                               "KR LT LV NI NO NZ PL RO RS RU SA SE SI SK TH TR UA VE ZA".split(), "da"),
+               **dict.fromkeys("AE NL US".split(), "dos"), "PH": "das",
+               **dict.fromkeys("AO CU CV HN IL LU MC MT MZ PR PT ST SV TL".split(), "de")},
+        "home_title": f"{SITE_NAME} — Rádio ao vivo grátis do mundo todo",
+        "home_desc": ("Rádio ao vivo de {n} países num divertido player de pixels. Escolha uma rádio e ouça, com a "
+                      "programação e a música que está tocando. Sem instalar nada."),
+        "home_h2": "Rádio ao vivo do mundo todo",
+        "home_p": ("O Dalga Playful Radio toca rádios de {n} países direto do sinal de cada uma: grátis, sem cadastro e "
+                   "sem instalar nada. Um pequeno mundo de pixels acima do player se move com a música e muda conforme "
+                   "o lugar da rádio. Aperte o play ou comece por um país."),
+        "popular_countries": "Países populares",
+        "all_countries": "Todos os {n} países",
+        "handpicked": "Rádios escolhidas a dedo",
+        "index_title": f"Rádio por país — Rádios ao vivo de {{n}} países | {BRAND}",
+        "index_desc": ("Rádio ao vivo de {n} países, do Brasil ao Japão. Escolha um país para ver as rádios mais ouvidas "
+                       "e ouça grátis no seu navegador."),
+        "index_h2": "Rádio por país",
+        "index_p": "Rádio ao vivo de {n} países. Cada página de país começa pelas rádios mais ouvidas; o player acima toca todas.",
+        "radio_by_country": "Rádio por país",
+        "country_title": (f"Rádios {{vivo}}: {{country}} — Ouvir online | {BRAND}", f"Rádios {{vivo}}: {{country}} | {BRAND}",
+                          f"Rádios: {{country}} | {BRAND}"),
+        "country_title_of": (f"Rádios {{of}} {{vivo}} — Ouvir online | {BRAND}", f"Rádios {{of}} {{vivo}} | {BRAND}",
+                             f"Rádios {{of}} | {BRAND}"),
+        "country_desc": "Ouça {top} e outras rádios {vivo} ({country}), grátis no seu navegador.",
+        "country_desc_of": "Ouça {top} e mais rádios {of} {vivo}, grátis no seu navegador.",
+        "country_desc2": " As mais ouvidas primeiro, por gênero e cidade.",
+        "country_h2": "Rádios {vivo}: {country}",
+        "country_h2_of": "Rádios {of}",
+        "country_p": "As rádios mais ouvidas agora: {top}.",
+        "country_p_of": "As rádios mais ouvidas {of} agora: {top}.",
+        "country_genres": " Populares aqui: {genres}.",
+        "country_p2": ("Escolha uma rádio na lista acima para ouvir {vivo}. O Radio Browser, o diretório aberto de rádios "
+                       "que o Dalga usa, lista {count} rádios deste país; o player mostra as que um navegador consegue tocar."),
+        "country_list": "Rádios deste país",
+        "country_list_of": "Rádios {of}",
+        "more_countries": "Mais países",
+        "station_title": (f"{{name}}{{live}} — Ouvir online, {{country}} | {BRAND}",
+                          f"{{name}}{{live}} — {{country}} | {BRAND}",
+                          f"{{name}}{{live}} — Rádio online | {BRAND}", f"{{name}}{{live}} | {BRAND}", "{name}{live}"),
+        "live": " ao vivo",
+        "live_PT": " em direto",
+        "station_desc": "Ouça {name}{live} ({place}){what}. Grátis no seu navegador, sem instalar nada{extra}.",
+        "station_desc_short": "Ouça {name}{live} ({place}){what}. Grátis, sem instalar nada{extra}.",
+        "station_what": ": {what}",
+        "station_extra_guide": ", com a programação",
+        "station_extra_song": " e a música que está tocando",
+        "station_extra_song_alone": ", com a música que está tocando",
+        "station_h2": "Sobre {name}",
+        "station_p_tags": "{name} é uma rádio ({place}). Tags dos ouvintes: {tags}.",
+        "station_p_plain": "{name} é uma rádio ({place}).",
+        "station_p_handpicked": "{name} é uma rádio de {genres} ({place}): {tagline}.",
+        "station_p_play": ("Aperte o play acima para ouvir {vivo}. O Dalga Playful Radio toca o sinal da própria rádio, "
+                           "grátis e sem instalar nada{extra}."),
+        "station_play_guide": "; a programação mostra o que está no ar agora e o que vem depois",
+        "f_country": "País", "f_city": "Cidade", "f_genres": "Gêneros", "f_language": "Idioma",
+        "f_stream": "Formato", "f_site": "Site", "official_site": "Site oficial",
+        "more_from": "Mais rádios deste país",
+        "more_from_of": "Mais rádios {of}",
+        "home": "Início",
+        "ad_label": "Anúncios",
+    },
+    # Swedish as the app speaks it (public/js/lang/sv.js: "kanal" for a station); "tablå" is the program guide.
+    "sv": {
+        "locale": "sv_SE",
+        "thousands": " ", "and": " och ",
+        "tagline_lower": True,
+        "home_title": f"{SITE_NAME} — Gratis radio live från hela världen",
+        "home_desc": ("Radio live från {n} länder i en lekfull pixelspelare. Välj en kanal och lyssna, med tablå och "
+                      "låten som spelas nu. Gratis, inget att installera."),
+        "home_h2": "Radio live från hela världen",
+        "home_p": ("Dalga Playful Radio spelar radiokanaler från {n} länder direkt från varje kanals egen sändning: "
+                   "gratis, utan konto och utan att installera något. En liten pixelvärld ovanför spelaren rör sig med "
+                   "musiken och ändras efter var kanalen sänder ifrån. Tryck på play eller börja med ett land."),
+        "popular_countries": "Populära länder",
+        "all_countries": "Alla {n} länder",
+        "handpicked": "Handplockade kanaler",
+        "index_title": f"Radio efter land — Kanaler live från {{n}} länder | {BRAND}",
+        "index_desc": ("Radio live från {n} länder, från Brasilien till Japan. Välj ett land för att se de mest lyssnade "
+                       "kanalerna och lyssna gratis i webbläsaren."),
+        "index_h2": "Radio efter land",
+        "index_p": "Radio live från {n} länder. Varje landsida börjar med de mest lyssnade kanalerna; spelaren ovan spelar alla.",
+        "radio_by_country": "Radio efter land",
+        "country_title": (f"Radio i {{country}} — Lyssna live online | {BRAND}", f"Radio i {{country}} — Lyssna live | {BRAND}",
+                          f"Radio i {{country}} | {BRAND}"),
+        "country_desc": "Lyssna på {top} och mer radio från {country} live, gratis i webbläsaren.",
+        "country_desc2": " De mest lyssnade först, efter genre och stad.",
+        "country_h2": "Radio i {country}",
+        "country_p": "De mest lyssnade kanalerna i {country} just nu: {top}.",
+        "country_genres": " Populärt här: {genres}.",
+        "country_p2": ("Välj en kanal i listan ovan för att lyssna live. Radio Browser, den öppna kanalkatalog som Dalga "
+                       "använder, listar {count} kanaler från {country}; spelaren visar dem som en webbläsare kan spela."),
+        "country_list": "Kanaler från {country}",
+        "more_countries": "Fler länder",
+        "station_title": (f"{{name}}{{live}} — Lyssna online, {{country}} | {BRAND}",
+                          f"{{name}}{{live}} — {{country}} | {BRAND}",
+                          f"{{name}}{{live}} — Webbradio | {BRAND}", f"{{name}}{{live}} | {BRAND}", "{name}{live}"),
+        "live": " live",
+        "station_desc": "Lyssna på {name}{live} från {place}{what}. Gratis i webbläsaren, inget att installera{extra}.",
+        "station_desc_short": "Lyssna på {name}{live} från {place}{what}. Gratis, inget att installera{extra}.",
+        "station_what": ": {what}",
+        "station_extra_guide": ", med tablå",
+        "station_extra_song": " och låten som spelas nu",
+        "station_extra_song_alone": ", med låten som spelas nu",
+        "station_h2": "Om {name}",
+        "station_p_tags": "{name} är en radiokanal från {place}. Lyssnarnas taggar: {tags}.",
+        "station_p_plain": "{name} är en radiokanal från {place}.",
+        "station_p_handpicked": "{name} är en radiokanal från {place} med {genres}: {tagline}.",
+        "station_p_play": ("Tryck på play ovan för att lyssna live. Dalga Playful Radio spelar kanalens egen sändning, "
+                           "gratis och utan att installera något{extra}."),
+        "station_play_guide": "; tablån visar vad som sänds nu och härnäst",
+        "f_country": "Land", "f_city": "Stad", "f_genres": "Genrer", "f_language": "Språk",
+        "f_stream": "Format", "f_site": "Webbplats", "official_site": "Officiell webbplats",
+        "more_from": "Mer radio från {country}",
+        "home": "Start",
+        "ad_label": "Annonser",
+    },
 }
-LANG_NAME = {"en": "English", "tr": "Türkçe", "es": "Español"}   # each in its own words, for the language links
+LANG_NAME = {"en": "English", "tr": "Türkçe", "es": "Español", "pt": "Português", "sv": "Svenska"}   # each in its own words, for the language links
 # countries whose stations get pages in their language too (besides English); the rest have English station pages
-COUNTRY_LANG = {"TR": "tr", **dict.fromkeys(
-    "AR BO CL CO CR CU DO EC ES GQ GT HN MX NI PA PE PR PY SV UY VE".split(), "es")}
+COUNTRY_LANG = {"TR": "tr", **dict.fromkeys("AR BO CL CO CR CU DO EC ES GQ GT HN MX NI PA PE PR PY SV UY VE".split(), "es"),
+                **dict.fromkeys("BR PT AO MZ CV GW ST TL".split(), "pt"), **dict.fromkeys("SE AX".split(), "sv")}
 
 # ------------------------------------------------------------------ the text pages (privacy policy, about)
 # Plain HTML per language. {mail} is the contact link, {n} the number of countries, {privacy}/{index} addresses.
@@ -451,8 +589,8 @@ DOCS = {
     },
 }
 
-PREFIX = {"en": "", "tr": "/tr", "es": "/es"}
-RADIO = {"en": "radio", "tr": "radyo", "es": "radio"}
+PREFIX = {"en": "", "tr": "/tr", "es": "/es", "pt": "/pt", "sv": "/sv"}
+RADIO = {"en": "radio", "tr": "radyo", "es": "radio", "pt": "radio", "sv": "radio"}
 
 
 def latin_slug(text, whole_words=False):
@@ -575,6 +713,17 @@ def join_words(words, lang):
     if lang == "es" and re.match(r"[ií](?![aeiouáéó])", re.sub(r"<[^>]+>", "", words[-1]), re.I):
         last = " e "   # "y" becomes "e" before an i sound: "Radio Uno e Ibiza FM" (not before "ia", nor "Hits")
     return ", ".join(words[:-1]) + last + words[-1]
+
+
+def country_lines(lang, c):
+    """T[lang] for one country, and how it says "of <country>". Portuguese puts an article before most countries' names
+    ("do Brasil", "da Alemanha", "de Portugal"): its lines ending in _of take the preposition L["of"] knows for a
+    country, and for the other countries the plain lines do without one ("Rádios ao vivo: Gana")."""
+    L = T[lang]
+    prep = L.get("of", {}).get(c["code"])
+    if not prep:
+        return L, ""
+    return {**L, **{k[:-3]: v for k, v in L.items() if k.endswith("_of")}}, f"{prep} {c['name'][lang]}"
 
 
 def lower_first(text):
@@ -906,6 +1055,8 @@ def home_path(lang):
 
 def place_of(st, c, lang):
     city = (st.get("city") or "").strip()
+    if T[lang].get("place_in_parens") and "(" in city:   # its lines put the place in brackets already
+        city = re.sub(r"\s*\(([^)]*)\)", r", \1", city).strip(" ,")   # "São Paulo (SP)": "São Paulo, SP"
     country = c["name"][lang]
     return f"{city}, {country}" if city and norm_name(city) != norm_name(country) else country
 
@@ -1205,7 +1356,8 @@ def write(out, site, handpicked, limit=None):
     for ci, c in enumerate(model):
         others = [o for o in model[:HOME_COUNTRIES + 1] if o is not c][:12]
         alt_country = {lang: country_path(c, lang) for lang in T}
-        for lang, L in T.items():
+        for lang in T:
+            L, of = country_lines(lang, c)
             country = c["name"][lang]
             st_lang = lambda s: lang if lang in station_langs(c["code"]) else "en"  # noqa: E731
             vivo = L.get(f"live_{c['code']}", L["live"]).strip()   # Spanish: "en directo" in Spain, else "en vivo"
@@ -1219,13 +1371,13 @@ def write(out, site, handpicked, limit=None):
                         genres[g] = genres.get(g, 0) + 1
             top_genres = [g for g, k in sorted(genres.items(), key=lambda kv: -kv[1]) if k >= 2][:5]
             trail = [(SITE_NAME, homes[lang]), (L["radio_by_country"], indexes[lang]), (country, alt_country[lang])]
-            p1 = esc(L["country_p"].format(country=country, top="\x00")).replace("\x00", join_words(top_links, lang))
+            p1 = esc(L["country_p"].format(country=country, of=of, top="\x00")).replace("\x00", join_words(top_links, lang))
             if top_genres and lang == "en":
                 p1 += esc(L["country_genres"].format(genres=", ".join(top_genres)))
             count = f'{c["count"]:,}'.replace(",", L["thousands"])
-            inner = (crumbs(trail) + f'\n<h2 id="aboutTitle">{esc(L["country_h2"].format(country=country))}</h2>\n'
-                     f'<p>{p1}</p>\n<p>{esc(L["country_p2"].format(count=count, country=country, vivo=vivo))}</p>\n'
-                     f'<h3>{esc(L["country_list"].format(country=country))}</h3>\n'
+            inner = (crumbs(trail) + f'\n<h2 id="aboutTitle">{esc(L["country_h2"].format(country=country, of=of, vivo=vivo))}</h2>\n'
+                     f'<p>{p1}</p>\n<p>{esc(L["country_p2"].format(count=count, country=country, of=of, vivo=vivo))}</p>\n'
+                     f'<h3>{esc(L["country_list"].format(country=country, of=of))}</h3>\n'
                      + link_list([(s["st"]["name"], station_path(c, s, st_lang(s)),
                                    " · ".join(x for x in [s["st"].get("city", ""), ", ".join(tags_of(s, lang)[:2])] if x))
                                   for s in c["stations"]], "links links-cols")
@@ -1233,8 +1385,8 @@ def write(out, site, handpicked, limit=None):
                      + link_list([(o["name"][lang], country_path(o, lang), "") for o in others], "links links-cols")
                      + f'\n<p><a class="about-more" href="{indexes[lang]}">{esc(L["all_countries"].format(n=n))} ›</a></p>\n'
                      + lang_links(lang, alt_country))
-            w.page(alt_country[lang], lang=lang, title=fit(L["country_title"], country=country, vivo=vivo),
-                   desc=longest([L["country_desc"].format(top=", ".join(top[:k]), country=country, vivo=vivo) + more
+            w.page(alt_country[lang], lang=lang, title=fit(L["country_title"], country=country, of=of, vivo=vivo),
+                   desc=longest([L["country_desc"].format(top=", ".join(top[:k]), country=country, of=of, vivo=vivo) + more
                                  for k in (3, 2, 1) for more in (L["country_desc2"], "")]),
                    about_html=about(inner), alternates=alt_country, ld=[crumbs_ld(trail, w.site)],
                    route={"country": c["code"], **({"lang": lang} if lang != "en" else {})})
@@ -1250,7 +1402,7 @@ def write(out, site, handpicked, limit=None):
             si = by_slug.index(s)
             ring = by_slug[si + 1:] + by_slug[:si]
             for lang in langs:
-                L = T[lang]
+                L, of = country_lines(lang, c)
                 country, place, name = c["name"][lang], place_of(st, c, lang), st["name"]
                 tags = tags_of(s, lang)
                 tagline = (st.get(f"tagline_{lang}") if lang != "en" else None) or st.get("tagline") or ""
@@ -1293,7 +1445,7 @@ def write(out, site, handpicked, limit=None):
                 inner = (crumbs(trail) + f'\n<h2 id="aboutTitle">{esc(L["station_h2"].format(name=name))}</h2>\n<p>{esc(p)}</p>\n'
                          + '<dl class="facts">' + "".join(f"<div><dt>{esc(k)}</dt><dd>{v}</dd></div>" for k, v in facts) + "</dl>\n"
                          + f'<p>{esc(L["station_p_play"].format(extra=L["station_play_guide"] if guide else "", vivo=live_word.strip()))}</p>\n'
-                         + (f'<h3>{esc(L["more_from"].format(country=country))}</h3>\n' + link_list(more, "links links-cols") if more else "")
+                         + (f'<h3>{esc(L["more_from"].format(country=country, of=of))}</h3>\n' + link_list(more, "links links-cols") if more else "")
                          + lang_links(lang, alts))
                 route_st = {"id": st["id"]} if s["pick"] else st
                 w.page(alts[lang], lang=lang, title=fit(L["station_title"], name=title_name(name), live=live, country=country),
