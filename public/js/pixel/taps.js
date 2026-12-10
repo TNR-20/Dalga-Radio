@@ -57,11 +57,11 @@ export function actPose(J, o) {
   if (k > LENGTH[a.kind]) { J.act = null; return { o, dx: 0, mirror: false }; }
   let dx = 0, mirror = false;
   o = { ...o };
-  if (a.kind === 'spin') { mirror = k > 3 && k < 12 && Math.floor(k / 2) % 2 === 0; if (k === 15) J.burst(hb.x + 5, hb.y + 10, 'sparkle', 8); }
-  else if (a.kind === 'dance') { const s = Math.floor(k / 5) % 2; dx = s ? 1 : -1; o.cheer = !s; o.wave = !!s; if (k % 8 === 0) note(J, hb.x + 5 + dx, hb.y - 2); }
+  if (a.kind === 'spin') { mirror = k > 3 && k < 12 && Math.floor(k / 2) % 2 === 0; if (TICK20 && k === 15) J.burst(hb.x + 5, hb.y + 10, 'sparkle', 8); }
+  else if (a.kind === 'dance') { const s = Math.floor(k / 5) % 2; dx = s ? 1 : -1; o.cheer = !s; o.wave = !!s; if (TICK20 && k % 8 === 0) note(J, hb.x + 5 + dx, hb.y - 2); }
   else if (a.kind === 'wave') { o.wave = true; o.cheer = false; }
   else if (a.kind === 'surprise') { o.mouth = 'o'; o.look = k < 12 ? -1 : 1; }
-  else if (a.kind === 'sing') { o.mouth = Math.floor(k / 4) % 2 ? 'o' : 'smile'; if (k % 6 === 0) note(J, hb.x + 8, hb.y); }
+  else if (a.kind === 'sing') { o.mouth = Math.floor(k / 4) % 2 ? 'o' : 'smile'; if (TICK20 && k % 6 === 0) note(J, hb.x + 8, hb.y); }
   else if (a.kind === 'giggle') { dx = k % 2 ? 1 : -1; o.blink = true; }
   else if (a.kind === 'glow') o.glow = true;
   return { o, dx, mirror };
@@ -125,12 +125,12 @@ export function tapPlace(J, x, y) {
 
 function shootingStar(J, x, y) {
   let life = 0;
-  fx(J, 'sky', () => ++life < 22, px => { for (let k = 0; k < 8; k++) { const sx = x - life * 2.2 + k * 2, sy = y + life * 1.1 - k; if (bayer(Math.round(sx), Math.round(sy)) < 1 - k / 8) px.set(sx, sy, k ? '#C9C2E8' : '#FFFFFF'); } });
+  fx(J, 'sky', () => (life += F20) < 22, px => { for (let k = 0; k < 8; k++) { const sx = x - life * 2.2 + k * 2, sy = y + life * 1.1 - k; if (bayer(Math.round(sx), Math.round(sy)) < 1 - k / 8) px.set(sx, sy, k ? '#C9C2E8' : '#FFFFFF'); } });
 }
 function constellation(J, x, y) {   // a few stars light up around the tap, joined by faint lines, then fade
   const stars = Array.from({ length: 5 }, (_, i) => ({ x: x + Math.cos(i * 1.3 + rand(0.5)) * rand(5, 12), y: y + Math.sin(i * 1.3 + rand(0.5)) * rand(3, 7) }));
   let life = 0;
-  fx(J, 'sky', () => ++life < 90, px => {
+  fx(J, 'sky', () => (life += F20) < 90, px => {
     const k = Math.min(1, life / 10, (90 - life) / 20);
     for (let i = 1; i < stars.length; i++) if (k > 0.5) px.line(stars[i - 1].x, stars[i - 1].y, stars[i].x, stars[i].y, '#3A3A6A', 2);
     for (const s of stars) { px.set(s.x, s.y, k > 0.6 ? '#FFF6D8' : '#8A86B0'); if (k > 0.9 && Math.floor(life / 6 + s.x) % 3 === 0) { px.set(s.x - 1, s.y, '#8A86B0'); px.set(s.x + 1, s.y, '#8A86B0'); } }
@@ -139,58 +139,58 @@ function constellation(J, x, y) {   // a few stars light up around the tap, join
 function firework(J, x) { J.rocket(x); }
 function cloudPuff(J, x, y) {   // a little cloud puffs into the sky and drifts away
   let life = 0, cx = x;
-  fx(J, 'sky', () => { cx -= 0.08 + J.speed * 0.006; return ++life < 200; }, px => {
+  fx(J, 'sky', () => { cx -= (0.08 + J.speed * 0.006) * F20; return (life += F20) < 200; }, px => {
     const k = Math.min(1, life / 12, (200 - life) / 30), c = J.night ? '#4A4868' : '#FFFFFF';
     for (const [dx, dy, r] of [[-4, 1, 2.6], [0, -1, 3.4], [4, 1, 2.6]]) px.disc(cx + dx, y + dy, r * Math.min(1, life / 8), c, k);
   });
 }
 function birdsUp(J, x, y) {
   const list = Array.from({ length: 3 + Math.floor(rand(3)) }, () => ({ x, y, vx: rand(0.4, 1.2) * (Math.random() < 0.5 ? -1 : 1), vy: rand(-0.9, -0.4), ph: rand(6) }));
-  fx(J, 'sky', () => { for (const b of list) { b.x += b.vx; b.y += b.vy; } return list.some(b => b.y > -6); }, (px, t) => { for (const b of list) px.sprite(BIRD[Math.floor(t * 8 + b.ph) % 2], b.x, b.y, { X: '#2A2830' }); });
+  fx(J, 'sky', () => { for (const b of list) { b.x += b.vx * F20; b.y += b.vy * F20; } return list.some(b => b.y > -6); }, (px, t) => { for (const b of list) px.sprite(BIRD[Math.floor(t * 8 + b.ph) % 2], b.x, b.y, { X: '#2A2830' }); });
 }
 function rainbowArc(J, x, y) {
   let life = 0;
-  fx(J, 'sky', () => ++life < 70, px => { const k = Math.min(1, life / 10, (70 - life) / 15); ['#E2553A', '#F28A3E', '#F2D23E', '#5AB46A', '#4A8AE0'].forEach((c, i) => px.arc(x, y + 8, 9 - i, Math.PI * 1.05, Math.PI * 1.95, c, 1 - k * 0.8)); });
+  fx(J, 'sky', () => (life += F20) < 70, px => { const k = Math.min(1, life / 10, (70 - life) / 15); ['#E2553A', '#F28A3E', '#F2D23E', '#5AB46A', '#4A8AE0'].forEach((c, i) => px.arc(x, y + 8, 9 - i, Math.PI * 1.05, Math.PI * 1.95, c, 1 - k * 0.8)); });
 }
 function ripples(J, x, y) {
   J.burst(x, y, 'splash', 10);
   let life = 0;
-  fx(J, 'front', () => ++life < 40, px => { for (let k = 0; k < 3; k++) { const r = life * 0.25 - k * 2.5; if (r > 0) px.arc(x, y, r, 0, Math.PI, '#E8F4FF', 0.35 + r / 14); } });
+  fx(J, 'front', () => (life += F20) < 40, px => { for (let k = 0; k < 3; k++) { const r = life * 0.25 - k * 2.5; if (r > 0) px.arc(x, y, r, 0, Math.PI, '#E8F4FF', 0.35 + r / 14); } });
 }
 function fishJump(J, x, y, under) {   // a fish leaps out of the water (or darts past, under the sea)
   let p = 0;
   const c = pick(Math.random, ['#F2B23E', '#7AD8FF', '#E2553A', '#C8C8D0']), x0 = x - 6;
-  fx(J, 'front', () => { p += 0.04; if (!under && (p > 0.04 && p < 0.09 || Math.abs(p - 1) < 0.03)) J.burst(x0 + p * 14, y, 'splash', 6); return p < 1.05; },
+  fx(J, 'front', () => { const q = p; p += 0.04 * F20; if (!under && (q < 0.06 && p >= 0.06 || q < 0.97 && p >= 0.97)) J.burst(x0 + p * 14, y, 'splash', 6); return p < 1.05; },
     (px, t) => { const fxx = x0 + p * 14, fy = y - Math.sin(Math.min(1, p) * Math.PI) * (under ? 4 : 12); px.sprite(FISH[Math.floor(t * 8) % 2], fxx, fy, { X: c }); });
 }
 function snowball(J, x, y) {   // the radio throws a snowball where you tapped
   const hb = J.heroBox || { x: J.mx, y: 50, w: 11 }, x0 = hb.x + 8, y0 = hb.y + 2;
   let p = 0;
-  fx(J, 'front', () => { p += 0.07; if (p >= 1) { for (let k = 0; k < 10; k++) J.parts.push({ x, y, vx: rand(-0.8, 0.8), vy: rand(-1.2, -0.3), g: 0.07, life: 0, max: 18, c: '#FFFFFF' }); return false; } return true; },
+  fx(J, 'front', () => { p += 0.07 * F20; if (p >= 1) { for (let k = 0; k < 10; k++) J.parts.push({ x, y, vx: rand(-0.8, 0.8), vy: rand(-1.2, -0.3), g: 0.07, life: 0, max: 18, c: '#FFFFFF' }); return false; } return true; },
     px => px.disc(x0 + (x - x0) * p, y0 + (y - y0) * p - Math.sin(p * Math.PI) * 12, 1.6, '#FFFFFF'));
 }
 function dust(J, x, y, c, shell) {
   for (let k = 0; k < 10; k++) J.parts.push({ x: x + rand(-2, 2), y, vx: rand(-0.7, 0.7), vy: rand(-0.6, -0.1), g: 0.01, life: 0, max: 30, c, puff: k < 3 });
-  if (shell) { let life = 0; const wx = x + J.cam; fx(J, 'front', () => ++life < 160, px => { const sx = Math.round(wx - J.cam); px.set(sx, y, '#F28AA8'); px.set(sx + 1, y, '#F4D0D8'); px.set(sx, y - 1, '#F4D0D8'); }); }
+  if (shell) { let life = 0; const wx = x + J.cam; fx(J, 'front', () => (life += F20) < 160, px => { const sx = Math.round(wx - J.cam); px.set(sx, y, '#F28AA8'); px.set(sx + 1, y, '#F4D0D8'); px.set(sx, y - 1, '#F4D0D8'); }); }
 }
 function sprouts(J, x, y) {   // flowers pop up out of the ground where you tapped, and stay a while
   const G = J.L.G, gy = Math.max(G + 2, Math.min(H - 2, y)), wx = x + J.cam;
   const fl = Array.from({ length: 3 }, (_, i) => ({ dx: (i - 1) * 4 + rand(-1, 1), h: 2 + Math.floor(rand(3)), c: pick(Math.random, ['#E2302A', '#F2D23E', '#F4F4F4', '#C04AA0', '#5A8AE0']) }));
   let life = 0;
-  fx(J, 'front', () => ++life < 360 && wx - J.cam > -10, px => {
+  fx(J, 'front', () => (life += F20) < 360 && wx - J.cam > -10, px => {
     const sx = Math.round(wx - J.cam), grow = Math.min(1, life / 20);
     for (const f of fl) { const h = Math.round(f.h * grow); px.rect(sx + f.dx, gy - h, 1, h, '#3A8A3A'); if (grow >= 1) { px.set(sx + f.dx, gy - h - 1, f.c); px.set(sx + f.dx - 1, gy - h, f.c); px.set(sx + f.dx + 1, gy - h, f.c); } }
   });
 }
 function pigeons(J, x, y) {
   const list = Array.from({ length: 5 }, () => ({ x: x + rand(-4, 4), y, vx: rand(-0.9, 0.9), vy: rand(-1, -0.5), ph: rand(6) }));
-  fx(J, 'front', () => { for (const b of list) { b.x += b.vx; b.y += b.vy; b.vy *= 0.985; } return list.some(b => b.y > -6); }, (px, t) => { for (const b of list) px.sprite(BIRD[Math.floor(t * 8 + b.ph) % 2], b.x, b.y, { X: '#7A7480' }); });
+  fx(J, 'front', () => { for (const b of list) { b.x += b.vx * F20; b.y += b.vy * F20; b.vy *= mul20(0.985); } return list.some(b => b.y > -6); }, (px, t) => { for (const b of list) px.sprite(BIRD[Math.floor(t * 8 + b.ph) % 2], b.x, b.y, { X: '#7A7480' }); });
 }
 function confetti(J, x, y) { J.burst(x, y, J.night ? 'fw' : 'confetti', 20); }
 function starburst(J, x, y) { J.speed += 20; J.burst(x, y, 'sparkle', 14); for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2; J.parts.push({ x, y, vx: Math.cos(a) * 1.2, vy: Math.sin(a) * 1.2, g: 0, life: 0, max: 16, c: '#FFF6D8' }); } }
 function comet(J, x, y) {
   let cx = x, cy = y;
-  fx(J, 'sky', () => { cx -= 1.4; cy += 0.3; return cx > -30; }, px => { px.disc(cx, cy, 1.4, '#E8F8FF'); for (let k = 1; k < 16; k++) if (bayer(Math.round(cx + k), Math.round(cy - k * 0.2)) < 0.9 - k / 18) px.set(cx + k, cy - k * 0.2, k < 5 ? '#B8E8FF' : '#6A9AC8'); });
+  fx(J, 'sky', () => { cx -= 1.4 * F20; cy += 0.3 * F20; return cx > -30; }, px => { px.disc(cx, cy, 1.4, '#E8F8FF'); for (let k = 1; k < 16; k++) if (bayer(Math.round(cx + k), Math.round(cy - k * 0.2)) < 0.9 - k / 18) px.set(cx + k, cy - k * 0.2, k < 5 ? '#B8E8FF' : '#6A9AC8'); });
 }
 function poof(J, x, y) { for (let k = 0; k < 12; k++) J.parts.push({ x: x + rand(-3, 3), y: y + rand(-2, 2), vx: rand(-0.6, 0.6), vy: rand(-0.6, 0.1), g: 0, life: 0, max: 30, c: J.night ? '#6A6A90' : '#FFFFFF', puff: true }); }
 
@@ -200,8 +200,8 @@ export const SHARED = {
   /** a tree or a bush ({ x, y, w, h, c: [colours] }): tap and it shakes, leaves or petals or snow drifting down */
   shake(px, sx, p, J) {
     if (p.shook > 0) {
-      p.shook--;
-      if (p.shook % 2 === 0) J.parts.push({ x: sx + rand(p.w), y: p.y + rand(p.h * 0.6), vx: rand(-0.4, 0.2), vy: rand(0.15, 0.45), g: 0.008, flutter: true, life: 0, max: 46, c: pick(Math.random, p.c) });
+      const s0 = p.shook; p.shook = s0 - F20 > 1e-6 ? s0 - F20 : 0;
+      if (Math.ceil(p.shook / 2) * 2 < s0) J.parts.push({ x: sx + rand(p.w), y: p.y + rand(p.h * 0.6), vx: rand(-0.4, 0.2), vy: rand(0.15, 0.45), g: 0.008, flutter: true, life: 0, max: 46, c: pick(Math.random, p.c) });
       if (p.shook > 16) for (let k = 0; k < 3; k++) px.set(sx + rand(p.w), p.y + rand(3), p.c[0]);
     }
     hit(J, sx, p.y, p.w, p.h, () => { if (p.shook > 10) return; p.shook = 26; gift(J, sx + p.w / 2, p.y, p); });
@@ -214,9 +214,9 @@ export const SHARED = {
   /** an animal or a person drawn into the scenery ({ x, y, w, h, say? }): tap and they notice you */
   critter(px, sx, p, J) {
     if (p.hey > 0) {
-      p.hey--;
+      const h0 = p.hey; p.hey = h0 - F20 > 1e-6 ? h0 - F20 : 0;
       drawText(px, p.say || '!', Math.round(sx + p.w / 2 - 1), p.y - 7 - (p.hey % 10 < 5 ? 1 : 0), '#F4F4F4', '#1F1A16');
-      if (p.hey === 30) J.burst(sx + p.w / 2, p.y - 2, 'heart', 3);
+      if (h0 > 30 && p.hey <= 30) J.burst(sx + p.w / 2, p.y - 2, 'heart', 3);
     }
     hit(J, sx - 1, p.y - 2, p.w + 2, p.h + 3, () => { if (p.hey) return; p.hey = 36; gift(J, sx + p.w / 2, p.y, p); });
   },
@@ -226,7 +226,7 @@ export const SHARED = {
 const notes = (J, x, y, n = 4) => { for (let k = 0; k < n; k++) note(J, x + rand(-2, 2), y + rand(-2, 2)); };
 const coconut = (J, x, y, ground) => {   // a coconut drops from the palm and bounces
   let cy = y, vy = 0, bounces = 0;
-  fx(J, 'front', () => { vy += 0.15; cy += vy; if (cy > ground) { cy = ground; vy *= -0.4; if (++bounces > 2) return false; } return true; }, px => { px.disc(x, cy, 1.4, '#6A4A2A'); px.set(x - 0.5, cy - 0.5, '#8A6A3A'); });
+  fx(J, 'front', () => { vy += 0.15 * F20; cy += vy * F20; if (cy > ground) { cy = ground; vy *= -0.4; if (++bounces > 2) return false; } return true; }, px => { px.disc(x, cy, 1.4, '#6A4A2A'); px.set(x - 0.5, cy - 0.5, '#8A6A3A'); });
 };
 const petals = (J, x, y, w, colors, n = 14) => { for (let k = 0; k < n; k++) J.parts.push({ x: x + rand(w), y: y + rand(3), vx: rand(-0.3, 0.3), vy: rand(0.15, 0.4), g: 0.006, flutter: true, life: 0, max: 50, c: pick(Math.random, colors) }); };
 /**

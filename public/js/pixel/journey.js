@@ -10,7 +10,7 @@
 //   the world:    the real time of day, moon phase and season; weather comes and goes; events happen on the way.
 //   play:         notes to collect (some need a jump: tap!), unlockable outfits, and almost everything can be tapped.
 
-import { FPS, H, PAR, col, rng, bayer, noise, clamp, pick, rand, hash, Px, drawText, textWidth, canRender, Ears, phaseOf, SKY, drawSky, moonPhase, celestial, drawCelestial, NOTE, HEART, HEART3, CAT, CAT_SIT, PAPER_PLANE, FISH, heroSprite, heroFace, MOX, MOY, drawPerson, personLook, drawBike, drawFlag, ITEMS, outfitFor, drawPet, drawTrail, drawAura, HEAD_HEIGHT } from './pixkit.js';
+import { FPS, H, PAR, col, rng, bayer, noise, clamp, pick, rand, hash, Px, Px3, drawText, textWidth, canRender, Ears, phaseOf, SKY, drawSky, moonPhase, celestial, drawCelestial, NOTE, HEART, HEART3, CAT, CAT_SIT, PAPER_PLANE, FISH, heroSprite, heroFace, MOX, MOY, drawPerson, personLook, drawBike, drawFlag, ITEMS, outfitFor, drawPet, drawTrail, drawAura, HEAD_HEIGHT } from './pixkit.js';
 import { LANDS } from './lands.js';
 import './lands2.js';
 import { RIDES, EXTRAS } from './lands3.js';
@@ -132,13 +132,13 @@ class Journey {
     }
     return ch;
   }
-  drawSlot(px, slot, e, t) {
+  drawSlot(px, slot, e, t) { if (!px.hi) return this.drawSlot1(px, slot, e, t); px.sync(); this.drawSlot1(px, slot, e, t); px.sx = px.sy = null; px.cf = 0; } drawSlot1(px, slot, e, t) {
     if (!this.L[slot]) return;
     const off = this.cam * PAR[slot], first = Math.floor(off / 64), last = Math.floor((off + this.W) / 64);
     const m = this.layers[slot];
     for (const k of m.keys()) if (k < first - 1) m.delete(k);
     for (let ci = first; ci <= last; ci++) {
-      const ch = this.chunk(slot, ci), sx = Math.round(ci * 64 - off);
+      const ch = this.chunk(slot, ci), sx = Math.round(ci * 64 - off); if (px.hi) { px.sx = Math.round((ci * 64 - off) * 3) - sx * 3; px.cf = ci * 64 - off - sx; }
       px.blit(ch.px, sx);
       const props = LANDS[ch.land].props || {};
       for (const p of ch.props) {
@@ -176,10 +176,12 @@ class Journey {
   }
   drawPops(px) {
     for (const p of this.pops) {
-      if (++p.life < 4 || this.reveal || this.trans) continue;   // just after the notes burst out; not over a reveal
+      if ((p.life += F20) < 4 || this.reveal || this.trans) continue;   // just after the notes burst out; not over a reveal
       if (p.y0 == null) p.y0 = p.radio && this.heroBox ? this.heroBox.y - 13 : p.y - 8;
-      const s = `+${p.n}`, w = textWidth(s);
-      drawText(px, s, Math.round(clamp(p.x - w / 2 + 3, 2, this.W - w - 2)), Math.round(Math.max(8, p.y0) - Math.min(8, (p.life - 4) / 3)), '#F2B23E', '#1F1A16');
+      const s = `+${p.n}`, w = textWidth(s), yf = Math.max(8, p.y0) - Math.min(8, (p.life - 4) / 3), y = Math.round(yf);
+      if (px.hi) { px.fine(6); px.sx = 0; px.softY(yf, y); }   // (with the glide it rises a fraction of a pixel a frame)
+      drawText(px, s, Math.round(clamp(p.x - w / 2 + 3, 2, this.W - w - 2)), y, '#F2B23E', '#1F1A16');
+      if (px.hi) { px.softEnd(); px.fine(3); px.sx = px.sy = null; }
     }
     this.pops = this.pops.filter(p => p.life < 30);
   }
@@ -207,7 +209,7 @@ class Journey {
   }
 
   traffic(px, e, lanes, mul = 1) {
-    if (this.cars.length < 3 && Math.random() < 0.02 * mul) {
+    if (this.cars.length < 3 && Math.random() < chance20(0.02 * mul)) {
       const dir = Math.random() < 0.5 ? 1 : -1;
       this.cars.push({ x: dir > 0 ? -10 : this.W + 10, dir, v: (18 + rand(16)) * mul, c: pick(Math.random, ['#D2442A', '#E0A630', '#3A7BD5', '#EDE6D8', '#1E6A65']) });
     }
@@ -240,13 +242,13 @@ class Journey {
   }
   underwaterLife(px, e, t) {
     for (let i = 0; i < px.w / 8; i++) { const y = H - ((t * (8 + noise(i, 1, 9) * 10) + noise(i, 2, 9) * H * 3) % (H + 10)); px.set(((noise(i, 3, 9) * px.w + Math.sin(t + i) * 2 - this.cam * 0.2) % px.w + px.w) % px.w, y, '#9AD8F0'); }
-    if (this.fish.length < 3 && Math.random() < 0.01) this.fish.push({ x: this.W + 8, y: rand(10, 60), n: 4 + Math.floor(rand(5)), c: pick(Math.random, ['#F2B23E', '#E2553A', '#7AD8FF', '#F3E6CC']), dart: 0 });
+    if (this.fish.length < 3 && Math.random() < chance20(0.01)) this.fish.push({ x: this.W + 8, y: rand(10, 60), n: 4 + Math.floor(rand(5)), c: pick(Math.random, ['#F2B23E', '#E2553A', '#7AD8FF', '#F3E6CC']), dart: 0 });
     this.fish = this.fish.filter(s => s.x > -40 && s.y > -10 && s.y < H + 10);
     for (const s of this.fish) {
       if (e.beat) s.dart = 6;
-      s.x -= 0.4 + this.speed * 0.02 + (s.dart > 0 ? 1.2 : 0) + (s.flee || 0);
-      if (s.flee) s.y += s.flee * (s.y < 40 ? -0.6 : 0.6);
-      if (s.dart > 0) s.dart--;
+      s.x -= (0.4 + this.speed * 0.02 + (s.dart > 0 ? 1.2 : 0) + (s.flee || 0)) * F20;
+      if (s.flee) s.y += s.flee * (s.y < 40 ? -0.6 : 0.6) * F20;
+      if (s.dart > 0) s.dart = s.dart - F20 > 1e-6 ? s.dart - F20 : 0;
       for (let k = 0; k < s.n; k++) px.sprite(FISH[Math.floor(t * 6 + k) % 2], s.x + (k % 3) * 6, s.y + Math.floor(k / 3) * 4 + Math.round(Math.sin(t * 3 + k)), { X: s.c });
       this.hits.push({ x: s.x - 2, y: s.y - 2, w: 22, h: 14, tap: () => { s.flee = 2.5; this.burst(s.x + 6, s.y + 3, 'bubbles', 10); } });
     }
@@ -275,7 +277,7 @@ class Journey {
   quiet(t, what) { return !!this.reveal || this.reveals.length > 0 || t < this.calmFrom + CALM[what]; }
 
   update(info, e, t, reduced, player) {
-    this.f++; this.t = t;
+    { const f0 = this.f; this.f20 = (this.f20 ?? this.f) + F20; this.f = Math.floor(this.f20 + 1e-6); globalThis.TICK20 = this.f !== f0; } this.t = t;
     const hush = this.quiet(t, 'words');   // the captions wait too, all but the unlock's own (overlays.js)
     if (hush !== this.hushed) { this.hushed = hush; this.hooks.quiet?.(hush); }
     const f = this.f, playing = info.state === 'playing';
@@ -298,9 +300,9 @@ class Journey {
       this.go(this.choose(info, this.chapter), info, reduced ? 'now' : 'iris');
     }
     if (this.trans > 0) {
-      this.trans--;
-      if (this.trans === Math.floor(TRANS / 2) && this.pending) { this.arrive(this.pending); this.pending = null; }
-    } else if (f % 20 === 0 && this.ctx && !this.fixedTime) {
+      this.trans = this.trans - F20 > 1e-6 ? this.trans - F20 : 0;
+      if (this.trans <= Math.floor(TRANS / 2) + 1e-6 && this.pending) { this.arrive(this.pending); this.pending = null; }
+    } else if (TICK20 && f % 20 === 0 && this.ctx && !this.fixedTime) {
       const fresh = contextFor(info, this.W, this.words, this.ctx.mood);
       Object.assign(this.ctx, { hour: fresh.hour, phase: fresh.phase, night: fresh.night, title: fresh.title, show: fresh.show, traits: fresh.traits });
     }
@@ -309,20 +311,20 @@ class Journey {
 
     // your controls, showing up in the scene
     const v = player ? player.volume : 0.8;
-    if (this.vol !== undefined && Math.abs(v - this.vol) > 0.015) { this.volFlash = 50; if (v > this.vol) { if (v > 0.8) { this.cheer = 12; this.hop = this.hopMax = 8; this.hopH = 5; } } else this.shh = 36; }
+    if (this.vol !== undefined && Math.abs(v - this.vol) > 0.015 * F20) { this.volFlash = 50; if (v > this.vol) { if (v > 0.8) { this.cheer = 12; this.hop = this.hopMax = 8; this.hopH = 5; } } else this.shh = 36; }
     this.vol = v;
     this.muted = !!player?.muted;
-    this.mono += ((this.muted ? 1 : 0) - this.mono) * 0.08;
-    this.dark = (this.dark || 0) + ((this.offAir ? 1 : 0) - (this.dark || 0)) * 0.1;   // off air: about a second to go dark, and to come back
+    this.mono += ((this.muted ? 1 : 0) - this.mono) * ease20(0.08);
+    this.dark = (this.dark || 0) + ((this.offAir ? 1 : 0) - (this.dark || 0)) * ease20(0.1);   // off air: about a second to go dark, and to come back
     this.sleepUntil = info.sleep || null;
     if (sid && sid === this.favStation && this.fav === false && info.fav) { this.events.push(this.heartBalloon()); this.cheer = 24; this.burst(this.mx + 5, (this.heroBox?.y ?? 50) - 4, 'heart', 10); }
     this.fav = !!info.fav; this.favStation = sid;
 
     // pace: louder plays faster; it stops and naps when the music stops
     const target = playing && !reduced && !L.still ? (9 + e.level * 24) * (this.trans ? 3 : 1) * (v < 0.15 ? 0.6 : 1) * (this.trans ? 1 : this.story?.speed ?? 1) * (this.calm ? 0.65 : 1) : 0;
-    this.speed += (target - this.speed) * 0.08;
+    this.speed += (target - this.speed) * ease20(0.08);
     this.cam += this.speed / FPS;
-    this.idle = playing ? 0 : this.idle + 1;
+    this.idle = playing ? 0 : this.idle + F20;
 
     if (playing && !reduced) {
       if (e.beat && this.hop <= 0) { this.hop = this.hopMax = 8; this.hopH = (2 + e.bass * 4) * (0.4 + v * 0.8); }
@@ -350,16 +352,16 @@ class Journey {
       if (L.outdoor && t > this.weather.next && !this.story?.weather && !this.quiet(t, 'world')) this.changeWeather(e);
       if (this.story) { if (!this.story.step(this, this.ctx, e, t)) { this.story.end?.(this, this.ctx); this.story = null; this.nextStory = t + rand(24, 42); } }
       else if (t > this.nextStory && !this.trans && this.arrivedAt && !this.quiet(t, 'world')) this.startStory(t);
-      if (this.ctx.mood?.love && f % 30 === 0) this.parts.push({ x: rand(this.W), y: H, vx: rand(-0.2, 0.2), vy: -0.4, g: 0, life: 0, max: 120, c: '#FF8AA8', heart: true });
+      if (this.ctx.mood?.love && TICK20 && f % 30 === 0) this.parts.push({ x: rand(this.W), y: H, vx: rand(-0.2, 0.2), vy: -0.4, g: 0, life: 0, max: 120, c: '#FF8AA8', heart: true });
     } else if (t > this.nextEvent - 4) this.nextEvent = t + 4;
 
-    for (const k of ['hop', 'cheer', 'mouth', 'shh', 'volFlash', 'rainbow', 'crowdWave', 'goal', 'shake', 'flare', 'boom', 'applause']) if (this[k] > 0) this[k]--;
-    if (this.bubble && --this.bubble.life <= 0) this.bubble = null;
-    this.blink = this.blink > 0 ? this.blink - 1 : (Math.random() < 0.012 ? 3 : 0);
-    if (f % 40 === 0) this.look = Math.random() < 0.3 ? (Math.random() < 0.5 ? -1 : 1) : 0;
-    if (this.idle > 50 && !this.offAir && f % 26 === 0) this.parts.push({ x: (this.heroBox?.x ?? this.mx) + 9, y: (this.heroBox?.y ?? 60) - 4, vx: 0.15, vy: -0.25, g: 0, life: 0, max: 40, c: '#F3E6CC', z: true });
-    if (this.sleepUntil && f % 200 === 0 && playing) this.say('z', 30);
-    this.rings = this.rings.filter(r => (r.r += 1.4) < r.max);
+    const hop0 = this.hop; for (const k of ['hop', 'cheer', 'mouth', 'shh', 'volFlash', 'rainbow', 'crowdWave', 'goal', 'shake', 'flare', 'boom', 'applause']) if (this[k] > 0) this[k] = this[k] - F20 > 1e-6 ? this[k] - F20 : 0; if (hop0 > 0 && this.hop <= 0) { this.landAge = 0; this.landH = this.hopH; } else this.landAge = (this.landAge ?? 99) + F20;
+    if (this.bubble && (this.bubble.life -= F20) <= 1e-6) this.bubble = null;
+    this.blink = this.blink > 0 ? (this.blink - F20 > 1e-6 ? this.blink - F20 : 0) : (Math.random() < chance20(0.012) ? 3 : 0);
+    if (TICK20 && f % 40 === 0) this.look = Math.random() < 0.3 ? (Math.random() < 0.5 ? -1 : 1) : 0;
+    if (this.idle > 50 && !this.offAir && TICK20 && f % 26 === 0) this.parts.push({ x: (this.heroBox?.x ?? this.mx) + 9, y: (this.heroBox?.y ?? 60) - 4, vx: 0.15, vy: -0.25, g: 0, life: 0, max: 40, c: '#F3E6CC', z: true });
+    if (this.sleepUntil && TICK20 && f % 200 === 0 && playing) this.say('z', 30);
+    this.rings = this.rings.filter(r => (r.r += 1.4 * F20) < r.max);
     this.events = this.events.filter(ev => ev.step(this, this.ctx, e, t));
     if (!this.reveal && this.reveals.length && !this.trans) {
       const r = this.reveals.shift(); this.reveal = makeReveal(r.item, r.before, r.after, t); this.hooks.revealing?.(true);
@@ -392,15 +394,15 @@ class Journey {
   heartBalloon() {
     const y = (this.heroBox?.y ?? 50) - 6, x = this.mx + 4;
     let life = 0;
-    return { z: 'front', step: () => ++life < 120, draw: (px, t) => { const yy = y - life * 0.4; px.line(x + 3, yy + 6, x + 3 + Math.round(Math.sin(t * 2) * 2), yy + 14, '#C8C0B0'); px.sprite(HEART, x, yy, { X: '#E2553A' }); px.set(x + 1, yy + 1, '#FF9AA8'); } };
+    return { z: 'front', step: () => (life += F20) < 120, draw: (px, t) => { const yy = y - life * 0.4; px.line(x + 3, yy + 6, x + 3 + Math.round(Math.sin(t * 2) * 2), yy + 14, '#C8C0B0'); px.sprite(HEART, x, yy, { X: '#E2553A' }); px.set(x + 1, yy + 1, '#FF9AA8'); } };
   }
 
   // ---- drawing
   draw(px, e, t) {
     const c = this.ctx, L = this.L, W = this.W, f = this.f;
     this.hits = [];
-    const skyKind = L.sky || 'time';
-    drawSky(px, 0, 0, W, H, SKY[skyKind === 'time' ? c.phase : skyKind]);
+    const skyKind = L.sky || 'time'; globalThis.PX3 = px.hi ? px : null; if (px.hi) { px.mir.fill(0); px.sx = px.sy = null; px.clear6(); px.no6 = !!(px.thirds || this.reveal || this.trans); px.cf = 0; }
+    drawSky(px, 0, 0, W, H, SKY[skyKind === 'time' ? c.phase : skyKind]); if (px.hi) px.sync();
     if (this.night && !L.indoor && skyKind !== 'rain' && skyKind !== 'water' && skyKind !== 'bazaar') {
       const tick = Math.floor(t * 3);
       for (let i = 0; i < W / 4; i++) px.set(Math.floor(noise(i, 1, 33) * W), Math.floor(noise(i, 2, 33) * 46), noise(i, tick, 7) < 0.12 + e.treble * 0.35 ? '#FFF6D8' : '#6E6898');
@@ -410,34 +412,34 @@ class Journey {
     L.afterSky?.(px, this, c, e, t, f);
     if (L.outdoor && this.weather.kind !== 'clear') this.drawClouds(px);
     for (const ev of this.events) if (ev.z === 'sky') ev.draw(px, t, f);
-    this.story?.sky?.(px, t, f, e);
+    this.story?.sky?.(px, t, f, e); if (px.hi) px.sx = px.sy = null;
 
     this.stages = [];
     this.drawSlot(px, 'far', e, t);
     L.afterFar?.(px, this, c, e, t, f);
     for (const ev of this.events) if (ev.z === 'mid') ev.draw(px, t, f);
     this.drawSlot(px, 'mid', e, t);
-    this.story?.mid?.(px, t, f, e);
+    this.story?.mid?.(px, t, f, e); if (px.hi) px.sx = px.sy = null;
     this.drawSlot(px, 'near', e, t);
     this.drawSlot(px, 'ground', e, t);
-    this.drawSigns(px, t);
+    this.drawSigns(px, t); if (px.hi) px.sx = px.sy = null;
     L.afterGround?.(px, this, c, e, t, f);
-    this.drawWalkers(px, t);
-    this.story?.ground?.(px, t, f, e);
+    this.drawWalkers(px, t); if (px.hi) px.sx = px.sy = null;
+    this.story?.ground?.(px, t, f, e); if (px.hi) px.sx = px.sy = null;
 
-    this.drawCat(px);
-    this.drawHero(px, e, t);
+    if (px.hi) px.sx = px.sy = null; this.drawCat(px);
+    this.drawHero(px, e, t); if (px.hi) px.sx = px.sy = null;
     this.drawCoins(px, t);
     this.drawSlot(px, 'front', e, t);
     L.overlay?.(px, this, c, e, t, f);
     for (const ev of this.events) if (ev.z === 'front') ev.draw(px, t, f);
-    this.story?.front?.(px, t, f, e);
+    this.story?.front?.(px, t, f, e); if (px.hi) px.sx = px.sy = null;
     if (L.outdoor && !L.dry && !L.noSeason) this.drawSeason(px, t);
     if (L.outdoor && !L.dry && this.weather.kind === 'shower') { if (c.season === 'winter') this.snowfall(px, e, t, 1.2); else this.rain(px, e, t, f, px.w / 2, '#8A9AC8'); }
     for (const ev of this.events) if (ev.z === 'top') ev.draw(px, t, f);
-    this.story?.top?.(px, t, f, e);
-    if (this.flash > 0) { if (!this.calm) px.dither(0, 0, W, H, '#C8C8E8', 0.22); this.flash--; }
-    this.drawParticles(px);
+    this.story?.top?.(px, t, f, e); if (px.hi) px.sx = px.sy = null;
+    if (this.flash > 0) { if (!this.calm) px.dither(0, 0, W, H, '#C8C8E8', 0.22); this.flash = this.flash - F20 > 1e-6 ? this.flash - F20 : 0; }
+    if (px.hi && !this.reveal && !this.trans) px.fine(6); this.drawParticles(px); if (px.hi) { px.fine(3); px.sx = px.sy = null; }
     this.drawGoal(px);
     this.drawPops(px);
     if (this.reveal && !drawReveal(px, this, this.reveal, t)) {
@@ -453,13 +455,13 @@ class Journey {
       }
     }
     if (this.trans > 0) (this.transKind === 'iris' ? this.drawIris : this.drawWave).call(this, px, t);
-    this.post(px);
+    if (px.hi) { px.sx = px.sy = 0; px.sync(); } this.post(px); if (px.hi) { px.post3(this); px.mir.set(px.buf); }
   }
 
   drawClouds(px) {
     const dark = this.weather.kind === 'shower';
     for (const cl of this.weather.clouds) {
-      cl.x -= cl.v + this.speed * 0.004;
+      cl.x -= (cl.v + this.speed * 0.004) * F20;
       if (cl.x < -cl.w) cl.x = this.W + rand(10);
       for (let j = 0; j < 7; j++) for (let i = 0; i < cl.w; i++) {
         const d = ((i - cl.w / 2) / (cl.w / 2)) ** 2 + ((j - 3.5) / 3.5) ** 2;
@@ -470,16 +472,16 @@ class Journey {
   drawWalkers(px, t) {   // people out walking, on the lands that have them; tap one and they wave back
     if (!this.L.people || this.trans) return;
     const G = this.L.G, wet = this.land === 'neon' || this.weather.kind === 'shower';
-    if (this.walkers.length < 3 && Math.random() < 0.014) {
+    if (this.walkers.length < 3 && Math.random() < chance20(0.014)) {
       const dir = Math.random() < 0.5 ? 1 : -1;
       this.walkers.push({ x: dir > 0 ? -8 : this.W + 8, dir, v: rand(5, 11), look: personLook(Math.floor(rand(1e6))), off: rand(3), wave: 0, brolly: pick(Math.random, ['#E2553A', '#3A7BD5', '#F2B23E', '#2A2420', '#3AA197']), dog: Math.random() < 0.2 });
     }
     this.walkers = this.walkers.filter(w => w.x > -14 && w.x < this.W + 14);
     for (const w of this.walkers) {
-      if (w.wave > 0) w.wave--;
+      if (w.wave > 0) w.wave = w.wave - F20 > 1e-6 ? w.wave - F20 : 0;
       w.x += ((w.wave > 0 ? 0 : w.dir * w.v) - this.speed) / FPS;
-      const x = Math.round(w.x), y = G - 10, step = w.wave > 0 ? 0 : Math.floor((t + w.off) * 5) % 3;
-      drawPerson(px, x, y, { ...w.look, step, flip: w.dir < 0, arm: w.wave > 0 ? 'up' : null });
+      const x = Math.round(w.x), y = G - 10, step = w.wave > 0 ? 0 : Math.floor((t + w.off) * 5) % 3; if (px.hi) { px.sx = Math.round(w.x * 3) - x * 3; px.sy = globalThis.MOTION && !(w.wave > 0) ? -Math.round(Math.sin(Math.PI * ((t + w.off) * 5 % 1)) * 2) : null; }
+      dalgaPerson(px, x, y, { ...w.look, step, flip: w.dir < 0, arm: w.wave > 0 ? 'up' : null }, w.wave > 0 ? null : (t + w.off) * 5 % 1);
       if (wet) { px.rect(x - 2, y - 3, 9, 1, w.brolly); px.rect(x - 1, y - 4, 7, 1, w.brolly); px.set(x + 2, y - 5, w.brolly); px.rect(x + 2, y - 2, 1, 2, '#2A2420'); }
       if (w.dog) { const dx = x + (w.dir > 0 ? 7 : -7), fr = Math.floor((t + w.off) * 6) % 2; px.rect(dx, G - 4, 5, 2, '#8A5A2A'); px.rect(dx + (w.dir > 0 ? 4 : -1), G - 6, 2, 2, '#8A5A2A'); px.set(dx + fr, G - 2, '#8A5A2A'); px.set(dx + 3 + fr, G - 2, '#8A5A2A'); px.line(x + (w.dir > 0 ? 5 : 0), y + 5, dx + (w.dir > 0 ? 4 : 1), G - 6, '#3A3A3A'); }
       this.hits.push({ x: x - 2, y: y - 3, w: 9, h: 14, tap: () => { w.wave = 40; this.burst(x + 2, y - 3, 'heart', 3); this.say('heart', 24); } });
@@ -505,7 +507,7 @@ class Journey {
     const G = this.L.G;
     this.signs = this.signs.filter(s => s.wx - this.cam > -80);
     for (const s of this.signs) {
-      const x = Math.round(s.wx - this.cam), text = this.ctx.place, w = textWidth(text) + 18, top = Math.max(4, G - 30);
+      const x = Math.round(s.wx - this.cam), text = this.ctx.place, w = textWidth(text) + 18, top = Math.max(4, G - 30); if (px.hi) px.sx = Math.round((s.wx - this.cam) * 3) - x * 3;
       px.rect(x + 3, top + 10, 1, G - top - 10, '#5A5A62'); px.rect(x + w - 4, top + 10, 1, G - top - 10, '#5A5A62');
       px.rect(x - 1, top - 1, w + 2, 12, '#EDE8DC'); px.rect(x, top, w, 10, '#1E6A3A');
       drawText(px, text, x + 3, top + 3, '#F4F4F4');
@@ -537,23 +539,23 @@ class Journey {
     };
   }
 
-  drawHero(px, e, t) {
+  heroFine(mode, t, hopY, hopF, o, e) { const s = (k, w = 0) => w - Math.round(w) + hopF * k - Math.round(hopY * k), r = w => w - Math.round(w), c = (k, b) => { const v = b + hopF * k - Math.round(b + hopY * k); return [v, v]; }, lift = this.story?.lift, M = globalThis.MOTION | 0, walk = (M || globalThis.TWEEN) && o.pose === 'walk' ? (o.frame & 1) - (1 - Math.cos(Math.PI * (o.frame + this.cam / 3 % 1 - 0.5))) / 2 : 0, jolt = M ? (e.beatAge < 2 ? 1 : 0) - (e.beatAge < 3 ? Math.sin(Math.PI * e.beatAge / 3) : 0) : 0; switch (mode) { case 'boat': return [s(0.8, Math.sin(t * 2)), r(Math.sin(t * 2))]; case 'kayak': return [s(0.6, Math.sin(t * 2)), r(Math.sin(t * 2))]; case 'vapur': return [s(1, Math.sin(t * 1.4) * 0.6), r(Math.sin(t * 1.4) * 0.6)]; case 'canalboat': return [s(0.8, Math.sin(t * 1.6) * 0.8), r(Math.sin(t * 1.6) * 0.8)]; case 'canoe': return [s(0.6, Math.sin(t * 1.8)), r(Math.sin(t * 1.8))]; case 'skate': return [s(1), s(0.6)]; case 'car': case 'scooter': case 'jeep': case 'bike': return [s(0.5) + jolt, jolt]; case 'buffalo': case 'llama': case 'donkey': return [s(0.5), 0]; case 'camel': return [s(0.6) + jolt, 0]; case 'dogsled': return [s(0.6), 0]; case 'rickshaw': case 'conduct': case 'dj': case 'tractor': return [s(0.4), 0]; case 'surf': case 'sled': return [s(0.8), 0]; case 'ball': return [s(1) + walk, 0]; case 'dance': return [s(1), 0]; case 'carpet': return c(0.5, -1 - 33 * (lift ?? 1) + Math.sin(t * 1.5) * 3 * (lift ?? 1)); case 'rocket': return c(0.6, Math.sin(t * 1.2) * 6); case 'sub': return c(0.5, Math.sin(t * 0.9) * 4); case 'glider': return c(0.4, Math.sin(t * 1.1) * 3); case 'balloon': return c(0.3, Math.sin(t * 0.8) * 2.5 - (lift ?? 0) * 22); case 'studio': case 'train': case 'tram': return [0, 0]; default: return RIDES[mode] ? [s(1), 0] : [s(1) + walk, s(1) + walk]; } } squash(ax, ay) { const land = this.landAge ?? 99, k = h => Math.min(1, (h || 0) / 6); let d = 0; if (land < 3) d = -0.16 * (1 - land / 3) * k(this.landH); else if (this.hop > 0) d = 0.12 * Math.abs(Math.cos(Math.PI * (1 - this.hop / this.hopMax))) * k(this.hopH); return d ? { ax, ay, ky: 1 + d, kx: 1 - d * 0.7 } : null; } drawHero(px, e, t) {
     const L = this.L, G = L.G, mx = this.mx, f = this.f;
     const pose = actPose(this, this.heroOpts(e)), o = pose.o;   // a reaction to a tap can change it for a moment
     this.lastO = o;
     const mode = this.mode;
-    const hopY = this.hop > 0 ? -Math.round(Math.sin(Math.PI * (1 - this.hop / this.hopMax)) * this.hopH) : 0;
+    const hopY = this.hop > 0 ? -Math.round(Math.sin(Math.PI * (1 - this.hop / this.hopMax)) * this.hopH) : 0; const hopF = this.hop > 0 ? -Math.sin(Math.PI * (1 - this.hop / this.hopMax)) * this.hopH : 0, [hf, rf] = px.hi ? this.heroFine(mode, t, hopY, hopF, o, e) : [0, 0], hs = Math.round(hf * 3), rs = Math.round(rf * 3);
     // just after a reveal, the new thing blinks an outline on the real radio so you can find it
     const spot = this.spot && t < this.spot.until && this.wear[this.spot.slot] === this.spot.id && !this.reveal ? this.spot : null;
     const blitHero = (x, top, extra = {}) => {
       const opts = { ...o, ...extra };
-      px.blit(heroSprite(opts), x - MOX + pose.dx, top - MOY, pose.mirror ? 1 : 0);
-      if (spot) outlineItem(px, opts, spot.slot, x - MOX + pose.dx, top - MOY, t);
+      if (px.hi) { px.sy = hs; if (globalThis.MOTION === 2) px.sq = this.squash(x + pose.dx + 5.5, top + 11); } if (px.hi && globalThis.TWEEN && !px.sq && opts.pose === 'walk' && opts.frame === Math.floor(this.cam / 3) && !('frame' in extra) && !RIDES[mode] && this.speed > 0) px.tween(heroSprite(opts), heroSprite({ ...opts, frame: opts.frame + 1 }), this.cam / 3 % 1, x - MOX + pose.dx, top - MOY, globalThis.TWEEN, pose.mirror ? 1 : 0); else px.blit(heroSprite(opts), x - MOX + pose.dx, top - MOY, pose.mirror ? 1 : 0); if (px.hi) px.sq = null;
+      if (spot) outlineItem(px, opts, spot.slot, x - MOX + pose.dx, top - MOY, t); if (px.hi) px.sy = rs;
     };
     let top = G - 11, box = null;
     if (this.trans > 0 && this.transKind === 'wave') { this.heroBox = { x: mx, y: 40, w: 11, h: 11 }; return; }
     if (this.wear.trail && this.heroBox && (this.speed > 1.5 || mode === 'rocket' || mode === 'sub' || mode === 'carpet' || mode === 'glider' || mode === 'balloon')) this.parts.push(...drawTrail(px, this.wear.trail, this.heroBox, t, f));
-    switch (mode) {
+    if (px.hi) px.sy = rs; switch (mode) {
       case 'boat': {
         const bob = Math.round(Math.sin(t * 2));
         top = G - 10 + bob + Math.round(hopY * 0.8);
@@ -599,7 +601,7 @@ class Journey {
         top = G - 16 + bounce + Math.round(hopY * 0.5);
         blitHero(mx, top, { pose: 'sit' });
         drawJeep(px, mx, G + bounce, t, this.ctx, this.speed);
-        if (this.speed > 5 && f % 3 === 0) this.parts.push({ x: mx - 8, y: G - 2, vx: rand(-0.9, -0.4), vy: rand(-0.5, -0.1), g: -0.01, life: 0, max: 26, c: this.ctx.night ? '#4A4038' : '#D8B888', puff: true });
+        if (this.speed > 5 && TICK20 && f % 3 === 0) this.parts.push({ x: mx - 8, y: G - 2, vx: rand(-0.9, -0.4), vy: rand(-0.5, -0.1), g: -0.01, life: 0, max: 26, c: this.ctx.night ? '#4A4038' : '#D8B888', puff: true });
         break;
       }
       case 'camel': {   // riding a camel across the dunes; its legs swing as it walks
@@ -619,7 +621,7 @@ class Journey {
         const dx = Math.round(Math.cos(a) * 11), dy = Math.round(Math.sin(a) * 4);
         px.line(cx - dx, cy - dy, cx + dx, cy + dy, '#8A5A2A');
         px.rect(cx - dx - 1, cy - dy - 1, 2, 3, '#E2553A'); px.rect(cx + dx - 1, cy + dy - 1, 2, 3, '#E2553A');
-        if (this.speed > 2 && Math.abs(Math.sin(a)) > 0.95 && f % 2 === 0) this.burst(cx + (Math.sin(a) > 0 ? dx : -dx), G + 1, 'splash', 4);
+        if (this.speed > 2 && Math.abs(Math.sin(a)) > 0.95 && TICK20 && f % 2 === 0) this.burst(cx + (Math.sin(a) > 0 ? dx : -dx), G + 1, 'splash', 4);
         for (let i = -9; i <= 20; i++) { const d = Math.abs(i - 5.5) / 15; px.rect(mx + i, G - 2 + bob + (d > 0.8 ? 1 : 0), 1, d > 0.8 ? 1 : 2, '#F2B23E'); }
         px.rect(mx - 7, G + bob, 26, 1, '#C98A2E');
         break;
@@ -702,7 +704,7 @@ class Journey {
         top = G - 11 + Math.round(hopY * 0.8);
         blitHero(mx, top, { pose: 'sit' });
         px.rect(mx - 2, G - 2, 15, 1, '#B5302A'); px.rect(mx - 3, G - 1, 17, 1, '#5A3A22'); px.set(mx + 14, G - 2, '#5A3A22'); px.set(mx + 15, G - 3, '#5A3A22');
-        if (this.speed > 6 && f % 2 === 0) this.parts.push({ x: mx - 3, y: G - 1, vx: rand(-0.8, -0.3), vy: rand(-0.6, -0.2), g: 0.04, life: 0, max: 14, c: '#FFFFFF' });
+        if (this.speed > 6 && TICK20 && f % 2 === 0) this.parts.push({ x: mx - 3, y: G - 1, vx: rand(-0.8, -0.3), vy: rand(-0.6, -0.2), g: 0.04, life: 0, max: 14, c: '#FFFFFF' });
         break;
       }
       default: {
@@ -721,13 +723,13 @@ class Journey {
         if (extra === 'teddy') { px.rect(mx + 11, top + 4, 4, 4, '#A8743A'); px.rect(mx + 11, top + 2, 4, 2, '#A8743A'); px.set(mx + 11, top + 1, '#A8743A'); px.set(mx + 14, top + 1, '#A8743A'); px.set(mx + 12, top + 3, '#1A1A1A'); px.set(mx + 13, top + 3, '#1A1A1A'); px.set(mx + 12, top + 5, '#E2553A'); }
       }
     }
-    this.heroBox = box || { x: mx, y: top, w: 11, h: 11 };
+    if (px.hi) px.sy = box ? rs : hs; this.heroBox = box || { x: mx, y: top, w: 11, h: 11 };
     const hb = this.heroBox;
     // a pet keeps it company (cats and puppies need ground to walk on); an aura floats around it
     const onFoot = ['walk', 'skate', 'ball', 'sled', 'surf', undefined].includes(mode) && !L.still;
     if (this.wear.pet && mode !== 'sub' && mode !== 'rocket' && mode !== 'train') drawPet(px, this.wear.pet, hb, onFoot && this.wear.pet !== 'bird' ? G : null, Math.floor(this.cam / 3), t);
     if (this.wear.aura) drawAura(px, this.wear.aura, hb, t, box ? 0 : HEAD_HEIGHT[o.hat || this.wear.head] || 0);
-    if (spot && ['pet', 'trail', 'aura'].includes(spot.slot) && f % 5 === 0) this.burst(hb.x + 5 + rand(-12, 12), hb.y + rand(-8, 10), 'sparkle', 3);
+    if (spot && ['pet', 'trail', 'aura'].includes(spot.slot) && TICK20 && f % 5 === 0) this.burst(hb.x + 5 + rand(-12, 12), hb.y + rand(-8, 10), 'sparkle', 3);
     for (const r of this.rings) px.arc(hb.x + hb.w / 2, hb.y + hb.h / 2, r.r + 4, 0, Math.PI * 2, '#F3E6CC', clamp(0.5 + r.r / r.max * 0.5));
     if (this.volFlash > 0) this.drawVolume(px, Math.round(hb.x + hb.w / 2 - 6), hb.y - 14);
     else this.drawBubble(px, hb.x + 8, hb.y - 12);
@@ -759,14 +761,14 @@ class Journey {
     for (const g of this.gulls) {
       const x = this.mx + g.dx + Math.sin(t * 0.7 + g.ph) * 5, y = this.L.G + g.dy + Math.sin(t * 1.3 + g.ph) * 3;
       px.sprite([['X...X', '.XXX.'], ['.XXX.', 'X...X']][Math.floor(t * 4 + g.ph) % 2], x, y, { X: this.ctx.night ? '#C8C8D8' : '#F4F4F4' });
-      if (g.simit > 0) { g.simit--; px.disc(x + 2.5, y + 3, 1.6, '#C98A4A'); px.set(x + 2, y + 3, '#7A4A2A'); }
+      if (g.simit > 0) { g.simit = g.simit - F20 > 1e-6 ? g.simit - F20 : 0; px.disc(x + 2.5, y + 3, 1.6, '#C98A4A'); px.set(x + 2, y + 3, '#7A4A2A'); }
       this.hits.push({ x: x - 2, y: y - 2, w: 9, h: 7, tap: () => { g.simit = 60; this.say('heart', 30); this.burst(x + 2, y, 'sparkle', 6); } });
     }
   }
   drawBall(px, mx, G) {
     const b = this.ball;
-    if (b.flying) { b.dx += b.vx; b.y += b.vy; b.vy += 0.15; if (b.y >= 0) { b.y = 0; b.vy *= -0.4; b.vx *= 0.7; if (Math.abs(b.vy) < 0.5) b.flying = false; } }
-    else { b.dx += (13 - b.dx) * 0.1; b.y = -Math.abs(Math.sin(this.cam * 0.25)) * 3; }
+    if (b.flying) { b.dx += b.vx * F20; b.y += (b.vy + 0.15 * (F20 - 1) / 2) * F20; b.vy += 0.15 * F20; if (b.y >= 0) { b.y = 0; b.vy *= -0.4; b.vx *= 0.7; if (Math.abs(b.vy) < 0.5) b.flying = false; } }
+    else { b.dx += (13 - b.dx) * ease20(0.1); b.y = -Math.abs(Math.sin(this.cam * 0.25)) * 3; }
     const x = Math.round(mx + b.dx), y = Math.round(G - 3 + b.y);
     px.disc(x + 1.5, y + 1.5, 1.8, '#FFFFFF'); px.set(x + 1 + (Math.floor(this.cam) % 2), y + 1, '#1A1A1A');
     this.hits.push({ x: x - 3, y: y - 3, w: 9, h: 9, tap: () => this.kick() });
@@ -779,9 +781,9 @@ class Journey {
   drawCat(px) {
     const cat = this.cat;
     if (!cat || this.trans) return;
-    cat.t++;
+    cat.t += F20;
     const G = this.L.G, leaving = cat.t > cat.max;
-    cat.x = leaving ? (cat.x ?? this.mx - 16) + 1.4 : this.mx - 16 - (cat.t < 30 ? (30 - cat.t) * 2 : 0);
+    cat.x = leaving ? (cat.x ?? this.mx - 16) + 1.4 * F20 : this.mx - 16 - (cat.t < 30 ? (30 - cat.t) * 2 : 0);
     if (cat.x > this.W + 12) { this.cat = null; return; }
     const hop = this.hop > 0 ? -Math.round(Math.sin(Math.PI * (1 - this.hop / this.hopMax)) * 3) : 0;
     const map = { X: '#151218', T: '#151218', E: '#F2D23E' };
@@ -790,29 +792,29 @@ class Journey {
   }
   drawCoins(px, t) {
     const hb = this.heroBox, still = this.L.still;
-    this.coins = this.coins.filter(n => !n.got && n.wx - this.cam > -8);
+    this.coins = this.coins.filter(n => !n.got && n.wx - this.cam > -8); if (px.hi && !this.reveal && !this.trans) px.fine(6);
     for (const n of this.coins) {
-      if (still) n.wx -= 1;
-      n.x = n.wx - this.cam;
-      const y = Math.round(n.y + Math.sin(t * 4 + n.ph) * 1.2);
+      if (still) n.wx -= F20;
+      n.x = n.wx - this.cam; if (px.hi) px.sx = Math.round(n.x * px.k) - Math.round(n.x) * px.k;
+      const y = Math.round(n.y + Math.sin(t * 4 + n.ph) * 1.2); if (px.hi) px.sy = Math.round((n.y + Math.sin(t * 4 + n.ph) * 1.2) * px.k) - y * px.k;
       n.yy = y;
       if (hb && n.x + 3 > hb.x && n.x < hb.x + hb.w && y + 5 > hb.y - 2 && y < hb.y + hb.h + 2) { n.got = true; this.collect({ ...n, y }); continue; }
-      if (n.gold) { px.disc(n.x + 2, y + 2, 3, '#F2B23E'); px.disc(n.x + 2, y + 2, 1.2, '#1F1A16'); if (Math.floor(t * 6) % 2) px.set(n.x, y, '#FFFFFF'); }
-      else { px.sprite(NOTE, n.x + 1, y + 1, { X: '#1F1A16' }); px.sprite(NOTE, n.x, y, { X: '#F2B23E' }); }
+      if (px.hi) px.softY(n.y + Math.sin(t * 4 + n.ph) * 1.2, y); if (n.gold) { px.disc(n.x + 2, y + 2, 3, '#F2B23E'); px.disc(n.x + 2, y + 2, 1.2, '#1F1A16'); if (Math.floor(t * 6) % 2) px.set(n.x, y, '#FFFFFF'); }
+      else { px.sprite(NOTE, n.x + 1, y + 1, { X: '#1F1A16' }); px.sprite(NOTE, n.x, y, { X: '#F2B23E' }); } if (px.hi) px.softEnd();
     }
-    this.notes = this.notes.filter(n => ++n.life < 44);
-    for (const n of this.notes) { n.x += n.vx + Math.sin(n.life * 0.2) * 0.3 - this.speed * PAR.mid / FPS; n.y += n.vy; px.sprite(NOTE, n.x, n.y, { X: n.c }); }
-    this.planes = this.planes.filter(p => ++p.life < 90 && p.x < this.W + 8);
-    for (const p of this.planes) { if (p.life < 0) continue; p.x += p.vx; p.y += p.vy + Math.sin(p.life * 0.15) * 0.25; p.vy *= 0.97; px.sprite(PAPER_PLANE, p.x, p.y, { X: '#F3EEE4' }); }
+    if (px.hi) px.sx = px.sy = null; this.notes = this.notes.filter(n => (n.life += F20) < 44);
+    if (px.hi && !this.reveal && !this.trans) px.fine(6); for (const n of this.notes) { n.x += (n.vx + Math.sin(n.life * 0.2) * 0.3) * F20 - this.speed * PAR.mid / FPS; n.y += n.vy * F20; px.sprite(NOTE, n.x, n.y, { X: n.c }); } if (px.hi) px.fine(3);
+    this.planes = this.planes.filter(p => (p.life += F20) < 90 && p.x < this.W + 8);
+    for (const p of this.planes) { if (p.life < 0) continue; p.x += p.vx * F20; p.y += (p.vy + Math.sin(p.life * 0.15) * 0.25) * F20; p.vy *= mul20(0.97); px.sprite(PAPER_PLANE, p.x, p.y, { X: '#F3EEE4' }); }
   }
   drawParticles(px) {
     this.parts = this.parts.filter(p => p.life < p.max);
     for (const p of this.parts) {
-      p.life++;
-      if (p.flutter) p.vx += Math.sin(p.life * 0.4) * 0.08;
-      p.x += p.vx; p.y += p.vy; p.vy += p.g;
-      if (p.rocket) { if (p.vy > -0.3) { p.life = p.max; this.burst(p.x, p.y, 'fw'); continue; } px.set(p.x, p.y, p.c); px.set(p.x, p.y + 1, '#F2B23E'); continue; }
-      const fade = p.life / p.max, x = Math.round(p.x), y = Math.round(p.y);
+      p.life += F20;
+      if (p.flutter) p.vx += Math.sin(p.life * 0.4) * 0.08 * F20;
+      p.x += p.vx * F20; p.y += p.vy * F20; p.vy += p.g * F20;
+      if (px.hi) px.sx = px.sy = null; if (p.rocket) { if (p.vy > -0.3) { p.life = p.max; this.burst(p.x, p.y, 'fw'); continue; } px.set(p.x, p.y, p.c); px.set(p.x, p.y + 1, '#F2B23E'); continue; }
+      const fade = p.life / p.max, x = Math.round(p.x), y = Math.round(p.y); if (px.hi) { px.sx = Math.round(p.x * px.k) - x * px.k; px.sy = Math.round(p.y * px.k) - y * px.k; }
       if (fade > 0.6 && bayer(x, y) < (fade - 0.6) / 0.4) continue;
       if (p.heart) px.sprite(HEART3, x - 1, y - 1, { X: p.c });
       else if (p.plus) { px.set(x, y, p.c); px.set(x - 1, y, p.c); px.set(x + 1, y, p.c); px.set(x, y - 1, p.c); px.set(x, y + 1, p.c); }
@@ -820,7 +822,7 @@ class Journey {
       else if (p.z) drawText(px, 'Z', x, y, p.c);
       else if (p.note) px.sprite(NOTE, x, y, { X: p.c });
       else if (p.bang) drawText(px, '!', x, y, p.c, '#1F1A16');
-      else if (p.puff) { const r = 1 + p.life / p.max * 3.5; px.disc(x, y, r, p.c, 1 - fade * 0.6); }
+      else if (p.puff) { const r = 1 + p.life / p.max * 3.5; if (px.hi) px.discFine(x, y, p.x, p.y, r, p.c, 1 - fade * 0.6); else px.disc(x, y, r, p.c, 1 - fade * 0.6); }
       else px.set(x, y, p.c);
     }
   }
@@ -880,7 +882,7 @@ class Journey {
     }
     if (this.shake > 0 && !this.calm) {   // full volume: the picture jumps on the beat
       const W = this.W;
-      if (this.shake % 2) b.copyWithin(W, 0, b.length - W); else b.copyWithin(0, W);
+      if (Math.ceil(this.shake - 1e-6) % 2) b.copyWithin(W, 0, b.length - W); else b.copyWithin(0, W);
     }
   }
 
@@ -932,7 +934,7 @@ function drawSub(px, x, cy, t, o, f, J) {
   heroFace(px, x + 5, cy - 2, o);
   const p = Math.floor(t * 12) % 2;
   px.rect(x - 7, cy - (p ? 2 : 1), 1, p ? 5 : 3, '#8A8A90');
-  if (f % 5 === 0) J.parts.push({ x: x - 8, y: cy + rand(-2, 2), vx: rand(-0.6, -0.2), vy: rand(-0.5, -0.2), g: 0, life: 0, max: 26, c: '#BFE8FF', ring: true });
+  if (TICK20 && f % 5 === 0) J.parts.push({ x: x - 8, y: cy + rand(-2, 2), vx: rand(-0.6, -0.2), vy: rand(-0.5, -0.2), g: 0, life: 0, max: 26, c: '#BFE8FF', ring: true });
 }
 function drawUmbrella(px, x, top, sitting) {
   const cx = x + 5, y0 = top - 10;
@@ -1031,7 +1033,7 @@ function drawTrain(px, mx, G, t, c, o, speed, cam) {   // a green steam locomoti
   px.line(mx + 10 + rx, G - 5 + ry, mx + 17 + rx, G - 5 + ry, '#C8C8C8');
   if (night) for (let k = 1; k < 26; k++) px.dither(mx + 27 + k, G - 17 + k * 0.12, 1, 1 + k * 0.25, '#8A7A4A', 0.35 - k / 80);
 }
-function playingSmoke(J, e, f) { return J.speed > 1 ? e.beat || f % 9 === 0 : f % 24 === 0; }
+function playingSmoke(J, e, f) { return J.speed > 1 ? e.beat || (TICK20 && f % 9 === 0) : TICK20 && f % 24 === 0; }
 
 // ---------------------------------------------------------------- the spinning record in the player
 
@@ -1086,17 +1088,30 @@ export function startScene({ canvas, wrap, discCanvas, getNow, player, labelOf, 
   let clock = 0, prevNow = null;
   const afterFrame = new Set();
 
+  // The glide (Px3, pixkit.js): a scene pixel is `scale` CSS pixels, and more of the screen's own. Where it is 5 or
+  // more, the canvas holds 6 for each (S): what moves lands to a third of a scene pixel and what flies to a sixth.
+  // Where it is 3 or 4, S is 3: everything to a third. Fewer, S is 1: whole pixels. The canvas shows at the same size,
+  // and canvas.dataset.s says S (the phone's mini player reads it).
+  let S = 1;
+  const fineness = scale => { const d = scale * (devicePixelRatio || 1); return !globalThis.GLIDE ? 1 : d >= 4.9 ? 6 : d >= 2.9 ? 3 : 1; };
   function resize() {
     const cssW = wrap.clientWidth;
     if (!cssW) return;
-    const scale = hooks.scale?.(cssW) || (cssW >= 420 ? 3 : 2), w = Math.max(96, Math.floor(cssW / scale));
+    const scale = hooks.scale?.(cssW) || (cssW >= 420 ? 3 : 2), w = Math.max(96, Math.floor(cssW / scale)), s = fineness(scale);
     canvas.style.width = w * scale + 'px'; canvas.style.height = H * scale + 'px';
-    if (w === W) return;
-    W = w; canvas.width = W; canvas.height = H;
-    img = g.createImageData(W, H); out = new Uint32Array(img.data.buffer); px = new Px(W, H);
-    if (J) { J.W = W; J.purge(); }
+    if (w === W && s === S) return;
+    const wider = w !== W;
+    W = w; S = s; canvas.width = W * S; canvas.height = H * S; canvas.dataset.s = S;
+    img = g.createImageData(W * S, H * S); out = new Uint32Array(img.data.buffer);
+    px = S > 1 ? new Px3(W, H) : new Px(W, H);
+    if (S === 3) px.thirds = true;   // (no sixths: what flies stays in thirds)
+    if (J && wider) { J.W = W; J.purge(); }
   }
   new ResizeObserver(resize).observe(wrap);
+  // moved to a screen with another pixel ratio (or zoomed): the fineness again
+  const ratio = () => matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener('change', () => { resize(); ratio(); }, { once: true });
+  ratio();
+  globalThis.dalgaSetGlide = on => { globalThis.GLIDE = on ? 1 : 0; resize(); };
   resize();
 
   canvas.addEventListener('pointerdown', ev => {
@@ -1136,7 +1151,7 @@ export function startScene({ canvas, wrap, discCanvas, getNow, player, labelOf, 
       J = new Journey(W, store, hooks);
       return;
     }
-    out.set(px.buf);
+    if (px.hi) { px.sync(); px.compose(out, S); } else out.set(px.buf);
     g.putImageData(img, 0, 0);
     if (J.land !== described) { described = J.land; canvas.setAttribute('aria-label', describe(J.land)); }
     spin?.(info.station, info.label || { bg: '#D2442A', fg: '#F6ECD8', icon: 'antenna' }, info.state === 'playing', t);
@@ -1146,18 +1161,22 @@ export function startScene({ canvas, wrap, discCanvas, getNow, player, labelOf, 
   // The frame loop. Phones pause a hidden page's animation frames, and coming back from the lock screen
   // they don't always hand them back (the radio kept playing while the scene stood still). So the loop can
   // be started again: each start makes the chain before it stop at its next frame, so only one ever runs.
-  let generation = 0, lastTick = performance.now();
+  let generation = 0, lastTick = performance.now(), work = 0;   // work: the ms a frame takes, on average
   function run() {
     const mine = ++generation;
     const loop = now => {
       if (mine !== generation) return;
+      dalgaPace(now, work, inView.has(wrap) ? 79 : 20);   // (the screen's pace, pixkit.js; 20 while the scene is out of sight)
       lastTick = performance.now();
       requestAnimationFrame(loop);
       if (now < last) last = 0;   // a clock that went back never holds the frames up
-      if (now - last < 1000 / (motion() === 'still' ? 2 : FPS) - 2) return;
+      if (now - last < 1000 / (motion() === 'still' ? 2 : FPS) - (FPS === 20 ? 2 : 4)) return;
       last = now;
       if (resting()) { prevNow = null; return; }   // (no leap in the scene's clock when it wakes)
+      const t0 = performance.now();
       frame(now);
+      const took = performance.now() - t0;
+      work = work ? work * 0.9 + took * 0.1 : took;
     };
     requestAnimationFrame(loop);
   }
@@ -1166,7 +1185,7 @@ export function startScene({ canvas, wrap, discCanvas, getNow, player, labelOf, 
   // Hidden pages may also lose their canvases' memory, and on some phones a canvas then never shows another
   // frame. Coming back, the canvases get fresh memory and the loop starts again.
   function fresh() {
-    if (W) { canvas.width = W; canvas.height = H; img = g.createImageData(W, H); out = new Uint32Array(img.data.buffer); }
+    if (W) { canvas.width = W * S; canvas.height = H * S; img = g.createImageData(W * S, H * S); out = new Uint32Array(img.data.buffer); }
     spin?.reset();
   }
   function wake() {

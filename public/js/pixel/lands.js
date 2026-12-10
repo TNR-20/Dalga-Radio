@@ -81,7 +81,7 @@ LANDS.sea = {
   ground(px, ci, r, c, props) { if (r() < 0.3) props.push({ type: 'buoy', x: Math.floor(r() * CW) }); },
   props: {
     beam(px, sx, p, J, c, e, t) {
-      if (p.flash > 0) p.flash--;
+      if (p.flash > 0) p.flash = p.flash - F20 > 1e-6 ? p.flash - F20 : 0;
       const on = c.phase !== 'day' || p.flash > 0;
       px.set(sx, p.y, on ? '#FFF1B0' : '#F2C25E');
       if (!on) return;
@@ -89,9 +89,9 @@ LANDS.sea = {
       for (let k = 2; k < len; k++) { const x = Math.round(sx + Math.sign(dir) * k), sp = Math.floor(k / 12); for (let j = -sp; j <= sp; j++) if (bayer(x, p.y + j) < 0.38 - k / len * 0.3) px.set(x, p.y + j, '#F6E8B0'); }
     },
     buoy(px, sx, p, J, c, e, t) {
-      const y = 59 + Math.round(Math.sin(t * 2 + p.x) * 0.8);
+      const y = 59 + Math.round(Math.sin(t * 2 + p.x) * 0.8); dalgaNudge(px, 0, Math.sin(t * 2 + p.x) * 0.8 - (y - 59));
       px.rect(sx, y, 2, 2, '#E2553A'); px.rect(sx, y - 1, 2, 1, '#F3E6CC'); px.set(sx, y - 2, '#2A2A33');
-      if (c.night && Math.floor(t * 2 + p.x) % 2) px.set(sx, y - 3, '#FF6A5C');
+      if (c.night && Math.floor(t * 2 + p.x) % 2) px.set(sx, y - 3, '#FF6A5C'); dalgaNudge(px);
     },
   },
 };
@@ -135,8 +135,8 @@ LANDS.bosphorus = {
       for (let x = 0; x < CW; x += 3) px.set(sx + x, p.y, pal[(Math.floor(t * 1.5 + x / 12) + (e.beatAge < 2 ? 2 : 0)) % pal.length]);
     },
     boat(px, sx, p, J, c, e, t) {
-      const y = 53 + Math.round(Math.sin(t * 1.6 + p.ph));
-      px.rect(sx, y, 8, 2, '#3A6AA8'); px.rect(sx + 1, y + 2, 6, 1, '#2A4A7A'); px.rect(sx + 5, y - 3, 2, 3, '#EDE6D8'); px.rect(sx + 3, y - 5, 1, 5, '#5A3A22');
+      const y = 53 + Math.round(Math.sin(t * 1.6 + p.ph)); dalgaNudge(px, 0, Math.sin(t * 1.6 + p.ph) - (y - 53));
+      px.rect(sx, y, 8, 2, '#3A6AA8'); px.rect(sx + 1, y + 2, 6, 1, '#2A4A7A'); px.rect(sx + 5, y - 3, 2, 3, '#EDE6D8'); px.rect(sx + 3, y - 5, 1, 5, '#5A3A22'); dalgaNudge(px);
     },
   },
 };
@@ -199,15 +199,15 @@ LANDS.city = {
       p.peaks ??= new Float32Array(n);
       for (let i = 0; i < n; i++) {
         const hgt = Math.round(e.bins[Math.min(15, Math.floor(i * 16 / n))] * ih);
-        p.peaks[i] = Math.max(hgt, p.peaks[i] - 0.35);
+        p.peaks[i] = Math.max(hgt, p.peaks[i] - 0.35 * F20);
         for (let j = 0; j < hgt; j++) { const fr = j / ih; px.set(sx + 1 + i * 2, p.y + p.h - 2 - j, fr > 0.75 ? '#E2553A' : fr > 0.45 ? '#F2B23E' : '#3AA197'); }
         if (p.peaks[i] >= 1) px.set(sx + 1 + i * 2, p.y + p.h - 2 - Math.round(p.peaks[i]), '#F3E6CC');
       }
     },
     neon(px, sx, p, J, c, e, t) {
       const on = e.beatAge < 3 ? '#FF7A5C' : (noise(Math.floor(t * 2), 9) < 0.04 ? '#5A1E18' : '#E2553A');
-      if (p.rainbow > 0) p.rainbow--;
-      drawText(px, p.text, sx, p.y, p.rainbow > 0 ? ['#FF6A5C', '#F2D23E', '#3AE8FF', '#C04AFF'][Math.floor(p.rainbow / 3) % 4] : c.phase === 'day' ? '#B23A22' : on);
+      if (p.rainbow > 0) p.rainbow = p.rainbow - F20 > 1e-6 ? p.rainbow - F20 : 0;
+      drawText(px, p.text, sx, p.y, p.rainbow > 0 ? ['#FF6A5C', '#F2D23E', '#3AE8FF', '#C04AFF'][Math.floor(Math.ceil(p.rainbow - 1e-6) / 3) % 4] : c.phase === 'day' ? '#B23A22' : on);
     },
     glow(px, sx, p) { glowDown(px, sx, p.y, 70, '#4A4436'); },
   },
@@ -279,7 +279,7 @@ LANDS.tower = {
   props: {
     tower(px, sx, p, J, c, e, t, f) {
       if ((e.onset || e.beat) && f - (p.last ?? -9) > 5 && p.rings.length < 6) { p.rings.push(3); p.last = f; }
-      p.rings = p.rings.map(r => r + 1.1 + e.level * 0.8).filter(r => r < J.W * 0.8);
+      p.rings = p.rings.map(r => r + 1.1 * F20 + e.level * 0.8 * F20).filter(r => r < J.W * 0.8);
       for (const r of p.rings) { const fade = r / (J.W * 0.8); px.arc(sx, p.y, r, Math.PI * 1.08, Math.PI * 1.92, fade < 0.3 ? '#F2B23E' : '#C98A2E', clamp(fade * 1.1)); }
       px.set(sx, p.y - 1, Math.floor(t * 1.5) % 2 ? '#FF3B2F' : '#5A1A14');
     },
@@ -429,7 +429,7 @@ const mountains = (px, ci, c, snowLine = 22, white = false) => {
 const smokeProp = (px, sx, p, J, c, e, t) => {
   for (let k = 0; k < 6; k++) {
     const age = (t * 1.5 + k * 0.7) % 4.2, x = Math.round(sx + age * 1.4 + Math.sin(age * 2 + k) * 0.6), y = Math.round(p.y - age * 3);
-    if (bayer(x, y) < 0.85 - age / 5) px.set(x, y, c.night ? '#4A4860' : '#D8D4CC');
+    if (bayer(x, y) < 0.85 - age / 5) { dalgaNudge(px, sx + age * 1.4 + Math.sin(age * 2 + k) * 0.6 - x, p.y - age * 3 - y); px.set(x, y, c.night ? '#4A4860' : '#D8D4CC'); dalgaNudge(px); }
   }
 };
 
@@ -464,7 +464,7 @@ LANDS.steppe = {
   props: {
     poplar(px, sx, p, J, c, e, t) {
       const color = STEPPE_PAL[c.phase].tree, sway = Math.sin(t * 1.4 + p.ph) * (0.3 + e.level * 1.6);
-      for (let j = 0; j < p.h; j++) { const y = p.base - 1 - j, off = Math.round(sway * (j / p.h)), half = j < 1 || j > p.h - 2 ? 0 : 1; for (let i = -half; i <= half; i++) px.set(sx + i + off, y, color); }
+      for (let j = 0; j < p.h; j++) { const y = p.base - 1 - j, off = Math.round(sway * (j / p.h)), half = j < 1 || j > p.h - 2 ? 0 : 1; dalgaNudge(px, sway * (j / p.h) - off); for (let i = -half; i <= half; i++) px.set(sx + i + off, y, color); } dalgaNudge(px);
     },
     smoke: smokeProp,
   },
@@ -535,8 +535,8 @@ LANDS.rain = {
   props: {
     heart(px, sx, p, J, c, e, t) { px.sprite(HEART, sx, p.y, { X: e.beatAge < 4 ? '#FF6A8E' : noise(Math.floor(t * 3), 21) < 0.05 ? '#3A1420' : '#D0405F' }); },
     cone(px, sx, p, J, c, e, t) {
-      if (p.off > 0) p.off--;
-      glowDown(px, sx, p.y, 70, '#4A4436', p.off > 0 && p.off % 6 < 4 ? 0 : noise(Math.floor(t * 6), 7) < 0.04 ? 0.05 : 0.22, 0.32);
+      if (p.off > 0) p.off = p.off - F20 > 1e-6 ? p.off - F20 : 0;
+      glowDown(px, sx, p.y, 70, '#4A4436', p.off > 0 && Math.ceil(p.off - 1e-6) % 6 < 4 ? 0 : noise(Math.floor(t * 6), 7) < 0.04 ? 0.05 : 0.22, 0.32);
       for (let y = 71; y < 80; y++) px.dither(sx - 2, y, 4, 1, '#5A5040', 0.35 - (y - 70) * 0.03);
     },
   },
@@ -737,12 +737,12 @@ LANDS.underwater = {
   },
   overlay(px, J, c, e, t) { J.underwaterLife(px, e, t); },
   props: {
-    weed(px, sx, p, J, c, e, t) { for (let j = 0; j < p.h; j++) px.set(sx + Math.round(Math.sin(t * 1.5 + p.ph + j * 0.4) * (0.6 + e.level) * (j / p.h) * 2), 74 - j, p.c); },
+    weed(px, sx, p, J, c, e, t) { for (let j = 0; j < p.h; j++) { const xf = Math.sin(t * 1.5 + p.ph + j * 0.4) * (0.6 + e.level) * (j / p.h) * 2; dalgaNudge(px, xf - Math.round(xf)); px.set(sx + Math.round(xf), 74 - j, p.c); } dalgaNudge(px); },
     jelly(px, sx, p, J, c, e, t) {
-      if (p.zip > 0) { p.zip--; p.lift = (p.lift || 0) + 0.6; } else if (p.lift > 0) p.lift -= 0.1;
+      if (p.zip > 0) { p.zip = p.zip - F20 > 1e-6 ? p.zip - F20 : 0; p.lift = (p.lift || 0) + 0.6 * F20; } else if (p.lift > 0) p.lift -= 0.1 * F20;
       const pulse = e.bass > 0.6 || p.zip > 0 ? 1 : 0, y = p.y + Math.sin(t * 0.8 + p.ph) * 3 - (p.lift || 0);
       px.disc(sx, y, 3 + pulse, '#E8A0D8', 0.7); px.disc(sx, y, 1.5, '#FFD8F0');
-      for (let i = -2; i <= 2; i += 2) for (let j = 1; j < 5; j++) px.set(sx + i + Math.round(Math.sin(t * 3 + j + i)), y + 3 + j, '#C88AC0');
+      for (let i = -2; i <= 2; i += 2) for (let j = 1; j < 5; j++) { const xf = Math.sin(t * 3 + j + i); dalgaNudge(px, xf - Math.round(xf), y - Math.round(y)); px.set(sx + i + Math.round(xf), y + 3 + j, '#C88AC0'); } dalgaNudge(px);
     },
   },
 };
