@@ -467,7 +467,7 @@ def fit(options, limit=TITLE_MAX, **values):
 
 def longest(options, limit=DESC_MAX):
     """The longest of `options` (whole sentences) that fits `limit`: as much as a search result shows, never cut.
-    If none fits, the shortest, cut at a word (clip) as a last resort."""
+    If none fits, the shortest, cut at a word (clip) as a last resort. Of equal lengths the first one wins."""
     options = [re.sub(r"\s+", " ", o).strip() for o in options]
     fitting = [o for o in options if len(o) <= limit]
     return max(fitting, key=len) if fitting else clip(min(options, key=len), limit)
@@ -1145,10 +1145,11 @@ def write(out, site, handpicked, limit=None):
                 guide, song = has_guide(st), has_song(st)
                 whats = [tagline.rstrip(". ")] if tagline else []
                 whats += [", ".join(tags[:k]) for k in (3, 2, 1) if len(tags) >= k] + [""]
-                extras = {(L["station_extra_guide"] if g else "") + (L["station_extra_song"] if so else "")
-                          for g in {guide, False} for so in {song, False}}
+                # lists, not sets: among descriptions of the same length the first one wins, the same one every build
+                extras = list(dict.fromkeys((L["station_extra_guide"] if g else "") + (L["station_extra_song"] if so else "")
+                                            for g in (guide, False) for so in (song, False)))
                 desc = longest([L[key].format(name=title_name(name), place=pl, what=L["station_what"].format(what=wh) if wh else "", extra=ex)
-                                for key in ("station_desc", "station_desc_short") for pl in {place, country}
+                                for key in ("station_desc", "station_desc_short") for pl in dict.fromkeys((place, country))
                                 for wh in whats for ex in extras])
                 if s["pick"] and tagline:
                     p = L["station_p_handpicked"].format(name=name, place=place, genres=join_words(tags[:2], lang) or "radio", tagline=tagline)
