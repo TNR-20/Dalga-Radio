@@ -2328,7 +2328,8 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
 # Each build saves the station and country pages it made (STATE_PATH, served with the site) and the next one reads
 # that back from the live site. A station page stays while its station is in the directory, even after it drops
 # out of its country's TOP_STATIONS (build_model), and an address that does go answers with a redirect to its
-# country instead of a 404 (gone_pages), so what search engines have indexed doesn't come and go. The one planned
+# country, or to the page of a station with the same name that replaced it, instead of a 404 (gone_pages), so what
+# search engines have indexed doesn't come and go. The one planned
 # exception: a page whose address has no words in it (station-63688c44, /7/, made before names in other scripts were
 # transliterated) moves to its name's address, and the old one redirects to the new page (build_model, place).
 
@@ -2406,10 +2407,14 @@ def gone_pages(prev, gone, model, built, unchecked):
     """Earlier addresses this build has no page for: {path: [to, since]}. A page that moved to an address with words
     (build_model, entry["moved"]) points at its new address; the others at their country, or at every country when
     the country is gone too. Where a redirect's target has gone since, it points one step up (a station's country),
-    so there are no chains and no redirects to nothing. A page that comes back stops being one; each stays GONE_DAYS,
-    since search engines keep trying an old address for months, and the newest GONE_MAX fit in _redirects."""
+    so there are no chains and no redirects to nothing. A station page that would point at its country points at a
+    page of a station with the same name there instead, when the directory replaced the station with a new entry
+    (/radio/belgium/nostalgie-belgique/ to /radio/belgium/nostalgie-belgique-3ca26e/; same_name_pages). A page that
+    comes back stops being one; each stays GONE_DAYS, since search engines keep trying an old address for months, and
+    the newest GONE_MAX fit in _redirects."""
     today = time.strftime("%Y-%m-%d", time.gmtime())
     by_code = {c["code"]: c for c in model}
+    same_name = same_name_pages(model)
     out = {path: list(v) for path, v in gone.items()}
     for code, e in prev.items():
         if code in unchecked:   # Radio Browser didn't answer for it, or a --seo-limit build left it out
@@ -2439,8 +2444,28 @@ def gone_pages(prev, gone, model, built, unchecked):
             to = to[:to.rstrip("/").rfind("/") + 1]
         if to not in built and to not in waiting:
             to = index_path(path_lang(path))
+        if to in same_name and path.count("/") == to.count("/") + 1:   # a station's page, sent to its country
+            slug = path.rstrip("/").rsplit("/", 1)[1]
+            page = same_name[to].get(slug) or same_name[to].get(re.sub(r"-[0-9a-f]{6}$", "", slug))
+            if page and page != path and page in built:
+                to = page
         result[path] = [to, since]
     return result
+
+
+def same_name_pages(model):
+    """{country page: {a station name's address: that station's page}} for this build's station pages, in every
+    language they have: where an earlier page whose station has gone finds the station that replaced it. Both the
+    name's address and its Latin letters alone count ("nostalgie-belgique"), as the old address may be either."""
+    out = {}
+    for c in model:
+        for lang in station_langs(c["code"]):
+            pages = out.setdefault(country_path(c, lang), {})
+            for s in c["stations"]:
+                for name in (slugify(s["st"]["name"], c["code"]), latin_slug(s["st"]["name"])):
+                    if name:
+                        pages.setdefault(name, f"{country_path(c, lang)}{s['slug']}/")
+    return out
 
 
 # ------------------------------------------------------------------ addresses
@@ -2919,7 +2944,7 @@ def write(out, site, handpicked, limit=None):
         json.dump({"updated": int(time.time()), "countries": state, "gone": gone, "changed": changed}, fh,
                   ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     with open(os.path.join(out, "_redirects"), "a", encoding="utf-8", newline="\n") as fh:
-        fh.write("# search pages that are gone: to their country (tools/seo.py, gone_pages)\n")
+        fh.write("# search pages that are gone: to their country, or a station of the same name (tools/seo.py, gone_pages)\n")
         fh.writelines(f"{path} {to} 301\n" for path, (to, _) in sorted(gone.items()))
     kept = sum(1 for c in model for s in c["stations"] if s.get("kept"))
     print(f"Earlier pages: {kept} kept beyond today's top {TOP_STATIONS}, {len(gone)} redirects, "
