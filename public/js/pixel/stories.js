@@ -13,9 +13,9 @@ import { GIRAFFE, ELEPHANT } from './lands2.js';
 
 const hit = (J, x, y, w, h, tap) => J.hits.push({ x, y, w, h, tap });
 const ahead = (J, d = 12, par = 1) => J.cam * par + J.W + d;   // just off the right edge, in a layer's own coordinates
-const at = (J, wx, par = 1) => Math.round(wx - J.cam * par);    // where that spot is on screen now
+const at = (J, wx, par = 1) => { const v = wx - J.cam * par, x = Math.round(v); if (globalThis.PX3) PX3.sx = Math.round(v * 3) - x * 3; return x; };    // where that spot is on screen now
 const approach = (x, stop, soft = 36) => clamp((x - stop) / soft);   // ease to a halt as something reaches `stop`
-const sec = s => Math.round(s * FPS);
+const sec = s => Math.round(s * 20), up20 = n => Math.round((n + F20) * FPS) / FPS;
 const PAL = ['#E2553A', '#F2B23E', '#3AA197', '#5A8AE0', '#C04AA0', '#F3E6CC'];
 const WATER = { sea: 2, bosphorus: 4, canal: 1, fjord: 1 };   // how far below the boat the water line is
 const seed = () => Math.floor(rand(1e6));
@@ -40,8 +40,8 @@ export const STORIES = {
         weather: true, speed: 0.75, extra: J.mode === 'walk' ? 'umbrella' : undefined,
         step(J, c, e) {
           life++;
-          if (!bolt && life < len - sec(3) && (e.drop || (e.beat && Math.random() < 0.15))) { bolt = { x: rand(J.W * 0.1, J.W * 0.9), life: 6, s: seed() }; J.flash = 3; J.shake = 2; }
-          if (bolt && --bolt.life <= 0) bolt = null;
+          life = up20(life - 1); if (!bolt && life < len - sec(3) && (e.drop || (e.beat && Math.random() < 0.15))) { bolt = { x: rand(J.W * 0.1, J.W * 0.9), life: 6, s: seed() }; J.flash = 3; J.shake = 2; }
+          if (bolt && (bolt.life -= F20) <= 1e-6) bolt = null;
           return life < len;
         },
         sky(px) {
@@ -75,8 +75,8 @@ export const STORIES = {
       return {
         step(J, c, e) {
           life++;
-          if (life < len && (Math.random() < 0.1 || (e.beat && Math.random() < 0.35))) stars.push({ x: rand(J.W * 0.2, J.W * 1.2), y: rand(-6, 16), v: rand(1.6, 2.8), n: Math.floor(rand(5, 10)) });
-          for (const s of stars) { s.x -= s.v; s.y += s.v * 0.55; }
+          life = up20(life - 1); if (life < len && (Math.random() < chance20(0.1) || (e.beat && Math.random() < 0.35))) stars.push({ x: rand(J.W * 0.2, J.W * 1.2), y: rand(-6, 16), v: rand(1.6, 2.8), n: Math.floor(rand(5, 10)) });
+          for (const s of stars) { s.x -= s.v * F20; s.y += s.v * 0.55 * F20; }
           stars = stars.filter(s => !s.dead && s.x > -12 && s.y < 52);
           return life < len || stars.length > 0;
         },
@@ -94,7 +94,7 @@ export const STORIES = {
   lanterns: {
     ok: (c, J) => (c.phase !== 'day' || J.night) && (J.L.outdoor || J.L.sky === 'night') && !['rock', 'space', 'underwater', 'synthwave'].includes(J.land),
     make(J) {
-      let life = 0, ls = [];
+      let life = 0, ls = [], wished = 0;
       const len = sec(26);
       J.line('lanterns_start');
       const draw = (px, t, e, near) => {
@@ -110,10 +110,10 @@ export const STORIES = {
       return {
         step(J) {
           life++;
-          if (life < len - sec(6) && ls.length < 16 && Math.random() < 0.07) { const near = Math.random() < 0.35; ls.push({ x: rand(J.W), y: H + 4, v: rand(0.12, 0.25) * (near ? 1.5 : 1), near, ph: rand(6), glow: 0 }); }
-          for (const l of ls) { l.y -= l.v + (l.glow > 0 ? 0.4 : 0); l.x += Math.sin(J.t * 0.6 + l.ph) * 0.08 - J.speed * (l.near ? 0.012 : 0.004); if (l.glow > 0) l.glow--; }
+          life = up20(life - 1); if (life < len - sec(6) && ls.length < 16 && Math.random() < chance20(0.07)) { const near = Math.random() < 0.35; ls.push({ x: rand(J.W), y: H + 4, v: rand(0.12, 0.25) * (near ? 1.5 : 1), near, ph: rand(6), glow: 0 }); }
+          for (const l of ls) { l.y -= (l.v + (l.glow > 0 ? 0.4 : 0)) * F20; l.x += (Math.sin(J.t * 0.6 + l.ph) * 0.08 - J.speed * (l.near ? 0.012 : 0.004)) * F20; if (l.glow > 0) l.glow = l.glow - F20 > 1e-6 ? l.glow - F20 : 0; }
           ls = ls.filter(l => l.y > -8);
-          if (life === sec(12)) J.line('lanterns_wish');
+          if (life >= sec(12) && !wished++) J.line('lanterns_wish');
           return life < len || ls.length > 0;
         },
         sky(px, t, f, e) { draw(px, t, e, false); },
@@ -133,12 +133,12 @@ export const STORIES = {
       return {
         step(J, c, e) {
           life++;
-          const leaving = life > len - sec(5);
+          life = up20(life - 1); const leaving = life > len - sec(5);
           for (const b of bs) {
-            b.y -= (b.y > b.top ? 0.55 : 0) + (b.burn > 0 ? 0.35 : 0) + (leaving ? 0.5 : 0);
-            b.x -= 0.04 + J.speed * 0.012 * b.d;
+            b.y -= ((b.y > b.top ? 0.55 : 0) + (b.burn > 0 ? 0.35 : 0) + (leaving ? 0.5 : 0)) * F20;
+            b.x -= (0.04 + J.speed * 0.012 * b.d) * F20;
             if (b.x < -12) b.x = J.W + 8;
-            if (b.burn > 0) b.burn--;
+            if (b.burn > 0) b.burn = b.burn - F20 > 1e-6 ? b.burn - F20 : 0;
             if (e.drop) b.burn = 14;
           }
           return !leaving || bs.some(b => b.y > -14);
@@ -159,15 +159,15 @@ export const STORIES = {
   friend: {   // another little radio walks along for a while
     ok: (c, J) => ['walk', 'skate'].includes(J.mode) && !J.L.still,
     make(J) {
-      let life = 0, x = -16, wave = 0;
+      let life = 0, x = -16, wave = 0, bye = 0;
       const len = sec(26);
       const wear = { body: pick(Math.random, ['mint', 'navy', 'pink', 'gold']), head: pick(Math.random, ['cap', 'fez', 'tophat', 'crown', 'wizard']), eyes: Math.random() < 0.4 ? 'shades' : undefined };
       J.line('friend_start');
       return {
         step(J) {
           life++;
-          if (life < len) x += (J.mx - 26 - x) * 0.05;
-          else { if (life === len) { J.line('friend_end'); wave = 40; } if (wave > 0) wave--; else x -= 1.2; }
+          life = up20(life - 1); if (life < len) x += (J.mx - 26 - x) * ease20(0.05);
+          else { if (!bye++) { J.line('friend_end'); wave = 40; } if (wave > 0) wave = wave - F20 > 1e-6 ? wave - F20 : 0; else x -= 1.2 * F20; }
           return x > -26;
         },
         ground(px, t, f, e) {
@@ -194,7 +194,7 @@ export const STORIES = {
       J.line('parade_' + style);
       return {
         speed: 0.35,
-        step(J, c, e) { x -= 0.45 + J.speed / FPS; if (e.drop) J.burst(rand(J.W), 8, 'confetti', 30); return x + n * gap > -14; },
+        step(J, c, e) { x -= 0.45 * F20 + J.speed / FPS; if (e.drop) J.burst(rand(J.W), 8, 'confetti', 30); return x + n * gap > -14; },
         ground(px, t, f, e) {
           const G = J.L.G;
           for (let i = 0; i < n; i++) {
@@ -202,7 +202,7 @@ export const STORIES = {
             if (px0 < -12 || px0 > J.W + 12) continue;
             if (style === 'dragon') {
               const sy = G - 18 + Math.round(Math.sin(t * 4 - i * 0.7) * 3);
-              drawPerson(px, px0, G - 10, { ...looks[i], shirt: '#E2302A', vest: '#F2C83A', flip: true, step });
+              dalgaPerson(px, px0, G - 10, { ...looks[i], shirt: '#E2302A', vest: '#F2C83A', flip: true, step }, t * 5 % 1);
               px.rect(px0 + 2, sy + 4, 1, G - 8 - sy - 4, '#8A6A4A');
               if (i === 0) {   // the head: big eyes, golden horns, a mouth that snaps on the beat
                 px.rect(px0 - 5, sy - 2, 9, 7, '#D2302A'); px.rect(px0 - 5, sy + 4, 9, 1, '#F2C83A');
@@ -215,11 +215,11 @@ export const STORIES = {
               }
             } else if (style === 'samba') {
               const look = { ...looks[i], dress: i % 3 === 2 ? null : PAL[i % 5], flip: true, step, arm: (e.beats + i) % 2 ? 'up' : null };
-              drawPerson(px, px0, G - 10, look);
+              dalgaPerson(px, px0, G - 10, look, t * 5 % 1);
               for (let k = -3; k <= 3; k++) px.line(px0 + 2, G - 10, px0 + 2 + k, G - 14 - (Math.abs(k) < 2 ? 2 : 0), PAL[(i + k + 3) % 5]);
               if (i === n - 1) { px.disc(px0 + 2.5, G - 4, 2.6, '#F4F4F4'); px.rect(px0, G - 6, 6, 1, '#3AA197'); }
             } else {
-              drawPerson(px, px0, G - 10, { ...looks[i], shirt: '#F3EEE4', vest: '#B5302A', pants: '#1A1A22', flip: true, step });
+              dalgaPerson(px, px0, G - 10, { ...looks[i], shirt: '#F3EEE4', vest: '#B5302A', pants: '#1A1A22', flip: true, step }, t * 5 % 1);
               px.rect(px0 + 1, G - 12, 3, 2, '#1A1A22'); px.set(px0 + 2, G - 13, '#F2C83A');
               if (i === 0) {   // the flag of where the station is
                 px.rect(px0 + 4, G - 24, 1, 14, '#8A6A4A');
@@ -250,7 +250,7 @@ export const STORIES = {
         speed: 1,
         step(J, c, e) {
           const x = at(J, wx);
-          if (!tipped && wait < sec(14)) { st.speed = approach(x, stopX); if (x - stopX < 4) wait++; } else st.speed = 1;
+          if (!tipped && wait < sec(14)) { st.speed = approach(x, stopX); if (x - stopX < 4) wait = up20(wait); } else st.speed = 1;
           if (e.onset && Math.random() < 0.3 && x > -5 && x < J.W && J.notes.length < 10) J.notes.push({ x: x - 2, y: J.L.G - 12, vx: 0.15, vy: -0.4, life: 0, c: pick(Math.random, PAL) });
           return x > -24;
         },
@@ -290,8 +290,8 @@ export const STORIES = {
         speed: 1,
         step(J) {
           const x = at(J, wx);
-          if (!ate) { st.speed = approach(x, stopX); if (x - stopX < 4 && ++wait > sec(6)) eat(); }
-          else st.speed = ++ate > sec(2.5) ? 1 : 0;
+          if (!ate) { st.speed = approach(x, stopX); if (x - stopX < 4 && (wait = up20(wait)) > sec(6)) eat(); }
+          else st.speed = (ate = up20(ate)) > sec(2.5) ? 1 : 0;
           return x > -30;
         },
         ground(px, t) {
@@ -331,8 +331,8 @@ export const STORIES = {
         step(J) {
           const x = at(J, wx);
           if (stage === 'in') { st.speed = approach(x, stopX); if (x - stopX < 4) { stage = 'pose'; timer = 0; J.say('heart', 40); } }
-          else if (stage === 'pose') { J.cheer = 4; if (++timer > sec(3)) snap(); }
-          else if (stage === 'snap') { st.speed = 0; if (++timer > sec(2.2)) { stage = 'done'; st.speed = 1; } }
+          else if (stage === 'pose') { J.cheer = 4; if ((timer = up20(timer)) > sec(3)) snap(); }
+          else if (stage === 'snap') { st.speed = 0; if ((timer = up20(timer)) > sec(2.2)) { stage = 'done'; st.speed = 1; } }
           return x > -20;
         },
         ground(px) {
@@ -359,7 +359,7 @@ export const STORIES = {
     ok: (c, J) => J.mode === 'walk',
     make(J) {
       const stopX = J.mx + 13;
-      let wx = ahead(J, 6), stage = 'in', timer = 0;
+      let wx = ahead(J, 6), stage = 'in', timer = 0, splashed = 0;
       J.line('puddle_start');
       const jump = () => { if (stage !== 'in' && stage !== 'wait') return; stage = 'jump'; timer = 0; J.hop = J.hopMax = 14; J.hopH = 10; };
       const st = {
@@ -367,11 +367,11 @@ export const STORIES = {
         step(J) {
           const x = at(J, wx);
           if (stage === 'in') { st.speed = approach(x, stopX, 30); if (x - stopX < 3) { stage = 'wait'; timer = 0; } }
-          else if (stage === 'wait') { if (++timer > sec(3)) jump(); }
+          else if (stage === 'wait') { if ((timer = up20(timer)) > sec(3)) jump(); }
           else if (stage === 'jump') {
             timer++;
-            st.speed = timer < 14 ? 2.6 : timer < sec(1.6) ? 0 : 1;
-            if (timer === 14) { const hb = J.heroBox; J.burst(hb.x + 5, J.L.G - 1, 'splash', 34); J.burst(hb.x + 5, J.L.G - 1, 'splash', 20); J.line('puddle_splash'); J.cheer = 20; J.say('!', 30); }
+            timer = up20(timer - 1); st.speed = timer < 14 ? 2.6 : timer < sec(1.6) ? 0 : 1;
+            if (timer >= 14 && !splashed++) { const hb = J.heroBox; J.burst(hb.x + 5, J.L.G - 1, 'splash', 34); J.burst(hb.x + 5, J.L.G - 1, 'splash', 20); J.line('puddle_splash'); J.cheer = 20; J.say('!', 30); }
             if (timer > sec(1.6)) stage = 'done';
           }
           return x > -30;
@@ -394,7 +394,7 @@ export const STORIES = {
   fishing: {
     lands: ['sea', 'bosphorus', 'canal', 'fjord'],
     make(J) {
-      let stage = 'cast', timer = sec(1.5), fly = 0, caught = null;
+      let stage = 'cast', timer = sec(1.5), fly = 0, caught = null, splashed = 0;
       J.line('fishing_start');
       const reel = () => {
         if (stage !== 'bite') return;
@@ -405,10 +405,10 @@ export const STORIES = {
       const st = {
         speed: 0,
         step(J) {
-          if (stage === 'cast' && --timer <= 0) { stage = 'wait'; timer = sec(rand(3, 6)); }
-          else if (stage === 'wait' && --timer <= 0) { stage = 'bite'; timer = sec(6); J.line('fishing_bite'); J.say('!', 40); }
-          else if (stage === 'bite' && --timer <= 0) reel();
-          else if (stage === 'catch' && ++fly > sec(2.8)) { stage = 'done'; st.speed = 1; }
+          if (stage === 'cast' && (timer -= F20) <= 1e-6) { stage = 'wait'; timer = sec(rand(3, 6)); }
+          else if (stage === 'wait' && (timer -= F20) <= 1e-6) { stage = 'bite'; timer = sec(6); J.line('fishing_bite'); J.say('!', 40); }
+          else if (stage === 'bite' && (timer -= F20) <= 1e-6) reel();
+          else if (stage === 'catch' && (fly = up20(fly)) > sec(2.8)) { stage = 'done'; st.speed = 1; }
           return stage !== 'done';
         },
         front(px, t) {
@@ -435,7 +435,7 @@ export const STORIES = {
           if (fly < up) { const p = fly / up; x = bx + (hb.x + 8 - bx) * p; y = wy + (hb.y - 10 - wy) * p - Math.sin(p * Math.PI) * 10; }
           else if (fly < hold) { x = hb.x + 8 + Math.round(Math.sin(t * 14)); y = hb.y - 10; }
           else if (fly < down) { const p = (fly - hold) / (down - hold); x = hb.x + 8 + (bx + 10 - hb.x - 8) * p; y = hb.y - 10 + (wy - hb.y + 10) * p - Math.sin(p * Math.PI) * 10; }
-          else { if (fly === down) J.burst(bx + 10, wy, 'splash', 12); return; }
+          else { if (!splashed++) J.burst(bx + 10, wy, 'splash', 12); return; }
           if (fly < hold) px.line(tx, ty, x + 2, y, '#E8E8E8');
           if (caught === 'fish') px.sprite(FISH[Math.floor(t * 8) % 2], x, y, { X: '#7AD8FF' });
           else { px.rect(x, y, 3, 4, '#5A3A22'); px.rect(x, y + 3, 5, 2, '#5A3A22'); px.set(x + 4, y + 4, '#3A2A1A'); }
@@ -456,8 +456,8 @@ export const STORIES = {
       const open = () => { if (opened) return; opened = 1; J.line('bottle_open'); J.giveNotes(3, x, wy() - 4); J.say('heart', 40); J.burst(x + 1, wy() - 3, 'sparkle', 10); };
       return {
         step(J) {
-          if (!opened) { x -= 0.2 + J.speed * (beach ? 0.25 : 0.6) / FPS; if (!beach && x < J.mx + 8) open(); }
-          else opened++;
+          if (!opened) { x -= 0.2 * F20 + J.speed * (beach ? 0.25 : 0.6) / FPS; if (!beach && x < J.mx + 8) open(); }
+          else opened = up20(opened);
           return opened ? opened < sec(5) : x > -10;
         },
         front(px, t) {
@@ -487,7 +487,7 @@ export const STORIES = {
       J.line(venice ? 'gondola_start' : 'flowers_start');
       return {
         step(J, c, e) {
-          x -= 0.25 + J.speed * 0.7 / FPS;
+          x -= 0.25 * F20 + J.speed * 0.7 / FPS;
           if (venice && e.onset && Math.random() < 0.3 && J.notes.length < 10) J.notes.push({ x: x + 22, y: 60, vx: 0.1, vy: -0.4, life: 0, c: pick(Math.random, PAL) });
           return x > -40;
         },
@@ -519,7 +519,7 @@ export const STORIES = {
       const n = 5;
       J.line('caravan_start');
       return {
-        step(J) { x -= 0.18 + J.speed * PAR.mid / FPS; return x + n * 16 > -14; },
+        step(J) { x -= 0.18 * F20 + J.speed * PAR.mid / FPS; return x + n * 16 > -14; },
         mid(px, t) {
           const night = c.phase === 'night', body = night ? '#3A3040' : '#8A5A3A', man = night ? '#2A2230' : '#3A2A22';
           for (let i = 0; i < n; i++) {
@@ -542,7 +542,7 @@ export const STORIES = {
       J.line('sandstorm_start');
       const st = {
         speed: 0.4, weather: true,
-        step() { life++; st.speed = life > len * 0.8 ? 1 : 0.4; return life < len; },
+        step() { life = up20(life); st.speed = life > len * 0.8 ? 1 : 0.4; return life < len; },
         top(px, t) {
           const k = Math.sin(Math.PI * Math.min(1, life / len)) ** 0.7 * 0.5, sh = Math.floor(t * 40);
           for (let y = 0; y < H; y++) for (let x = 0; x < px.w; x++) if (bayer(x + sh, y) < k) px.set(x, y, y % 3 ? '#D8A868' : '#C89858');
@@ -557,16 +557,16 @@ export const STORIES = {
   waterhole: {
     lands: ['savanna'],
     make(J, c) {
-      let wx = ahead(J, 20, PAR.mid), stopped = 0, spray = 0;
+      let wx = ahead(J, 20, PAR.mid), stopped = 0, spray = 0, bye = 0;
       J.line('waterhole_start');
       const squirt = () => { spray = 24; J.burst(at(J, wx, PAR.mid) + 40, 52, 'splash', 16); };
       const st = {
         speed: 1,
         step(J, c, e) {
           const x = at(J, wx, PAR.mid);
-          if (stopped < sec(12)) { st.speed = approach(x + 22, J.mx + 26, 40); if (x + 22 - (J.mx + 26) < 5) stopped++; }
-          else { st.speed = 1; if (stopped++ === sec(12)) J.line('waterhole_end'); }
-          if (spray > 0) spray--;
+          if (stopped < sec(12)) { st.speed = approach(x + 22, J.mx + 26, 40); if (x + 22 - (J.mx + 26) < 5) stopped = up20(stopped); }
+          else { st.speed = 1; if (!bye++) J.line('waterhole_end'); stopped = up20(stopped); }
+          if (spray > 0) spray = spray - F20 > 1e-6 ? spray - F20 : 0;
           if (e.drop) squirt();
           return x > -64;
         },
@@ -599,7 +599,7 @@ export const STORIES = {
       const herd = Array.from({ length: 14 }, (_, i) => ({ x: -10 - i * 9 - rand(8), y: 57 + (i % 4) * 3 + Math.round(rand(2)), v: rand(1.0, 1.4), ph: rand(4), c: horses ? pick(Math.random, ['#8A5A2A', '#5A3A22', '#C8A070', '#2A2018', '#E8E0D0']) : i % 3 === 0 ? 'zebra' : '#4A4440' }));
       herd.sort((a, b) => a.y - b.y);
       return {
-        step(J) { for (const a of herd) a.x += a.v; return herd.some(a => a.x < J.W + 12); },
+        step(J) { for (const a of herd) a.x += a.v * F20; return herd.some(a => a.x < J.W + 12); },
         mid(px, t) {
           for (const a of herd) {
             const x = Math.round(a.x), fr = Math.floor(t * 9 + a.ph) % 2, zebra = a.c === 'zebra';
@@ -625,13 +625,13 @@ export const STORIES = {
         step(J) {
           const x = at(J, wx);
           if (stage === 'in') { st.speed = approach(x, stopX, 40); if (x - stopX < 4) { stage = 'cross'; timer = 0; } }
-          else if (stage === 'cross') { st.speed = 0; if (++timer > sec(6.5)) { stage = 'go'; st.speed = 1; J.line('sheep_end'); } }
-          for (const s of flock) if (s.baa > 0) s.baa--;
+          else if (stage === 'cross') { st.speed = 0; if ((timer = up20(timer)) > sec(6.5)) { stage = 'go'; st.speed = 1; J.line('sheep_end'); } }
+          for (const s of flock) if (s.baa > 0) s.baa = s.baa - F20 > 1e-6 ? s.baa - F20 : 0;
           return stage !== 'go' || x > -40;
         },
         front(px, t) {
           if (stage === 'go') return;
-          const G = J.L.G, x = at(J, wx), p = stage === 'cross' ? timer / FPS : 0;
+          const G = J.L.G, x = at(J, wx), p = stage === 'cross' ? timer / 20 : 0;
           for (const s of flock) {   // walking across the road, toward you
             const k = clamp((p - s.start) / 2.6);   // before they cross they wait in a bunch at the roadside
             if (k >= 1) continue;
@@ -641,7 +641,7 @@ export const STORIES = {
             hit(J, x + s.dx - 2, y - 2, 10, 8, () => { s.baa = 20; J.say('heart', 20); });
           }
           const k = clamp((p - 3.6) / 2.6);
-          if (k < 1) { const y = Math.round(G - 16 + k * (H - G + 18)); drawPerson(px, x + 10, y, { ...shepherd, step: Math.floor(t * 5) % 3 }); px.rect(x + 15, y - 2, 1, 12, '#8A6A4A'); px.set(x + 14, y - 3, '#8A6A4A'); }
+          if (k < 1) { const y = Math.round(G - 16 + k * (H - G + 18)); dalgaPerson(px, x + 10, y, { ...shepherd, step: Math.floor(t * 5) % 3 }, t * 5 % 1); px.rect(x + 15, y - 2, 1, 12, '#8A6A4A'); px.set(x + 14, y - 3, '#8A6A4A'); }
         },
         poke() { for (const s of flock) s.baa = 20; },
       };
@@ -657,11 +657,11 @@ export const STORIES = {
     make(J) {
       let life = 0;
       const len = sec(26);
-      J.line('aurora_start');
+      J.line('aurora_start'); return { step() { return (life = up20(life)) < len; }, sky(px, t, f, e) { /* the website's, with `++life`:
       return {
         step() { return ++life < len; },
         sky(px, t, f, e) {
-          const k = Math.sin(Math.PI * life / len);
+          */ const k = Math.sin(Math.PI * life / len);
           for (let x = 0; x < px.w; x++) {
             const top = 6 + Math.sin(x * 0.045 + t * 0.7) * 5 + Math.sin(x * 0.13 - t * 1.2) * 2, h = (12 + e.level * 10 + Math.sin(x * 0.08 + t) * 3) * k;
             for (let j = 0; j < h; j++) { const d = j / h, y = Math.round(top + j); if (bayer(x, y) < (1 - d) * (0.6 + (e.beatAge < 2 ? 0.3 : 0)) * k) px.set(x, y, d < 0.3 ? '#9AFFC8' : d < 0.7 ? '#3AD8A0' : '#8A5AE0'); }
@@ -676,20 +676,20 @@ export const STORIES = {
     make(J, c) {
       const stopX = J.mx + 34;
       const animals = [{ k: 'fox', dx: 9, at: 1.5 }, { k: 'rabbit', dx: -10, at: 3 }, { k: 'deer', dx: 17, at: 5.5 }, { k: 'rabbit', dx: -5, at: 7 }, { k: 'owl', dx: 26, at: 4 }];
-      let wx = ahead(J, 10), stop = 0;
+      let wx = ahead(J, 10), stop = 0, bye = 0;
       J.line('campfire_start');
       const st = {
         speed: 1,
         step(J, c, e) {
           const x = at(J, wx);
-          if (stop < sec(16)) { st.speed = approach(x, stopX, 40); if (x - stopX < 5) stop++; }
-          else { st.speed = 1; if (stop++ === sec(16)) J.line('campfire_end'); }
-          if (x > -6 && x < J.W && Math.random() < 0.2 + e.level * 0.3) J.parts.push({ x: x + rand(-1, 1), y: J.L.G - 7, vx: rand(-0.3, 0.3), vy: rand(-0.9, -0.5), g: 0, life: 0, max: 18, c: '#FFB86A' });
-          for (const a of animals) if (a.love > 0) a.love--;
+          if (stop < sec(16)) { st.speed = approach(x, stopX, 40); if (x - stopX < 5) stop = up20(stop); }
+          else { st.speed = 1; if (!bye++) J.line('campfire_end'); stop = up20(stop); }
+          if (x > -6 && x < J.W && Math.random() < chance20(0.2 + e.level * 0.3)) J.parts.push({ x: x + rand(-1, 1), y: J.L.G - 7, vx: rand(-0.3, 0.3), vy: rand(-0.9, -0.5), g: 0, life: 0, max: 18, c: '#FFB86A' });
+          for (const a of animals) if (a.love > 0) a.love = a.love - F20 > 1e-6 ? a.love - F20 : 0;
           return x > -40;
         },
         ground(px, t, f, e) {
-          const G = J.L.G, x = at(J, wx), seen = stop / FPS;
+          const G = J.L.G, x = at(J, wx), seen = stop / 20;
           if (c.phase !== 'day') for (let j = -12; j <= 3; j++) px.dither(x - 20, G + j - 2, 40, 1, '#6A4A1A', 0.14 * (1 - Math.abs(j + 4) / 14));
           px.rect(x - 4, G - 2, 9, 1, '#5A3A22'); px.line(x - 4, G - 1, x + 4, G - 3, '#6A4A2A'); px.line(x - 4, G - 3, x + 4, G - 1, '#6A4A2A');
           const h = 4 + Math.round(e.level * 4 + Math.sin(t * 9) * 1.5);
@@ -724,7 +724,7 @@ export const STORIES = {
       };
       const st = {
         speed: 0,
-        step() { if (stage < 5 && ++timer > sec(3.2)) roll(); if (stage === 5 && ++timer > sec(3)) st.speed = 1; return at(J, wx) > -16; },
+        step() { if (stage < 5 && (timer = up20(timer)) > sec(3.2)) roll(); if (stage === 5 && (timer = up20(timer)) > sec(3)) st.speed = 1; return at(J, wx) > -16; },
         ground(px, t) {
           const G = J.L.G, x = at(J, wx) + 5;
           if (stage === 0) { px.disc(x, G - 1, 2, '#F4F8FF'); }
@@ -758,8 +758,8 @@ export const STORIES = {
       st = {
         speed: 1, rider: null,
         step(J) {
-          if (stage === 'wait') { const x = at(J, wx); st.speed = approach(x, stopX, 40); if (x - stopX < 4 && ++timer > sec(3)) pickUp(); return x > -10; }
-          if (stage === 'ride') { st.speed = 1; if (++timer > sec(22)) { stage = 'drop'; st.rider = null; wx = J.cam + J.mx - 12; J.line('roadtrip_out'); } return true; }
+          if (stage === 'wait') { const x = at(J, wx); st.speed = approach(x, stopX, 40); if (x - stopX < 4 && (timer = up20(timer)) > sec(3)) pickUp(); return x > -10; }
+          if (stage === 'ride') { st.speed = 1; if ((timer = up20(timer)) > sec(22)) { stage = 'drop'; st.rider = null; wx = J.cam + J.mx - 12; J.line('roadtrip_out'); } return true; }
           return at(J, wx) > -12;
         },
         ground(px, t) {
@@ -785,7 +785,7 @@ export const STORIES = {
       return {
         speed: 1.6,
         step(J, c, e) {
-          for (const r of riders) r.x += r.v + (e.beatAge < 2 ? 0.2 : 0);
+          for (const r of riders) r.x += (r.v + (e.beatAge < 2 ? 0.2 : 0)) * F20;
           if (riders.every(r => r.x > J.W + 4)) { fin = true; J.line('race_end'); J.cheer = 20; J.burst(J.W * 0.6, 10, 'confetti', 30); }
           return !fin;
         },
@@ -818,10 +818,10 @@ export const STORIES = {
           const x = at(J, wx);
           if (stage === 'in') { st.speed = approach(x, J.mx - 30, 80); if (x - (J.mx - 30) < 4) { stage = 'stop'; timer = 0; } }
           else if (stage === 'stop') {
-            st.speed = 0; timer++;
-            for (const p of people) if (timer > sec(p.start)) p.walk++;
+            st.speed = 0; timer = up20(timer);
+            for (const p of people) if (timer > sec(p.start)) p.walk = up20(p.walk);
             if (timer > sec(7)) { stage = 'out'; J.line('station_leave'); J.say('!', 30); st.speed = 0.2; }
-          } else st.speed = Math.min(1, st.speed + 0.01);
+          } else st.speed = Math.min(1, st.speed + 0.01 * F20);
           return x > -110;
         },
         mid(px) {   // the station: a canopy on posts and a sign with the city's name, behind the train
@@ -840,7 +840,7 @@ export const STORIES = {
           for (const p of people) {
             const walk = Math.min(p.walk, sec(1.2)), px0 = Math.round(x + p.dx - walk * 0.35);
             if (p.walk >= sec(1.2)) continue;   // on board
-            drawPerson(px, px0, G - 8, { ...p.look, flip: true, step: p.walk ? Math.floor(t * 5) % 3 : 0, arm: !p.walk && stage === 'in' && Math.floor(t * 2 + p.dx) % 3 === 0 ? 'up' : null });
+            dalgaPerson(px, px0, G - 8, { ...p.look, flip: true, step: p.walk ? Math.floor(t * 5) % 3 : 0, arm: !p.walk && stage === 'in' && Math.floor(t * 2 + p.dx) % 3 === 0 ? 'up' : null }, p.walk ? t * 5 % 1 : null);
             if (p.dx < 10) { px.rect(px0 - 3, G - 3, 3, 3, '#6A4A2A'); px.set(px0 - 2, G - 4, '#6A4A2A'); }
           }
         },
@@ -862,12 +862,12 @@ export const STORIES = {
         if (!gold++) J.line('wedding_gold');
       };
       return {
-        step(J, c, e) { life++; if (x > J.mx + 22) x -= 0.4; if (e.beat && Math.random() < 0.2) J.burst(x + 6, J.L.G - 16, 'confetti', 8); return life < sec(26); },
+        step(J, c, e) { life = up20(life); if (x > J.mx + 22) x -= 0.4 * F20; if (e.beat && Math.random() < 0.2) J.burst(x + 6, J.L.G - 16, 'confetti', 8); return life < sec(26); },
         ground(px, t, f, e) {
           const G = J.L.G, arrived = x <= J.mx + 22.5, step = arrived ? e.beats % 2 : Math.floor(t * 5) % 3, xx = Math.round(x);
-          drawPerson(px, xx, G - 10, { skin: '#E2B48A', hair: '#2A1A12', dress: '#F8F4F0', veil: '#FFFFFF', flip: true, step });
+          dalgaPerson(px, xx, G - 10, { skin: '#E2B48A', hair: '#2A1A12', dress: '#F8F4F0', veil: '#FFFFFF', flip: true, step }, arrived ? null : t * 5 % 1);
           px.set(xx - 1, G - 6, '#E2553A'); px.set(xx - 1, G - 5, '#F2B23E'); px.set(xx - 2, G - 6, '#F4A8C8');
-          drawPerson(px, xx + 7, G - 10, { skin: '#C8946A', hair: '#1A1A1A', shirt: '#F4F4F4', vest: '#1A1A22', pants: '#1A1A22', flip: true, step, arm: e.beatAge < 3 ? 'up' : null });
+          dalgaPerson(px, xx + 7, G - 10, { skin: '#C8946A', hair: '#1A1A1A', shirt: '#F4F4F4', vest: '#1A1A22', pants: '#1A1A22', flip: true, step, arm: e.beatAge < 3 ? 'up' : null }, arrived ? null : t * 5 % 1);
           hit(J, xx - 3, G - 13, 18, 14, pin);
         },
         poke: pin,
@@ -881,11 +881,11 @@ export const STORIES = {
     make(J) {
       let life = 0;
       const len = sec(22);
-      J.line('lighters_start');
+      J.line('lighters_start'); return { step() { return (life = up20(life)) < len; }, front(px, t) { /* the website's, with `++life`:
       return {
         step() { return ++life < len; },
         front(px, t) {
-          const k = Math.min(1, life / sec(3), (len - life) / sec(3)), n = Math.round(px.w / 6 * k);
+          */ const k = Math.min(1, life / sec(3), (len - life) / sec(3)), n = Math.round(px.w / 6 * k);
           for (let i = 0; i < n; i++) {
             const bx = noise(i, 1, 41) * px.w, x = Math.round(bx + Math.sin(t * 1.6 + bx * 0.05) * 2), y = Math.round(66 + noise(i, 2, 41) * 10);
             if (noise(i, 3, 41) < 0.5) { px.rect(x, y, 2, 3, '#1A1A22'); px.rect(x, y, 2, 1, '#E8F4FF'); px.dither(x - 2, y - 2, 6, 5, '#8AB0FF', 0.2); }
@@ -922,7 +922,7 @@ export const STORIES = {
       J.line('caller_ring');
       const answer = () => { if (answered) return; answered = 1; J.line('caller_hi'); J.say('heart', 50); J.mouth = 30; J.giveNotes(2, Math.round(J.W * 0.42), 50); };
       return {
-        step() { life++; if (!answered && life > sec(8)) answer(); if (answered) answered++; return !answered || answered < sec(6); },
+        step() { life = up20(life); if (!answered && life > sec(8)) answer(); if (answered) answered = up20(answered); return !answered || answered < sec(6); },
         front(px, t) {
           const x = Math.round(px.w * 0.42), y = 54, ring = !answered && Math.floor(t * 10) % 2;
           px.rect(x + (ring ? 1 : 0), y, 7, 3, '#2A2A33'); px.rect(x + 1 + (ring ? 1 : 0), y - 1, 5, 1, '#3A3A44');
@@ -939,21 +939,21 @@ export const STORIES = {
     lands: ['studio'],
     make(J) {
       const look = personLook(seed()), seat = Math.round(J.W * 0.62);
-      let x = J.W + 6, life = 0, solo = 0;
+      let x = J.W + 6, life = 0, solo = 0, bye = 0;
       J.line('guest_start');
       const play = () => { solo = sec(2); for (let k = 0; k < 6; k++) J.notes.push({ x: x + 2, y: J.L.G - 10, vx: rand(-0.4, 0.4), vy: rand(-0.7, -0.3), life: 0, c: pick(Math.random, PAL) }); J.cheer = 12; };
       return {
         step(J, c, e) {
           life++;
-          if (life < sec(20)) { if (x > seat) x -= 0.6; } else { if (life === sec(20)) J.line('guest_end'); x += 0.8; }
-          if (solo > 0) solo--;
+          life = up20(life - 1); if (life < sec(20)) { if (x > seat) x -= 0.6 * F20; } else { if (!bye++) J.line('guest_end'); x += 0.8 * F20; }
+          if (solo > 0) solo = solo - F20 > 1e-6 ? solo - F20 : 0;
           if (x <= seat && e.onset && Math.random() < (solo ? 0.8 : 0.25) && J.notes.length < 10) J.notes.push({ x: x - 3, y: J.L.G - 10, vx: -0.15, vy: -0.4, life: 0, c: pick(Math.random, PAL) });
           return x < J.W + 10;
         },
         ground(px, t, f, e) {
           const G = J.L.G, seated = x <= seat + 0.5 && life < sec(20), xx = Math.round(x);
           if (seated) { px.rect(xx - 1, G - 3, 7, 1, '#5A4A3A'); px.rect(xx + 2, G - 2, 1, 2, '#5A4A3A'); }
-          drawPerson(px, xx, seated ? G - 13 : G - 10, { ...look, flip: true, sit: seated, step: seated ? 0 : Math.floor(t * 5) % 3, arm: seated && e.beatAge < 3 ? 'up' : null });
+          dalgaPerson(px, xx, seated ? G - 13 : G - 10, { ...look, flip: true, sit: seated, step: seated ? 0 : Math.floor(t * 5) % 3, arm: seated && e.beatAge < 3 ? 'up' : null }, seated ? null : t * 5 % 1);
           px.rect(xx - 3, (seated ? G - 9 : G - 6), 4, 3, '#A8603A'); px.line(xx - 3, seated ? G - 9 : G - 6, xx - 8, seated ? G - 11 : G - 8, '#5A3A22');
           hit(J, xx - 8, G - 16, 16, 16, play);
         },
@@ -967,14 +967,14 @@ export const STORIES = {
     make(J) {
       let wx = ahead(J, 30), stage = 'walk', timer = 0, shot = null;
       J.line('penalty_start');
-      const kick = () => { if (stage !== 'aim') return; stage = 'shot'; shot = { t: 0, score: Math.random() < 0.7, side: Math.random() < 0.5 ? -1 : 1 }; };
+      const kick = () => { if (stage !== 'aim') return; stage = 'shot'; shot = { t: 0, hit: 0, score: Math.random() < 0.7, side: Math.random() < 0.5 ? -1 : 1 }; };
       const st = {
         speed: 1, mode: 'walk',
         step(J) {
           const x = at(J, wx);
           if (stage === 'walk') { st.speed = approach(x, J.mx + 54, 40); if (x - (J.mx + 54) < 4) { stage = 'aim'; timer = 0; J.line('penalty_aim'); } }
-          else if (stage === 'aim') { if (++timer > sec(7)) kick(); }
-          else if (stage === 'shot' && ++shot.t === 14) {
+          else if (stage === 'aim') { if ((timer = up20(timer)) > sec(7)) kick(); }
+          else if (stage === 'shot' && (shot.t = up20(shot.t)) >= 14 && !shot.hit++) {
             if (shot.score) { J.goal = 50; J.crowdWave = 60; J.cheer = 30; J.burst(J.W / 2, 10, 'confetti', 40); J.line('penalty_goal'); J.giveNotes(5, x + 10, J.L.G - 16); }
             else { J.line('penalty_save'); J.say('?', 30); }
           } else if (stage === 'shot' && shot.t > sec(3)) { stage = 'done'; st.speed = 1; st.mode = undefined; }
@@ -1015,7 +1015,7 @@ export const STORIES = {
       J.line('planet_start');
       const plant = () => { if (planted) return; planted = 1; J.line('planet_flag'); J.cheer = 24; J.burst(x, H - 18, 'sparkle', 14); J.giveNotes(3, x, H - 24); };
       return {
-        step(J) { x -= 0.35 + J.speed * 0.01; if (!planted && x < J.mx + 30) plant(); if (planted) planted++; return x > -30; },
+        step(J) { x -= (0.35 + J.speed * 0.01) * F20; if (!planted && x < J.mx + 30) plant(); if (planted) planted = up20(planted); return x > -30; },
         front(px, t) {
           const cy = H + 10, R = 24, xx = Math.round(x);
           px.disc(xx, cy, R, base); px.disc(xx + 6, cy + 4, R - 3, dark, 0.35);
@@ -1043,9 +1043,9 @@ export const STORIES = {
         speed: 1,
         step(J) {
           const x = at(J, wx);
-          if (!opened) { st.speed = approach(x + 50, J.mx + 14, 50); if (x + 50 - (J.mx + 14) < 5 && ++wait > sec(6)) open(); } else st.speed = 1;
-          if (opened) opened++;
-          if (J.f % 9 === 0 && x > -50 && x < J.W) J.burst(x + 18, 60, 'bubbles', 2);
+          if (!opened) { st.speed = approach(x + 50, J.mx + 14, 50); if (x + 50 - (J.mx + 14) < 5 && (wait = up20(wait)) > sec(6)) open(); } else st.speed = 1;
+          if (opened) opened = up20(opened);
+          if (TICK20 && J.f % 9 === 0 && x > -50 && x < J.W) J.burst(x + 18, 60, 'bubbles', 2);
           return x > -70;
         },
         ground(px, t) {
@@ -1076,8 +1076,8 @@ export const STORIES = {
         mode: 'carpet', speed: 1.3, lift: 0,
         step() {
           life++;
-          st.lift = clamp(Math.min(life / sec(1.5), (len - life) / sec(1.5)));
-          if (life === len) { J.line('carpet_end'); J.hop = J.hopMax = 8; J.hopH = 3; }
+          life = up20(life - 1); st.lift = clamp(Math.min(life / sec(1.5), (len - life) / sec(1.5)));
+          if (life >= len) { J.line('carpet_end'); J.hop = J.hopMax = 8; J.hopH = 3; }
           return life < len;
         },
       };
@@ -1099,9 +1099,9 @@ export const STORIES = {
           if (stage === 'in') { st.speed = approach(x, stopX); if (x - stopX < 4) { stage = 'aim'; timer = 0; } }
           else if (stage === 'aim') {
             timer++;
-            if (!ball && timer > sec(4)) toss();
-            if (ball && ++ball > 16) { stage = 'won'; timer = 0; J.carry = 'teddy'; J.line('prize_win'); J.cheer = 30; J.burst(x + 8, J.L.G - 22, 'confetti', 30); }
-          } else if (stage === 'won' && ++timer > sec(2)) { stage = 'done'; st.speed = 1; }
+            timer = up20(timer - 1); if (!ball && timer > sec(4)) toss();
+            if (ball && (ball = up20(ball)) > 16) { stage = 'won'; timer = 0; J.carry = 'teddy'; J.line('prize_win'); J.cheer = 30; J.burst(x + 8, J.L.G - 22, 'confetti', 30); }
+          } else if (stage === 'won' && (timer = up20(timer)) > sec(2)) { stage = 'done'; st.speed = 1; }
           return x > -30;
         },
         ground(px) {

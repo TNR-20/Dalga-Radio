@@ -150,7 +150,7 @@ export function drawReveal(px, J, r, t) {
     if (popP >= 1 && canRender(tag)) drawText(px, tag, card.x + Math.round((card.w - textWidth(tag)) / 2), card.y - 8, Math.floor(t * 4) % 2 ? '#FFE08A' : '#F2B23E', '#1F1A16');
     const k = Math.max(1, Math.ceil(cs * popP)), bob = p > T.card && Math.floor(t * 3) % 2 ? -1 : 0;
     blitScaled(px, m, box, card.x + 6 + (box.w * (cs - k)) / 2, card.y + 6 + (box.h * (cs - k)) / 2 + bob, k);
-    if (p > T.card && Math.random() < 0.3) r.sparks.push({ x: card.x + rand(card.w), y: card.y + rand(card.h), vx: 0, vy: -0.2, life: 0, max: 10 });
+    if (p > T.card && Math.random() < chance20(0.3)) r.sparks.push({ x: card.x + rand(card.w), y: card.y + rand(card.h), vx: 0, vy: -0.2, life: 0, max: 10 });
   }
   if (p >= T.fly && !r.puffed) {
     r.puffed = true;
@@ -164,13 +164,13 @@ export function drawReveal(px, J, r, t) {
     const k = Math.max(S, Math.round(cs + (S - cs) * e));
     const x = sx + (ex - sx) * e, y = sy + (ey - sy) * e - Math.sin(q * Math.PI) * 16;
     blitScaled(px, m, box, x, y, k);
-    if (Math.random() < 0.8) r.sparks.push({ x: x + box.w * k / 2 + rand(-3, 3), y: y + box.h * k / 2 + rand(-3, 3), vx: rand(-0.3, 0.3), vy: rand(-0.3, 0.3), life: 0, max: 12 });
+    if (Math.random() < chance20(0.8)) r.sparks.push({ x: x + box.w * k / 2 + rand(-3, 3), y: y + box.h * k / 2 + rand(-3, 3), vx: rand(-0.3, 0.3), vy: rand(-0.3, 0.3), life: 0, max: 12 });
   }
 
   // sparkles
-  r.sparks = r.sparks.filter(s => ++s.life < s.max);
+  r.sparks = r.sparks.filter(s => (s.life += F20) < s.max);
   for (const s of r.sparks) {
-    s.x += s.vx; s.y += s.vy; s.vx *= 0.92; s.vy *= 0.92;
+    s.x += s.vx * F20; s.y += s.vy * F20; s.vx *= mul20(0.92); s.vy *= mul20(0.92);
     const x = Math.round(s.x), y = Math.round(s.y), c = s.life < s.max / 2 ? '#FFF6D8' : '#F2B23E';
     if (fade < 1 && bayer(x, y) >= fade) continue;
     px.set(x, y, c); px.set(x - 1, y, '#F2B23E'); px.set(x + 1, y, '#F2B23E'); px.set(x, y - 1, '#F2B23E'); px.set(x, y + 1, '#F2B23E');

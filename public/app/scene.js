@@ -188,7 +188,8 @@ function levelSpectrum(level) {
 
 function sendSize() {
   if (!canvas.width) return;
-  send('size', { width: canvas.offsetWidth, height: canvas.offsetHeight, W: canvas.width, H: canvas.height, scale: canvas.offsetWidth / canvas.width });
+  const S = +canvas.dataset.s || 1;   // (the canvas holds S pixels for each of the scene's: the glide, journey.js)
+  send('size', { width: canvas.offsetWidth, height: canvas.offsetHeight, W: canvas.width / S, H: canvas.height / S, scale: canvas.offsetWidth * S / canvas.width });
 }
 
 // ---- the scene itself

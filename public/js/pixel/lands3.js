@@ -286,12 +286,12 @@ LANDS.jungle = {
   props: {
     liana(px, sx, p, J, c, e, t) {
       const col = c.night ? '#14261A' : '#3A6A2A', lf = c.night ? '#1E3A24' : '#5AA040';
-      if (p.swing > 0) p.swing--;
-      for (let j = 0; j < p.len; j++) { const x = sx + Math.round(Math.sin(t * (p.swing > 0 ? 2.4 : 0.9) + p.ph + j * 0.15) * (j / p.len) * (2 + (p.swing || 0) / 8)); px.set(x, p.y + j, col); if (j % 4 === 2) px.set(x + 1, p.y + j, lf); }
+      if (p.swing > 0) p.swing = p.swing - F20 > 1e-6 ? p.swing - F20 : 0;
+      for (let j = 0; j < p.len; j++) { const xf = Math.sin(t * (p.swing > 0 ? 2.4 : 0.9) + p.ph + j * 0.15) * (j / p.len) * (2 + (p.swing || 0) / 8), x = sx + Math.round(xf); dalgaNudge(px, xf - Math.round(xf)); px.set(x, p.y + j, col); if (j % 4 === 2) px.set(x + 1, p.y + j, lf); } dalgaNudge(px);
     },
     toucan(px, sx, p, J, c, e, t) {   // a toucan in the Americas, a hornbill in Africa and Asia
       const am = c.zone === 'latam' || c.zone === 'northam';
-      if (p.gone > 0) { p.gone++; if (p.gone < 80) px.sprite([['K.K', '.K.'], ['.K.', 'K.K']][Math.floor(t * 8) % 2], sx + p.gone * 1.4, p.y - p.gone * 0.6, { K: am ? '#F28A2A' : '#F2D23E' }); return; }
+      if (p.gone > 0) { p.gone += F20; if (p.gone < 80) px.sprite([['K.K', '.K.'], ['.K.', 'K.K']][Math.floor(t * 8) % 2], sx + p.gone * 1.4, p.y - p.gone * 0.6, { K: am ? '#F28A2A' : '#F2D23E' }); return; }
       px.sprite(TOUCAN, sx, p.y + (e.beatAge < 2 ? -1 : 0), am ? { K: '#141414', W: '#F4F0E0', O: '#F28A2A', Y: '#F2D23E' } : { K: '#1E1E22', W: '#F4F0E0', O: '#F2D23E', Y: '#E2302A' });
       if (am && Math.floor(t * 0.5 + sx) % 7 === 0) px.set(sx + 1, p.y + 1, '#3AA0E8');
     },
@@ -311,7 +311,7 @@ RIDES.canoe = (px, J, { mx, G, t, f, hopY, blitHero }) => {
   // the dugout: a long hollowed log, pointed at both ends
   for (let i = -10; i <= 22; i++) { const end = Math.min(i + 10, 22 - i); px.rect(mx + i, G - 2 + bob + (end < 2 ? 1 : 0), 1, end < 2 ? 1 : 2, i % 6 === 0 ? '#5A3218' : '#7A4A26'); }
   px.rect(mx - 8, G + bob, 28, 1, '#4A2810');
-  if (J.speed > 2 && f % 4 === 0) J.burst(mx - 10, G + 1, 'splash', 2);
+  if (J.speed > 2 && TICK20 && f % 4 === 0) J.burst(mx - 10, G + 1, 'splash', 2);
   return { top };
 };
 
@@ -512,7 +512,7 @@ LANDS.cappadocia = {
     for (let x = 1; x < CW; x += 3) { px.set(x, 77, vine); px.set(x + 1, 79, vine); }
   },
   props: {
-    hab(px, sx, p, J, c, e, t) { if (p.fire > 0) { p.fire--; p.rise = (p.rise || 0) + 0.15; } const y = Math.round(p.y + Math.sin(t * 0.5 + p.ph) * 2 - (p.rise || 0)); if (p.fire > 0) { px.set(sx + 4, y + 8, '#FFF1B0'); px.set(sx + 4, y + 7, '#F2A23E'); } const pal = ENVELOPES[p.pal]; px.sprite(BALLOON, sx, y, { A: pal[0], B: pal[1], l: '#5A4A3A', k: '#8A5A2A' }); if (Math.floor(t * 2 + p.ph) % 4 === 0) px.set(sx + 4, y + 8, '#FFD27A'); },
+    hab(px, sx, p, J, c, e, t) { if (p.fire > 0) { p.fire = p.fire - F20 > 1e-6 ? p.fire - F20 : 0; p.rise = (p.rise || 0) + 0.15 * F20; } const y = Math.round(p.y + Math.sin(t * 0.5 + p.ph) * 2 - (p.rise || 0)); dalgaNudge(px, 0, p.y + Math.sin(t * 0.5 + p.ph) * 2 - (p.rise || 0) - y); if (p.fire > 0) { px.set(sx + 4, y + 8, '#FFF1B0'); px.set(sx + 4, y + 7, '#F2A23E'); } const pal = ENVELOPES[p.pal]; px.sprite(BALLOON, sx, y, { A: pal[0], B: pal[1], l: '#5A4A3A', k: '#8A5A2A' }); if (Math.floor(t * 2 + p.ph) % 4 === 0) px.set(sx + 4, y + 8, '#FFD27A'); dalgaNudge(px); },
   },
 };
 RIDES.balloon = (px, J, { mx, G, e, t, hopY, blitHero }) => {   // in the basket under a big striped balloon; the burner roars on the beat
@@ -562,14 +562,14 @@ LANDS.clouds = {
   props: {
     isle(px, sx, p, J, c, e, t) {   // a floating island: grass on top, a rocky underside, a tree and a little waterfall
       const y = Math.round(p.y + Math.sin(t * 0.7 + p.ph) * 2), w = p.w, grass = tod(c, { day: '#6AAA4A', dawn: '#5A6A4A', dusk: '#4A5A44', night: '#1E3026' }), rock = tod(c, { day: '#8A7A6A', dawn: '#5A4A5A', dusk: '#4A3E50', night: '#24202E' });
-      for (let j = 0; j < 9; j++) { const half = Math.round((w / 2) * (1 - j / 9)); px.rect(sx + w / 2 - half, y + 2 + j, half * 2, 1, rock); }
+      dalgaNudge(px, 0, p.y + Math.sin(t * 0.7 + p.ph) * 2 - y); for (let j = 0; j < 9; j++) { const half = Math.round((w / 2) * (1 - j / 9)); px.rect(sx + w / 2 - half, y + 2 + j, half * 2, 1, rock); }
       px.rect(sx, y, w, 2, grass); px.rect(sx + 1, y - 1, w - 2, 1, grass);
       if (p.tree) { px.rect(sx + w * 0.3, y - 5, 1, 5, '#5A3A22'); px.disc(sx + w * 0.3 + 0.5, y - 6, 3, tod(c, { day: '#3A8A3A', night: '#14261A', dusk: '#2A4A30' })); }
       else { px.rect(sx + w * 0.5, y - 4, 5, 3, c.night ? '#6A6A88' : '#F4ECDC'); px.rect(sx + w * 0.5 - 1, y - 5, 7, 1, '#B5302A'); px.set(sx + w * 0.5 + 2, y - 3, c.night ? '#F2C25E' : '#3A4A5A'); }
-      for (let k = y + 2; k < 62; k++) if (noise(sx >> 0, k - Math.floor(t * 18), 7) < 0.6) px.set(sx + w - 3, k, c.night ? '#8AA0C8' : '#CFE8FF');
+      for (let k = y + 2; k < 62; k++) if (noise(sx >> 0, k - Math.floor(t * 18), 7) < 0.6) px.set(sx + w - 3, k, c.night ? '#8AA0C8' : '#CFE8FF'); dalgaNudge(px);
     },
     puff(px, sx, p, J, c) {   // tapped, it bursts into wisps and is gone
-      if (p.poof > 0) { p.poof++; if (p.poof < 24) px.dither(sx, p.y - 2, p.w, 8, CLOUD[c.phase][0], 0.6 - p.poof / 40); return; }
+      if (p.poof > 0) { p.poof += F20; if (p.poof < 24) px.dither(sx, p.y - 2, p.w, 8, CLOUD[c.phase][0], 0.6 - p.poof / 40); return; }
       puff(px, sx, p.y, p.w, CLOUD[c.phase]);
     },
     wisp(px, sx, p, J, c) { const pal = CLOUD[c.phase]; px.dither(sx, p.y, p.w, 1, pal[0], 0.6); px.dither(sx + 5, p.y + 1, p.w - 10, 1, pal[1], 0.5); },
@@ -636,9 +636,9 @@ LANDS.arctic = {
     J.snowfall(px, e, t, 0.25);
   },
   props: {
-    bear(px, sx, p, J, c, e, t) { const fr = Math.floor(t * 2 + p.ph) % 2; px.sprite(BEAR[fr], sx + Math.round((t * 2 + p.ph * 10) % 30) - 15, 59, { W: c.night ? '#C8C4C0' : '#F4F0E0', S: c.night ? '#9A96A0' : '#D8D0BC', K: '#1A1A1A', E: '#1A1A1A' }); },
+    bear(px, sx, p, J, c, e, t) { const fr = Math.floor(t * 2 + p.ph) % 2; dalgaNudge(px, (t * 2 + p.ph * 10) % 30 - Math.round((t * 2 + p.ph * 10) % 30)); px.sprite(BEAR[fr], sx + Math.round((t * 2 + p.ph * 10) % 30) - 15, 59, { W: c.night ? '#C8C4C0' : '#F4F0E0', S: c.night ? '#9A96A0' : '#D8D0BC', K: '#1A1A1A', E: '#1A1A1A' }); dalgaNudge(px); },
     glow(px, sx, p) { px.dither(sx - 8, p.y - 6, 16, 10, '#8A6A3A', 0.16); },
-    reindeer(px, sx, p, J, c, e, t) { if (p.run > 0) p.run += 1.4; for (let k = 0; k < 2; k++) px.sprite(DEER[Math.floor(t * (p.run ? 8 : 2) + p.ph + k) % 2], sx + k * 12 + (p.run || 0), 60 + k, { A: c.night ? '#4A4038' : '#8A6A4A', H: c.night ? '#6A6068' : '#9A8A7A', E: '#1A1A1A', T: '#F4F4F4' }); },
+    reindeer(px, sx, p, J, c, e, t) { if (p.run > 0) p.run += 1.4 * F20; for (let k = 0; k < 2; k++) px.sprite(DEER[Math.floor(t * (p.run ? 8 : 2) + p.ph + k) % 2], sx + k * 12 + (p.run || 0), 60 + k, { A: c.night ? '#4A4038' : '#8A6A4A', H: c.night ? '#6A6068' : '#9A8A7A', E: '#1A1A1A', T: '#F4F4F4' }); },
   },
 };
 RIDES.dogsled = (px, J, { mx, G, f, hopY, blitHero }) => {   // a wooden sled and a team of four huskies in pairs
@@ -651,7 +651,7 @@ RIDES.dogsled = (px, J, { mx, G, f, hopY, blitHero }) => {   // a wooden sled an
   px.rect(mx - 5, G - 11, 1, 10, dark); px.rect(mx - 6, G - 11, 3, 1, dark);
   px.line(mx + 18, G - 3, mx + 55, G - 4, '#3A3A40');
   for (let k = 3; k >= 0; k--) husky(px, mx + 20 + k * 11, G - (k % 2), fr + k, night, COATS[k]);
-  if (run && f % 2 === 0) J.parts.push({ x: mx - 6, y: G - 1, vx: -0.6 - Math.random() * 0.4, vy: -0.3 - Math.random() * 0.3, g: 0.03, life: 0, max: 16, c: '#FFFFFF' });
+  if (run && TICK20 && f % 2 === 0) J.parts.push({ x: mx - 6, y: G - 1, vx: -0.6 - Math.random() * 0.4, vy: -0.3 - Math.random() * 0.3, g: 0.03, life: 0, max: 16, c: '#FFFFFF' });
   return { top };
 };
 
@@ -808,10 +808,10 @@ LANDS.island = {
     mill(px, sx, p, J, c, e, t) {   // a round windmill with a thatched cap, its sails turning
       const white = c.night ? '#6A6A88' : '#F8F6F0', thatch = c.night ? '#3A3028' : '#8A6A3A';
       px.rect(sx - 3, p.y - 12, 7, 12, white); px.rect(sx - 1, p.y - 4, 2, 4, c.night ? '#F2C25E' : '#2A5AB8');
-      for (let j = 0; j < 4; j++) px.rect(sx - 3 + j, p.y - 13 - j, 7 - j * 2, 1, thatch);
+      for (let j = 0; j < 4; j++) px.rect(sx - 3 + j, p.y - 13 - j, 7 - j * 2, 1, thatch); if (p.boost > 0) { p.boost20 = p.boost; p.boost = 0; } if (p.boost20 > 0) { p.boost20 = p.boost20 - F20 > 1e-6 ? p.boost20 - F20 : 0; p.spin = (p.spin || 0) + 0.3 * F20; }
       if (p.boost > 0) { p.boost--; p.spin = (p.spin || 0) + 0.3; }
       const a = turned(p, t, 0.45 + e.level * 0.8) + (p.spin || 0);
-      for (let k = 0; k < 6; k++) { const ang = a + k * Math.PI / 3, ex = sx + 4 + Math.round(Math.cos(ang) * 9), ey = p.y - 12 + Math.round(Math.sin(ang) * 9); px.line(sx + 4, p.y - 12, ex, ey, '#5A4A3A'); px.set(ex, ey, white); }
+      for (let k = 0; k < 6; k++) { const ang = a + k * Math.PI / 3, ex = sx + 4 + Math.round(Math.cos(ang) * 9), ey = p.y - 12 + Math.round(Math.sin(ang) * 9); dalgaLine(px, sx + 4, p.y - 12, ex, ey, '#5A4A3A', sx + 4, p.y - 12, sx + 4 + Math.cos(ang) * 9, p.y - 12 + Math.sin(ang) * 9); dalgaNudge(px, sx + 4 + Math.cos(ang) * 9 - ex, p.y - 12 + Math.sin(ang) * 9 - ey); px.set(ex, ey, white); dalgaNudge(px); }
     },
   },
 };
@@ -884,10 +884,10 @@ LANDS.fields = {
     mill(px, sx, p, J, c, e, t) {   // a Dutch windmill with lattice sails
       const body = c.night ? '#2A2430' : '#5A4A44', sail = c.night ? '#4A4A5A' : '#E8E0D0';
       for (let j = 0; j < 18; j++) px.rect(sx - 3 - Math.floor(j / 6), p.y - 18 + j, 7 + Math.floor(j / 6) * 2, 1, body);
-      px.rect(sx - 2, p.y - 21, 5, 3, body); px.set(sx, p.y - 4, c.night ? '#F2C25E' : '#2A2A2A');
+      px.rect(sx - 2, p.y - 21, 5, 3, body); px.set(sx, p.y - 4, c.night ? '#F2C25E' : '#2A2A2A'); if (p.boost > 0) { p.boost20 = p.boost; p.boost = 0; } if (p.boost20 > 0) { p.boost20 = p.boost20 - F20 > 1e-6 ? p.boost20 - F20 : 0; p.spin = (p.spin || 0) + 0.3 * F20; }
       if (p.boost > 0) { p.boost--; p.spin = (p.spin || 0) + 0.3; }
       const a = turned(p, t, 0.4 + e.level * 0.75) + (p.spin || 0);
-      for (let k = 0; k < 4; k++) { const ang = a + k * Math.PI / 2, ex = sx + Math.round(Math.cos(ang) * 12), ey = p.y - 19 + Math.round(Math.sin(ang) * 12); px.line(sx, p.y - 19, ex, ey, sail); px.line(sx + Math.round(Math.cos(ang + 0.25) * 4), p.y - 19 + Math.round(Math.sin(ang + 0.25) * 4), ex + Math.round(Math.cos(ang + 1.6) * 2), ey + Math.round(Math.sin(ang + 1.6) * 2), sail); }
+      for (let k = 0; k < 4; k++) { const ang = a + k * Math.PI / 2, ex = sx + Math.round(Math.cos(ang) * 12), ey = p.y - 19 + Math.round(Math.sin(ang) * 12); const EX = sx + Math.cos(ang) * 12, EY = p.y - 19 + Math.sin(ang) * 12; dalgaLine(px, sx, p.y - 19, ex, ey, sail, sx, p.y - 19, EX, EY); dalgaLine(px, sx + Math.round(Math.cos(ang + 0.25) * 4), p.y - 19 + Math.round(Math.sin(ang + 0.25) * 4), ex + Math.round(Math.cos(ang + 1.6) * 2), ey + Math.round(Math.sin(ang + 1.6) * 2), sail, sx + Math.cos(ang + 0.25) * 4, p.y - 19 + Math.sin(ang + 0.25) * 4, EX + Math.cos(ang + 1.6) * 2, EY + Math.sin(ang + 1.6) * 2); }
     },
   },
 };
@@ -902,7 +902,7 @@ RIDES.tractor = (px, J, { mx, G, e, t, f, hopY, blitHero }) => {   // a little r
   px.disc(mx + 3.5, y - 5, 5, dark); px.disc(mx + 3.5, y - 5, 1.6, hub);
   for (let k = 0; k < 4; k++) px.set(mx + 3 + Math.round(Math.cos(a + k * Math.PI / 2) * 3.5), y - 5 + Math.round(Math.sin(a + k * Math.PI / 2) * 3.5), '#5A5A60');
   px.disc(mx + 17.5, y - 3, 3, dark); px.set(mx + 17, y - 3, hub);
-  if ((e.beat || (J.speed < 1 && f % 20 === 0)) && J.parts.length < 200) J.parts.push({ x: mx + 15, y: y - 17, vx: -0.3 - J.speed * 0.02, vy: -0.4, g: -0.004, life: 0, max: 36, c: J.ctx.night ? '#5A5A6A' : '#D8D8DC', puff: true });
+  if ((e.beat || (J.speed < 1 && TICK20 && f % 20 === 0)) && J.parts.length < 200) J.parts.push({ x: mx + 15, y: y - 17, vx: -0.3 - J.speed * 0.02, vy: -0.4, g: -0.004, life: 0, max: 36, c: J.ctx.night ? '#5A5A6A' : '#D8D8DC', puff: true });
   return { top };
 };
 

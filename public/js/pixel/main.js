@@ -234,12 +234,12 @@ dalga.setRandomShow(makeRoulette({
     if (now < last) last = 0;
     if (mini.hidden || now - last < 100 || !canvas.width) return;
     last = now;
-    const W = canvas.width, H = canvas.height, w = Math.min(W, Math.round(H * 1.6));
+    const S = +canvas.dataset.s || 1, W = canvas.width / S, H = canvas.height / S, w = Math.min(W, Math.round(H * 1.6));   // (S: the glide's fineness, journey.js)
     const hero = scene.hero();
     if (hero) cx = hero.x + hero.w / 2; else cx ||= W / 2;   // (on the wave it keeps where it was)
     const sx = Math.max(0, Math.min(W - w, Math.round(cx - w / 2)));
-    if (view.width !== w || view.height !== H) { view.width = w; view.height = H; }
-    g.drawImage(canvas, sx, 0, w, H, 0, 0, w, H);
+    if (view.width !== w * S || view.height !== H * S) { view.width = w * S; view.height = H * S; }
+    g.drawImage(canvas, sx * S, 0, w * S, H * S, 0, 0, w * S, H * S);
   };
   scene.afterFrame(copy);
 }

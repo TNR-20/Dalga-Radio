@@ -1,7 +1,21 @@
 // Shared pieces for the pixel scene: colours, noise, the pixel buffer, a tiny font, the ears that
 // listen to the stream, the sky, sprites, the little radio itself and country flags.
 
-export const FPS = 20;
+// The scene steps its world once a frame by amounts sized for 20 frames a second: a cloud moves 0.1 pixel a frame, a
+// timer of 24 frames lasts 1.2 s, a sparkle has a 1-in-50 chance each frame. It draws at about 60 a second (FPS, or
+// the screen's own pace: dalgaPace, at the end of this file), so each such step is scaled by the share of a 20-a-second
+// frame that one frame is, and everything moves at the same speed at any rate. At 20 each helper gives back exactly
+// what it's given, and the scene draws what it always drew.
+export let FPS = 60;
+globalThis.dalgaSetFPS = n => { FPS = n; globalThis.F20 = 20 / n; };
+globalThis.F20 = 20 / FPS;   // the share of a 20-a-second frame one frame is (1 at 20, 1/3 at 60)
+globalThis.TICK20 = true;    // the 20-a-second frame number (journey.js `this.f`) moved on this frame
+globalThis.ease20 = r => F20 === 1 ? r : 1 - (1 - r) ** F20;   // easing r of the way a 20th of a second, for one frame
+globalThis.mul20 = m => F20 === 1 ? m : Math.sign(m) * Math.abs(m) ** F20;   // a factor of m a 20th of a second
+globalThis.chance20 = p => F20 === 1 || p <= 0 ? p : p >= 1 ? 1 : 1 - (1 - p) ** F20;   // a chance of p a 20th of a second
+// The glide (Px3, at the end of this file): what moves is placed between whole scene pixels on screens that have the
+// pixels for it. TWEEN: a walk slides between its poses; SOFT: the +n and the notes' bob shade their edge rows.
+globalThis.GLIDE = 1; globalThis.TWEEN = 1; globalThis.SOFT = 1;
 
 /** How far a prop has turned (or travelled) when its speed follows the music. The speed eases towards `rate` and
  *  the turning adds up frame by frame, so it speeds up and slows down smoothly. (Working it out as time × a speed
@@ -9,7 +23,7 @@ export const FPS = 20;
 export function turned(p, t, rate, ease = 0.04) {
   const dt = p.lastT == null ? 0 : Math.min(0.25, Math.max(0, t - p.lastT));
   p.lastT = t;
-  p.rate = p.rate == null ? rate : p.rate + (rate - p.rate) * ease;
+  p.rate = p.rate == null ? rate : p.rate + (rate - p.rate) * ease20(ease);
   p.phase = (p.phase || 0) + p.rate * dt;
   return p.phase;
 }
@@ -202,7 +216,7 @@ export class Ears {
   }
   update(spec, sampleRate, playing, t) {
     this.beat = this.onset = this.drop = false;
-    this.beatAge++;
+    { const a = this.beatAge + F20, r = Math.round(a); this.beatAge = Math.abs(a - r) < 1e-6 ? r : a; }
     if (spec) {
       const n = spec.length;
       if (!this.edges || this.edges.n !== n || this.edges.sr !== sampleRate) {
@@ -217,24 +231,24 @@ export class Ears {
       const e = this.edges;
       const avg = (a, b) => { let s = 0; for (let i = a; i < b; i++) s += spec[i]; return s / Math.max(1, b - a) / 255; };
       const norm = (v, key) => {
-        this.peak[key] = Math.max(v, this.peak[key] * 0.997, 0.12);
+        this.peak[key] = Math.max(v, this.peak[key] * mul20(0.997), 0.12);
         return clamp((v - this.peak[key] * 0.45) / (this.peak[key] * 0.55));
       };
       const b = norm(avg(...e.bass), 'bass'), m = norm(avg(...e.mid), 'mid'), tr = norm(avg(...e.treble), 'treble');
-      this.bass = Math.max(b, this.bass * 0.82);
-      this.mid = Math.max(m, this.mid * 0.85);
-      this.treble = Math.max(tr, this.treble * 0.8);
+      this.bass = Math.max(b, this.bass * mul20(0.82));
+      this.mid = Math.max(m, this.mid * mul20(0.85));
+      this.treble = Math.max(tr, this.treble * mul20(0.8));
       let top = 0;
       const raw = [];
       for (let i = 0; i < 16; i++) { const v = avg(e.bins[i], e.bins[i + 1]); raw.push(v); top = Math.max(top, v); }
-      this.peak.bins = Math.max(top, this.peak.bins * 0.997, 0.15);
-      for (let i = 0; i < 16; i++) this.bins[i] = Math.max(clamp((raw[i] - this.peak.bins * 0.35) / (this.peak.bins * 0.65)), this.bins[i] - 0.06);
-      this.level = this.level * 0.7 + clamp((b + m + tr) / 2.2) * 0.3;
+      this.peak.bins = Math.max(top, this.peak.bins * mul20(0.997), 0.15);
+      for (let i = 0; i < 16; i++) this.bins[i] = Math.max(clamp((raw[i] - this.peak.bins * 0.35) / (this.peak.bins * 0.65)), this.bins[i] - 0.06 * F20);
+      this.level = this.level * mul20(0.7) + clamp((b + m + tr) / 2.2) * ease20(0.3);
       if (b > this.avgB + 0.2 && b > 0.45 && t - this.lastBeat > 0.28) { this.beat = true; this.lastBeat = t; this.beatAge = 0; this.beats++; }
       if (b > this.avgB + 0.42 && b > 0.85 && t - this.lastDrop > 6) { this.drop = true; this.lastDrop = t; }
       if (m > this.avgM + 0.16 && m > 0.35 && t - this.lastOnset > 0.2) { this.onset = true; this.lastOnset = t; }
-      this.avgB = this.avgB * 0.9 + b * 0.1;
-      this.avgM = this.avgM * 0.88 + m * 0.12;
+      this.avgB = this.avgB * mul20(0.9) + b * ease20(0.1);
+      this.avgM = this.avgM * mul20(0.88) + m * ease20(0.12);
     } else if (playing) {
       const s = (Math.sin(t * 2.3) + Math.sin(t * 3.7) * 0.5) / 1.5;
       this.level = 0.45 + s * 0.12; this.bass = 0.45 + s * 0.2; this.mid = 0.4 + Math.sin(t * 5.1) * 0.15; this.treble = 0.3;
@@ -242,10 +256,10 @@ export class Ears {
       if (t - this.lastBeat > 0.5) { this.beat = true; this.lastBeat = t; this.beatAge = 0; this.beats++; }
       if (t - this.lastOnset > 0.7) { this.onset = true; this.lastOnset = t; }
     } else {
-      this.level *= 0.9; this.bass *= 0.9; this.mid *= 0.9; this.treble *= 0.9;
-      for (let i = 0; i < 16; i++) this.bins[i] *= 0.85;
+      this.level *= mul20(0.9); this.bass *= mul20(0.9); this.mid *= mul20(0.9); this.treble *= mul20(0.9);
+      for (let i = 0; i < 16; i++) this.bins[i] *= mul20(0.85);
     }
-    if (playing) this.energy = this.energy * 0.995 + this.level * 0.005;
+    if (playing) this.energy = this.energy * mul20(0.995) + this.level * ease20(0.005);
     this.quiet = playing && this.level < 0.32 ? this.quiet + 1 / FPS : 0;
   }
 }
@@ -581,8 +595,8 @@ export function drawTrail(px, trail, hb, t, f) {
   const x0 = hb.x - 1, cy = hb.y + 5, out = [];
   if (trail === 'rainbow') for (let i = 0; i < 6; i++) for (let k = 1; k < 32; k++) { const y = cy - 3 + i + Math.round(Math.sin((k + t * 10) * 0.25)); if (bayer(x0 - k, y) < 1.15 - k / 32) px.set(x0 - k, y, RAINBOW[i]); }
   if (trail === 'comet') for (let k = 1; k < 28; k++) for (let j = -2; j <= 2; j++) if (bayer(x0 - k, cy + j) < 1 - k / 28 - Math.abs(j) * 0.18) px.set(x0 - k, cy + j, k < 6 ? '#FFF1B0' : k < 15 ? '#F2B23E' : '#E2553A');
-  if (trail === 'sparkle' && f % 3 === 0) out.push({ x: x0 - 2, y: cy + Math.sin(t * 5) * 3, vx: -0.5, vy: Math.random() * 0.6 - 0.3, g: 0, life: 0, max: 14, c: Math.random() < 0.5 ? '#FFF6D8' : '#F2B23E', plus: true });
-  if (trail === 'notes' && f % 7 === 0) out.push({ x: x0 - 3, y: cy - 2, vx: -0.4, vy: -0.35, g: 0, life: 0, max: 30, c: RAINBOW[Math.floor(f / 7) % RAINBOW.length], note: true });
+  if (trail === 'sparkle' && TICK20 && f % 3 === 0) out.push({ x: x0 - 2, y: cy + Math.sin(t * 5) * 3, vx: -0.5, vy: Math.random() * 0.6 - 0.3, g: 0, life: 0, max: 14, c: Math.random() < 0.5 ? '#FFF6D8' : '#F2B23E', plus: true });
+  if (trail === 'notes' && TICK20 && f % 7 === 0) out.push({ x: x0 - 3, y: cy - 2, vx: -0.4, vy: -0.35, g: 0, life: 0, max: 30, c: RAINBOW[Math.floor(f / 7) % RAINBOW.length], note: true });
   return out;
 }
 export function drawAura(px, aura, hb, t, tall = 0) {
@@ -649,3 +663,333 @@ export function drawFlag(px, code, x, y, t = 0) {
   rows.forEach((row, j) => { for (let i = 0; i < 9; i++) px.set(x + i, y + j + (Math.floor(t * 4 + i * 0.5) % 4 === 0 && i > 2 ? 1 : 0), FC[row[i]]); });
   return true;
 }
+
+// ---------------------------------------------------------------- the glide
+
+// Everything in the scene moves by whole scene pixels, and a scene pixel is 2 or 3 CSS pixels (more of the screen's
+// own): at any frame rate the ground, walking 21 pixels a second, would jump 21 times a second, and a hop would go
+// through a handful of heights. Where the screen has the pixels for it, the scene draws into a Px3 (startScene picks
+// it, journey.js): it draws as Px does into buf (pixel for pixel the same picture), and each pixel also into hi, three
+// times finer, where a drawing asked for between two pixels lands a third of a pixel over: a draw at x = 10.4 lands at
+// 10⅓, a whole-pixel square of it still. Where the scene rounds a place itself, `sx` and `sy` (thirds) say how far,
+// set around each such thing (each layer from the camera, the city sign, walkers, a story's things, the radio's hop,
+// the sparks); null lets each drawing find its own. What flies goes six times finer still (fine(6), hi6). What the
+// scene writes into buf by hand (the sky, the wave, the reveal) reaches hi at sync(): mir holds what the drawing put
+// in buf, and a pixel of buf that differs from it was written by hand.
+/** v (its alpha its own) over e, opaque or not (the soft layer's shaded edges, Px3.softY). */
+function mix(v, e) {
+  const a = (v >>> 24) / 255, b = 1 - a, ea = e >>> 24, ch = k => Math.round(((v >>> k) & 255) * a + ((e >>> k) & 255) * b);
+  return ((Math.min(255, Math.round(a * 255 + ea * b)) << 24) | (ch(16) << 16) | (ch(8) << 8) | ch(0)) >>> 0;
+}
+export class Px3 extends Px {
+  constructor(w, h) {
+    super(w, h);
+    this.hi = new Uint32Array(w * h * 9); this.mir = new Uint32Array(w * h); this.sx = null; this.sy = null; this.op = null; this.sq = null;
+    this.k = 3; this.tgt = this.hi; this.hi6 = null; this.used6 = false; this.y6 = [1e9, -1]; this.no6 = false; this.cf = 0; this.only1 = false; this._nz = null;
+    this.sc = null; this.scf = 0; this.scb = [0, 0, -1, -1];
+  }
+  /** What flies: between fine(6) and fine(3) drawings go into hi6, six times finer than the scene's pixels (the
+   *  screen's own pixels on a phone, where a scene pixel is 6 of them), so something rising 7 pixels a second moves
+   *  40 times a second, not 7; sx, sy and at() count sixths then (k). compose() lays hi6 over hi; what's drawn after
+   *  them, in front, clears hi6 under it (_un6). Where the screen hasn't the pixels for sixths (no6), it stays in hi. */
+  fine(k) {
+    if (this.tgt === this.sc && this.sc) this.softEnd();
+    if (k === 6 && !this.no6) { this.hi6 ||= new Uint32Array(this.w * this.h * 36); this.k = 6; this.tgt = this.hi6; }
+    else { this.k = 3; this.tgt = this.hi; }
+  }
+  _un6(X, Y, n) {   // hi6 under n x n fine pixels of hi at (X, Y): clear, as they're drawn over what flies
+    const W6 = this.w * 6, H6 = this.h * 6, h6 = this.hi6, x0 = Math.max(0, X * 2), x1 = Math.min(W6, (X + n) * 2), y1 = Math.min(H6, (Y + n) * 2);
+    for (let y = Math.max(0, Y * 2); y < y1; y++) h6.fill(0, y * W6 + x0, y * W6 + Math.max(x0, x1));
+  }
+  /** Where a fine(6) drawing went, in sixths: in hi6 the rows compose() and clear6() go over; in the soft layer (sc)
+   *  the box softEnd() lays down. */
+  _mark6(X0, Y0, X1, Y1) {
+    if (this.tgt === this.sc && this.sc) { const b = this.scb; if (X0 < b[0]) b[0] = X0; if (Y0 < b[1]) b[1] = Y0; if (X1 > b[2]) b[2] = X1; if (Y1 > b[3]) b[3] = Y1; return; }
+    this.used6 = true; const y6 = this.y6; if (Y0 < y6[0]) y6[0] = Y0; if (Y1 > y6[1]) y6[1] = Y1;
+  }
+  /** Soft (SOFT): what's drawn next in fine(6) goes to yf (scene pixels; y the whole pixel it's drawn at), to the
+   *  sixth at or above it, and with SOFT on the rest, f of a sixth, too: its rows are laid down f of the way to the row
+   *  under them (softEnd), so its top and bottom edges shade by what part of a row they cover. Something slower than a
+   *  sixth a frame (the +n rising, a note's bob) then moves on every frame instead of every other one or so. */
+  softY(yf, y) {
+    const Y = yf * this.k;
+    if (this.k !== 6 || !globalThis.SOFT) { this.sy = Math.round(Y) - y * this.k; return; }
+    const F = Math.floor(Y), f = Y - F;
+    this.sy = F - y * 6;
+    if (f < 0.02) return;
+    this.sc ||= new Uint32Array(this.w * this.h * 36);
+    this.scf = f; this.scb[0] = this.scb[1] = 1e9; this.scb[2] = this.scb[3] = -1; this.tgt = this.sc;
+  }
+  softEnd() {
+    if (this.tgt !== this.sc || !this.sc) return;
+    this.tgt = this.hi6;
+    const b = this.scb; if (b[2] < 0) return;
+    const W6 = this.w * 6, H6 = this.h * 6, sc = this.sc, h6 = this.hi6, f = this.scf, g = 1 - f;
+    const x0 = Math.max(0, b[0]), x1 = Math.min(W6 - 1, b[2]), y0 = Math.max(0, b[1]), y1 = Math.min(H6 - 1, b[3]);
+    for (let Y = y0; Y <= Math.min(H6 - 1, y1 + 1); Y++) for (let X = x0; X <= x1; X++) {
+      const a = Y <= y1 ? sc[Y * W6 + X] : 0, u = Y > y0 ? sc[(Y - 1) * W6 + X] : 0;
+      if (!a && !u) continue;
+      let v = a;
+      if (a !== u) {
+        const wa = a ? g : 0, wu = u ? f : 0, s = wa + wu, ch = k => Math.round((((a >>> k) & 255) * wa + ((u >>> k) & 255) * wu) / s);
+        v = ((Math.round(s * 255) << 24) | (ch(16) << 16) | (ch(8) << 8) | ch(0)) >>> 0;
+      }
+      const o = Y * W6 + X, e = h6[o];
+      h6[o] = e && v >>> 24 < 255 ? mix(v, e) : v;
+    }
+    for (let Y = y0; Y <= y1; Y++) sc.fill(0, Y * W6 + x0, Y * W6 + x1 + 1);
+    this.used6 = true; const y6 = this.y6; if (y0 < y6[0]) y6[0] = y0; if (y1 + 1 > y6[1]) y6[1] = Math.min(H6 - 1, y1 + 1);
+  }
+  clear6() { if (this.used6) { const w6 = this.w * 6, y6 = this.y6; this.hi6.fill(0, Math.max(0, y6[0]) * w6, Math.min(this.h * 6, y6[1] + 1) * w6); this.used6 = false; y6[0] = 1e9; y6[1] = -1; } }
+  /** The picture the page shows: hi as it is (S 3), or six times finer (S 6): hi, each fine pixel 2 x 2, and over it
+   *  what flies. */
+  compose(out, S = 6) {
+    if (S === 3) { out.set(this.hi); return; }
+    const w3 = this.w * 3, h3 = this.h * 3, w6 = w3 * 2, hi = this.hi;
+    for (let y = 0; y < h3; y++) {
+      const r = y * w3, o = y * 2 * w6;
+      for (let x = 0; x < w3; x++) { const v = hi[r + x], q = o + x * 2; out[q] = out[q + 1] = v; }
+      out.copyWithin(o + w6, o, o + w6);
+    }
+    if (this.used6) { const h6 = this.hi6, y0 = Math.max(0, this.y6[0]) * w6, y1 = Math.min(h3 * 2, this.y6[1] + 1) * w6; for (let i = y0; i < y1; i++) { const v = h6[i]; if (v) out[i] = v >>> 24 === 255 ? v : mix(v, out[i]); } }
+  }
+  /** hi with what flies laid over it, three times finer (for the tests). */
+  flat3() {
+    const f = this.hi.slice();
+    if (this.used6) { const w3 = this.w * 3, w6 = w3 * 2, h6 = this.hi6; for (let i = 0; i < f.length; i++) { const v = h6[((i / w3) | 0) * 2 * w6 + (i % w3) * 2]; if (v) f[i] = v; } }
+    return f;
+  }
+  /** How far (thirds, or sixths in fine(6)) a drawing asked for at (x, y) lands from the whole pixel it rounds to. */
+  at(x, y) {
+    const k = this.k;
+    return [this.sx ?? Math.round(x * k) - Math.round(x) * k, this.sy ?? Math.round(y * k) - Math.round(y) * k];
+  }
+  _hi(i, j, v, ox, oy) {   // the fine pixels of (i, j), moved by (ox, oy) thirds (sixths)
+    const S = this.k, W3 = this.w * S, H3 = this.h * S, X = i * S + ox, Y = j * S + oy, hi = this.tgt;
+    if (S === 6) this._mark6(X, Y, X + 5, Y + 5);
+    if (S === 3 && X >= 0 && Y >= 0 && X <= W3 - 3 && Y <= H3 - 3) {
+      let k = Y * W3 + X;
+      hi[k] = hi[k + 1] = hi[k + 2] = v; k += W3; hi[k] = hi[k + 1] = hi[k + 2] = v; k += W3; hi[k] = hi[k + 1] = hi[k + 2] = v;
+      return;
+    }
+    for (let y = Math.max(0, Y); y < Math.min(H3, Y + S); y++) for (let x = Math.max(0, X); x < Math.min(W3, X + S); x++) hi[y * W3 + x] = v;
+  }
+  _put(i, j, v, ox, oy) {
+    if (i >= 0 && j >= 0 && i < this.w && j < this.h) { const k = j * this.w + i; this.buf[k] = v; this.mir[k] = v; }
+    if (this.only1) return;
+    this._hi(i, j, v, ox, oy);
+    if (this.used6 && this.k === 3) this._un6(i * 3 + ox, j * 3 + oy, 3);
+  }
+  // (moved, a pixel just off the picture can show part of itself at its edge: e is 1 then)
+  set(x, y, c) {
+    const [ox, oy] = this.op || this.at(x, y);
+    x = Math.round(x); y = Math.round(y);
+    if (x >= 0 && y >= 0 && x < this.w && y < this.h) this._put(x, y, col(c), ox, oy);
+    else if ((ox || oy) && c != null && !this.only1 && x >= -1 && y >= -1 && x <= this.w && y <= this.h) { this._hi(x, y, col(c), ox, oy); if (this.used6 && this.k === 3) this._un6(x * 3 + ox, y * 3 + oy, 3); }
+  }
+  rect(x, y, w, h, c) {
+    const v = col(c), [ox, oy] = this.op || this.at(x, y), e = ox || oy ? 1 : 0;
+    x = Math.round(x); y = Math.round(y);
+    const x1 = Math.min(this.w + e, x + w), y1 = Math.min(this.h + e, y + h);
+    for (let j = Math.max(-e, y); j < y1; j++) for (let i = Math.max(-e, x); i < x1; i++) this._put(i, j, v, ox, oy);
+  }
+  dither(x, y, w, h, c, density) {
+    const v = col(c), [ox, oy] = this.op || this.at(x, y), e = ox || oy ? 1 : 0;
+    x = Math.round(x); y = Math.round(y);
+    const x1 = Math.min(this.w + e, x + w), y1 = Math.min(this.h + e, y + h);
+    for (let j = Math.max(-e, y); j < y1; j++) for (let i = Math.max(-e, x); i < x1; i++) if (bayer(i, j) < density) this._put(i, j, v, ox, oy);
+  }
+  disc(cx, cy, r, c, density = 1) {
+    const v = col(c), [ox, oy] = this.op || this.at(cx, cy), e = ox || oy ? 1 : 0;
+    for (let j = Math.floor(cy - r); j <= cy + r; j++) for (let i = Math.floor(cx - r); i <= cx + r; i++) {
+      if ((i + 0.5 - cx) ** 2 + (j + 0.5 - cy) ** 2 <= r * r && i >= -e && j >= -e && i < this.w + e && j < this.h + e && (density >= 1 || bayer(i, j) < density)) this._put(i, j, v, ox, oy);
+    }
+  }
+  // a line, an arc and a sprite set their pixels one by one: each lands as the whole does
+  line(x0, y0, x1, y1, c, every) { const was = this.op; this.op = was || this.at(Math.round(x0), Math.round(y0)); super.line(x0, y0, x1, y1, c, every); this.op = was; }
+  arc(cx, cy, r, a0, a1, c, skip) { const was = this.op; this.op = was || this.at(cx, cy); super.arc(cx, cy, r, a0, a1, c, skip); this.op = was; }
+  sprite(rows, x, y, map, flip) { const was = this.op; this.op = was || this.at(x, y); super.sprite(rows, x, y, map, flip); this.op = was; }
+  blit(src, dx, dy = 0, mode = 0) {
+    const [ox, oy] = this.op || this.at(dx, dy), e = ox || oy ? 1 : 0;
+    dx = Math.round(dx); dy = Math.round(dy);
+    const x0 = Math.max(-e, dx), x1 = Math.min(this.w + e, dx + src.w);
+    const y0 = Math.max(-e, dy), y1 = Math.min(this.h + e, dy + src.h);
+    for (let y = y0; y < y1; y++) {
+      const so = (y - dy) * src.w;
+      for (let x = x0; x < x1; x++) {
+        const v = src.buf[so + (mode === 1 ? src.w - 1 - (x - dx) : x - dx)];
+        if (v) { if (this.sq) this._sq(x, y, v, ox, oy, this.sq); else this._put(x, y, v, ox, oy); }
+      }
+    }
+  }
+  /** A pixel of a squashed or stretched drawing (sq: kx, ky about ax, ay, in the scene's pixels; MOTION 2, not on by
+   *  default): in buf as it is, in hi its edges scaled to the nearest third, so the pixels next to it meet it with no gap. */
+  _sq(i, j, v, ox, oy, q) {
+    if (i >= 0 && j >= 0 && i < this.w && j < this.h) { const k = j * this.w + i; this.buf[k] = v; this.mir[k] = v; }
+    const ex = a => Math.round(q.ax * 3 + (a - q.ax) * 3 * q.kx) + ox, ey = a => Math.round(q.ay * 3 + (a - q.ay) * 3 * q.ky) + oy;
+    const W3 = this.w * 3, H3 = this.h * 3, X1 = Math.min(W3, ex(i + 1)), Y1 = Math.min(H3, ey(j + 1)), hi = this.hi;
+    for (let Y = Math.max(0, ey(j)); Y < Y1; Y++) for (let X = Math.max(0, ex(i)); X < X1; X++) { hi[Y * W3 + X] = v; if (this.used6) this._un6(X, Y, 1); }
+  }
+  /** A drawing between two of its poses (TWEEN). A, the pose of this moment, goes into buf as blit puts it, so the
+   *  1x picture is as it always was; in hi it is u (0 to 1) of the way to B, the next pose. kind 1 slides: a pixel that moves between the two (a foot, a cape's
+   *  edge) goes to its place in B a third of a pixel at a time, from the nearest one of its colour in A. kind 2
+   *  dissolves: B shows through A in the fine dots of the Bayer pattern, more of them as u grows. mode 1 mirrors. */
+  tween(A, B, u, dx, dy, kind, mode = 0) {
+    const [ox, oy] = this.op || this.at(dx, dy);
+    dx = Math.round(dx); dy = Math.round(dy);
+    const w = A.w, h = A.h, W = this.w, W3 = W * 3, H3 = this.h * 3, hi = this.hi;
+    const a = (x, y) => A.buf[y * w + (mode === 1 ? w - 1 - x : x)], b = (x, y) => B.buf[y * w + (mode === 1 ? w - 1 - x : x)];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const v = a(x, y), i = dx + x, j = dy + y;
+      if (v && i >= 0 && j >= 0 && i < W && j < this.h) { this.buf[j * W + i] = v; this.mir[j * W + i] = v; }
+    }
+    const X0 = dx * 3 + ox, Y0 = dy * 3 + oy;
+    const dot = (X, Y, v) => { if (X >= 0 && Y >= 0 && X < W3 && Y < H3) { hi[Y * W3 + X] = v; if (this.used6) this._un6(X, Y, 1); } };
+    const cell = (X, Y, v) => { for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) dot(X + i, Y + j, v); };
+    if (kind === 2) {
+      for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+        const va = a(x, y), vb = b(x, y);
+        if (!va && !vb) continue;
+        for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) {
+          const X = X0 + x * 3 + i, Y = Y0 + y * 3 + j, v = bayer(X, Y) < u ? vb : va;
+          if (v) dot(X, Y, v);
+        }
+      }
+      return;
+    }
+    const gone = [], come = [];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const va = a(x, y), vb = b(x, y);
+      if (va && vb) cell(X0 + x * 3, Y0 + y * 3, va === vb || u < 0.5 ? va : vb);   // under what slides: no holes
+      if (va && va !== vb) gone.push({ x, y, v: va });
+      if (vb && vb !== va) come.push({ x, y, v: vb });
+    }
+    for (const c of come) {
+      let best = null, bd = 6;
+      for (const g of gone) if (!g.used && g.v === c.v) { const d = (g.x - c.x) ** 2 + (g.y - c.y) ** 2; if (d < bd) { bd = d; best = g; } }
+      if (best) { best.used = true; cell(X0 + Math.round((best.x + (c.x - best.x) * u) * 3), Y0 + Math.round((best.y + (c.y - best.y) * u) * 3), c.v); }
+      else if (u >= 0.5 && !a(c.x, c.y)) cell(X0 + c.x * 3, Y0 + c.y * 3, c.v);
+    }
+    for (const g of gone) if (!g.used && u < 0.5 && !b(g.x, g.y)) cell(X0 + g.x * 3, Y0 + g.y * 3, g.v);
+  }
+  /** A puff of dust or smoke: in buf as disc() draws it at (x, y), whole pixels; in hi round (cx, cy) as it really
+   *  is, its edge to a third of a pixel (a sixth in fine(6)), so it grows and drifts a third at a time rather than a
+   *  pixel. Its dots stay a whole pixel each. */
+  discFine(x, y, cx, cy, r, c, density = 1) {
+    const v = col(c), W = this.w, H = this.h;
+    for (let j = Math.floor(y - r); j <= y + r; j++) for (let i = Math.floor(x - r); i <= x + r; i++) {
+      if ((i + 0.5 - x) ** 2 + (j + 0.5 - y) ** 2 <= r * r && i >= 0 && j >= 0 && i < W && j < H && (density >= 1 || bayer(i, j) < density)) { const k = j * W + i; this.buf[k] = v; this.mir[k] = v; }
+    }
+    const S = this.k, W3 = W * S, H3 = H * S, hi = this.tgt, Y1 = Math.min(H3 - 1, Math.ceil((cy + r) * S)), X1 = Math.min(W3 - 1, Math.ceil((cx + r) * S));
+    for (let Y = Math.max(0, Math.floor((cy - r) * S)); Y <= Y1; Y++) for (let X = Math.max(0, Math.floor((cx - r) * S)); X <= X1; X++) {
+      if (((X + 0.5) / S - cx) ** 2 + ((Y + 0.5) / S - cy) ** 2 <= r * r && (density >= 1 || bayer((X / S) | 0, (Y / S) | 0) < density)) { hi[Y * W3 + X] = v; if (S === 6) this._mark6(X, Y, X, Y); else if (this.used6) this._un6(X, Y, 1); }
+    }
+  }
+  /** A line that turns (a wheel's spoke, a windmill's sail): in buf from (x0, y0) to (x1, y1) in whole pixels; in
+   *  sixths (hi6) from (ex0, ey0) to (ex1, ey1) as they really are, a scene pixel at each step, each to a sixth of a
+   *  pixel, so it turns smoothly. */
+  lineFine(x0, y0, x1, y1, c, ex0, ey0, ex1, ey1) {
+    this.only1 = true; Px.prototype.line.call(this, x0, y0, x1, y1, c); this.only1 = false;
+    const was = this.k; this.fine(6);
+    const S = this.k, v = col(c), cf = this.cf || 0, n = Math.max(1, Math.round(Math.max(Math.abs(ex1 - ex0), Math.abs(ey1 - ey0))));
+    for (let i = 0; i <= n; i++) {
+      const X = Math.round((ex0 + (ex1 - ex0) * i / n + cf) * S), Y = Math.round((ey0 + (ey1 - ey0) * i / n) * S);
+      this._hi(0, 0, v, X, Y); if (S === 3 && this.used6) this._un6(X, Y, 3);
+    }
+    this.fine(was);
+  }
+  /** A passer-by u (0 to 1) of the way from their step to the next (TWEEN; the walk's steps go 0, 1, 2, 0). */
+  person(x, y, o, u) {
+    const A = new Px(10, 11), B = new Px(10, 11);
+    drawPerson(A, 2, 0, o); drawPerson(B, 2, 0, { ...o, step: ((o.step | 0) + 1) % 3 });
+    this.tween(A, B, u, Math.round(x) - 2, Math.round(y), globalThis.TWEEN);
+  }
+  /** What was written into buf by hand since the last sync, into hi, unmoved. */
+  sync() {
+    const b = this.buf, m = this.mir, w = this.w;
+    const k6 = this.k; this.k = 3; this.tgt = this.hi;
+    for (let k = 0; k < b.length; k++) if (b[k] !== m[k]) { m[k] = b[k]; const i = k % w, j = (k / w) | 0; this._hi(i, j, b[k], 0, 0); if (this.used6) this._un6(i * 3, j * 3, 3); }
+    this.fine(k6);
+  }
+  /** The journey's colour passes (post(), journey.js), on hi: a sepia place, muted, off air, the sleep timer's last
+   *  minutes, the shake at full volume. */
+  post3(J) {
+    this._post3(J, this.hi, 3);
+    if (this.used6) { this._post3(J, this.hi6, 6); if (J.shake > 0) { this.y6[0] -= 6; this.y6[1] += 6; } }
+  }
+  _post3(J, b, S) {   // (in hi6 a clear pixel stays clear: what's under it is in hi)
+    const w = this.w * S, clear = S === 6;
+    if (J.L.post === 'sepia') for (let i = 0; i < b.length; i++) {
+      if (clear && !b[i]) continue;
+      const v = b[i], r = v & 255, g = (v >> 8) & 255, bl = (v >> 16) & 255, L = r * 0.3 + g * 0.59 + bl * 0.11;
+      b[i] = ((clear ? v & 0xFF000000 : 0xFF000000) | (Math.min(255, bl * 0.6 + L * 0.29) << 16) | (Math.min(255, g * 0.6 + L * 0.38 + 3) << 8) | Math.min(255, r * 0.6 + L * 0.43 + 8)) >>> 0;
+    }
+    if (J.mono > 0.02) {
+      const m = J.mono;
+      for (let i = 0; i < b.length; i++) {
+        if (clear && !b[i]) continue;
+        const v = b[i], r = v & 255, g = (v >> 8) & 255, bl = (v >> 16) & 255, L = r * 0.3 + g * 0.59 + bl * 0.11;
+        b[i] = ((clear ? v & 0xFF000000 : 0xFF000000) | ((bl + (L - bl) * m) << 16) | ((g + (L - g) * m) << 8) | (r + (L - r) * m)) >>> 0;
+      }
+    }
+    if (J.dark > 0.02) {
+      const d = J.dark, hb = J.heroBox;
+      const x0 = hb ? hb.x - 3 : -1, x1 = hb ? hb.x + hb.w + 3 : -1, y0 = hb ? hb.y - 14 : -1, y1 = hb ? hb.y + hb.h + 3 : -1;
+      for (let i = 0; i < b.length; i++) {
+        if (clear && !b[i]) continue;
+        const x = ((i % w) / S) | 0, y = ((i / w) / S) | 0;
+        if (x >= x0 && x < x1 && y >= y0 && y < y1) continue;
+        const v = b[i], r = v & 255, g = (v >> 8) & 255, bl = (v >> 16) & 255, L = (r * 0.3 + g * 0.59 + bl * 0.11) * (1 - 0.5 * d);
+        b[i] = ((clear ? v & 0xFF000000 : 0xFF000000) | (Math.min(255, bl + (L + 6 - bl) * d) << 16) | ((g + (L - g) * d) << 8) | (r + (L - r) * d)) >>> 0;
+      }
+    }
+    if (J.sleepUntil) {
+      const left = (J.sleepUntil - Date.now()) / 1000;
+      if (left < 300) { const k = clamp(1 - left / 300) * 0.55, dark = col('#0B0A14'); for (let i = 0; i < b.length; i++) if ((!clear || b[i]) && bayer(((i % w) / S) | 0, ((i / w) / S) | 0) < k) b[i] = dark; }
+    }
+    // (up or down as journey.js decides it: the shake counts in fractions of a 20-a-second frame)
+    if (J.shake > 0 && !J.calm) { if (Math.ceil(J.shake - 1e-6) % 2) b.copyWithin(w * S, 0, b.length - w * S); else b.copyWithin(0, w * S); }
+  }
+}
+globalThis.Px3 = Px3;
+/** The pace of the screen. The scene draws at the screen's own rate, or a whole share of it, at most about 75 frames
+ *  a second (60 on a 60 or 120 Hz screen, 72 on a 144 Hz one), so the frames come evenly spaced. A screen that gives
+ *  fewer (a phone saving power gives a page 30 a second), or a computer that can't draw that often (`work`, the ms a
+ *  frame of the scene takes, more than 85% of a frame), gets a smaller share, down to 20, and so does a scene out of
+ *  sight (`most`, a rate): drawn less often than FPS, the steps sized for FPS (F20) would slow the whole scene down.
+ *  The frame loop (journey.js) calls this on each of the screen's frames. The screen's frame is the mean of the
+ *  quicker half of the last 30 gaps (a frame that ran long says nothing about the screen; Safari gives whole
+ *  milliseconds, 16 and 17 at 60), and a change waits a second. */
+const RATES = [24, 30, 48, 50, 60, 72, 75, 90, 100, 120, 144, 165, 240];
+let paceLast = 0, paceSince = 0, paceHz = 0;
+const gaps = [];
+globalThis.dalgaPace = (now, work = 0, most = 79) => {
+  const d = now - paceLast; paceLast = now;
+  if (!(d > 0 && d < 250)) { paceSince = now; return; }   // (a pause says nothing)
+  gaps.push(d);
+  if (gaps.length >= 30) {
+    gaps.sort((a, b) => a - b);
+    const q = 15000 / gaps.slice(0, 15).reduce((a, b) => a + b), near = RATES.reduce((m, r) => Math.abs(r - q) < Math.abs(m - q) ? r : m);
+    paceHz = Math.abs(near - q) < near * 0.06 ? near : q; gaps.length = 0;
+  }
+  if (!paceHz) return;
+  const cap = Math.min(most, work > 0 ? 850 / work : 79);
+  const want = Math.max(20, Math.round(paceHz / Math.max(1, Math.ceil(paceHz / cap - 0.02))));
+  globalThis.dalgaPaceSays = { hz: paceHz, work, cap, want };   // (for a look from the console)
+  if (Math.abs(want - FPS) <= FPS * 0.04) { paceSince = now; return; }
+  if (now - paceSince > 1000) { globalThis.dalgaSetFPS(want); paceSince = now; }
+};
+/** What the scene rounds to a whole pixel as it moves (a gondola, a carousel horse, a boat on the swell): what's
+ *  drawn next goes dx, dy (the place less its rounding) further, to a sixth of a pixel, on top of the camera's share
+ *  (cf, set for each chunk); dalgaNudge(px) puts back what was. Without the glide it does nothing. */
+globalThis.dalgaNudge = (px, dx, dy = 0) => {
+  if (!px.hi) return;
+  if (dx == null) { if (px._nz) { px.fine(px._nz[2]); px.sx = px._nz[0]; px.sy = px._nz[1]; px._nz = null; } return; }
+  if (!px._nz) px._nz = [px.sx, px.sy, px.k];
+  px.fine(6); px.sx = Math.round((dx + px.cf) * px.k); px.sy = Math.round(dy * px.k);
+};
+/** px.line, or with the glide a line that turns smoothly (Px3.lineFine): (ex0, ey0)-(ex1, ey1) as they really are. */
+globalThis.dalgaLine = (px, x0, y0, x1, y1, c, ex0, ey0, ex1, ey1) => px.hi ? px.lineFine(x0, y0, x1, y1, c, ex0, ey0, ex1, ey1) : px.line(x0, y0, x1, y1, c);
+/** drawPerson, or with the glide and TWEEN the walk between its steps: u is how far the step is to the next, null for
+ *  one that isn't walking. */
+globalThis.dalgaPerson = (px, x, y, o, u) => px.hi && globalThis.TWEEN && u != null && !o.sit && o.step != null ? px.person(x, y, o, u) : drawPerson(px, x, y, o);

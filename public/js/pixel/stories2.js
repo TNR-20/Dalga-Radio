@@ -8,9 +8,9 @@ import { STORIES } from './stories.js';
 
 const hit = (J, x, y, w, h, tap) => J.hits.push({ x, y, w, h, tap });
 const ahead = (J, d = 12, par = 1) => J.cam * par + J.W + d;
-const at = (J, wx, par = 1) => Math.round(wx - J.cam * par);
+const at = (J, wx, par = 1) => { const v = wx - J.cam * par, x = Math.round(v); if (globalThis.PX3) PX3.sx = Math.round(v * 3) - x * 3; return x; };
 const approach = (x, stop, soft = 36) => clamp((x - stop) / soft);
-const sec = s => Math.round(s * FPS);
+const sec = s => Math.round(s * 20);
 
 Object.assign(STORIES, {
   koi: {   // a pond in the temple garden; tap the water and the koi come for the crumbs
@@ -32,8 +32,8 @@ Object.assign(STORIES, {
         speed: 1,
         step(J) {
           const x = at(J, wx);
-          if (stopped < sec(14)) { st.speed = approach(x, stopX, 30); if (x - stopX < 4) stopped++; } else st.speed = 1;
-          crumbs = crumbs.filter(k => --k.life > 0);
+          if (stopped < sec(14)) { st.speed = approach(x, stopX, 30); if (x - stopX < 4) stopped += F20; } else st.speed = 1;
+          crumbs = crumbs.filter(k => (k.life -= F20) > 0);
           return x > -60;
         },
         ground(px, t) {
@@ -43,9 +43,9 @@ Object.assign(STORIES, {
           for (const k of crumbs) px.set(k.x, k.y, '#E8D8B0');
           for (const f of fish) {   // round and round, or straight for the nearest crumb
             const target = crumbs[0];
-            f.a += f.v * (target ? 2.5 : 1);
+            f.a += f.v * (target ? 2.5 : 1) * F20;
             let fx = cx + Math.cos(f.a) * 17 * f.r, fy = cy + Math.sin(f.a) * 2.6 * f.r;
-            if (target) { f.x += (target.x - f.x) * 0.08; f.y += (target.y - f.y) * 0.08; fx = f.x; fy = f.y; } else { f.x = fx; f.y = fy; }
+            if (target) { f.x += (target.x - f.x) * ease20(0.08); f.y += (target.y - f.y) * ease20(0.08); fx = f.x; fy = f.y; } else { f.x = fx; f.y = fy; }
             const dir = Math.cos(f.a + Math.PI / 2) * Math.sign(f.v) > 0 ? 1 : -1;
             px.rect(fx - 1, fy, 3, 1, f.c); px.set(fx - 1 - dir, fy, f.c);
             if (f.spot) px.set(fx, fy, '#E2302A');
@@ -74,8 +74,8 @@ Object.assign(STORIES, {
       return {
         step(J) {
           life++;
-          if (!flown && life > sec(20)) scare();
-          for (const b of birds) if (b.fly) { b.x += b.vx; b.y += b.vy; b.vy *= 0.99; }
+          life += F20 - 1; if (!flown && life > sec(20)) scare();
+          for (const b of birds) if (b.fly) { b.x += b.vx * F20; b.y += b.vy * F20; b.vy *= mul20(0.99); }
           return !flown || birds.some(b => b.y > -10 && b.x < J.W + 10);
         },
         ground(px, t) {
@@ -112,13 +112,13 @@ Object.assign(STORIES, {
       return {
         step(J) {
           life++;
-          if (stage === 'swing') { ang = -1.3 * Math.cos(life * 0.09); if (life > sec(3.4) && Math.abs(ang) < 0.15) stage = 'sit'; }
+          life += F20 - 1; if (stage === 'swing') { ang = -1.3 * Math.cos(life * 0.09); if (life > sec(3.4) && Math.abs(ang) < 0.15) stage = 'sit'; }
           else if (stage === 'sit' && life > sec(20)) give();
           else if (stage === 'give') {
-            banana.p += 0.04;
+            banana.p += 0.04 * F20;
             if (banana.p >= 1 && !banana.done) { banana.done = true; const hb = J.heroBox; J.giveNotes(3, hb ? hb.x + 4 : J.mx, hb ? hb.y - 4 : 40); J.cheer = 20; }
             if (banana.p > 1.2) stage = 'leave';
-          } else if (stage === 'leave') climb += 0.8;
+          } else if (stage === 'leave') climb += 0.8 * F20;
           return stage !== 'leave' || climb < 40;
         },
         front(px, t) {
@@ -164,12 +164,12 @@ Object.assign(STORIES, {
         step(J) {
           life++;
           if (feather && !done) {
-            feather.life++;
+            feather.life += F20;
             const hb = J.heroBox, tx = hb ? hb.x + 5 : J.mx, ty = hb ? hb.y - 2 : 50;
-            feather.x += (tx - feather.x) * 0.02 + Math.sin(feather.life * 0.15) * 0.6; feather.y += 0.35;
+            feather.x += (tx - feather.x) * ease20(0.02) + Math.sin(feather.life * 0.15) * 0.6 * F20; feather.y += 0.35 * F20;
             if (feather.y >= ty) { done = true; J.collect({ x: feather.x, y: feather.y, gold: true }); J.giveNotes(1, feather.x, feather.y); J.cheer = 20; }
           }
-          return pos().x < J.W + 30 || (feather && !done);
+          life += F20 - 1; return pos().x < J.W + 30 || (feather && !done);
         },
         sky(px, t) {
           const { x, y } = pos(), flap = Math.floor(t * 0.8) % 7 === 0 ? 1 : 0, K = '#1A1A1E';
@@ -199,7 +199,7 @@ Object.assign(STORIES, {
         lift: 0, fire: 0, speed: 0.7,
         step(J) {
           life++;
-          if (st.fire > 0) { st.fire--; st.lift = Math.min(1, st.lift + 0.014); } else st.lift = Math.max(0, st.lift - (top ? 0.004 : 0.0015));
+          life += F20 - 1; if (st.fire > 0) { st.fire = st.fire - F20 > 1e-6 ? st.fire - F20 : 0; st.lift = Math.min(1, st.lift + 0.014 * F20); } else st.lift = Math.max(0, st.lift - (top ? 0.004 : 0.0015) * F20);
           if (!top && st.lift >= 1) { top = true; J.line('burner_top'); const hb = J.heroBox; J.giveNotes(5, hb ? hb.x : J.mx, hb ? hb.y - 8 : 20); J.cheer = 30; }
           return life < sec(30) || st.lift > 0.02;
         },
@@ -221,13 +221,13 @@ Object.assign(STORIES, {
       return {
         step(J, c, e, t) {
           life++;
-          if (!gone && life > sec(24)) { gone = true; J.line('geese_end'); }
+          life += F20 - 1; if (!gone && life > sec(24)) { gone = true; J.line('geese_end'); }
           const hb = J.heroBox || { x: J.mx, y: 40 };
           birds.forEach((b, i) => {
             const rank = Math.ceil((i + 1) / 2), side = i % 2 ? 1 : -1;
             const tx = gone ? J.W + 40 + i * 6 : led ? hb.x - 6 - rank * 8 : J.W * 0.6 + (i % 3) * 9 + Math.sin(t + i) * 4;
             const ty = gone ? -20 : led ? hb.y + 2 + side * rank * 3 : 10 + (i >> 1) * 5;
-            b.x += (tx - b.x) * (gone ? 0.02 : 0.04); b.y += (ty - b.y) * 0.04;
+            b.x += (tx - b.x) * ease20(gone ? 0.02 : 0.04); b.y += (ty - b.y) * ease20(0.04);
           });
           return !gone || birds.some(b => b.x < J.W + 8 && b.y > -8);
         },
@@ -252,12 +252,12 @@ Object.assign(STORIES, {
         speed: 1,
         step(J) {
           const x = at(J, wx);
-          if (!done) { st.speed = approach(x, stopX, 36); if (x - stopX < 4 && ++stopped > sec(15)) { done = true; J.line('seals_end'); J.burst(x + 24, J.L.G + 3, 'splash', 12); } }
+          if (!done) { st.speed = approach(x, stopX, 36); if (x - stopX < 4 && (stopped += F20) > sec(15)) { done = true; J.line('seals_end'); J.burst(x + 24, J.L.G + 3, 'splash', 12); } }
           else st.speed = 1;
           for (const h of holes) {
-            if (h.hi > 0) h.hi--;
-            if (h.up > 0) h.up--;
-            else if (!done && --h.next <= 0) { h.up = sec(1.8); h.next = sec(rand(1, 3.5)); }
+            if (h.hi > 0) h.hi = h.hi - F20 > 1e-6 ? h.hi - F20 : 0;
+            if (h.up > 0) h.up = h.up - F20 > 1e-6 ? h.up - F20 : 0;
+            else if (!done && (h.next -= F20) <= 0) { h.up = sec(1.8); h.next = sec(rand(1, 3.5)); }
           }
           return x > -60;
         },
@@ -297,7 +297,7 @@ Object.assign(STORIES, {
       return {
         step(J) {
           life++;
-          for (const f of flowers) if (!f.rest) { f.x += f.vx; f.y += f.vy; f.vy += 0.06; if (f.vy > 0 && f.y > 56) { f.rest = true; f.y = 56 + Math.floor(rand(5)); } }
+          life += F20 - 1; for (const f of flowers) if (!f.rest) { f.x += f.vx * F20; f.y += f.vy * F20; f.vy += 0.06 * F20; if (f.vy > 0 && f.y > 56) { f.rest = true; f.y = 56 + Math.floor(rand(5)); } }
           return life < sec(16);
         },
         front(px) {
@@ -316,7 +316,7 @@ Object.assign(STORIES, {
       J.line('drop_start');
       const st = {
         boom: 0,
-        step(J, c, e) { life++; if (st.boom > 0) st.boom--; if (e.drop) st.poke(J); return life < sec(18) || st.boom > 0; },
+        step(J, c, e) { life += F20; if (st.boom > 0) st.boom = st.boom - F20 > 1e-6 ? st.boom - F20 : 0; if (e.drop) st.poke(J); return life < sec(18) || st.boom > 0; },
         sky() { hit(J, 0, 0, J.W, H, () => st.poke(J)); },
         poke(J) {
           if (st.boom > 6 || jumps >= 5) return;
@@ -342,8 +342,8 @@ Object.assign(STORIES, {
         speed: 1,
         step(J) {
           const x = at(J, wx);
-          if (!going) { st.speed = approach(x, stopX, 36); if (x - stopX < 4 && ++stopped > sec(14)) going = true; } else st.speed = 1;
-          for (const k of cats) if (k.purr > 0) k.purr--;
+          if (!going) { st.speed = approach(x, stopX, 36); if (x - stopX < 4 && (stopped += F20) > sec(14)) going = true; } else st.speed = 1;
+          for (const k of cats) if (k.purr > 0) k.purr = k.purr - F20 > 1e-6 ? k.purr - F20 : 0;
           return x > -60;
         },
         ground(px, t) {   // white steps going up to the right, a cat on each
@@ -374,8 +374,8 @@ Object.assign(STORIES, {
         speed: 1,
         step(J) {
           const x = at(J, wx);
-          if (!honey) { st.speed = approach(x, stopX, 36); if (x - stopX < 4 && ++stopped > sec(14)) ask(); }
-          else st.speed = ++honey > sec(3) ? 1 : 0;
+          if (!honey) { st.speed = approach(x, stopX, 36); if (x - stopX < 4 && (stopped += F20) > sec(14)) ask(); }
+          else st.speed = (honey += F20) > sec(3) ? 1 : 0;
           return x > -30;
         },
         ground(px, t) {
@@ -413,8 +413,8 @@ function holi(J) {   // clouds of coloured powder; every tap throws another one
     speed: 0.35,
     step(J) {
       life++;
-      if (life < sec(20) && Math.random() < 0.03) toss(rand(J.W * 0.45, J.W * 0.95), rand(J.L.G - 24, J.L.G - 8));
-      for (const cl of clouds) { cl.life++; cl.r = Math.min(cl.max, cl.r + 0.6); cl.y -= 0.12; }
+      life += F20 - 1; if (life < sec(20) && Math.random() < chance20(0.03)) toss(rand(J.W * 0.45, J.W * 0.95), rand(J.L.G - 24, J.L.G - 8));
+      for (const cl of clouds) { cl.life += F20; cl.r = Math.min(cl.max, cl.r + 0.6 * F20); cl.y -= 0.12 * F20; }
       clouds = clouds.filter(cl => cl.life < 70);
       return life < sec(22) || clouds.length > 0;
     },
@@ -449,9 +449,9 @@ function diwali(J) {   // a row of little clay lamps along the road; light them 
     speed: 1,
     step(J) {
       const x = at(J, wx);
-      if (!going) { st.speed = approach(x, stopX, 36); if (x - stopX < 4 && ++stopped > (all ? sec(17) : sec(15))) { going = true; while (!all) light(); } }
+      if (!going) { st.speed = approach(x, stopX, 36); if (x - stopX < 4 && (stopped += F20) > (all ? sec(17) : sec(15))) { going = true; while (!all) light(); } }
       else st.speed = 1;
-      for (const l of lamps) if (l.lit) l.lit++;
+      for (const l of lamps) if (l.lit) l.lit += F20;
       return x > -60;
     },
     ground(px, t, f, e) {
