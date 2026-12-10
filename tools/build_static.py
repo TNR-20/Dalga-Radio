@@ -114,6 +114,12 @@ ENTRY = "js/pixel/main.js"
 CACHE_HEADERS = ("# scripts and styles: their addresses change with their content (?v=, tools/build_static.py)\n"
                  "/js/*\n  Cache-Control: public, max-age=86400\n  Cloudflare-CDN-Cache-Control: max-age=600\n"
                  "/css/*\n  Cache-Control: public, max-age=86400\n  Cloudflare-CDN-Cache-Control: max-age=600\n")
+# Part of the version too: change it to give every script and style a fresh address without changing any of them.
+# That repairs browsers that kept a mixed set for the day: while a deploy spreads, Cloudflare can still answer a new
+# address with an old file (it serves by path and ignores ?v=), and where a module's exports changed the page breaks
+# ("does not provide an export named …", 2026-12-10, i18n.js and regionName). A deploy that only moves the addresses
+# is safe from the same slip, since its old and new files fit together.
+VERSION_SALT = "2026-12-10"
 
 
 def asset_files(out):
@@ -140,8 +146,9 @@ def version_assets(out):
     (CACHE_HEADERS says why not longer). The pages themselves stay max-age=0, so they always point at the current
     files. Every page that runs the app also lists the app's modules as modulepreload, so the browser fetches them
     all at once instead of discovering them three imports deep. server.py serves public/ as it is: none of this
-    applies there. The cache rules are part of the version too, so changing them gives every file a fresh address."""
-    digest = hashlib.sha256(CACHE_HEADERS.encode())
+    applies there. The cache rules and VERSION_SALT are part of the version too, so changing them gives every file a
+    fresh address."""
+    digest = hashlib.sha256((CACHE_HEADERS + VERSION_SALT).encode())
     for path in asset_files(out):
         digest.update(os.path.relpath(path, out).replace(os.sep, "/").encode())
         with open(path, "rb") as fh:
