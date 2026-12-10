@@ -456,6 +456,15 @@ def clip(text, limit=160):
     return cut + "…"
 
 
+def ui_text(key, lang):
+    """A line of the app's own text (public/js/i18n.js for English, public/js/lang/<lang>.js for the others)."""
+    path = os.path.join(server.PUBLIC, "js", "i18n.js" if lang == "en" else os.path.join("lang", f"{lang}.js"))
+    with open(path, encoding="utf-8") as fh:
+        found = re.search(rf"^\s*{key}: '((?:[^'\\]|\\.)*)',", fh.read(), re.M)
+    assert found, f"no {key} in {path}"
+    return found.group(1).replace("\\'", "'")
+
+
 def fit(options, limit=TITLE_MAX, **values):
     """The first of `options` (templates, longest wording first) that fits `limit` once filled in; else the last."""
     for option in options:
@@ -944,13 +953,15 @@ class Writer:
         self.hashes = {}     # address -> hash of what search engines read there (for the sitemap's lastmod)
 
     def page(self, path, *, lang, title, desc, about_html, alternates=None, route=None, ld=(), h1=None,
-             robots=None, file=None, sitemap=True, ads=True, doc=False):
+             robots=None, file=None, sitemap=True, ads=True, doc=False, flags=()):
         if path:   # the page's own text, not the app around it (that changes with every release) nor the route's
             # stream addresses (some carry a token that changes daily)
             text = json.dumps([title, desc, h1, about_html, list(ld), alternates], ensure_ascii=False, sort_keys=True)
             self.hashes[path] = hashlib.sha256(text.encode()).hexdigest()[:12]
         page = self.template
-        page = page.replace('<html lang="en"', f'<html lang="{lang}"' + (f' data-page-lang="{lang}"' if lang != "en" else ""), 1)
+        # flags: what the app will show at once, so css/pixel.css keeps the room for it (data-station, data-guide, ...)
+        page = page.replace('<html lang="en"', f'<html lang="{lang}"' + (f' data-page-lang="{lang}"' if lang != "en" else "")
+                            + "".join(f" data-{f}" for f in flags), 1)
         page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <base href="/">', 1)
         page = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", page, count=1, flags=re.S)
         page = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', page, count=1)
@@ -993,6 +1004,11 @@ class Writer:
             page = page.replace(player_h1, '<h2 class="station" id="stationName" dir="auto">Dalga</h2>', 1)
             about_html, found = re.subn(r'<h2 id="aboutTitle">(.*?)</h2>', r'<h1 id="aboutTitle">\1</h1>', about_html, count=1)
             assert found == 1, "no about heading to make the page's <h1>"
+            # the player's line says "Pick any station below…" from the start (the app writes the same words), so
+            # it doesn't push the page down when the app starts: on phones it takes two lines
+            line = '<p class="line" id="line" dir="auto"></p>'
+            assert line in page
+            page = page.replace(line, f'<p class="line" id="line" dir="auto">{esc(ui_text("pickHint", lang))}</p>', 1)
         if (doc or not ads) and 'id="consentBtn"' not in about_html:
             # no ad boxes here (the 404 and the about pages), so no ad script either; the account tag stays.
             # The privacy pages keep it: their button reopens Google's consent message, which comes with it.
@@ -1183,6 +1199,7 @@ def write(out, site, handpicked, limit=None):
                 w.page(alts[lang], lang=lang, title=fit(L["station_title"], name=title_name(name), live=live, country=country),
                        desc=desc, about_html=about(inner), alternates=alts if len(langs) > 1 else None,
                        ld=[crumbs_ld(trail, w.site), station_ld(s, c, row, w.site + alts[lang], lang)], h1=name,
+                       flags=["station"] + (["guide", "small"] if guide else ["small"] if song else []),
                        route={"station": route_st, **({"lang": lang} if lang != "en" else {})})
                 pages += 1
 

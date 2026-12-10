@@ -488,6 +488,7 @@ svg { display: block; flex: none; }
 .place-here { cursor: default; }   /* the first tab's country: a label, not a button */
 .place-here:hover { background: none; }
 .tab-home { max-width: 13em; overflow: hidden; text-overflow: ellipsis; }
+.tab-home:empty { min-width: 4em; }   /* room for a typical country name until app.js writes it: the other tabs barely move */
 .cc {
   display: inline-flex;
   align-items: center;

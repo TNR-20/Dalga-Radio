@@ -63,7 +63,8 @@ export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speak
     if (skyNow() !== cap.sky) placeCap();
     cap.watch = setTimeout(follow, 300);
   }
-  /** Put the bubble beside the radio's head, inside the scene, never over the radio itself. */
+  /** Put the bubble beside the radio's head, inside the scene, never over the radio itself. It moves by --cap-x and
+   *  --cap-y (a CSS translate, css/pixel.css): moved with left and top it counted as the page jumping (layout shift). */
   function placeCap() {
     if (!cap.showing) return;
     const el = cap.el, hb = hero();
@@ -74,11 +75,11 @@ export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speak
       const nb = notes, chip = nb.offsetWidth > 0;
       el.classList.remove('tail-down'); el.classList.add('no-tail');
       el.style.maxWidth = `${(chip ? nb.offsetLeft - 8 : W - 6) - 12}px`;
-      el.style.left = '6px';
+      el.style.setProperty('--cap-x', '6px');
       let top = chip ? nb.offsetTop - 3 : 6;
       const sg = sign?.();   // a sign high up (space, under the sea) would be covered: the bubble goes to the bottom edge
       if (sg && canvas.offsetWidth && top + el.offsetHeight + 4 > canvas.offsetTop + sg.top * canvas.offsetWidth / sg.W) top = Hh - el.offsetHeight - 12;
-      el.style.top = `${top}px`;
+      el.style.setProperty('--cap-y', `${top}px`);
       cap.placed = true;
       return;
     }
@@ -86,7 +87,7 @@ export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speak
       if (!cap.placed) {   // for now: top left, under the notes counter
         const nb = notes;
         el.classList.remove('tail-down'); el.classList.add('no-tail');
-        el.style.maxWidth = `${Math.min(W - 30, cw)}px`; el.style.left = '12px'; el.style.top = `${nb.offsetTop + nb.offsetHeight + 6}px`;
+        el.style.maxWidth = `${Math.min(W - 30, cw)}px`; el.style.setProperty('--cap-x', '12px'); el.style.setProperty('--cap-y', `${nb.offsetTop + nb.offsetHeight + 6}px`);
       }
       clearTimeout(cap.retry);
       cap.retry = setTimeout(placeCap, 300);
@@ -105,7 +106,7 @@ export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speak
     if (room < 230) {   // a narrow scene: above the radio, across the width, the tail pointing down at it
       const tryAbove = maxW => {
         el.style.maxWidth = `${Math.min(maxW, cw)}px`;
-        el.style.left = '12px';
+        el.style.setProperty('--cap-x', '12px');
         const h = el.offsetHeight, w = el.offsetWidth;
         return { w, top: Math.round(head - 8 * k - h - 14) };
       };
@@ -113,26 +114,26 @@ export function makeCaptions({ el, wrap, canvas, notes, live, hero, speak: speak
       if (hitsNotes(12, a.top, a.w) && nLeft - 18 >= 150) a = tryAbove(nLeft - 18);   // narrower, to the left of the counter
       if (a.top >= 4 && !hitsNotes(12, a.top, a.w)) {
         el.classList.add('tail-down');
-        el.style.top = `${a.top}px`;
+        el.style.setProperty('--cap-y', `${a.top}px`);
         el.style.setProperty('--tail-x', `${Math.round(Math.max(14, Math.min(a.w - 24, mid - 15)))}px`);
         return;
       }
       if (room < 150) {   // no room above or beside: across the top, under the counter
         el.classList.add('no-tail');
         el.style.maxWidth = `${Math.min(W - 30, cw)}px`;
-        el.style.top = `${nBottom}px`;
+        el.style.setProperty('--cap-y', `${nBottom}px`);
         return;
       }
     }
     el.style.maxWidth = `${Math.min(340, room, cw)}px`;
-    el.style.left = `${left}px`;
+    el.style.setProperty('--cap-x', `${left}px`);
     let h = el.offsetHeight, w = el.offsetWidth;
     let top = Math.round(Math.max(10, Math.min(head - 26, Hh - h - 12)));
     if (hitsNotes(left, top, w)) {
       if (nLeft - left >= 180) { el.style.maxWidth = `${Math.min(nLeft - left, cw)}px`; h = el.offsetHeight; top = Math.round(Math.max(10, Math.min(head - 26, Hh - h - 12))); }
       else top = Math.min(Math.max(top, nBottom), Hh - h - 8);
     }
-    el.style.top = `${top}px`;
+    el.style.setProperty('--cap-y', `${top}px`);
     el.style.setProperty('--tail', `${Math.round(Math.max(8, Math.min(h - 22, head - top + 2)))}px`);
   }
   function speak(c, label) {

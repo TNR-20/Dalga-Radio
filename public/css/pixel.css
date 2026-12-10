@@ -4,10 +4,24 @@
    sprite records, and a scene canvas that moves with the music.
    ========================================================================= */
 
+/* Until the web fonts arrive (Google Fonts, display=swap) the page shows a local font sized to take the same room:
+   Arial, Helvetica, Roboto or Liberation Sans scaled to the width of Jersey 10, Rubik or Pixelify Sans, with their
+   heights (each font's ascent and descent over its size-adjust; measured 2026-12-10). So nothing moves when the
+   real fonts swap in (layout shift); the look is the same. */
+@font-face { font-family: "Jersey 10 fallback"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto"), local("Roboto-Regular"), local("Liberation Sans"); size-adjust: 76.1%; ascent-override: 105.6%; descent-override: 35.2%; line-gap-override: 0%; }
+@font-face { font-family: "Rubik fallback"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto"), local("Roboto-Regular"), local("Liberation Sans"); size-adjust: 102.7%; ascent-override: 91.0%; descent-override: 24.3%; line-gap-override: 0%; }
+@font-face { font-family: "Rubik fallback"; font-weight: 500; src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto"), local("Roboto-Regular"), local("Liberation Sans"); size-adjust: 106.5%; ascent-override: 87.8%; descent-override: 23.5%; line-gap-override: 0%; }
+@font-face { font-family: "Rubik fallback"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Helvetica-Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 102.0%; ascent-override: 91.7%; descent-override: 24.5%; line-gap-override: 0%; }
+@font-face { font-family: "Rubik fallback"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Helvetica-Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 103.8%; ascent-override: 90.1%; descent-override: 24.1%; line-gap-override: 0%; }
+@font-face { font-family: "Pixelify Sans fallback"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto"), local("Roboto-Regular"), local("Liberation Sans"); size-adjust: 106.9%; ascent-override: 86.1%; descent-override: 26.2%; line-gap-override: 0%; }
+@font-face { font-family: "Pixelify Sans fallback"; font-weight: 500; src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Roboto"), local("Roboto-Regular"), local("Liberation Sans"); size-adjust: 108.0%; ascent-override: 85.2%; descent-override: 25.9%; line-gap-override: 0%; }
+@font-face { font-family: "Pixelify Sans fallback"; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Helvetica-Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 102.7%; ascent-override: 89.6%; descent-override: 27.3%; line-gap-override: 0%; }
+@font-face { font-family: "Pixelify Sans fallback"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"), local("Helvetica-Bold"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold"); size-adjust: 103.8%; ascent-override: 88.6%; descent-override: 27.0%; line-gap-override: 0%; }
+
 [data-skin="pixel"] {
-  --f-display: "Jersey 10", "Pixelify Sans", monospace;
-  --f-ui: "Pixelify Sans", system-ui, sans-serif;
-  --f-tag: "Pixelify Sans", system-ui, sans-serif;   /* small labels: readable, never tiny pixel capitals */
+  --f-display: "Jersey 10", "Jersey 10 fallback", "Pixelify Sans", monospace;
+  --f-ui: "Pixelify Sans", "Pixelify Sans fallback", system-ui, sans-serif;
+  --f-tag: "Pixelify Sans", "Pixelify Sans fallback", system-ui, sans-serif;   /* small labels: readable, never tiny pixel capitals */
   /* a rectangle with one-pixel stepped corners */
   --notch: polygon(3px 0, calc(100% - 3px) 0, calc(100% - 3px) 3px, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px),
     calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0 calc(100% - 3px), 0 3px, 3px 3px);
@@ -160,6 +174,7 @@
 [data-skin="pixel"] .scene-cap {
   position: absolute;
   left: 0; top: 0;
+  translate: var(--cap-x, 0) var(--cap-y, 0);   /* where overlays.js puts it (placeCap) */
   z-index: 2;
   width: max-content;
   max-width: min(340px, calc(100% - 24px));
@@ -207,6 +222,23 @@
 [data-skin="pixel"] #nextName { text-align: right; }
 [data-skin="pixel"] #nextName::after { content: " ›"; }
 [data-skin="pixel"] .scene { display: block; image-rendering: pixelated; image-rendering: crisp-edges; cursor: pointer; touch-action: manipulation; }
+/* the size the scene's script gives the canvas (journey.js, resize: 80 rows of 2 or 3 pixels, 3 once the frame is
+   420 px wide), held from the first paint so the canvas doesn't jump from the browser's 300 x 150 when it starts */
+[data-skin="pixel"] .scene-wrap { container-type: inline-size; }
+[data-skin="pixel"] .scene { width: 100%; height: 160px; }
+@container (min-width: 420px) { [data-skin="pixel"] .scene { height: 240px; } }
+
+/* The player's rows are filled in by the app after its scripts run; until then each keeps the room it will take, so
+   the tabs and shelves below don't move (layout shift). The song line always has words; a station's page (and a
+   returning listener's last station: <html data-station>, from tools/seo.py and the head script) has the favorite
+   button and the names beside Next and Previous; data-guide and data-small say a program guide or song titles come.
+   The app takes each flag away once its row is drawn or isn't coming (app.js boot, pixel/main.js stationNames). */
+[data-skin="pixel"] #line:empty { display: block; min-height: 1.3em; min-height: 1lh; }
+[data-skin="pixel"] .peek { min-height: 1.25em; }
+[data-skin="pixel"][data-station] #favBtn[hidden] { display: inline-flex !important; visibility: hidden; }
+[data-skin="pixel"][data-station] #peek[hidden] { display: flex !important; visibility: hidden; }
+[data-skin="pixel"][data-guide] #bar[hidden] { display: block !important; visibility: hidden; }
+[data-skin="pixel"][data-small] #small:empty { display: block; min-height: 1.5em; min-height: 1lh; }
 [data-skin="pixel"] .player .px-disc { width: 192px; height: 192px; image-rendering: pixelated; image-rendering: crisp-edges; }
 
 [data-skin="pixel"] .tag { font: 600 14px/1 var(--f-tag); letter-spacing: 0; text-transform: none; }
@@ -553,7 +585,7 @@
 }
 
 /* Readable text: everything but the logo and the big titles in a plain font */
-[data-skin="pixel"][data-text="readable"] { --f-ui: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif; --f-tag: "Rubik", system-ui, sans-serif; }
+[data-skin="pixel"][data-text="readable"] { --f-ui: "Rubik", "Rubik fallback", system-ui, -apple-system, "Segoe UI", sans-serif; --f-tag: "Rubik", "Rubik fallback", system-ui, sans-serif; }
 
 /* Text size: the whole page grows, like the browser's own zoom */
 [data-skin="pixel"][data-size="l"] { zoom: 1.12; }
