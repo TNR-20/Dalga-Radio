@@ -20,7 +20,8 @@
 //   fav       { fav }: the station is a favorite (turning true floats a heart balloon)
 //   sleep     { until: ms since 1970 | null }: the sleep timer (nightcap, the last five minutes get darker)
 //   notes     { count }   outfit { outfit: { slot: item id | 'none' } }   seen { seen: [place, …] (oldest first) }
-//   display   { theme: 'light' | 'dark', motion: 'full' | 'calm' | 'still', text: 'readable' | 'pixel', size: 'm' |
+//   display   { theme: 'light' | 'dark', motion: 'full' | 'calm' ('still' reads as 'calm'), fps: 60 | 30 (the most frames a
+//             second; default 60), text: 'readable' | 'pixel', size: 'm' |
 //             'l' | 'xl', contrast, speak (read captions aloud in the page; default off: the app announces them),
 //             chip (show the notes counter; default on), scale (scene pixel size in points; default 2, 3 from 420 wide) }
 //   lang      { lang: 'tr' }   visible { on }: false stops the frames (scrolled away, another tab)
@@ -67,10 +68,12 @@ addEventListener('unhandledrejection', e => send('error', { message: String(e.re
 const S = {
   station: null, track: null, program: null, state: 'idle', fav: false, sleep: null,
   volume: 0.8, muted: false, notes: 0, outfit: {}, seen: [], visible: true, flagBase: '',
-  display: { theme: 'dark', motion: 'full', text: 'readable', size: 'm', contrast: false, speak: false, chip: true, scale: 0 },
+  display: { theme: 'dark', motion: 'full', fps: 60, text: 'readable', size: 'm', contrast: false, speak: false, chip: true, scale: 0 },
   audio: { spectrum: null, sampleRate: 48000, at: -1e9 },
   pick: null,   // { key, choice }: the brain's place for one song
 };
+/** Full or Calm: a Still sent before is Calm now, anything else Full. */
+const motionOf = () => (S.display.motion === 'calm' || S.display.motion === 'still' ? 'calm' : 'full');
 const keyOf = (station, track, program) => `${station?.id || ''}|${songText({ track }) || program?.title || ''}`;
 
 const player = {
@@ -110,7 +113,7 @@ const captions = makeCaptions({
 });
 const showOffAir = makeOffAir({ wrap, roll: () => send('action', { action: 'random' }) });
 const roulette = makeRoulette({
-  wrap, motion: () => S.display.motion, country: code => words.country(code), speak: () => S.display.speak, live: $('capLive'),
+  wrap, motion: motionOf, country: code => words.country(code), speak: () => S.display.speak, live: $('capLive'),
   flag: code => (S.flagBase ? `${S.flagBase}${code.toLowerCase()}.svg` : FLAG_SVG(code)),
 });
 
@@ -121,7 +124,7 @@ function applyDisplay() {
   set('text', d.text === 'pixel' ? null : 'readable');
   set('size', d.size === 'l' || d.size === 'xl' ? d.size : null);
   set('contrast', d.contrast ? 'high' : null);
-  h.dataset.motion = ['full', 'calm', 'still'].includes(d.motion) ? d.motion : 'full';
+  h.dataset.motion = motionOf();
   wrap.classList.toggle('no-chip', d.chip === false);
   dispatchEvent(new Event('resize'));   // the canvas may take another scale; the bubble finds the radio again
 }
@@ -214,7 +217,8 @@ function start() {
       words, count: renderNotes,
       revealing: on => { wrap.classList.toggle('revealing', on); send('revealing', { on }); },
       quiet: on => captions.hold(on),
-      motion: () => S.display.motion,
+      motion: motionOf,
+      fps: () => (S.display.fps === 30 ? 30 : 60),
       offAir: st => { showOffAir(st); send('offAir', { station: st?.id || null }); },
       resting: () => false,
       paused: () => !S.visible,

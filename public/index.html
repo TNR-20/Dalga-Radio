@@ -27,7 +27,7 @@
         if (d.text !== 'pixel') h.dataset.text = 'readable';   // readable text unless Pixel was chosen
         if (d.size === 'l' || d.size === 'xl') h.dataset.size = d.size;
         if (d.contrast) h.dataset.contrast = 'high';
-        if (d.motion) h.dataset.motion = d.motion;
+        if (d.motion) h.dataset.motion = d.motion === 'full' ? 'full' : 'calm';   // (a Still saved before is Calm now)
         if (localStorage.getItem('dalga:last')) h.dataset.station = '';   // the last station comes back: its rows keep their room (css/pixel.css)
       } catch (e) {}
     })();
@@ -233,9 +233,12 @@
     <div class="disp-seg" data-setting="motion">
       <button type="button" data-value="full" data-i18n="dispFull">Full</button>
       <button type="button" data-value="calm" data-i18n="dispCalm">Calm</button>
-      <button type="button" data-value="still" data-i18n="dispStill">Still</button>
     </div>
     <p class="disp-hint" id="motionHint"></p>
+    <div class="disp-seg" data-setting="fps" role="group" data-i18n-aria="dispFrameRate">
+      <button type="button" data-value="60" data-i18n="dispFps60">60 fps</button>
+      <button type="button" data-value="30" data-i18n="dispFps30">30 fps</button>
+    </div>
   </div>
   <div class="disp-switches">
     <label class="disp-switch"><span class="disp-sw-text"><span data-i18n="dispContrast">High contrast</span><small data-i18n="dispContrastSub">Black, white and yellow</small></span><input type="checkbox" role="switch" data-setting="contrast"><span class="disp-knob" aria-hidden="true"></span></label>

@@ -68,7 +68,8 @@
     </fieldset>
     <fieldset><legend>Display and language</legend>
       <select id="theme"><option>dark</option><option>light</option></select>
-      <select id="motion"><option>full</option><option>calm</option><option>still</option></select>
+      <select id="motion"><option>full</option><option>calm</option></select>
+      <select id="fps"><option value="60">60 fps</option><option value="30">30 fps</option></select>
       <select id="text"><option>readable</option><option>pixel</option></select>
       <select id="size"><option>m</option><option>l</option><option>xl</option></select>
       <select id="scale"><option value="0">scale auto</option><option value="2">scale 2</option><option value="3">scale 3</option><option value="4">scale 4</option></select>
@@ -131,7 +132,7 @@ const markState = () => document.querySelectorAll('[data-state]').forEach(b => b
 markState();
 
 const display = () => ({
-  theme: $('theme').value, motion: $('motion').value, text: $('text').value, size: $('size').value, scale: +$('scale').value,
+  theme: $('theme').value, motion: $('motion').value, fps: +$('fps').value, text: $('text').value, size: $('size').value, scale: +$('scale').value,
   contrast: $('contrast').checked, speak: $('speak').checked, chip: $('chip').checked,
 });
 function init() {
@@ -176,7 +177,7 @@ $('fav').onchange = () => { app.fav = $('fav').checked; send({ type: 'fav', fav:
 document.querySelectorAll('[data-sleep]').forEach(b => { b.onclick = () => { const m = +b.dataset.sleep; app.sleep = m ? Date.now() + m * 60000 : null; send({ type: 'sleep', until: app.sleep }); }; });
 $('sendNotes').onclick = () => { app.notes = +$('notes').value; send({ type: 'notes', count: app.notes }); };
 $('outfit').onchange = () => { const v = $('outfit').value; if (!v) app.outfit = {}; else { const [slot, id] = v.split(':'); app.outfit = { ...app.outfit, [slot]: id }; } send({ type: 'outfit', outfit: app.outfit }); };
-for (const id of ['theme', 'motion', 'text', 'size', 'scale', 'contrast', 'speak', 'chip']) $(id).onchange = () => send({ type: 'display', ...display() });
+for (const id of ['theme', 'motion', 'fps', 'text', 'size', 'scale', 'contrast', 'speak', 'chip']) $(id).onchange = () => send({ type: 'display', ...display() });
 $('lang').onchange = () => send({ type: 'lang', lang: $('lang').value });
 $('visible').onchange = () => send({ type: 'visible', on: $('visible').checked });
 $('askHero').onclick = () => send({ type: 'ask', what: 'hero' });
