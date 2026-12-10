@@ -11,11 +11,11 @@ its own title, description, canonical address and language alternates, and a sho
     /radio/<country>/              a country's stations      /tr/radyo/<ülke>/          the same, in Turkish
     /radio/<country>/<station>/    one station               /tr/radyo/turkiye/<istasyon>/  Turkish stations, in Turkish
 
-Spanish, Portuguese, Swedish, Arabic, French, German, Italian, Dutch and Japanese the same way under /es/, /pt/, /sv/,
-/ar/, /fr/, /de/, /it/, /nl/ and /ja/ (/es/radio/<país>/), with station pages for the stations of the countries that speak them
-(/es/radio/colombia/<emisora>/, /pt/radio/brasil/…, /ar/radio/egypt/…, /fr/radio/france/…, /de/radio/oesterreich/…). Each language: its line in T, GENRE and PREFIX/RADIO, its country names
-(data/country_names.json), and COUNTRY_LANG for the countries whose stations get pages in it. A station's address
-ends the same in every language.
+The app's other languages the same way under /<lang>/ (OTHER_LANGS: /es/radio/<país>/, /ja/radio/japan/), with
+station pages for the stations of the countries that speak them (/es/radio/colombia/<emisora>/, /pt/radio/brasil/…,
+/ar/radio/egypt/…, /de/radio/oesterreich/…). Each language: its line in T and GENRE, its name in LANG_NAME and
+OTHER_LANGS, its country names (data/country_names.json), and COUNTRY_LANG for the countries whose stations get pages
+in it. A station's address ends the same in every language.
 
 Station pages: every hand-picked station, plus each country's most listened directory
 stations (TOP_STATIONS) that play in a browser (https), plus the pages earlier builds made whose station is still
@@ -145,6 +145,12 @@ GENRE = {   # hand-picked genre keys -> words
            "eclectic": "いろいろな音楽", "classical": "クラシック", "world": "ワールドミュージック",
            "electronic": "エレクトロニック", "folk": "フォーク", "chill": "チル", "hiphop": "ヒップホップ", "dance": "ダンス",
            "oldies": "オールディーズ", "turkish-classical": "トルコ古典音楽", "arabesk": "アラベスク"},
+    "ko": {"pop": "팝", "talk": "토크", "jazz": "재즈", "news": "뉴스", "rock": "록", "eclectic": "다양한 음악",
+           "classical": "클래식", "world": "월드 뮤직", "electronic": "일렉트로닉", "folk": "포크", "chill": "칠아웃",
+           "hiphop": "힙합", "dance": "댄스", "oldies": "올디스", "turkish-classical": "터키 고전 음악", "arabesk": "아라베스크"},
+    "zh": {"pop": "流行", "talk": "谈话", "jazz": "爵士", "news": "新闻", "rock": "摇滚", "eclectic": "多元音乐",
+           "classical": "古典音乐", "world": "世界音乐", "electronic": "电子音乐", "folk": "民谣", "chill": "轻松音乐",
+           "hiphop": "嘻哈", "dance": "舞曲", "oldies": "怀旧金曲", "turkish-classical": "土耳其古典音乐", "arabesk": "阿拉伯风"},
 }
 
 T = {
@@ -883,9 +889,122 @@ T = {
         "home": "ホーム",
         "ad_label": "広告",
     },
+    # Korean as the app speaks it (public/js/lang/ko.js: 해요체, 방송국). Measured like Japanese (wide), English country
+    # addresses. No particle follows {name}, {country} or {place} where its form would depend on the last sound
+    # (을/를, 이/가, 은/는): only 의 and 에서, which never change.
+    "ko": {
+        "locale": "ko_KR",
+        "wide": True, "en_slugs": True,
+        "thousands": ",", "and": ", ",
+        "place_in_parens": True,
+        "home_title": f"{SITE_NAME} — 전 세계 라디오 무료 실시간 듣기",
+        "home_desc": ("{n}개국 라디오를 픽셀 아트 플레이어로 실시간 재생해요. 방송국을 고르면 편성표와 지금 나오는 곡도 "
+                      "보여 줘요. 설치 없이 무료예요."),
+        "home_h2": "전 세계 라디오를 실시간으로",
+        "home_p": ("Dalga Playful Radio는 {n}개국 라디오 방송국을 각 방송국의 스트림에서 바로 재생해요. 무료이고, 가입이나 "
+                   "설치가 필요 없어요. 플레이어 위의 작은 픽셀 세상은 음악에 맞춰 움직이고, 방송국이 있는 곳에 따라 "
+                   "바뀌어요. 재생 버튼을 누르거나 나라를 골라 시작하세요."),
+        "popular_countries": "인기 나라",
+        "all_countries": "모든 나라 ({n})",
+        "handpicked": "직접 고른 방송국",
+        "index_title": f"나라별 라디오 — {{n}}개국 실시간 방송 | {BRAND}",
+        "index_desc": "{n}개국 라디오를 실시간으로. 나라를 고르면 가장 많이 듣는 방송국이 나오고, 브라우저에서 무료로 들을 수 있어요.",
+        "index_h2": "나라별 라디오",
+        "index_p": "{n}개국 라디오를 실시간으로. 각 나라 페이지는 가장 많이 듣는 방송국부터 시작하고, 위의 플레이어로 모두 들을 수 있어요.",
+        "radio_by_country": "나라별 라디오",
+        "country_title": (f"{{country}} 라디오 실시간 듣기 — 인터넷 라디오 | {BRAND}", f"{{country}} 라디오 실시간 듣기 | {BRAND}",
+                          f"{{country}} 라디오 | {BRAND}", "{country} 라디오"),
+        "country_desc": "{top} 등 {country} 라디오를 브라우저에서 무료로 들어 보세요.",
+        "country_desc2": " 많이 듣는 순서로, 장르와 도시도 함께 보여 줘요.",
+        "country_h2": "{country} 라디오",
+        "country_p": "지금 {country}에서 인기 있는 방송국: {top}.",
+        "country_genres": " 인기 장르: {genres}.",
+        "country_p2": ("위 목록에서 방송국을 고르면 실시간으로 들을 수 있어요. Dalga가 쓰는 공개 라디오 목록 Radio Browser에는 "
+                       "이 나라 방송국이 {count}개 있고, 플레이어에는 브라우저에서 재생할 수 있는 방송국이 나와요."),
+        "country_list": "{country} 방송국 목록",
+        "more_countries": "다른 나라",
+        "station_title": (f"{{name}} 실시간 듣기 — {{country}} 라디오 | {BRAND}", f"{{name}} 실시간 듣기 | {BRAND}",
+                          f"{{name}} | {BRAND}", "{name}"),
+        "live": "",
+        "station_desc": "{name} ({place}) 실시간 듣기{what}. 브라우저에서 무료, 설치 필요 없음{extra}.",
+        "station_desc_short": "{name} ({place}) 실시간 듣기{what}. 무료, 설치 필요 없음{extra}.",
+        "station_what": ". {what}",
+        "station_extra_guide": " · 편성표 제공",
+        "station_extra_song": " · 지금 나오는 곡 표시",
+        "station_extra_song_alone": " · 지금 나오는 곡 표시",
+        "station_h2": "{name} 소개",
+        "station_p_tags": "{name}: {place}의 라디오 방송국이에요. 청취자 태그: {tags}.",
+        "station_p_plain": "{name}: {place}의 라디오 방송국이에요.",
+        "station_p_handpicked": "{name}: {place}의 라디오 방송국({genres})이에요. {tagline}.",
+        "station_p_play": ("위의 재생 버튼을 누르면 실시간으로 들을 수 있어요. Dalga Playful Radio는 방송국 자체 스트림을 "
+                           "무료로, 설치 없이 재생해요{extra}."),
+        "station_play_guide": ". 편성표에서 지금 방송과 다음 방송을 볼 수 있어요",
+        "f_country": "나라", "f_city": "도시", "f_genres": "장르", "f_language": "언어",
+        "f_stream": "형식", "f_site": "웹사이트", "official_site": "공식 웹사이트",
+        "more_from": "{country}의 다른 방송국",
+        "home": "홈",
+        "ad_label": "광고",
+    },
+    # Simplified Chinese, as the app (public/js/lang/zh.js: 电台). Measured like Japanese (wide), English country
+    # addresses, places read 中国·Beijing. "国家和地区" for the count, as the list has territories too. Taiwan, Hong Kong
+    # and Macau get their station pages in it as well: the app has no Traditional Chinese.
+    "zh": {
+        "locale": "zh_CN",
+        "wide": True, "en_slugs": True,
+        "thousands": ",", "and": "、", "comma": "、",
+        "place": "{country}·{city}",
+        "place_in_parens": True,
+        "home_title": f"{SITE_NAME} — 免费收听全球直播电台",
+        "home_desc": ("收听{n}个国家和地区的直播电台，像素风播放器，选一个电台就能听，还能看到节目表和正在播放的歌曲。"
+                      "免费，无需安装。"),
+        "home_h2": "全球直播电台",
+        "home_p": ("Dalga Playful Radio直接播放{n}个国家和地区电台的直播流：免费，无需注册，也无需安装。播放器上方的小小"
+                   "像素世界会随音乐律动，并随电台所在地变化。点击播放，或从一个国家开始。"),
+        "popular_countries": "热门国家和地区",
+        "all_countries": "全部国家和地区（{n}）",
+        "handpicked": "精选电台",
+        "index_title": f"按国家和地区收听电台 — {{n}}个国家和地区的直播 | {BRAND}",
+        "index_desc": "{n}个国家和地区的直播电台，从巴西到日本。选一个国家，查看最多人收听的电台，在浏览器中免费收听。",
+        "index_h2": "按国家和地区",
+        "index_p": "{n}个国家和地区的直播电台。每个国家页面从最多人收听的电台开始，上方的播放器可以播放全部电台。",
+        "radio_by_country": "按国家和地区",
+        "country_title": (f"{{country}}电台在线收听 — 网络直播电台 | {BRAND}", f"{{country}}电台在线收听 | {BRAND}",
+                          f"{{country}}电台 | {BRAND}", "{country}电台"),
+        "country_desc": "在浏览器中免费收听{top}等{country}直播电台。",
+        "country_desc2": "按收听人数排序，并显示类型和城市。",
+        "country_h2": "{country}电台",
+        "country_p": "{country}目前最多人收听的电台：{top}。",
+        "country_genres": "热门类型：{genres}。",
+        "country_p2": ("从上方列表中选一个电台即可直播收听。Dalga使用开放电台目录Radio Browser，其中收录了这个国家或地区的"
+                       "{count}个电台；播放器会显示浏览器能播放的电台。"),
+        "country_list": "{country}的电台列表",
+        "more_countries": "其他国家和地区",
+        "station_title": (f"{{name}}在线收听 — {{country}}电台 | {BRAND}", f"{{name}}在线收听 | {BRAND}",
+                          f"{{name}} | {BRAND}", "{name}"),
+        "live": "",
+        "station_desc": "在线收听{name}（{place}）直播{what}。在浏览器中免费收听，无需安装{extra}。",
+        "station_desc_short": "在线收听{name}（{place}）直播{what}。免费，无需安装{extra}。",
+        "station_what": "：{what}",
+        "station_extra_guide": "，附节目表",
+        "station_extra_song": "和正在播放的歌曲",
+        "station_extra_song_alone": "，显示正在播放的歌曲",
+        "station_h2": "关于{name}",
+        "station_p_tags": "{name}是一家来自{place}的电台。听众标签：{tags}。",
+        "station_p_plain": "{name}是一家来自{place}的电台。",
+        "station_p_handpicked": "{name}是一家来自{place}的{genres}电台：{tagline}。",
+        "station_p_play": ("点击上方的播放按钮即可直播收听。Dalga Playful Radio直接播放电台自己的直播流，免费且无需安装"
+                           "{extra}。"),
+        "station_play_guide": "；节目表会显示正在播出和接下来的节目",
+        "f_country": "国家/地区", "f_city": "城市", "f_genres": "类型", "f_language": "语言",
+        "f_stream": "格式", "f_site": "网站", "official_site": "官方网站",
+        "more_from": "更多{country}电台",
+        "home": "首页",
+        "ad_label": "广告",
+    },
 }
 LANG_NAME = {"en": "English", "tr": "Türkçe", "es": "Español", "pt": "Português", "sv": "Svenska", "ar": "العربية",
-             "fr": "Français", "de": "Deutsch", "it": "Italiano", "nl": "Nederlands", "ja": "日本語"}   # each in its own words, for the language links
+             "fr": "Français", "de": "Deutsch", "it": "Italiano", "nl": "Nederlands", "ja": "日本語", "ko": "한국어",
+             "zh": "中文"}   # each in its own words, for the language links
 # countries whose stations get pages in their language too (besides English); the rest have English station pages
 COUNTRY_LANG = {"TR": "tr", **dict.fromkeys("AR BO CL CO CR CU DO EC ES GQ GT HN MX NI PA PE PR PY SV UY VE".split(), "es"),
                 **dict.fromkeys("BR PT AO MZ CV GW ST TL".split(), "pt"), **dict.fromkeys("SE AX".split(), "sv"),
@@ -895,7 +1014,8 @@ COUNTRY_LANG = {"TR": "tr", **dict.fromkeys("AR BO CL CO CR CU DO EC ES GQ GT HN
                 **dict.fromkeys("MA DZ TN DJ KM".split(), ("ar", "fr")),   # the Maghreb, Djibouti, Comoros: both
                 **dict.fromkeys("DE AT LI".split(), "de"), **dict.fromkeys("IT SM VA".split(), "it"),
                 "CH": ("de", "fr", "it"), "LU": ("fr", "de"),
-                **dict.fromkeys("NL SR AW CW SX BQ".split(), "nl"), "BE": ("nl", "fr"), "JP": "ja"}
+                **dict.fromkeys("NL SR AW CW SX BQ".split(), "nl"), "BE": ("nl", "fr"), "JP": "ja",
+                **dict.fromkeys("KR KP".split(), "ko"), **dict.fromkeys("CN TW HK MO SG".split(), "zh")}
 
 # ------------------------------------------------------------------ the text pages (privacy policy, about)
 # Plain HTML per language. {mail} is the contact link, {n} the number of countries, {privacy}/{index} addresses.
@@ -1058,8 +1178,9 @@ DOCS = {
     },
 }
 
-PREFIX = {"en": "", "tr": "/tr", **{lang: f"/{lang}" for lang in "es pt sv ar fr de it nl ja".split()}}
-RADIO = {"en": "radio", "tr": "radyo", **dict.fromkeys("es pt sv ar fr de it nl ja".split(), "radio")}
+OTHER_LANGS = "es pt sv ar fr de it nl ja ko zh".split()   # all under /<lang>/radio/
+PREFIX = {"en": "", "tr": "/tr", **{lang: f"/{lang}" for lang in OTHER_LANGS}}
+RADIO = {"en": "radio", "tr": "radyo", **dict.fromkeys(OTHER_LANGS, "radio")}
 
 
 def latin_slug(text, whole_words=False):
@@ -1552,7 +1673,7 @@ def place_of(st, c, lang):
         city = re.sub(r"\s*\(([^)]*)\)", r", \1", city).strip(" ,")   # "São Paulo (SP)": "São Paulo, SP"
     country = c["name"][lang]
     comma = T[lang].get("comma", ", ")
-    if not city or norm_name(city) == norm_name(country):
+    if not city or norm_name(city) in {norm_name(name) for name in c["name"].values()}:   # "Hong Kong" on /zh/: 香港
         return country
     return T[lang].get("place", "{city}{comma}{country}").format(city=city, comma=comma, country=country)  # ja: 日本・Tokyo
 
