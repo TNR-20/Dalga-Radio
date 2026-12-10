@@ -38,6 +38,7 @@ privacy pages below describe them: keep the two in step with what public/js/stat
 
 Turkish lines never attach a suffix to a {country} or {name}: the phrasing works around it.
 """
+import hashlib
 import html
 import json
 import os
@@ -53,8 +54,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 import server  # noqa: E402
+import translit  # noqa: E402
 
 SITE_NAME = "Dalga Playful Radio"
+BRAND = "Dalga"          # the name at the end of a page's title: the full SITE_NAME takes 21 of its ~60 characters
+TITLE_MAX = 60           # what a search result shows of a title, about; titles pick the longest wording that fits
+DESC_MAX = 155           # and of a description
 TOP_STATIONS = 20        # directory stations per country that get a page of their own
 SEO_ROWS = 60            # of those, the rows the pages are chosen from (before dropping duplicates and non-https)
 LIST_LIMIT = 200         # rows asked for per country: the app's first page of a country (loadPlace in app.js)
@@ -67,6 +72,7 @@ GONE_DAYS = 400          # how long an address that is gone keeps its redirect
 GONE_MAX = 1900          # and how many at most (Cloudflare Pages takes 2,000 lines in _redirects)
 HOME_COUNTRIES = 24      # countries linked from the home page
 OG_IMAGE = "og-image.png"
+LOGO = ("apple-touch-icon.png", 180)   # the little radio: the Organization's logo in the home page's structured data
 NAMES_FILE = os.path.join(ROOT, "data", "country_names.json")
 EN_SLUG = {"TR": "turkey"}   # what English speakers search for
 # Google AdSense publisher: the owner's AdSense account (the same one as Search Console). public/ads.txt names it
@@ -94,9 +100,9 @@ GENRE = {   # hand-picked genre keys -> words
 T = {
     "en": {
         "locale": "en_US",
-        "home_title": f"{SITE_NAME} — Listen to Live Radio from Around the World",
-        "home_desc": ("Free live radio from {n} countries in a playful pixel player: pick a station and "
-                      "listen, with program guides and the song playing now on many stations. Nothing to install."),
+        "home_title": f"{SITE_NAME} — Free Live Radio from Around the World",
+        "home_desc": ("Free live radio from {n} countries in a playful pixel player. Pick a station and listen, "
+                      "with program guides and the song playing now. Nothing to install."),
         "home_h2": "Live radio from around the world",
         "home_p": ("Dalga Playful Radio plays radio stations from {n} countries, streamed straight from each station: "
                    "free, with no sign-up and nothing to install. A little pixel world above the player moves with "
@@ -104,13 +110,18 @@ T = {
         "popular_countries": "Popular countries",
         "all_countries": "All {n} countries",
         "handpicked": "Hand-picked stations",
-        "index_title": f"Radio by Country — Live Stations from {{n}} Countries | {SITE_NAME}",
+        "index_title": f"Radio by Country — Live Stations from {{n}} Countries | {BRAND}",
         "index_desc": "Live radio from {n} countries, from Brazil to Japan. Pick a country to see its most listened stations and listen free in your browser.",
         "index_h2": "Radio by country",
         "index_p": "Live radio from {n} countries. Each country page starts with its most listened stations; the player above plays any of them.",
         "radio_by_country": "Radio by country",
-        "country_title": f"Radio Stations in {{country}} — Listen Live Online | {SITE_NAME}",
-        "country_desc": "Listen to {top} and more live radio from {country}, free in your browser. The most listened stations first, by genre and city.",
+        # titles: the first that fits TITLE_MAX (fit); the station's name and "live" always come first
+        "country_title": (f"Radio Stations in {{country}} — Listen Live Online | {BRAND}",
+                          f"Radio Stations in {{country}} — Listen Live | {BRAND}",
+                          f"Radio in {{country}} — Listen Live | {BRAND}", f"Radio in {{country}} | {BRAND}"),
+        # descriptions: whole sentences, the longest that fits DESC_MAX (longest)
+        "country_desc": "Listen to {top} and more live radio from {country}, free in your browser.",
+        "country_desc2": " The most listened stations first, by genre and city.",
         "country_h2": "Radio in {country}",
         "country_p": "The most listened stations in {country} right now: {top}.",
         "country_genres": " Popular here: {genres}.",
@@ -118,8 +129,12 @@ T = {
                        "uses, lists {count} stations from {country}; the player shows the ones a browser can play."),
         "country_list": "Stations from {country}",
         "more_countries": "More countries",
-        "station_title": f"Listen to {{name}} Live — {{country}} | {SITE_NAME}",
+        "station_title": (f"{{name}}{{live}} — Listen Online, {{country}} | {BRAND}",
+                          f"{{name}}{{live}} — {{country}} | {BRAND}",
+                          f"{{name}}{{live}} — Listen Online | {BRAND}", f"{{name}}{{live}} | {BRAND}"),
+        "live": " Live",
         "station_desc": "Listen to {name} live from {place}{what}. Free in your browser, nothing to install{extra}.",
+        "station_desc_short": "Listen to {name} live from {place}{what}. Free, nothing to install{extra}.",
         "station_what": ": {what}",
         "station_extra_guide": ", with the program guide",
         "station_extra_song": " and the song playing now",
@@ -156,13 +171,14 @@ T = {
         "popular_countries": "Popüler ülkeler",
         "all_countries": "{n} ülkenin hepsi",
         "handpicked": "Seçme istasyonlar",
-        "index_title": f"Ülkelere Göre Radyolar — {{n}} Ülkeden Canlı Radyo | {SITE_NAME}",
+        "index_title": f"Ülkelere Göre Radyolar — {{n}} Ülkeden Canlı Radyo | {BRAND}",
         "index_desc": "Brezilya'dan Japonya'ya {n} ülkeden canlı radyo. Bir ülke seç, en çok dinlenen istasyonlarını gör, tarayıcında ücretsiz dinle.",
         "index_h2": "Ülkelere göre radyolar",
         "index_p": "{n} ülkeden canlı radyo. Her ülke sayfası en çok dinlenen istasyonlarla başlar; yukarıdaki çalar hepsini çalar.",
         "radio_by_country": "Ülkelere göre radyolar",
-        "country_title": f"{{country}} Radyoları — Canlı Radyo Dinle | {SITE_NAME}",
-        "country_desc": "{top} ve diğer {country} radyoları canlı: tarayıcında ücretsiz dinle. En çok dinlenenler başta, türe ve şehre göre.",
+        "country_title": (f"{{country}} Radyoları — Canlı Radyo Dinle | {BRAND}", f"{{country}} Radyoları | {BRAND}"),
+        "country_desc": "{top} ve diğer {country} radyoları canlı: tarayıcında ücretsiz dinle.",
+        "country_desc2": " En çok dinlenenler başta, türe ve şehre göre.",
         "country_h2": "{country} radyoları",
         "country_p": "Şu an en çok dinlenen {country} radyoları: {top}.",
         "country_genres": " Burada sevilenler: {genres}.",
@@ -170,8 +186,10 @@ T = {
                        "rehberi Radio Browser, ülke için {count} istasyon listeliyor; çalar, tarayıcının çalabildiklerini gösterir."),
         "country_list": "{country} istasyonları",
         "more_countries": "Diğer ülkeler",
-        "station_title": f"{{name}} Canlı Dinle — Online Radyo | {SITE_NAME}",
+        "station_title": (f"{{name}}{{live}} Dinle — Online Radyo | {BRAND}", f"{{name}}{{live}} Dinle | {BRAND}"),
+        "live": " Canlı",
         "station_desc": "{name} canlı yayını, {place}{what}. Tarayıcında ücretsiz dinle, kurulum yok{extra}.",
+        "station_desc_short": "{name} canlı yayını, {place}{what}. Ücretsiz dinle, kurulum yok{extra}.",
         "station_what": ": {what}",
         "station_extra_guide": "; yayın akışı da burada",
         "station_extra_song": ", çalan şarkıyla birlikte",
@@ -261,8 +279,8 @@ DOCS = {
 <h3>Changes and contact</h3>
 <p>If this policy changes, the new version will be on this page with a new date. For questions or requests, email {mail}.</p>""",
         "about_title": f"About {SITE_NAME} — Free Live Radio in Pixels",
-        "about_desc": ("Dalga Playful Radio is a free website for live radio from {n} countries, drawn in pixels. How it "
-                       "works, where the stations and program guides come from, and how to get in touch."),
+        "about_desc": ("Dalga Playful Radio: free live radio from {n} countries, drawn in pixels. How it works, where the "
+                       "stations come from, and how to get in touch."),
         "about": """<h1 id="aboutTitle">About Dalga</h1>
 <p>Dalga Playful Radio is a free website for listening to live radio from {n} countries, drawn in pixels. Pick a station and it plays: no sign-up, nothing to install.</p>
 <h3>How it works</h3>
@@ -282,8 +300,8 @@ DOCS = {
     },
     "tr": {
         "privacy_title": f"Gizlilik Politikası | {SITE_NAME}",
-        "privacy_desc": ("Dalga Playful Radio ve iPhone ile iPad uygulaması neleri saklar, hangi hizmetlere bağlanır, kullanım "
-                         "nasıl sayılır, Google AdSense reklamları ve çerezler nasıl çalışır."),
+        "privacy_desc": ("Dalga Playful Radio ve iPhone ile iPad uygulaması neleri saklar, hangi hizmetlere bağlanır, "
+                         "kullanım nasıl sayılır, reklamlar ve çerezler nasıl çalışır."),
         "privacy": """<h1 id="aboutTitle">Gizlilik politikası</h1>
 <p class="doc-date">Son güncelleme: {date}</p>
 <p>Dalga Playful Radio (dalgaradio.com), dünyanın dört bir yanından radyo dinlemek için ücretsiz bir web sitesi. Bu sayfa sitenin neleri sakladığını, siteyi kullanırken başka hizmetlerin neleri gördüğünü ve reklamların burada nasıl çalıştığını anlatır. iPhone ve iPad için Dalga uygulamasının kendi bölümü aşağıda. Soruların için: {mail}.</p>
@@ -336,9 +354,9 @@ DOCS = {
 <p>Dalga genel kitleye yönelik bir sitedir; 13 yaşından (bazı ülkelerde 16) küçük çocuklara yönelik değildir. Çocuklardan bilerek kişisel bilgi toplamayız.</p>
 <h3>Değişiklikler ve iletişim</h3>
 <p>Bu politika değişirse yeni hali, yeni tarihiyle bu sayfada olur. Soruların ve isteklerin için e-posta: {mail}.</p>""",
-        "about_title": f"{SITE_NAME} Hakkında — Ücretsiz Canlı Radyo, Piksel Piksel",
-        "about_desc": ("Dalga Playful Radio, {n} ülkeden canlı radyoyu piksel çizimlerle dinleyebileceğin ücretsiz bir site. "
-                       "Nasıl çalışır, istasyonlar ve yayın akışları nereden gelir, bize nasıl ulaşırsın."),
+        "about_title": f"{SITE_NAME} Hakkında — Ücretsiz Canlı Radyo",
+        "about_desc": ("Dalga Playful Radio: {n} ülkeden ücretsiz canlı radyo, piksel çizimlerle. Nasıl çalışır, "
+                       "istasyonlar nereden gelir, bize nasıl ulaşırsın."),
         "about": """<h1 id="aboutTitle">Dalga hakkında</h1>
 <p>Dalga Playful Radio, {n} ülkeden canlı radyoyu piksel çizimlerle dinleyebileceğin ücretsiz bir web sitesi. Bir istasyon seç, hemen çalsın: üyelik yok, kurulum yok.</p>
 <h3>Nasıl çalışır</h3>
@@ -362,11 +380,51 @@ PREFIX = {"en": "", "tr": "/tr"}
 RADIO = {"en": "radio", "tr": "radyo"}
 
 
-def slugify(text):
+def latin_slug(text, whole_words=False):
+    """The address part made from the Latin letters and digits of `text` (letters of other scripts drop out)."""
     text = str(text).replace("ı", "i").replace("İ", "I").replace("ß", "ss").replace("æ", "ae").replace("ø", "o")
     text = text.replace("ł", "l").replace("Ł", "L").replace("đ", "d").replace("&", " and ")
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:60].strip("-")
+    slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    if whole_words and len(slug) > 60:
+        return slug[:61].rsplit("-", 1)[0]
+    return slug[:60].strip("-")
+
+
+# words that alone don't tell one station from another: an address of only these (or of digits) says nothing
+GENERIC = {"radio", "radyo", "fm", "am", "live", "mix", "hit", "hits", "music", "news", "online", "stereo", "the",
+           "and", "tv", "station", "channel", "web", "net", "plus", "top", "hd", "aac", "mp3", "kbps", "com"}
+
+
+def has_words(slug):
+    """Does an address say which station it is: a part with 3+ letters that isn't in GENERIC, or a call sign with
+    digits in it (ac878)?"""
+    for part in slug.split("-"):
+        letters = sum(ch.isalpha() for ch in part)
+        if part not in GENERIC and (letters >= 3 or (letters >= 2 and len(part) - letters >= 2)):
+            return True
+    return False
+
+
+def slugify(text, country=""):
+    """An address part for a name. Names in other scripts are written in Latin letters (tools/translit.py):
+    /radio/russia/russkoe-radio/, not /radio/russia/station-033fe547/. A name that already has its own Latin
+    words next to the other script ("Annaba عنابة", "Radio Svoboda (Радіо Свобода)") keeps just those."""
+    plain = latin_slug(text)
+    letters = [ch for ch in str(text) if ch.isalpha()]
+    others = [ch for ch in letters if translit.foreign(ch)]
+    if not others or (len(others) <= 0.6 * len(letters) and has_words(plain)):
+        return plain
+    kana = any(translit._script(ch) == "KANA" for ch in others)   # Chinese characters in a Japanese name: not Mandarin
+    return latin_slug(translit.latin(text, han=not kana and country != "JP"), whole_words=True) or plain
+
+
+def weak_slug(slug, uuid):
+    """An address made before names in other scripts were transliterated, with no word in it: station-63688c44,
+    /7/, /fm/ (and the same with a -<uuid> ending that kept two apart)."""
+    if slug.endswith("-" + uuid[:6]):
+        slug = slug[:-7]
+    return slug == f"station-{uuid[:8]}" or not has_words(slug)
 
 
 def norm_name(name):
@@ -396,6 +454,37 @@ def clip(text, limit=160):
         return text
     cut = text[:limit - 1].rsplit(" ", 1)[0].rstrip(",;:—-")
     return cut + "…"
+
+
+def ui_text(key, lang):
+    """A line of the app's own text (public/js/i18n.js for English, public/js/lang/<lang>.js for the others)."""
+    path = os.path.join(server.PUBLIC, "js", "i18n.js" if lang == "en" else os.path.join("lang", f"{lang}.js"))
+    with open(path, encoding="utf-8") as fh:
+        found = re.search(rf"^\s*{key}: '((?:[^'\\]|\\.)*)',", fh.read(), re.M)
+    assert found, f"no {key} in {path}"
+    return found.group(1).replace("\\'", "'")
+
+
+def fit(options, limit=TITLE_MAX, **values):
+    """The first of `options` (templates, longest wording first) that fits `limit` once filled in; else the last."""
+    for option in options:
+        text = re.sub(r"\s+", " ", option.format(**values)).strip()
+        if len(text) <= limit:
+            return text
+    return text
+
+
+def longest(options, limit=DESC_MAX):
+    """The longest of `options` (whole sentences) that fits `limit`: as much as a search result shows, never cut.
+    If none fits, the shortest, cut at a word (clip) as a last resort. Of equal lengths the first one wins."""
+    options = [re.sub(r"\s+", " ", o).strip() for o in options]
+    fitting = [o for o in options if len(o) <= limit]
+    return max(fitting, key=len) if fitting else clip(min(options, key=len), limit)
+
+
+def title_name(name):
+    """A station's name for a title: directory names come with stray spaces and bars ("  Radio Mix 360   |")."""
+    return re.sub(r"\s+", " ", str(name)).strip(" |-–—•·")
 
 
 def nice_tag(tag):
@@ -510,6 +599,7 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
         entry = {"code": code, "count": c["count"], "name": {"en": en, "tr": tr}, "slug": country_slugs(code, names),
                  "stations": [], "listed": []}
         used_slugs, used_uuids, taken = set(), set(), {base_name(p["name"]) for p in picks}
+        entry["moved"] = {}   # {earlier address: new one}: pages that move to an address with words (weak_slug)
         for p in picks:
             slug = slugify(p["id"])
             used_slugs.add(slug)
@@ -524,12 +614,27 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
 
         before = earlier.get(code) or {}
         slug_of = {uuid: slug for slug, uuid in before.items() if uuid and uuid != "pick"}
+
+        def place(st, old=None):
+            """The address for a station: the one it had (`old`), unless that has no words and its name now gives
+            one, then the page moves (the old address redirects to it: gone_pages). A new address never takes one
+            an earlier page of another station had."""
+            new = slugify(st["name"], code) or f"station-{st['uuid'][:8]}"
+            if old and (new == old or not weak_slug(old, st["uuid"]) or not any(map(translit.foreign, st["name"]))
+                        or (weak_slug(new, st["uuid"]) and old != f"station-{st['uuid'][:8]}")):
+                return old   # (any letters beat station-<uuid>; otherwise a move must bring a word)
+            if new in used_slugs or before.get(new) not in (None, st["uuid"]):
+                new = f"{new}-{st['uuid'][:6]}"
+            if old:
+                entry["moved"][old] = new
+            return new
+
         top = 0
         for st in directory:
             entry["listed"].append(st)
             if top >= TOP_STATIONS or base_name(st["name"]) in taken or not page_worthy(st["name"]):
                 continue
-            slug = slug_of.get(st["uuid"]) or slugify(st["name"]) or f"station-{st['uuid'][:8]}"
+            slug = place(st, slug_of.get(st["uuid"]))
             if slug in used_slugs:
                 slug = f"{slug}-{st['uuid'][:6]}"
             add(st, slug)
@@ -543,8 +648,9 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
             for r in every:
                 st = as_station(r)
                 if st:
-                    for key in (slugify(st["name"]), f"station-{st['uuid'][:8]}", f"{slugify(st['name'])}-{st['uuid'][:6]}"):
-                        by_slug.setdefault(key, st)
+                    for name in (latin_slug(st["name"]), slugify(st["name"], code)):
+                        for key in (name, f"station-{st['uuid'][:8]}", f"{name}-{st['uuid'][:6]}"):
+                            by_slug.setdefault(key, st)
         kept = []
         for slug, uuid in before.items():
             if slug in used_slugs or uuid == "pick":
@@ -558,7 +664,7 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
             if len(entry["stations"]) - len(picks) >= MAX_PAGES:
                 break
             if slug not in used_slugs and st["uuid"] not in used_uuids and base_name(st["name"]) not in taken:
-                add(st, slug, kept=True)
+                add(st, place(st, slug), kept=True)
         model.append(entry)
         if limit and len(model) >= limit:
             break
@@ -569,7 +675,9 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
 # Each build saves the station and country pages it made (STATE_PATH, served with the site) and the next one reads
 # that back from the live site. A station page stays while its station is in the directory, even after it drops
 # out of its country's TOP_STATIONS (build_model), and an address that does go answers with a redirect to its
-# country instead of a 404 (gone_pages), so what search engines have indexed doesn't come and go.
+# country instead of a 404 (gone_pages), so what search engines have indexed doesn't come and go. The one planned
+# exception: a page whose address has no words in it (station-63688c44, /7/, made before names in other scripts were
+# transliterated) moves to its name's address, and the old one redirects to the new page (build_model, place).
 
 def fetch_live(url):
     """A file from the live site; None if it isn't there (404). Any other trouble fails the build after a few tries,
@@ -607,11 +715,11 @@ def pages_from_paths(paths, names):
 
 def previous_pages(site, names):
     """What the live site publishes now: ({code: {"slug": {lang: slug}, "stations": {slug: uuid, "pick" or None}}},
-    {gone path: [where it points, since]})."""
+    {gone path: [where it points, since]}, {path: [hash of its text, the day that last changed]})."""
     raw = fetch_live(f"{site}/{'/'.join(STATE_PATH)}")
     if raw is not None:
         data = json.loads(raw)
-        return data.get("countries", {}), data.get("gone", {})
+        return data.get("countries", {}), data.get("gone", {}), data.get("changed", {})
     # the first build that keeps pages: the addresses in the live sitemap (no uuids: build_model finds the stations
     # by name), and the ones Search Console listed as lost before pages were kept (LOST_FILE)
     paths = []
@@ -622,7 +730,7 @@ def previous_pages(site, names):
         with open(LOST_FILE, encoding="utf-8") as fh:
             paths += [urlsplit(line.strip()).path for line in fh if line.strip() and not line.startswith("#")]
     print(f"  seo: no {'/'.join(STATE_PATH)} online yet; earlier pages from the sitemap ({len(paths)} addresses)")
-    return pages_from_paths(paths, names), {}
+    return pages_from_paths(paths, names), {}, {}
 
 
 def fetch_by_uuid(uuids):
@@ -642,9 +750,11 @@ def fetch_by_uuid(uuids):
 
 
 def gone_pages(prev, gone, model, built, unchecked):
-    """Earlier addresses this build has no page for, each pointing at its country (or every country, when the
-    country is gone too): {path: [to, since]}. A page that comes back stops being one; each stays GONE_DAYS, since
-    search engines keep trying an old address for months, and the newest GONE_MAX fit in _redirects."""
+    """Earlier addresses this build has no page for: {path: [to, since]}. A page that moved to an address with words
+    (build_model, entry["moved"]) points at its new address; the others at their country, or at every country when
+    the country is gone too. Where a redirect's target has gone since, it points one step up (a station's country),
+    so there are no chains and no redirects to nothing. A page that comes back stops being one; each stays GONE_DAYS,
+    since search engines keep trying an old address for months, and the newest GONE_MAX fit in _redirects."""
     today = time.strftime("%Y-%m-%d", time.gmtime())
     by_code = {c["code"]: c for c in model}
     out = {path: list(v) for path, v in gone.items()}
@@ -652,20 +762,26 @@ def gone_pages(prev, gone, model, built, unchecked):
         if code in unchecked:   # Radio Browser didn't answer for it, or a --seo-limit build left it out
             continue
         c = by_code.get(code)
+        moved = (c or {}).get("moved", {})
         for lang in T:
             old = f"{PREFIX[lang]}/{RADIO[lang]}/{e['slug'][lang]}/"
             to = country_path(c, lang) if c else index_path(lang)
             out.setdefault(old, [to, today])
             if lang == "en" or code == "TR":   # station_langs
                 for slug in e.get("stations", {}):
-                    out.setdefault(f"{old}{slug}/", [to, today])
+                    if slug in moved:
+                        out[f"{old}{slug}/"] = [f"{to}{moved[slug]}/", today]
+                    else:
+                        out.setdefault(f"{old}{slug}/", [to, today])
     oldest = time.strftime("%Y-%m-%d", time.gmtime(time.time() - GONE_DAYS * 86400))
     waiting = {f"{PREFIX[lang]}/{RADIO[lang]}/{prev[code]['slug'][lang]}/" for code in unchecked if code in prev for lang in T}
     result = {}
     for path, (to, since) in sorted(out.items(), key=lambda kv: kv[1][1], reverse=True):
         if path in built or since < oldest or len(result) >= GONE_MAX:
             continue
-        if to not in built and to not in waiting:   # its country is gone as well
+        while to not in built and to not in waiting and to.count("/") > 2:   # gone as well: one step up
+            to = to[:to.rstrip("/").rfind("/") + 1]
+        if to not in built and to not in waiting:
             to = index_path("tr" if path.startswith("/tr/") else "en")
         result[path] = [to, since]
     return result
@@ -734,6 +850,35 @@ def crumbs_ld(items, site):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": label, "item": site + href}
         for i, (label, href) in enumerate(items)]}
+
+
+def org_ld(site):
+    """Who runs the site, next to the home page's WebSite. No sameAs: Dalga has no profiles elsewhere yet."""
+    return {"@context": "https://schema.org", "@type": "Organization", "@id": f"{site}/#organization", "name": SITE_NAME,
+            "alternateName": "Dalga", "url": f"{site}/", "email": CONTACT,
+            "logo": {"@type": "ImageObject", "url": f"{site}/{LOGO[0]}", "width": LOGO[1], "height": LOGO[1]}}
+
+
+def station_ld(s, c, row, page_url, lang):
+    """The station a page is about, as schema.org's RadioStation, with only what the directory (or our own list)
+    says: its name, where it is, its website, its tags and language, and for hand-picked ones our line about it."""
+    st = s["st"]
+    item = {"@context": "https://schema.org", "@type": "RadioStation", "@id": f"{page_url}#station", "name": st["name"],
+            "mainEntityOfPage": page_url,
+            "address": {"@type": "PostalAddress", "addressCountry": c["code"],
+                        **({"addressLocality": st["city"]} if st.get("city") else {})}}
+    if (st.get("homepage") or "").startswith(("http://", "https://")):
+        item["url"] = item["sameAs"] = st["homepage"]
+    tagline = (st.get("tagline_tr") if lang == "tr" else None) or st.get("tagline")
+    if tagline:
+        item["description"] = tagline
+    tags = tags_of(s, lang)
+    if tags:
+        item["keywords"] = ", ".join(tags)
+    languages = [x.strip().title() for x in (row.get("language") or "").split(",")[:3] if x.strip()]
+    if languages:
+        item["knowsLanguage"] = languages
+    return item
 
 
 def link_list(links, cls="links"):
@@ -805,11 +950,18 @@ class Writer:
         self.out, self.site, self.template = out, site.rstrip("/"), template
         self.urls = []
         self.paths = set()   # every address that is a page
+        self.hashes = {}     # address -> hash of what search engines read there (for the sitemap's lastmod)
 
     def page(self, path, *, lang, title, desc, about_html, alternates=None, route=None, ld=(), h1=None,
-             robots=None, file=None, sitemap=True, ads=True, doc=False):
+             robots=None, file=None, sitemap=True, ads=True, doc=False, flags=()):
+        if path:   # the page's own text, not the app around it (that changes with every release) nor the route's
+            # stream addresses (some carry a token that changes daily)
+            text = json.dumps([title, desc, h1, about_html, list(ld), alternates], ensure_ascii=False, sort_keys=True)
+            self.hashes[path] = hashlib.sha256(text.encode()).hexdigest()[:12]
         page = self.template
-        page = page.replace('<html lang="en"', f'<html lang="{lang}"' + (f' data-page-lang="{lang}"' if lang != "en" else ""), 1)
+        # flags: what the app will show at once, so css/pixel.css keeps the room for it (data-station, data-guide, ...)
+        page = page.replace('<html lang="en"', f'<html lang="{lang}"' + (f' data-page-lang="{lang}"' if lang != "en" else "")
+                            + "".join(f" data-{f}" for f in flags), 1)
         page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <base href="/">', 1)
         page = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", page, count=1, flags=re.S)
         page = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', page, count=1)
@@ -852,6 +1004,11 @@ class Writer:
             page = page.replace(player_h1, '<h2 class="station" id="stationName" dir="auto">Dalga</h2>', 1)
             about_html, found = re.subn(r'<h2 id="aboutTitle">(.*?)</h2>', r'<h1 id="aboutTitle">\1</h1>', about_html, count=1)
             assert found == 1, "no about heading to make the page's <h1>"
+            # the player's line says "Pick any station below…" from the start (the app writes the same words), so
+            # it doesn't push the page down when the app starts: on phones it takes two lines
+            line = '<p class="line" id="line" dir="auto"></p>'
+            assert line in page
+            page = page.replace(line, f'<p class="line" id="line" dir="auto">{esc(ui_text("pickHint", lang))}</p>', 1)
         if (doc or not ads) and 'id="consentBtn"' not in about_html:
             # no ad boxes here (the 404 and the about pages), so no ad script either; the account tag stays.
             # The privacy pages keep it: their button reopens Google's consent message, which comes with it.
@@ -893,7 +1050,7 @@ def write(out, site, handpicked, limit=None):
     app_codes = list(dict.fromkeys([c["code"] for c in countries] + sorted({s["country"] for s in handpicked if s.get("country")})))
     app_data.write(out, handpicked, countries, app_codes[: (limit or None)], fallback_rows=rows)
     # the pages the live site has now: they stay while their station is on air, the others redirect (gone_pages)
-    prev, gone = previous_pages(site.rstrip("/"), names)
+    prev, gone, changed = previous_pages(site.rstrip("/"), names)
     unchecked = (set(codes) - set(rows)) | ({code for code in prev if code not in codes} if limit else set())
     listed = {code: {r["stationuuid"] for r in rows[code]} for code in rows}
     missing = {uuid for code, e in prev.items() if code in rows for uuid in e.get("stations", {}).values()
@@ -907,7 +1064,8 @@ def write(out, site, handpicked, limit=None):
     n = len(model)
     by_alpha = {lang: sorted(model, key=lambda c: unicodedata.normalize("NFKD", c["name"][lang]).lower()) for lang in T}
     site_ld = lambda lang: {"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME,  # noqa: E731
-                            "alternateName": ["Dalga", "dalgaradio.com"], "url": w.site + "/", "inLanguage": lang}
+                            "alternateName": ["Dalga", "dalgaradio.com"], "url": w.site + "/", "inLanguage": lang,
+                            "publisher": {"@id": f"{w.site}/#organization"}}
     # hand-picked stations for the home page, taking turns between countries so it isn't all one country
     queues = [[(c, s) for s in c["stations"] if s["pick"]] for c in model]
     picks_pages = []
@@ -929,8 +1087,8 @@ def write(out, site, handpicked, limit=None):
                  + f'\n<p><a class="about-more" href="{index_path(lang)}">{esc(L["all_countries"].format(n=n))} ›</a></p>\n'
                  f'<h3>{esc(L["handpicked"])}</h3>\n' + link_list(picks, "links links-cols")
                  + "\n" + lang_link(lang, homes["tr" if lang == "en" else "en"]))
-        w.page(homes[lang], lang=lang, title=L["home_title"], desc=clip(L["home_desc"].format(n=n), 170),
-               about_html=about(inner), alternates=homes, ld=[site_ld(lang)],
+        w.page(homes[lang], lang=lang, title=L["home_title"], desc=longest([L["home_desc"].format(n=n)]),
+               about_html=about(inner), alternates=homes, ld=[site_ld(lang), org_ld(w.site)],
                route={"lang": lang} if lang != "en" else None,
                file=os.path.join(out, "index.html") if lang == "en" else None)
         pages += 1
@@ -943,7 +1101,7 @@ def write(out, site, handpicked, limit=None):
                  + link_list([(c["name"][lang], country_path(c, lang), f'{c["count"]:,}'.replace(",", "." if lang == "tr" else ","))
                               for c in by_alpha[lang]], "links links-cols")
                  + "\n" + lang_link(lang, indexes["tr" if lang == "en" else "en"]))
-        w.page(indexes[lang], lang=lang, title=L["index_title"].format(n=n), desc=clip(L["index_desc"].format(n=n)),
+        w.page(indexes[lang], lang=lang, title=L["index_title"].format(n=n), desc=longest([L["index_desc"].format(n=n)]),
                about_html=about(inner), alternates=indexes, ld=[crumbs_ld(trail, w.site)],
                route={"world": True, **({"lang": lang} if lang != "en" else {})})
         pages += 1
@@ -979,26 +1137,36 @@ def write(out, site, handpicked, limit=None):
                      + link_list([(o["name"][lang], country_path(o, lang), "") for o in others], "links links-cols")
                      + f'\n<p><a class="about-more" href="{indexes[lang]}">{esc(L["all_countries"].format(n=n))} ›</a></p>\n'
                      + lang_link(lang, alt_country["tr" if lang == "en" else "en"]))
-            w.page(alt_country[lang], lang=lang, title=L["country_title"].format(country=country),
-                   desc=clip(L["country_desc"].format(top=", ".join(top), country=country)),
+            w.page(alt_country[lang], lang=lang, title=fit(L["country_title"], country=country),
+                   desc=longest([L["country_desc"].format(top=", ".join(top[:k]), country=country) + more
+                                 for k in (3, 2, 1) for more in (L["country_desc2"], "")]),
                    about_html=about(inner), alternates=alt_country, ld=[crumbs_ld(trail, w.site)],
                    route={"country": c["code"], **({"lang": lang} if lang != "en" else {})})
             pages += 1
 
-        for si, s in enumerate(c["stations"]):
+        # "more radio from": the next stations by address, not by today's ranking, so the links (and with them the
+        # page's lastmod) only change when a station comes or goes; every page still gets MORE_LINKS links in
+        by_slug = sorted(c["stations"], key=lambda o: o["slug"])
+        for s in c["stations"]:
             st, row = s["st"], s["row"]
             langs = station_langs(c)
             alts = {lang: station_path(c, s, lang) for lang in langs}
-            ring = c["stations"][si + 1:] + c["stations"][:si]
+            si = by_slug.index(s)
+            ring = by_slug[si + 1:] + by_slug[:si]
             for lang in langs:
                 L = T[lang]
                 country, place, name = c["name"][lang], place_of(st, c, lang), st["name"]
                 tags = tags_of(s, lang)
                 tagline = (st.get("tagline_tr") if lang == "tr" else None) or st.get("tagline") or ""
                 guide, song = has_guide(st), has_song(st)
-                what = tagline or ", ".join(tags[:3])
-                extra = (L["station_extra_guide"] if guide else "") + (L["station_extra_song"] if song else "")
-                desc = L["station_desc"].format(name=name, place=place, what=L["station_what"].format(what=what) if what else "", extra=extra)
+                whats = [tagline.rstrip(". ")] if tagline else []
+                whats += [", ".join(tags[:k]) for k in (3, 2, 1) if len(tags) >= k] + [""]
+                # lists, not sets: among descriptions of the same length the first one wins, the same one every build
+                extras = list(dict.fromkeys((L["station_extra_guide"] if g else "") + (L["station_extra_song"] if so else "")
+                                            for g in (guide, False) for so in (song, False)))
+                desc = longest([L[key].format(name=title_name(name), place=pl, what=L["station_what"].format(what=wh) if wh else "", extra=ex)
+                                for key in ("station_desc", "station_desc_short") for pl in dict.fromkeys((place, country))
+                                for wh in whats for ex in extras])
                 if s["pick"] and tagline:
                     p = L["station_p_handpicked"].format(name=name, place=place, genres=join_words(tags[:2], lang) or "radio", tagline=tagline)
                 elif tags:
@@ -1027,9 +1195,11 @@ def write(out, site, handpicked, limit=None):
                          + (f'<h3>{esc(L["more_from"].format(country=country))}</h3>\n' + link_list(more, "links links-cols") if more else "")
                          + (lang_link(lang, alts["tr" if lang == "en" else "en"]) if len(langs) > 1 else ""))
                 route_st = {"id": st["id"]} if s["pick"] else st
-                w.page(alts[lang], lang=lang, title=L["station_title"].format(name=name, country=country),
-                       desc=clip(desc), about_html=about(inner), alternates=alts if len(langs) > 1 else None,
-                       ld=[crumbs_ld(trail, w.site)], h1=name,
+                live = "" if re.search(rf"(?<!\w){L['live'].strip()}(?!\w)", name, re.I) else L["live"]   # "BBC Radio 5 Live"
+                w.page(alts[lang], lang=lang, title=fit(L["station_title"], name=title_name(name), live=live, country=country),
+                       desc=desc, about_html=about(inner), alternates=alts if len(langs) > 1 else None,
+                       ld=[crumbs_ld(trail, w.site), station_ld(s, c, row, w.site + alts[lang], lang)], h1=name,
+                       flags=["station"] + (["guide", "small"] if guide else ["small"] if song else []),
                        route={"station": route_st, **({"lang": lang} if lang != "en" else {})})
                 pages += 1
 
@@ -1051,9 +1221,9 @@ def write(out, site, handpicked, limit=None):
                                "{privacy}": PRIVACY_PATH[lang], "{index}": index_path(lang)}.items():
                 text = text.replace(key, value)
             return text
-        w.page(PRIVACY_PATH[lang], lang=lang, title=D["privacy_title"], desc=clip(D["privacy_desc"], 170),
+        w.page(PRIVACY_PATH[lang], lang=lang, title=D["privacy_title"], desc=longest([D["privacy_desc"]]),
                about_html=fill(D["privacy"]), alternates=PRIVACY_PATH, doc=True)
-        w.page(ABOUT_PATH[lang], lang=lang, title=D["about_title"], desc=clip(fill(D["about_desc"]), 170),
+        w.page(ABOUT_PATH[lang], lang=lang, title=D["about_title"], desc=longest([fill(D["about_desc"])]),
                about_html=fill(D["about"]), alternates=ABOUT_PATH, doc=True)
         pages += 2
 
@@ -1063,9 +1233,12 @@ def write(out, site, handpicked, limit=None):
     for c in model:
         state[c["code"]] = {"slug": c["slug"], "stations": {s["slug"]: "pick" if s["pick"] else s["st"]["uuid"]
                                                              for s in c["stations"]}}
+    # the day each page's text last changed (the sitemap's lastmod): kept from the last build while the text is the same
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    changed = {path: (changed[path] if changed.get(path, [None])[0] == h else [h, today]) for path, h in w.hashes.items()}
     with open(os.path.join(out, *STATE_PATH), "w", encoding="utf-8", newline="\n") as fh:
-        json.dump({"updated": int(time.time()), "countries": state, "gone": gone}, fh, ensure_ascii=False,
-                  separators=(",", ":"), sort_keys=True)
+        json.dump({"updated": int(time.time()), "countries": state, "gone": gone, "changed": changed}, fh,
+                  ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     with open(os.path.join(out, "_redirects"), "a", encoding="utf-8", newline="\n") as fh:
         fh.write("# search pages that are gone: to their country (tools/seo.py, gone_pages)\n")
         fh.writelines(f"{path} {to} 301\n" for path, (to, _) in sorted(gone.items()))
@@ -1074,11 +1247,10 @@ def write(out, site, handpicked, limit=None):
           f"{len(extra)} stations looked up by uuid")
 
     # ---- sitemap, robots, headers
-    today = time.strftime("%Y-%m-%d", time.gmtime())
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for url in w.urls:
-            fh.write(f"  <url><loc>{esc(url)}</loc><lastmod>{today}</lastmod></url>\n")
+            fh.write(f"  <url><loc>{esc(url)}</loc><lastmod>{changed[url[len(w.site):]][1]}</lastmod></url>\n")
         fh.write("</urlset>\n")
     with open(os.path.join(out, "robots.txt"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {w.site}/sitemap.xml\n")

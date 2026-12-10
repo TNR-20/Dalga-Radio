@@ -850,6 +850,7 @@ new ResizeObserver(() => { if (!phone.matches && shelfCols() !== lastCols) rende
 // ------------------------------------------------------------------ data
 
 let nowSeq = 0;
+let nowLoading = null;   // the last now-playing request, for boot()
 async function fetchNow() {
   const st = state.current;
   if (!st) return;
@@ -977,7 +978,7 @@ function selectStation(st, { play = true, keepRolls = false } = {}) {
   refreshCards();
   renderGuide();
   updateMediaSession();
-  if (changed || !state.now) { fetchNow(); fetchSchedule(); }
+  if (changed || !state.now) { nowLoading = fetchNow(); fetchSchedule(); }
 }
 
 function togglePlay() {
@@ -1613,7 +1614,13 @@ async function boot() {
   renderAll();
   if (last && resumes) resumeOnOpen();
   recoverFavorites();
-  fetchOnAir();
+  // css/pixel.css kept room for the program bar and the line under the song (<html data-guide, data-small>, from
+  // tools/seo.py). Once the first answers are in, each is drawn or isn't coming: let the room go, so a row that stays
+  // empty doesn't stay as a gap. (data-station lets go in pixel/main.js, when the names beside Next are known.)
+  Promise.allSettled([fetchOnAir(), last && nowLoading]).then(() => {
+    delete document.documentElement.dataset.guide;
+    delete document.documentElement.dataset.small;
+  });
   loadCountries();
   if (state.tab === 'world') loadPlace(state.place);
   if (state.tab === 'home') loadPlace(state.home);

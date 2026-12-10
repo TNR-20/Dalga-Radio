@@ -119,6 +119,9 @@ function stationNames() {
     if ($(btn).getAttribute('aria-label') !== aria) $(btn).setAttribute('aria-label', aria);
   }
   $('peek').hidden = !(prev || next);
+  // until the list is there this row (and the favorite button) kept its room: <html data-station>, css/pixel.css.
+  // Now it is drawn or it isn't coming, so the room goes (after 10 s also when the list never came).
+  if (recs.length || performance.now() > 10000) delete document.documentElement.dataset.station;
   $('prevName').title = prev; $('nextName').title = next;
 }
 setInterval(stationNames, 1000);

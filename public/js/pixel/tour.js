@@ -100,14 +100,17 @@ export function startTour({ player, now, linked = false, askForPlay = null }) {
     const sx = scrollX, sy = scrollY;
     const goal = { x: r.left - p + sx, y: r.top - p + sy, w: r.width + p * 2, h: r.height + p * 2 };
     boxAt = boxAt ? mix(boxAt, goal, k) : goal;
-    // whole pixels, so the four blocks meet without seams
+    // whole pixels, so the four blocks meet without seams. They sit at the screen's corner and are moved there with
+    // a transform: moving them with left/top on every frame (as the page scrolls, or the frame glides) counted as the
+    // page jumping in the browser's layout-shift score; a transform moves the same pixels and doesn't.
     const x = Math.round(boxAt.x - sx), y = Math.round(boxAt.y - sy), w = Math.round(boxAt.w), h = Math.round(boxAt.h);
-    Object.assign(hole.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px` });
+    const at = (X, Y) => `translate(${X}px, ${Y}px)`;
+    Object.assign(hole.style, { left: '0', top: '0', width: `${w}px`, height: `${h}px`, transform: at(x, y) });
     const [top, bottom, left, right] = blocks;
     Object.assign(top.style, { left: '0', top: '0', width: '100%', height: `${Math.max(0, y)}px` });
-    Object.assign(bottom.style, { left: '0', top: `${y + h}px`, width: '100%', height: `${Math.max(0, H - y - h)}px` });
-    Object.assign(left.style, { left: '0', top: `${y}px`, width: `${Math.max(0, x)}px`, height: `${h}px` });
-    Object.assign(right.style, { left: `${x + w}px`, top: `${y}px`, width: `${Math.max(0, W - x - w)}px`, height: `${h}px` });
+    Object.assign(bottom.style, { left: '0', top: '0', width: '100%', height: `${Math.max(0, H - y - h)}px`, transform: at(0, y + h) });
+    Object.assign(left.style, { left: '0', top: '0', width: `${Math.max(0, x)}px`, height: `${h}px`, transform: at(0, y) });
+    Object.assign(right.style, { left: '0', top: '0', width: `${Math.max(0, W - x - w)}px`, height: `${h}px`, transform: at(x + w, y) });
     card.classList.remove('up', 'down');
     if (cur.dock) { card.style.left = card.style.top = ''; cardAt = null; return; }
     const cw = card.offsetWidth, ch = card.offsetHeight;

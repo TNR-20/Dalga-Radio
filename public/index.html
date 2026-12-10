@@ -28,6 +28,7 @@
         if (d.size === 'l' || d.size === 'xl') h.dataset.size = d.size;
         if (d.contrast) h.dataset.contrast = 'high';
         if (d.motion) h.dataset.motion = d.motion;
+        if (localStorage.getItem('dalga:last')) h.dataset.station = '';   // the last station comes back: its rows keep their room (css/pixel.css)
       } catch (e) {}
     })();
   </script>
