@@ -1,4 +1,4 @@
-import { t, getLang, setLang, applyI18n, has, LANGS } from './i18n.js';
+import { t, getLang, setLang, applyI18n, has, LANGS, regionName } from './i18n.js';
 import { countryOfZone } from './tzcountry.js';
 import { Player } from './player.js';
 import * as backend from './backend.js';
@@ -42,15 +42,8 @@ const genreLabel = g => (has('g_' + g) ? t('g_' + g) : g);
 
 // ------------------------------------------------------------------ countries
 
-let regionNames = null;
-let regionLang = '';
 function countryName(code) {
-  if (regionLang !== getLang()) {
-    regionLang = getLang();
-    try { regionNames = new Intl.DisplayNames([regionLang], { type: 'region' }); } catch { regionNames = null; }
-  }
-  try { const n = regionNames?.of(code); if (n && n !== code) return n; } catch {}
-  return state.countries?.find(c => c.code === code)?.name || code;
+  return regionName(code) || state.countries?.find(c => c.code === code)?.name || code;
 }
 
 // The first tab is the country of the page's language: Türkçe → Türkiye, Deutsch → Germany.
@@ -527,7 +520,7 @@ function searchCountries() {
   if (key !== searchIndexKey) {
     searchIndexKey = key;
     const langs = [...new Set([getLang(), 'en', ...LANGS.map(([code]) => code), ...BROWSER_TAGS.map(b => b.lang)])];
-    searchIndex = countryIndex(state.countries.map(c => c.code), langs, Object.fromEntries(state.countries.map(c => [c.code, c.name])));
+    searchIndex = countryIndex(state.countries.map(c => c.code), langs, Object.fromEntries(state.countries.map(c => [c.code, c.name])), (lang, code) => regionName(code, lang));
   }
   return searchIndex;
 }
