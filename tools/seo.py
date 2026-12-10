@@ -11,6 +11,11 @@ its own title, description, canonical address and language alternates, and a sho
     /radio/<country>/              a country's stations      /tr/radyo/<ülke>/          the same, in Turkish
     /radio/<country>/<station>/    one station               /tr/radyo/turkiye/<istasyon>/  Turkish stations, in Turkish
 
+Spanish the same way under /es/ (/es/radio/<país>/), with station pages for the Spanish-speaking countries'
+stations (/es/radio/colombia/<emisora>/). Each language: its line in T, GENRE and PREFIX/RADIO, its country names
+(data/country_names.json), and COUNTRY_LANG for the countries whose stations get pages in it. A station's address
+ends the same in every language.
+
 Station pages: every hand-picked station, plus each country's most listened directory
 stations (TOP_STATIONS) that play in a browser (https), plus the pages earlier builds made whose station is still
 on air: an address, once made, stays, and one that goes redirects to its country (see "pages from one build to the
@@ -95,11 +100,17 @@ GENRE = {   # hand-picked genre keys -> words
            "classical": "klasik", "world": "dünya müziği", "electronic": "elektronik", "folk": "halk müziği",
            "chill": "sakin", "hiphop": "hip-hop", "dance": "dans", "oldies": "eskiler",
            "turkish-classical": "Türk sanat müziği", "arabesk": "arabesk"},
+    "es": {"pop": "pop", "talk": "tertulias", "jazz": "jazz", "news": "noticias", "rock": "rock",
+           "eclectic": "música variada", "classical": "música clásica", "world": "músicas del mundo",
+           "electronic": "música electrónica", "folk": "música folclórica", "chill": "chill", "hiphop": "hip-hop",
+           "dance": "dance", "oldies": "éxitos de siempre", "turkish-classical": "música clásica turca",
+           "arabesk": "arabesk"},
 }
 
 T = {
     "en": {
         "locale": "en_US",
+        "thousands": ",", "and": " and ",
         "home_title": f"{SITE_NAME} — Free Live Radio from Around the World",
         "home_desc": ("Free live radio from {n} countries in a playful pixel player. Pick a station and listen, "
                       "with program guides and the song playing now. Nothing to install."),
@@ -149,7 +160,6 @@ T = {
         "f_stream": "Stream", "f_site": "Website", "official_site": "Official website",
         "more_from": "More radio from {country}",
         "home": "Home",
-        "other_lang": "Türkçe",
         "nf_title": f"Page not found | {SITE_NAME}",
         "nf_h2": "This page isn't here",
         "nf_p": ("It may have moved, or the station has left the directory. The radio still works: pick a station "
@@ -161,6 +171,7 @@ T = {
     },
     "tr": {
         "locale": "tr_TR",
+        "thousands": ".", "and": " ve ",
         "home_title": f"{SITE_NAME} — Canlı Radyo Dinle, Dünya Radyoları",
         "home_desc": ("{n} ülkeden canlı radyo, eğlenceli bir piksel radyoda: istasyonu seç, dinle. "
                       "Birçok istasyonda yayın akışı ve çalan şarkı. Ücretsiz, kurulum yok."),
@@ -204,7 +215,6 @@ T = {
         "f_stream": "Yayın", "f_site": "Web sitesi", "official_site": "Resmî site",
         "more_from": "Diğer {country} radyoları",
         "home": "Ana sayfa",
-        "other_lang": "English",
         "nf_title": f"Sayfa bulunamadı | {SITE_NAME}",
         "nf_h2": "Bu sayfa burada değil",
         "nf_p": "Taşınmış ya da istasyon rehberden çıkmış olabilir. Radyo çalışıyor: yukarıdan bir istasyon seç ya da ülkelere göz at.",
@@ -213,7 +223,72 @@ T = {
         "about_link": "Dalga hakkında",
         "privacy_link": "Gizlilik politikası",
     },
+    # Spanish for every Spanish-speaking country: "tú" and "emisora", like the app (public/js/lang/es.js); Spain
+    # says "en directo" where Latin America says "en vivo" (live_ES). {vivo} is that word, {live} the same with a
+    # space in front, or nothing when the station's name already says it.
+    "es": {
+        "locale": "es_ES",
+        "thousands": ".", "and": " y ",
+        "tagline_lower": True,   # after a colon Spanish goes on in lower case
+        "home_title": f"{SITE_NAME} — Radio en vivo gratis de todo el mundo",
+        "home_desc": ("Radio en vivo de {n} países en un reproductor pixelado. Elige una emisora y escucha gratis, "
+                      "con la programación y la canción que suena. Sin instalar nada."),
+        "home_h2": "Radio en vivo de todo el mundo",
+        "home_p": ("Dalga Playful Radio reproduce emisoras de {n} países directamente desde la señal de cada una: "
+                   "gratis, sin registro y sin instalar nada. Un pequeño mundo de píxeles sobre el reproductor se "
+                   "mueve con la música y cambia según el lugar de la emisora. Dale a play o empieza por un país."),
+        "popular_countries": "Países populares",
+        "all_countries": "Los {n} países",
+        "handpicked": "Emisoras elegidas a mano",
+        "index_title": f"Radio por país — Emisoras en vivo de {{n}} países | {BRAND}",
+        "index_desc": ("Radio en vivo de {n} países, de Brasil a Japón. Elige un país para ver sus emisoras más "
+                       "escuchadas y escúchalas gratis en tu navegador."),
+        "index_h2": "Radio por país",
+        "index_p": ("Radio en vivo de {n} países. Cada página de país empieza por sus emisoras más escuchadas; "
+                    "el reproductor de arriba las reproduce todas."),
+        "radio_by_country": "Radio por país",
+        "country_title": (f"Radios de {{country}} {{vivo}} — Escuchar online | {BRAND}",
+                          f"Radios de {{country}} {{vivo}} | {BRAND}", f"Radios de {{country}} | {BRAND}"),
+        "country_desc": "Escucha {top} y más radios de {country} {vivo}, gratis en tu navegador.",
+        "country_desc2": " Primero las más escuchadas, por género y ciudad.",
+        "country_h2": "Radios de {country}",
+        "country_p": "Las emisoras más escuchadas de {country} ahora mismo: {top}.",
+        "country_genres": " Las más populares aquí: {genres}.",
+        "country_p2": ("Elige una emisora de la lista de arriba para escucharla {vivo}. Radio Browser, el directorio "
+                       "abierto de emisoras que usa Dalga, tiene {count} emisoras de {country}; el reproductor muestra "
+                       "las que un navegador puede reproducir."),
+        "country_list": "Emisoras de {country}",
+        "more_countries": "Más países",
+        "station_title": (f"{{name}}{{live}} — Escuchar online, {{country}} | {BRAND}",
+                          f"{{name}}{{live}} — {{country}} | {BRAND}",
+                          f"{{name}}{{live}} — Radio online | {BRAND}", f"{{name}}{{live}} | {BRAND}",
+                          "{name}{live}"),   # a long name keeps "en vivo" rather than the brand
+        "live": " en vivo",
+        "live_ES": " en directo",
+        "station_desc": "Escucha {name}{live} desde {place}{what}. Gratis en tu navegador, sin instalar nada{extra}.",
+        "station_desc_short": "Escucha {name}{live} desde {place}{what}. Gratis, sin instalar nada{extra}.",
+        "station_what": ": {what}",
+        "station_extra_guide": ", con su programación",
+        "station_extra_song": " y la canción que suena",
+        "station_extra_song_alone": ", con la canción que suena",   # without the guide before it
+        "station_h2": "Sobre {name}",
+        "station_p_tags": "{name} es una emisora de {place}. Etiquetas de los oyentes: {tags}.",
+        "station_p_plain": "{name} es una emisora de {place}.",
+        "station_p_handpicked": "{name} es una emisora de {genres} de {place}: {tagline}.",
+        "station_p_play": ("Pulsa play arriba para escucharla {vivo}. Dalga Playful Radio reproduce la señal de la "
+                           "propia emisora, gratis y sin instalar nada{extra}."),
+        "station_play_guide": "; la programación muestra qué suena ahora y qué viene después",
+        "f_country": "País", "f_city": "Ciudad", "f_genres": "Géneros", "f_language": "Idioma",
+        "f_stream": "Formato", "f_site": "Sitio web", "official_site": "Sitio oficial",
+        "more_from": "Más radios de {country}",
+        "home": "Inicio",
+        "ad_label": "Anuncios",
+    },
 }
+LANG_NAME = {"en": "English", "tr": "Türkçe", "es": "Español"}   # each in its own words, for the language links
+# countries whose stations get pages in their language too (besides English); the rest have English station pages
+COUNTRY_LANG = {"TR": "tr", **dict.fromkeys(
+    "AR BO CL CO CR CU DO EC ES GQ GT HN MX NI PA PE PR PY SV UY VE".split(), "es")}
 
 # ------------------------------------------------------------------ the text pages (privacy policy, about)
 # Plain HTML per language. {mail} is the contact link, {n} the number of countries, {privacy}/{index} addresses.
@@ -376,8 +451,8 @@ DOCS = {
     },
 }
 
-PREFIX = {"en": "", "tr": "/tr"}
-RADIO = {"en": "radio", "tr": "radyo"}
+PREFIX = {"en": "", "tr": "/tr", "es": "/es"}
+RADIO = {"en": "radio", "tr": "radyo", "es": "radio"}
 
 
 def latin_slug(text, whole_words=False):
@@ -496,15 +571,25 @@ def join_words(words, lang):
     words = [w for w in words if w]
     if len(words) <= 1:
         return "".join(words)
-    last = " and " if lang == "en" else " ve "
+    last = T[lang]["and"]
+    if lang == "es" and re.match(r"[ií](?![aeiouáéó])", re.sub(r"<[^>]+>", "", words[-1]), re.I):
+        last = " e "   # "y" becomes "e" before an i sound: "Radio Uno e Ibiza FM" (not before "ia", nor "Hits")
     return ", ".join(words[:-1]) + last + words[-1]
+
+
+def lower_first(text):
+    """A line after a colon, for languages that go on in lower case there ("…: música nueva"); 'RNE…' stays."""
+    return text[:1].lower() + text[1:] if text[1:2].islower() else text
 
 
 # ------------------------------------------------------------------ data
 
 def load_names():
+    """{code: {lang: the country's name}}."""
     with open(NAMES_FILE, encoding="utf-8") as fh:
-        return {code: tuple(pair) for code, pair in json.load(fh)["names"].items()}
+        data = json.load(fh)
+    langs = data.get("langs", ["en", "tr"])
+    return {code: dict(zip(langs, row)) for code, row in data["names"].items()}
 
 
 def fetch_directory(codes, workers=8):
@@ -564,8 +649,8 @@ def write_directory(out, countries, rows_by_country):
 
 
 def country_slugs(code, names):
-    en, tr = names[code]
-    return {"en": EN_SLUG.get(code) or slugify(en) or code.lower(), "tr": slugify(tr) or code.lower()}
+    return {lang: (EN_SLUG.get(code) if lang == "en" else None) or slugify(names[code][lang]) or code.lower()
+            for lang in T}
 
 
 def as_station(row):
@@ -595,8 +680,8 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
         picks = picks_by_country.get(code, [])
         if not directory and not picks:
             continue
-        en, tr = names[code]
-        entry = {"code": code, "count": c["count"], "name": {"en": en, "tr": tr}, "slug": country_slugs(code, names),
+        entry = {"code": code, "count": c["count"], "name": {lang: names[code][lang] for lang in T},
+                 "slug": country_slugs(code, names),
                  "stations": [], "listed": []}
         used_slugs, used_uuids, taken = set(), set(), {base_name(p["name"]) for p in picks}
         entry["moved"] = {}   # {earlier address: new one}: pages that move to an address with words (weak_slug)
@@ -702,8 +787,8 @@ def pages_from_paths(paths, names):
     out = {}
     for path in paths:
         parts = [p for p in path.split("/") if p]
-        lang = "tr" if parts[:1] == ["tr"] else "en"
-        parts = parts[1:] if lang == "tr" else parts
+        lang = path_lang(path)
+        parts = parts[1:] if PREFIX[lang] else parts
         if len(parts) not in (2, 3) or parts[0] != RADIO[lang] or (lang, parts[1]) not in code_of:
             continue
         code = code_of[(lang, parts[1])]
@@ -764,17 +849,20 @@ def gone_pages(prev, gone, model, built, unchecked):
         c = by_code.get(code)
         moved = (c or {}).get("moved", {})
         for lang in T:
+            if lang not in e["slug"]:   # that build had no pages in this language yet
+                continue
             old = f"{PREFIX[lang]}/{RADIO[lang]}/{e['slug'][lang]}/"
             to = country_path(c, lang) if c else index_path(lang)
             out.setdefault(old, [to, today])
-            if lang == "en" or code == "TR":   # station_langs
+            if lang in station_langs(code):
                 for slug in e.get("stations", {}):
                     if slug in moved:
                         out[f"{old}{slug}/"] = [f"{to}{moved[slug]}/", today]
                     else:
                         out.setdefault(f"{old}{slug}/", [to, today])
     oldest = time.strftime("%Y-%m-%d", time.gmtime(time.time() - GONE_DAYS * 86400))
-    waiting = {f"{PREFIX[lang]}/{RADIO[lang]}/{prev[code]['slug'][lang]}/" for code in unchecked if code in prev for lang in T}
+    waiting = {f"{PREFIX[lang]}/{RADIO[lang]}/{prev[code]['slug'][lang]}/" for code in unchecked if code in prev
+               for lang in T if lang in prev[code]["slug"]}
     result = {}
     for path, (to, since) in sorted(out.items(), key=lambda kv: kv[1][1], reverse=True):
         if path in built or since < oldest or len(result) >= GONE_MAX:
@@ -782,7 +870,7 @@ def gone_pages(prev, gone, model, built, unchecked):
         while to not in built and to not in waiting and to.count("/") > 2:   # gone as well: one step up
             to = to[:to.rstrip("/").rfind("/") + 1]
         if to not in built and to not in waiting:
-            to = index_path("tr" if path.startswith("/tr/") else "en")
+            to = index_path(path_lang(path))
         result[path] = [to, since]
     return result
 
@@ -793,8 +881,13 @@ def country_path(c, lang):
     return f"{PREFIX[lang]}/{RADIO[lang]}/{c['slug'][lang]}/"
 
 
-def station_langs(c):
-    return ("en", "tr") if c["code"] == "TR" else ("en",)
+def station_langs(code):
+    """The languages a country's station pages are in: English, and the country's own if there is a T for it."""
+    return ("en", COUNTRY_LANG[code]) if COUNTRY_LANG.get(code) in T else ("en",)
+
+
+def path_lang(path):
+    return next((lang for lang in T if PREFIX[lang] and path.startswith(PREFIX[lang] + "/")), "en")
 
 
 def station_path(c, s, lang):
@@ -869,7 +962,7 @@ def station_ld(s, c, row, page_url, lang):
                         **({"addressLocality": st["city"]} if st.get("city") else {})}}
     if (st.get("homepage") or "").startswith(("http://", "https://")):
         item["url"] = item["sameAs"] = st["homepage"]
-    tagline = (st.get("tagline_tr") if lang == "tr" else None) or st.get("tagline")
+    tagline = (st.get(f"tagline_{lang}") if lang != "en" else None) or st.get("tagline")
     if tagline:
         item["description"] = tagline
     tags = tags_of(s, lang)
@@ -887,9 +980,11 @@ def link_list(links, cls="links"):
     return f'<ul class="{cls}">{items}</ul>'
 
 
-def lang_link(lang, href):
-    other = "tr" if lang == "en" else "en"
-    return f'<p class="about-lang"><a href="{esc(href)}" hreflang="{other}" lang="{other}">{esc(T[lang]["other_lang"])}</a></p>'
+def lang_links(lang, alternates):
+    """The same page in the other languages it is in, each named in its own words."""
+    links = [f'<a href="{esc(href)}" hreflang="{other}" lang="{other}">{esc(LANG_NAME[other])}</a>'
+             for other, href in alternates.items() if other != lang]
+    return f'<p class="about-lang">{" · ".join(links)}</p>' if links else ""
 
 
 def about(inner):
@@ -1079,14 +1174,14 @@ def write(out, site, handpicked, limit=None):
     homes = {lang: home_path(lang) for lang in T}
     for lang, L in T.items():
         top = model[:HOME_COUNTRIES]
-        picks = [(s["st"]["name"], station_path(c, s, "tr" if lang == "tr" and c["code"] == "TR" else "en"),
+        picks = [(s["st"]["name"], station_path(c, s, lang if lang in station_langs(c["code"]) else "en"),
                   c["name"][lang]) for c, s in picks_pages][:24]
         inner = (f'<h2 id="aboutTitle">{esc(L["home_h2"])}</h2>\n<p>{esc(L["home_p"].format(n=n))}</p>\n'
                  f'<h3>{esc(L["popular_countries"])}</h3>\n'
                  + link_list([(c["name"][lang], country_path(c, lang), "") for c in top], "links links-cols")
                  + f'\n<p><a class="about-more" href="{index_path(lang)}">{esc(L["all_countries"].format(n=n))} ›</a></p>\n'
                  f'<h3>{esc(L["handpicked"])}</h3>\n' + link_list(picks, "links links-cols")
-                 + "\n" + lang_link(lang, homes["tr" if lang == "en" else "en"]))
+                 + "\n" + lang_links(lang, homes))
         w.page(homes[lang], lang=lang, title=L["home_title"], desc=longest([L["home_desc"].format(n=n)]),
                about_html=about(inner), alternates=homes, ld=[site_ld(lang), org_ld(w.site)],
                route={"lang": lang} if lang != "en" else None,
@@ -1098,9 +1193,9 @@ def write(out, site, handpicked, limit=None):
     for lang, L in T.items():
         trail = [(SITE_NAME, homes[lang]), (L["radio_by_country"], indexes[lang])]
         inner = (crumbs(trail) + f'\n<h2 id="aboutTitle">{esc(L["index_h2"])}</h2>\n<p>{esc(L["index_p"].format(n=n))}</p>\n'
-                 + link_list([(c["name"][lang], country_path(c, lang), f'{c["count"]:,}'.replace(",", "." if lang == "tr" else ","))
+                 + link_list([(c["name"][lang], country_path(c, lang), f'{c["count"]:,}'.replace(",", L["thousands"]))
                               for c in by_alpha[lang]], "links links-cols")
-                 + "\n" + lang_link(lang, indexes["tr" if lang == "en" else "en"]))
+                 + "\n" + lang_links(lang, indexes))
         w.page(indexes[lang], lang=lang, title=L["index_title"].format(n=n), desc=longest([L["index_desc"].format(n=n)]),
                about_html=about(inner), alternates=indexes, ld=[crumbs_ld(trail, w.site)],
                route={"world": True, **({"lang": lang} if lang != "en" else {})})
@@ -1112,7 +1207,8 @@ def write(out, site, handpicked, limit=None):
         alt_country = {lang: country_path(c, lang) for lang in T}
         for lang, L in T.items():
             country = c["name"][lang]
-            st_lang = lambda s: lang if lang in station_langs(c) else "en"  # noqa: E731
+            st_lang = lambda s: lang if lang in station_langs(c["code"]) else "en"  # noqa: E731
+            vivo = L.get(f"live_{c['code']}", L["live"]).strip()   # Spanish: "en directo" in Spain, else "en vivo"
             top = [s["st"]["name"] for s in c["stations"][:3]]
             top_links = [f'<a href="{esc(station_path(c, s, st_lang(s)))}">{esc(s["st"]["name"])}</a>' for s in c["stations"][:3]]
             genres = {}
@@ -1126,9 +1222,9 @@ def write(out, site, handpicked, limit=None):
             p1 = esc(L["country_p"].format(country=country, top="\x00")).replace("\x00", join_words(top_links, lang))
             if top_genres and lang == "en":
                 p1 += esc(L["country_genres"].format(genres=", ".join(top_genres)))
-            count = f'{c["count"]:,}'.replace(",", "." if lang == "tr" else ",")
+            count = f'{c["count"]:,}'.replace(",", L["thousands"])
             inner = (crumbs(trail) + f'\n<h2 id="aboutTitle">{esc(L["country_h2"].format(country=country))}</h2>\n'
-                     f'<p>{p1}</p>\n<p>{esc(L["country_p2"].format(count=count, country=country))}</p>\n'
+                     f'<p>{p1}</p>\n<p>{esc(L["country_p2"].format(count=count, country=country, vivo=vivo))}</p>\n'
                      f'<h3>{esc(L["country_list"].format(country=country))}</h3>\n'
                      + link_list([(s["st"]["name"], station_path(c, s, st_lang(s)),
                                    " · ".join(x for x in [s["st"].get("city", ""), ", ".join(tags_of(s, lang)[:2])] if x))
@@ -1136,9 +1232,9 @@ def write(out, site, handpicked, limit=None):
                      + f'\n<h3>{esc(L["more_countries"])}</h3>\n'
                      + link_list([(o["name"][lang], country_path(o, lang), "") for o in others], "links links-cols")
                      + f'\n<p><a class="about-more" href="{indexes[lang]}">{esc(L["all_countries"].format(n=n))} ›</a></p>\n'
-                     + lang_link(lang, alt_country["tr" if lang == "en" else "en"]))
-            w.page(alt_country[lang], lang=lang, title=fit(L["country_title"], country=country),
-                   desc=longest([L["country_desc"].format(top=", ".join(top[:k]), country=country) + more
+                     + lang_links(lang, alt_country))
+            w.page(alt_country[lang], lang=lang, title=fit(L["country_title"], country=country, vivo=vivo),
+                   desc=longest([L["country_desc"].format(top=", ".join(top[:k]), country=country, vivo=vivo) + more
                                  for k in (3, 2, 1) for more in (L["country_desc2"], "")]),
                    about_html=about(inner), alternates=alt_country, ld=[crumbs_ld(trail, w.site)],
                    route={"country": c["code"], **({"lang": lang} if lang != "en" else {})})
@@ -1149,7 +1245,7 @@ def write(out, site, handpicked, limit=None):
         by_slug = sorted(c["stations"], key=lambda o: o["slug"])
         for s in c["stations"]:
             st, row = s["st"], s["row"]
-            langs = station_langs(c)
+            langs = station_langs(c["code"])
             alts = {lang: station_path(c, s, lang) for lang in langs}
             si = by_slug.index(s)
             ring = by_slug[si + 1:] + by_slug[:si]
@@ -1157,14 +1253,19 @@ def write(out, site, handpicked, limit=None):
                 L = T[lang]
                 country, place, name = c["name"][lang], place_of(st, c, lang), st["name"]
                 tags = tags_of(s, lang)
-                tagline = (st.get("tagline_tr") if lang == "tr" else None) or st.get("tagline") or ""
+                tagline = (st.get(f"tagline_{lang}") if lang != "en" else None) or st.get("tagline") or ""
+                if tagline and L.get("tagline_lower"):
+                    tagline = lower_first(tagline)
                 guide, song = has_guide(st), has_song(st)
+                live_word = L.get(f"live_{c['code']}", L["live"])
+                live = "" if re.search(rf"(?<!\w){live_word.strip()}(?!\w)", name, re.I) else live_word   # "BBC Radio 5 Live"
                 whats = [tagline.rstrip(". ")] if tagline else []
                 whats += [", ".join(tags[:k]) for k in (3, 2, 1) if len(tags) >= k] + [""]
                 # lists, not sets: among descriptions of the same length the first one wins, the same one every build
-                extras = list(dict.fromkeys((L["station_extra_guide"] if g else "") + (L["station_extra_song"] if so else "")
+                song_line = lambda g: L["station_extra_song"] if g else L.get("station_extra_song_alone", L["station_extra_song"])  # noqa: E731
+                extras = list(dict.fromkeys((L["station_extra_guide"] if g else "") + (song_line(g) if so else "")
                                             for g in (guide, False) for so in (song, False)))
-                desc = longest([L[key].format(name=title_name(name), place=pl, what=L["station_what"].format(what=wh) if wh else "", extra=ex)
+                desc = longest([L[key].format(name=title_name(name), live=live, place=pl, what=L["station_what"].format(what=wh) if wh else "", extra=ex)
                                 for key in ("station_desc", "station_desc_short") for pl in dict.fromkeys((place, country))
                                 for wh in whats for ex in extras])
                 if s["pick"] and tagline:
@@ -1191,11 +1292,10 @@ def write(out, site, handpicked, limit=None):
                          (country, country_path(c, lang)), (name, alts[lang])]
                 inner = (crumbs(trail) + f'\n<h2 id="aboutTitle">{esc(L["station_h2"].format(name=name))}</h2>\n<p>{esc(p)}</p>\n'
                          + '<dl class="facts">' + "".join(f"<div><dt>{esc(k)}</dt><dd>{v}</dd></div>" for k, v in facts) + "</dl>\n"
-                         + f'<p>{esc(L["station_p_play"].format(extra=L["station_play_guide"] if guide else ""))}</p>\n'
+                         + f'<p>{esc(L["station_p_play"].format(extra=L["station_play_guide"] if guide else "", vivo=live_word.strip()))}</p>\n'
                          + (f'<h3>{esc(L["more_from"].format(country=country))}</h3>\n' + link_list(more, "links links-cols") if more else "")
-                         + (lang_link(lang, alts["tr" if lang == "en" else "en"]) if len(langs) > 1 else ""))
+                         + lang_links(lang, alts))
                 route_st = {"id": st["id"]} if s["pick"] else st
-                live = "" if re.search(rf"(?<!\w){L['live'].strip()}(?!\w)", name, re.I) else L["live"]   # "BBC Radio 5 Live"
                 w.page(alts[lang], lang=lang, title=fit(L["station_title"], name=title_name(name), live=live, country=country),
                        desc=desc, about_html=about(inner), alternates=alts if len(langs) > 1 else None,
                        ld=[crumbs_ld(trail, w.site), station_ld(s, c, row, w.site + alts[lang], lang)], h1=name,
@@ -1207,7 +1307,7 @@ def write(out, site, handpicked, limit=None):
     L = T["en"]
     inner = (f'<h2 id="aboutTitle">{esc(L["nf_h2"])}</h2>\n<p>{esc(L["nf_p"])}</p>\n'
              + link_list([(L["home"], "/", ""), (L["radio_by_country"], index_path("en"), ""),
-                          ("Türkçe", "/tr/", "")], "links"))
+                          *[(LANG_NAME[lang], home_path(lang), "") for lang in T if lang != "en"]], "links"))
     w.page(None, lang="en", title=L["nf_title"], desc=L["nf_p"], about_html=about(inner), robots="noindex",
            file=os.path.join(out, "404.html"), ads=False)   # AdSense allows no ads on error pages
 
