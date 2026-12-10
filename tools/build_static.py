@@ -101,25 +101,26 @@ def write_regions(out):
 # ------------------------------------------------------------------ versioned scripts and styles
 
 ASSET_DIRS = ("js", "css")
-# a module's relative imports: `from './x.js'`, `import './x.js'`, `import(`./lang/${code}.js`)`
-IMPORT_RE = re.compile(r"""(\bfrom\s*|\bimport\s*\(?\s*)(['"`])(\.{1,2}/[^'"`\n]+?\.js)\2""")
 STATIC_IMPORT_RE = re.compile(r"""(?:\bfrom\s*|\bimport\s+)(['"])(\.{1,2}/[^'"\n]+?\.js)\1""")
 # a page's own scripts and styles: src="js/…", href="css/…" (relative: the pages use <base href="/"> or sit at /)
 PAGE_ASSET_RE = re.compile(r"""((?:src|href)=")((?:js|css)/[^"?#]+\.(?:js|css))(")""")
 ENTRY = "js/pixel/main.js"
-# Scripts and styles: their addresses change with their content (?v=, tools/build_static.py). Browsers keep them a
-# day and Cloudflare's cache ten minutes, not a year: right as a deploy spreads, a request for a new address can still
-# reach the old files (2026-11-30 the old pixel.css got cached for a year under the new version), and a short life
-# lets such a slip heal by itself. Repeat visits within the day still load them from the browser.
-CACHE_HEADERS = ("# scripts and styles: their addresses change with their content (?v=, tools/build_static.py)\n"
-                 "/js/*\n  Cache-Control: public, max-age=86400\n  Cloudflare-CDN-Cache-Control: max-age=600\n"
-                 "/css/*\n  Cache-Control: public, max-age=86400\n  Cloudflare-CDN-Cache-Control: max-age=600\n")
-# Part of the version too: change it to give every script and style a fresh address without changing any of them.
-# That repairs browsers that kept a mixed set for the day: while a deploy spreads, Cloudflare can still answer a new
-# address with an old file (it serves by path and ignores ?v=), and where a module's exports changed the page breaks
-# ("does not provide an export named …", 2026-12-10, i18n.js and regionName). A deploy that only moves the addresses
-# is safe from the same slip, since its old and new files fit together.
+VERSIONS_PATH = ("data", "assets.json")   # the versions live lately, read back from the live site by the next build
+KEEP_DAYS = 30           # how long a version's addresses keep answering after it was last live
+KEEP_MAX = 40            # and how many at most (Cloudflare Pages takes 100 _redirects rules with a * in them)
+CACHE_HEADERS = ("# scripts and styles: each version in a folder of its own, so an address's file never changes "
+                 "(tools/build_static.py, version_assets)\n"
+                 "/v/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+                 "# their addresses before that (/js/…?v=…): today's files, through _redirects, so asked for again each time\n"
+                 "/js/*\n  Cache-Control: no-cache\n"
+                 "/css/*\n  Cache-Control: no-cache\n")
+# Part of the version too: change it to move every script and style to a new folder without changing any of them.
 VERSION_SALT = "2026-12-10"
+# A page whose script or stylesheet didn't arrive loads once more, a few seconds later: right as a deploy spreads, a
+# request for the new folder can still reach a server with the old files, which answers 404 (never kept anywhere).
+# Once per version and tab, and not offline, so it can't loop.
+RETRY = ("<script>function dalgaRetry(){try{var k='dalga:retry',v='%s';if(navigator.onLine&&sessionStorage.getItem(k)!==v)"
+         "{sessionStorage.setItem(k,v);setTimeout(function(){location.reload()},3000)}}catch(e){}}</script>\n  ")
 
 
 def asset_files(out):
@@ -139,22 +140,48 @@ def static_imports(out, rel):
     return [os.path.normpath(os.path.join(base, spec)).replace(os.sep, "/") for _, spec in STATIC_IMPORT_RE.findall(code)]
 
 
-def version_assets(out):
-    """Long caching for scripts and styles, safely: every address of a script or style gets ?v=<content hash>, so a
-    changed file has a new address and a browser never keeps an old one. That covers the modules' imports of each
-    other (static and import()), the pages' <script>/<link> tags, and _headers lets browsers keep them a day
-    (CACHE_HEADERS says why not longer). The pages themselves stay max-age=0, so they always point at the current
-    files. Every page that runs the app also lists the app's modules as modulepreload, so the browser fetches them
-    all at once instead of discovering them three imports deep. server.py serves public/ as it is: none of this
-    applies there. The cache rules and VERSION_SALT are part of the version too, so changing them gives every file a
-    fresh address."""
+def live_versions(site_url):
+    """[[version, last live (unix time), content hash], …] as the live site lists them, the live one first; [] without
+    a site. The version is the folder's name: its content hash, unless that name was taken before."""
+    if not site_url:
+        return []
+    import seo
+    raw = seo.fetch_live(f"{site_url.rstrip('/')}/{'/'.join(VERSIONS_PATH)}")   # fails the build if the site can't be read
+    if raw is None:
+        return []
+    return [[v, int(t), h] for v, t, h in json.loads(raw)["versions"] if re.fullmatch(r"[0-9a-f]{10}", v)]
+
+
+def version_assets(out, site_url=None):
+    """Long caching for scripts and styles, safely. js/ and css/ move to v/<version>/, the version a hash of their
+    content, and the pages point there; the modules' imports of each other are relative, so they stay inside the same
+    folder. A changed file has a new address, and an address only ever answers with its own file: while a deploy
+    spreads, a request for the new folder that reaches the old files gets a 404, not an old file a browser would keep
+    (with ?v=<hash> it did, twice: 2026-11-30 pixel.css, 2026-12-10 i18n.js). The pages load once more then (RETRY).
+    A version never comes back under its old name: going back to earlier files gets a fresh one, since earlier
+    deployments send that name to their own files.
+    Pages left open from an earlier version still load modules later (a language, a country's scene): the last
+    KEEP_DAYS of versions (data/assets.json) and the old /js/ and /css/ addresses answer with today's files through
+    _redirects, as they did before. Every page that runs the app also lists the app's modules as modulepreload, so
+    the browser fetches them all at once instead of discovering them three imports deep. server.py serves public/ as
+    it is: none of this applies there. The cache rules and VERSION_SALT are part of the version too."""
     digest = hashlib.sha256((CACHE_HEADERS + VERSION_SALT).encode())
     for path in asset_files(out):
         digest.update(os.path.relpath(path, out).replace(os.sep, "/").encode())
         with open(path, "rb") as fh:
             digest.update(fh.read())
-    v = digest.hexdigest()[:10]
-    tag = f"?v={v}"
+    content = digest.hexdigest()[:10]
+    now = int(time.time())
+    history = live_versions(site_url)
+    if history:
+        history[0][1] = now   # live until now
+    if history and history[0][2] == content:
+        v = history[0][0]     # the same files as the live ones: the same folder
+    elif any(old == content for old, _, _ in history):
+        v = hashlib.sha256(f"{content} {now}".encode()).hexdigest()[:10]   # back to earlier files: a fresh name
+    else:
+        v = content
+    prefix = f"v/{v}/"
 
     # the modules the app needs before it starts, in the order they're found
     order, seen = [], set()
@@ -167,25 +194,16 @@ def version_assets(out):
         order.append(rel)
         queue += static_imports(out, rel)
 
-    for path in asset_files(out):
-        if not path.endswith(".js"):
-            continue
-        with open(path, encoding="utf-8") as fh:
-            code = fh.read()
-        new = IMPORT_RE.sub(lambda m: f"{m.group(1)}{m.group(2)}{m.group(3)}{tag}{m.group(2)}", code)
-        if new != code:
-            with open(path, "w", encoding="utf-8", newline="") as fh:
-                fh.write(new)
-
     # Cloudflare Pages copies these links into a Link header (and early hints) of each page, where an address is
-    # read from the page's own path, not from <base href="/">: under /radio/x/y/ "js/app.js" would point at
-    # /radio/x/y/js/app.js. So pages that use <base href="/"> (the search pages, served from the domain's root)
+    # read from the page's own path, not from <base href="/">: under /radio/x/y/ "v/…/js/app.js" would point at
+    # /radio/x/y/v/…/js/app.js. So pages that use <base href="/"> (the search pages, served from the domain's root)
     # get addresses from the root; the others keep them relative (a copy may live in a subfolder elsewhere).
     # The header also makes the browser start these before it has read the page's own stylesheet links, and the
     # page can't show until those are in: so the two stylesheets go first in the list, as preloads.
     styles = [f"css/{name}" for name in ("style.css", "pixel.css") if os.path.isfile(os.path.join(out, "css", name))]
-    preload = {root: "".join(f'\n  <link rel="preload" href="{root}{rel}{tag}" as="style">' for rel in styles)
-               + "".join(f'\n  <link rel="modulepreload" href="{root}{rel}{tag}">' for rel in order) for root in ("", "/")}
+    preload = {root: "".join(f'\n  <link rel="preload" href="{root}{prefix}{rel}" as="style">' for rel in styles)
+               + "".join(f'\n  <link rel="modulepreload" href="{root}{prefix}{rel}">' for rel in order) for root in ("", "/")}
+    retry = RETRY % v
     pages = 0
     for root, _, files in os.walk(out):
         for name in files:
@@ -194,18 +212,35 @@ def version_assets(out):
             path = os.path.join(root, name)
             with open(path, encoding="utf-8") as fh:
                 page = fh.read()
-            new = PAGE_ASSET_RE.sub(lambda m: m.group(1) + m.group(2) + tag + m.group(3), page)
-            if f'src="{ENTRY}{tag}"' in new:
+            new = PAGE_ASSET_RE.sub(lambda m: m.group(1) + prefix + m.group(2) + m.group(3) + ' onerror="dalgaRetry()"', page)
+            if new == page:
+                continue
+            first = new.rfind("<", 0, new.find(' onerror="dalgaRetry()"'))
+            new = new[:first] + retry + new[first:]
+            if f'src="{prefix}{ENTRY}"' in new:
                 links = preload["/" if '<base href="/">' in new else ""]
-                new, found = re.subn(r'(<link rel="stylesheet" href="css/pixel\.css[^"]*">)', lambda m: m.group(1) + links, new, count=1)
+                new, found = re.subn(rf'(<link rel="stylesheet" href="{re.escape(prefix)}css/pixel\.css"[^>]*>)',
+                                     lambda m: m.group(1) + links, new, count=1)
                 assert found, f"{path}: no pixel.css link to put the module list after"
-            if new != page:
-                with open(path, "w", encoding="utf-8", newline="") as fh:
-                    fh.write(new)
-                pages += 1
+            with open(path, "w", encoding="utf-8", newline="") as fh:
+                fh.write(new)
+            pages += 1
+
+    os.makedirs(os.path.join(out, prefix))
+    for folder in ASSET_DIRS:
+        if os.path.isdir(os.path.join(out, folder)):
+            shutil.move(os.path.join(out, folder), os.path.join(out, prefix, folder))
+    earlier = [e for e in history if e[0] != v and now - e[1] < KEEP_DAYS * 86400][:KEEP_MAX]
+    with open(os.path.join(out, *VERSIONS_PATH), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump({"versions": [[v, now, content]] + earlier}, fh, separators=(",", ":"))
+    with open(os.path.join(out, "_redirects"), "a", encoding="utf-8", newline="\n") as fh:
+        fh.write("# scripts and styles at earlier addresses: today's files (tools/build_static.py, version_assets)\n"
+                 f"/js/* /{prefix}js/:splat 200\n/css/* /{prefix}css/:splat 200\n")
+        fh.writelines(f"/v/{old}/* /{prefix}:splat 200\n" for old, _, _ in earlier)
     with open(os.path.join(out, "_headers"), "a", encoding="utf-8", newline="\n") as fh:
         fh.write(CACHE_HEADERS)
-    print(f"Assets: version {v}, {len(order)} modules preloaded, {pages} pages pointed at them.")
+    print(f"Assets: version {v} in /{prefix}, {len(order)} modules preloaded, {pages} pages pointed at them, "
+          f"{len(earlier)} earlier versions sent to it.")
 
 
 def default_site_url():
@@ -249,7 +284,7 @@ def main():
         import seo
         seo.write(out, args.site_url, stations, limit=args.seo_limit)
     write_regions(out)
-    version_assets(out)   # last: it points every page (the search pages too) at the versioned files
+    version_assets(out, args.site_url)   # last: it points every page (the search pages too) at the versioned files
 
 
 if __name__ == "__main__":
