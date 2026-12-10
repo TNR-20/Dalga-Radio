@@ -169,6 +169,14 @@ GENRE = {   # hand-picked genre keys -> words
            "electronic": "ηλεκτρονική μουσική", "folk": "φολκ", "chill": "χαλαρή μουσική", "hiphop": "χιπ χοπ",
            "dance": "dance", "oldies": "παλιές επιτυχίες", "turkish-classical": "τουρκική κλασική μουσική",
            "arabesk": "αραμπέσκ"},
+    "id": {"pop": "pop", "talk": "obrolan", "jazz": "jazz", "news": "berita", "rock": "rock", "eclectic": "campuran",
+           "classical": "musik klasik", "world": "musik dunia", "electronic": "musik elektronik", "folk": "folk",
+           "chill": "santai", "hiphop": "hip-hop", "dance": "dance", "oldies": "lagu lawas",
+           "turkish-classical": "musik klasik Turki", "arabesk": "arabesk"},
+    "vi": {"pop": "pop", "talk": "trò chuyện", "jazz": "jazz", "news": "tin tức", "rock": "rock", "eclectic": "đủ thể loại",
+           "classical": "nhạc cổ điển", "world": "nhạc thế giới", "electronic": "nhạc điện tử", "folk": "dân ca",
+           "chill": "thư giãn", "hiphop": "hip-hop", "dance": "dance", "oldies": "nhạc xưa",
+           "turkish-classical": "nhạc cổ điển Thổ Nhĩ Kỳ", "arabesk": "arabesk"},
 }
 
 T = {
@@ -1018,7 +1026,8 @@ T = {
         "more_from": "更多{country}电台",
         "home": "首页",
         "ad_label": "广告",
-    },    # Russian as the app speaks it (public/js/lang/ru.js: "ты", "станция"). "из" takes the genitive, so of_phrase has
+    },
+    # Russian as the app speaks it (public/js/lang/ru.js: "ты", "станция"). "из" takes the genitive, so of_phrase has
     # the whole "из Германии", "с Кубы", "с Фарерских островов" (drafted by rule, checked by hand); the plain lines do
     # without for the rest. No count needs agreeing ("станций: {count}"). Titles start with the country, in its plain form.
     "ru": {
@@ -1261,7 +1270,8 @@ T = {
         "more_from_of": "Інші станції {of}",
         "home": "Головна",
         "ad_label": "Реклама",
-    },    # Polish as the app speaks it (public/js/lang/pl.js: "ty", "stacja", "ramówka"). "z" takes the genitive: whole
+    },
+    # Polish as the app speaks it (public/js/lang/pl.js: "ty", "stacja", "ramówka"). "z" takes the genitive: whole
     # phrases in of_phrase ("z Niemiec", "ze Szwecji", "z Wysp Owczych"); no count needs agreeing. Station names stay
     # as they are, so no line puts one after a verb that would want another case ("słuchaj" + genitive).
     "pl": {
@@ -1491,11 +1501,127 @@ T = {
         "home": "Αρχική",
         "ad_label": "Διαφημίσεις",
     },
+    # Indonesian as the app speaks it (public/js/lang/id.js: "kamu", "stasiun", "jadwal acara"). Names don't change
+    # after "dari", so every line can say "dari {country}".
+    "id": {
+        "locale": "id_ID",
+        "thousands": ".", "and": " dan ",
+        "tagline_lower": True,
+        "place_in_parens": True,
+        "home_title": f"{SITE_NAME} — Radio Online Gratis dari Seluruh Dunia",
+        "home_desc": ("Radio live dari {n} negara dalam pemutar piksel yang seru. Pilih stasiun dan dengarkan, dengan jadwal "
+                      "acara dan lagu yang diputar. Tanpa instalasi."),
+        "home_h2": "Radio live dari seluruh dunia",
+        "home_p": ("Dalga Playful Radio memutar stasiun radio dari {n} negara langsung dari siaran tiap stasiun: gratis, "
+                   "tanpa daftar, dan tanpa instalasi. Dunia piksel kecil di atas pemutar ikut bergerak mengikuti musik "
+                   "dan berubah sesuai asal stasiunnya. Tekan Putar atau mulai dari sebuah negara."),
+        "popular_countries": "Negara populer",
+        "all_countries": "Semua negara ({n})",
+        "handpicked": "Stasiun pilihan",
+        "index_title": f"Radio per negara — stasiun live dari {{n}} negara | {BRAND}",
+        "index_desc": ("Radio live dari {n} negara, dari Brasil sampai Jepang. Pilih negara untuk melihat stasiun yang paling "
+                       "banyak didengar, lalu dengarkan gratis di browser."),
+        "index_h2": "Radio per negara",
+        "index_p": ("Radio live dari {n} negara. Halaman tiap negara dimulai dengan stasiun yang paling banyak didengar; "
+                    "pemutar di atasnya memutar semuanya."),
+        "radio_by_country": "Radio per negara",
+        "country_title": (f"Radio {{country}} online — dengarkan gratis | {BRAND}", f"Radio {{country}} online | {BRAND}",
+                          f"Radio {{country}} | {BRAND}", "Radio {country}"),
+        "country_desc": "Dengarkan {top} dan stasiun lain dari {country} secara online, gratis di browser.",
+        "country_desc2": " Yang paling banyak didengar lebih dulu, per genre dan kota.",
+        "country_h2": "Stasiun radio dari {country}",
+        "country_p": "Stasiun dari {country} yang paling banyak didengar saat ini: {top}.",
+        "country_genres": " Genre populer: {genres}.",
+        "country_p2": ("Pilih stasiun dari daftar di atas untuk mendengarkannya secara live. Radio Browser, direktori stasiun "
+                       "terbuka yang dipakai Dalga, mencatat {count} stasiun dari negara ini; pemutar menampilkan yang bisa "
+                       "diputar browser."),
+        "country_list": "Stasiun dari {country}",
+        "more_countries": "Negara lain",
+        "station_title": (f"{{name}} — dengarkan online, {{country}} | {BRAND}", f"{{name}} — {{country}} | {BRAND}",
+                          f"{{name}} — radio online | {BRAND}", f"{{name}} | {BRAND}", "{name}"),
+        "live": "",
+        "station_desc": "Dengarkan {name} online ({place}){what}. Gratis di browser, tanpa instalasi{extra}.",
+        "station_desc_short": "Dengarkan {name} online ({place}){what}. Gratis, tanpa instalasi{extra}.",
+        "station_what": ": {what}",
+        "station_extra_guide": ", dengan jadwal acara",
+        "station_extra_song": " dan lagu yang sedang diputar",
+        "station_extra_song_alone": ", dengan lagu yang sedang diputar",
+        "station_h2": "Tentang {name}",
+        "station_p_tags": "{name} adalah stasiun radio dari {place}. Tag pendengar: {tags}.",
+        "station_p_plain": "{name} adalah stasiun radio dari {place}.",
+        "station_p_handpicked": "{name} adalah stasiun radio dari {place}: {tagline}. Genre: {genres}.",
+        "station_p_play": ("Tekan Putar di atas untuk mendengarkan secara live. Dalga Playful Radio memutar siaran stasiun "
+                           "itu sendiri, gratis dan tanpa instalasi{extra}."),
+        "station_play_guide": "; jadwal acara menunjukkan apa yang diputar sekarang dan berikutnya",
+        "f_country": "Negara", "f_city": "Kota", "f_genres": "Genre", "f_language": "Bahasa",
+        "f_stream": "Format", "f_site": "Situs", "official_site": "Situs resmi",
+        "more_from": "Stasiun lain dari {country}",
+        "home": "Beranda",
+        "ad_label": "Iklan",
+    },
+    # Vietnamese as the app speaks it (public/js/lang/vi.js: "bạn", "đài", "lịch phát sóng"). Names don't change, so
+    # every line can say "của {country}" / "ở {country}".
+    "vi": {
+        "locale": "vi_VN",
+        "thousands": ".", "and": " và ",
+        "tagline_lower": True,
+        "place_in_parens": True,
+        "slug_letters": {"đ": "d", "Đ": "D"},
+        "home_title": f"{SITE_NAME} — Nghe radio miễn phí khắp thế giới",
+        "home_desc": ("Radio trực tiếp từ {n} quốc gia trong một trình phát pixel vui nhộn. Chọn đài và nghe, có lịch phát "
+                      "sóng và bài hát đang phát. Không cần cài đặt."),
+        "home_h2": "Radio trực tiếp khắp thế giới",
+        "home_p": ("Dalga Playful Radio phát các đài radio của {n} quốc gia thẳng từ luồng phát của từng đài: miễn phí, "
+                   "không cần đăng ký và không cần cài đặt. Một thế giới pixel nhỏ phía trên trình phát chuyển động theo "
+                   "nhạc và thay đổi theo nơi đài phát sóng. Nhấn Phát hoặc bắt đầu từ một quốc gia."),
+        "popular_countries": "Quốc gia phổ biến",
+        "all_countries": "Tất cả quốc gia ({n})",
+        "handpicked": "Đài được chọn lọc",
+        "index_title": f"Radio theo quốc gia — đài trực tiếp từ {{n}} quốc gia | {BRAND}",
+        "index_desc": ("Radio trực tiếp từ {n} quốc gia, từ Brazil đến Nhật Bản. Chọn một quốc gia để xem các đài được nghe "
+                       "nhiều nhất và nghe miễn phí trên trình duyệt."),
+        "index_h2": "Radio theo quốc gia",
+        "index_p": ("Radio trực tiếp từ {n} quốc gia. Trang của mỗi quốc gia bắt đầu bằng các đài được nghe nhiều nhất; "
+                    "trình phát phía trên phát được tất cả."),
+        "radio_by_country": "Radio theo quốc gia",
+        "country_title": (f"Radio {{country}} trực tuyến — nghe miễn phí | {BRAND}", f"Radio {{country}} trực tuyến | {BRAND}",
+                          f"Radio {{country}} | {BRAND}", "Radio {country}"),
+        "country_desc": "Nghe {top} và các đài khác của {country} trực tuyến, miễn phí trên trình duyệt.",
+        "country_desc2": " Đài được nghe nhiều nhất đứng đầu, theo thể loại và thành phố.",
+        "country_h2": "Các đài radio của {country}",
+        "country_p": "Các đài của {country} được nghe nhiều nhất lúc này: {top}.",
+        "country_genres": " Thể loại phổ biến: {genres}.",
+        "country_p2": ("Chọn một đài trong danh sách phía trên để nghe trực tiếp. Radio Browser, danh bạ đài mở mà Dalga sử "
+                       "dụng, có {count} đài của quốc gia này; trình phát hiển thị những đài mà trình duyệt phát được."),
+        "country_list": "Các đài của {country}",
+        "more_countries": "Quốc gia khác",
+        "station_title": (f"{{name}} — nghe trực tuyến, {{country}} | {BRAND}", f"{{name}} — {{country}} | {BRAND}",
+                          f"{{name}} — radio trực tuyến | {BRAND}", f"{{name}} | {BRAND}", "{name}"),
+        "live": "",
+        "station_desc": "Nghe {name} trực tuyến ({place}){what}. Miễn phí trên trình duyệt, không cần cài đặt{extra}.",
+        "station_desc_short": "Nghe {name} trực tuyến ({place}){what}. Miễn phí, không cần cài đặt{extra}.",
+        "station_what": ": {what}",
+        "station_extra_guide": ", có lịch phát sóng",
+        "station_extra_song": " và bài hát đang phát",
+        "station_extra_song_alone": ", có bài hát đang phát",
+        "station_h2": "Về {name}",
+        "station_p_tags": "{name} là một đài radio ở {place}. Thẻ của người nghe: {tags}.",
+        "station_p_plain": "{name} là một đài radio ở {place}.",
+        "station_p_handpicked": "{name} là một đài radio ở {place}: {tagline}. Thể loại: {genres}.",
+        "station_p_play": ("Nhấn Phát ở phía trên để nghe trực tiếp. Dalga Playful Radio phát luồng của chính đài đó, miễn "
+                           "phí và không cần cài đặt{extra}."),
+        "station_play_guide": "; lịch phát sóng cho biết chương trình đang phát và tiếp theo",
+        "f_country": "Quốc gia", "f_city": "Thành phố", "f_genres": "Thể loại", "f_language": "Ngôn ngữ",
+        "f_stream": "Định dạng", "f_site": "Trang web", "official_site": "Trang web chính thức",
+        "more_from": "Thêm đài của {country}",
+        "home": "Trang chủ",
+        "ad_label": "Quảng cáo",
+    },
 }
 LANG_NAME = {"en": "English", "tr": "Türkçe", "es": "Español", "pt": "Português", "sv": "Svenska", "ar": "العربية",
              "fr": "Français", "de": "Deutsch", "it": "Italiano", "nl": "Nederlands", "ja": "日本語", "ko": "한국어",
              "zh": "中文", "ru": "Русский", "uk": "Українська",
-             "pl": "Polski", "el": "Ελληνικά"}   # each in its own words, for the language links
+             "pl": "Polski", "el": "Ελληνικά", "id": "Bahasa Indonesia", "vi": "Tiếng Việt"}   # each in its own words, for the language links
 # countries whose stations get pages in their language too (besides English); the rest have English station pages
 COUNTRY_LANG = {"TR": "tr", **dict.fromkeys("AR BO CL CO CR CU DO EC ES GQ GT HN MX NI PA PE PR PY SV UY VE".split(), "es"),
                 **dict.fromkeys("BR PT AO MZ CV GW ST TL".split(), "pt"), **dict.fromkeys("SE AX".split(), "sv"),
@@ -1507,7 +1633,8 @@ COUNTRY_LANG = {"TR": "tr", **dict.fromkeys("AR BO CL CO CR CU DO EC ES GQ GT HN
                 "CH": ("de", "fr", "it"), "LU": ("fr", "de"),
                 **dict.fromkeys("NL SR AW CW SX BQ".split(), "nl"), "BE": ("nl", "fr"), "JP": "ja",
                 **dict.fromkeys("KR KP".split(), "ko"), **dict.fromkeys("CN TW HK MO SG".split(), "zh"),
-                **dict.fromkeys("RU BY KZ KG".split(), "ru"), "UA": "uk", "PL": "pl", **dict.fromkeys("GR CY".split(), "el")}
+                **dict.fromkeys("RU BY KZ KG".split(), "ru"), "UA": "uk", "PL": "pl", **dict.fromkeys("GR CY".split(), "el"),
+                "ID": "id", "VN": "vi"}
 
 # ------------------------------------------------------------------ the text pages (privacy policy, about)
 # Plain HTML per language. {mail} is the contact link, {n} the number of countries, {privacy}/{index} addresses.
@@ -1670,7 +1797,7 @@ DOCS = {
     },
 }
 
-OTHER_LANGS = "es pt sv ar fr de it nl ja ko zh ru uk pl el".split()   # all under /<lang>/radio/
+OTHER_LANGS = "es pt sv ar fr de it nl ja ko zh ru uk pl el id vi".split()   # all under /<lang>/radio/
 PREFIX = {"en": "", "tr": "/tr", **{lang: f"/{lang}" for lang in OTHER_LANGS}}
 RADIO = {"en": "radio", "tr": "radyo", **dict.fromkeys(OTHER_LANGS, "radio")}
 
