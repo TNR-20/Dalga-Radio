@@ -955,10 +955,11 @@ globalThis.Px3 = Px3;
 /** The pace of the screen. The scene draws at the screen's own rate, or a whole share of it, at most about 75 frames
  *  a second (60 on a 60 or 120 Hz screen, 72 on a 144 Hz one), so the frames come evenly spaced. A screen that gives
  *  fewer (a phone saving power gives a page 30 a second), or a computer that can't draw that often (`work`, the ms a
- *  frame of the scene takes), gets a smaller share, down to 20, and so does a scene out of sight (`most`, a rate):
- *  drawn less often than FPS, the steps sized for FPS (F20) would slow the whole scene down. The frame loop (journey.js) calls this on each of the screen's frames; the
- *  screen's rate is the quickest quarter of the last 30 gaps (a frame that ran long says nothing about the screen), and
- *  a change waits a second. */
+ *  frame of the scene takes, more than 85% of a frame), gets a smaller share, down to 20, and so does a scene out of
+ *  sight (`most`, a rate): drawn less often than FPS, the steps sized for FPS (F20) would slow the whole scene down.
+ *  The frame loop (journey.js) calls this on each of the screen's frames. The screen's frame is the mean of the
+ *  quicker half of the last 30 gaps (a frame that ran long says nothing about the screen; Safari gives whole
+ *  milliseconds, 16 and 17 at 60), and a change waits a second. */
 const RATES = [24, 30, 48, 50, 60, 72, 75, 90, 100, 120, 144, 165, 240];
 let paceLast = 0, paceSince = 0, paceHz = 0;
 const gaps = [];
@@ -967,12 +968,14 @@ globalThis.dalgaPace = (now, work = 0, most = 79) => {
   if (!(d > 0 && d < 250)) { paceSince = now; return; }   // (a pause says nothing)
   gaps.push(d);
   if (gaps.length >= 30) {
-    const q = 1000 / gaps.sort((a, b) => a - b)[7], near = RATES.reduce((m, r) => Math.abs(r - q) < Math.abs(m - q) ? r : m);
-    paceHz = Math.abs(near - q) < near * 0.04 ? near : q; gaps.length = 0;
+    gaps.sort((a, b) => a - b);
+    const q = 15000 / gaps.slice(0, 15).reduce((a, b) => a + b), near = RATES.reduce((m, r) => Math.abs(r - q) < Math.abs(m - q) ? r : m);
+    paceHz = Math.abs(near - q) < near * 0.06 ? near : q; gaps.length = 0;
   }
   if (!paceHz) return;
-  const cap = Math.min(most, work > 0 ? 700 / work : 79);
+  const cap = Math.min(most, work > 0 ? 850 / work : 79);
   const want = Math.max(20, Math.round(paceHz / Math.max(1, Math.ceil(paceHz / cap - 0.02))));
+  globalThis.dalgaPaceSays = { hz: paceHz, work, cap, want };   // (for a look from the console)
   if (Math.abs(want - FPS) <= FPS * 0.04) { paceSince = now; return; }
   if (now - paceSince > 1000) { globalThis.dalgaSetFPS(want); paceSince = now; }
 };
