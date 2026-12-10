@@ -31,17 +31,19 @@ const captions = makeCaptions({
 });
 const caption = captions.caption, placeCap = captions.place;
 
-// ---- the Display menu (Aa): text, text size, motion, high contrast, captions read aloud. Kept in the browser.
+// ---- the Display menu (Aa): text, text size, motion and frame rate, high contrast, captions read aloud. Kept in the browser.
 const reducedMq = matchMedia('(prefers-reduced-motion: reduce)');
 const display = (() => {
-  const base = { text: 'readable', size: 'm', motion: null, contrast: false, speak: true };
+  const base = { text: 'readable', size: 'm', motion: null, fps: 60, contrast: false, speak: true };
   try { return { ...base, ...JSON.parse(localStorage.getItem('dalga:display') || '{}') }; } catch { return base; }
 })();
-const motionNow = () => display.motion || (reducedMq.matches ? 'still' : 'full');
-const MOTION_HINT = { full: 'dispFullHint', calm: 'dispCalmHint', still: 'dispStillHint' };
+// Motion is Full or Calm (a Still saved before is Calm now); the scene draws at about 60 frames a second, or at most 30
+const motionNow = () => display.motion ? (display.motion === 'full' ? 'full' : 'calm') : reducedMq.matches ? 'calm' : 'full';
+const fpsNow = () => (display.fps === 30 ? 30 : 60);
+const MOTION_HINT = { full: 'dispFullHint', calm: 'dispCalmHint' };
 function renderDisplay() {
   for (const seg of document.querySelectorAll('.disp-seg')) {
-    const key = seg.dataset.setting, val = key === 'motion' ? motionNow() : key === 'theme' ? document.documentElement.dataset.theme : display[key];
+    const key = seg.dataset.setting, val = key === 'motion' ? motionNow() : key === 'fps' ? String(fpsNow()) : key === 'theme' ? document.documentElement.dataset.theme : display[key];
     for (const btn of seg.querySelectorAll('button')) btn.setAttribute('aria-pressed', String(btn.dataset.value === val));
   }
   for (const box of document.querySelectorAll('.disp-switch input')) box.checked = !!display[box.dataset.setting];
@@ -67,7 +69,7 @@ for (const seg of document.querySelectorAll('.disp-seg')) {
       renderDisplay();
       return;
     }
-    display[seg.dataset.setting] = btn.dataset.value;
+    display[seg.dataset.setting] = seg.dataset.setting === 'fps' ? +btn.dataset.value : btn.dataset.value;
     applyDisplay();
   });
 }
@@ -195,7 +197,7 @@ const scene = startScene({
   labelOf,
   store,
   hooks: {
-    caption, words, count: renderNotes, revealing: on => $('sceneWrap').classList.toggle('revealing', on), quiet: on => captions.hold(on), motion: motionNow,
+    caption, words, count: renderNotes, revealing: on => $('sceneWrap').classList.toggle('revealing', on), quiet: on => captions.hold(on), motion: motionNow, fps: fpsNow,
     // off air: after the scene has reacted, the off-air card comes up (st = null: something plays again, it goes)
     offAir: st => showOffAir(st),
     // out of view, the scene may rest when no station plays (a playing one sends captions, read aloud too) and the

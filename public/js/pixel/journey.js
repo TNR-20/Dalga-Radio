@@ -1166,7 +1166,8 @@ export function startScene({ canvas, wrap, discCanvas, getNow, player, labelOf, 
     const mine = ++generation;
     const loop = now => {
       if (mine !== generation) return;
-      dalgaPace(now, work, inView.has(wrap) ? 79 : 20);   // (the screen's pace, pixkit.js; 20 while the scene is out of sight)
+      // (the screen's pace, pixkit.js: 20 while the scene is out of sight, at most 30 when the listener picked 30 fps)
+      dalgaPace(now, work, !inView.has(wrap) ? 20 : hooks.fps?.() === 30 ? 30 : 79);
       lastTick = performance.now();
       requestAnimationFrame(loop);
       if (now < last) last = 0;   // a clock that went back never holds the frames up

@@ -956,7 +956,7 @@ globalThis.Px3 = Px3;
  *  a second (60 on a 60 or 120 Hz screen, 72 on a 144 Hz one), so the frames come evenly spaced. A screen that gives
  *  fewer (a phone saving power gives a page 30 a second), or a computer that can't draw that often (`work`, the ms a
  *  frame of the scene takes, more than 85% of a frame), gets a smaller share, down to 20, and so does a scene out of
- *  sight (`most`, a rate): drawn less often than FPS, the steps sized for FPS (F20) would slow the whole scene down.
+ *  sight or one the listener set to 30 frames a second (`most`, a rate): drawn less often than FPS, the steps sized for FPS (F20) would slow the whole scene down.
  *  The frame loop (journey.js) calls this on each of the screen's frames. The screen's frame is the mean of the
  *  quicker half of the last 30 gaps (a frame that ran long says nothing about the screen; Safari gives whole
  *  milliseconds, 16 and 17 at 60), and a change waits a second. */
