@@ -379,8 +379,49 @@ export function getLang() { return lang; }
 export const isRtl = () => RTL.has(lang);
 
 async function load(code) {
-  if (!loaded[code]) loaded[code] = (await import(`./lang/${code}.js`)).default;
+  if (!loaded[code]) [loaded[code]] = await Promise.all([import(`./lang/${code}.js`).then(m => m.default), loadRegions(code)]);
   return loaded[code];
+}
+
+// Country names in a language. The browser has them (Intl.DisplayNames), except where its copy of the world's names
+// leaves a language out and quietly answers in English: Chrome has none in Azerbaijani ("Azerbaijan", not
+// "Azərbaycan"). For such a language the names come from js/regions/<code>.js, which the build writes from
+// data/country_names.json (tools/build_static.py, write_regions), loaded with the language's strings. server.py
+// serves public/ as it is, without those files: there the browser's names stay.
+const PROBE = ['DE', 'JP', 'FR', 'ES', 'CN', 'GR'];   // no language Dalga speaks names all of these as English does
+const browserRegions = new Map();
+const ownRegions = {};
+
+function intlRegions(code) {
+  if (!browserRegions.has(code)) {
+    let names = null;
+    try {
+      names = new Intl.DisplayNames([code], { type: 'region' });
+      if (code !== 'en') {
+        const en = new Intl.DisplayNames(['en'], { type: 'region' });
+        if (PROBE.every(c => names.of(c) === en.of(c))) names = null;   // English standing in
+      }
+    } catch { names = null; }
+    browserRegions.set(code, names);
+  }
+  return browserRegions.get(code);
+}
+
+async function loadRegions(code) {
+  if (code === 'en' || ownRegions[code] || intlRegions(code)) return;
+  try { ownRegions[code] = (await import(`./regions/${code}.js`)).default; } catch {}
+}
+
+/** A country's name in `code` (the page's language by default); English where neither the browser nor Dalga's own
+ *  list has that language, '' for a code nobody knows. */
+export function regionName(country, code = lang) {
+  if (!country) return '';
+  const own = ownRegions[code]?.[country];
+  if (own) return own;
+  for (const names of [intlRegions(code), intlRegions('en')]) {
+    try { const n = names?.of(country); if (n && n !== country) return n; } catch {}
+  }
+  return '';
 }
 
 /** The pixel page's Japanese face (css/pixel.css, :lang(ja)). Only Japanese pages ask for it: its list of

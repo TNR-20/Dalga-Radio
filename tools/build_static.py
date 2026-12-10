@@ -75,6 +75,29 @@ def fetch_guide(station):
         return station, None, exc
 
 
+# ------------------------------------------------------------------ country names for browsers that lack them
+
+def write_regions(out):
+    """js/regions/<lang>.js: Dalga's own country names (data/country_names.json) in every language but English, for a
+    browser whose names leave one out and answer in English instead (Chrome has none in Azerbaijani). js/i18n.js
+    loads one only then, so the others never leave the server. Written here, not kept in public/, so they can't drift
+    from the names file; app/brain.js doesn't use them (find.js takes its names from whoever asks)."""
+    with open(os.path.join(ROOT, "data", "country_names.json"), encoding="utf-8") as fh:
+        data = json.load(fh)
+    folder = os.path.join(out, "js", "regions")
+    os.makedirs(folder, exist_ok=True)
+    langs = [lang for lang in data["langs"] if lang != "en"]
+    for i, lang in enumerate(data["langs"]):
+        if lang == "en":
+            continue
+        table = {code: row[i] for code, row in sorted(data["names"].items()) if row[i]}
+        with open(os.path.join(folder, f"{lang}.js"), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("// Country names for browsers that have none in this language (js/i18n.js, regionName). Written by "
+                     "tools/build_static.py from data/country_names.json: change them there.\n"
+                     f"export default {json.dumps(table, ensure_ascii=False, separators=(',', ':'))};\n")
+    print(f"Country names: js/regions/ in {len(langs)} languages, for browsers that lack them.")
+
+
 # ------------------------------------------------------------------ versioned scripts and styles
 
 ASSET_DIRS = ("js", "css")
@@ -218,6 +241,7 @@ def main():
     if args.site_url:
         import seo
         seo.write(out, args.site_url, stations, limit=args.seo_limit)
+    write_regions(out)
     version_assets(out)   # last: it points every page (the search pages too) at the versioned files
 
 

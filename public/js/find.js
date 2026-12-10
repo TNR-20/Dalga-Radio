@@ -46,6 +46,15 @@ const ALIASES = {
   VC: 'st vincent',
 };
 
+// A country's name in a language, as the browser (or JavaScriptCore, for the brain) knows it; '' if it doesn't.
+const browserNames = new Map();
+function browserName(lang, code) {
+  if (!browserNames.has(lang)) {
+    try { browserNames.set(lang, new Intl.DisplayNames([lang], { type: 'region' })); } catch { browserNames.set(lang, null); }
+  }
+  try { const n = browserNames.get(lang)?.of(code); return n && n !== code ? n : ''; } catch { return ''; }
+}
+
 // Words that only say "radio" or "in" around a country: "radios in Japan", "Almanya'da" (→ "almanya da").
 const FILLER = new Set(('in from the of at for radio radios radyo radyolar radyolari radyolarini station stations ' +
   'sender senders emisoras emisora stations radiosender da de te ta dan den tan ten daki deki').split(' '));
@@ -53,9 +62,10 @@ const FILLER = new Set(('in from the of at for radio radios radyo radyolar radyo
 /**
  * The country names to look for, built once per set of countries and page language.
  * `codes`: the directory's country codes; `langs`: every language the page speaks (the page's own first).
- * `extra`: code → more names (the directory's own English names).
+ * `extra`: code → more names (the directory's own English names). `nameOf(lang, code)`: a country's name in a language
+ * ('' if unknown); the browser's by default, the website's own where the browser lacks a language (i18n.js regionName).
  */
-export function countryIndex(codes, langs, extra = {}) {
+export function countryIndex(codes, langs, extra = {}, nameOf = browserName) {
   const exact = new Map();    // any name in any language → code
   const near = [];            // [folded name, code] in the page's language and English: for names typed halfway
   const known = new Set(codes);
@@ -66,14 +76,11 @@ export function countryIndex(codes, langs, extra = {}) {
     if (typeAhead) near.push([f, code]);
   };
   langs.forEach((lang, i) => {
-    let names;
-    try { names = new Intl.DisplayNames([lang], { type: 'region' }); } catch { return; }
     const own = i === 0 || lang === 'en';
     for (const code of codes) {
-      let n;
-      try { n = names.of(code); } catch { continue; }
+      const n = nameOf(lang, code);
       // short names from other languages are left out: Vietnamese "Mỹ" would make "my hits" an American search
-      if (n && n !== code) add(n, code, own, own ? 2 : 4);
+      if (n) add(n, code, own, own ? 2 : 4);
     }
   });
   for (const [code, list] of Object.entries(extra)) for (const n of [].concat(list)) add(n, code, true);

@@ -3,12 +3,11 @@
 // The pixel page (main.js) and the app's scene page (app/scene.js) both put them on their scene, so the two look and
 // behave the same. Each takes the elements it works with and says what it needs from the page.
 
-import { t, getLang } from '../i18n.js';
+import { t, regionName } from '../i18n.js';
 import { ITEMS, previewItem } from './journey.js';
 import { canRender } from './pixkit.js';
 import { icon } from './sprites.js';
 
-let regions = null;
 // words painted into the scene: the tiny pixel font only has Latin letters, so other scripts paint the English word
 const painted = (key, en) => { const s = t(key); return canRender(s) ? s : en; };
 export const words = {
@@ -20,7 +19,7 @@ export const words = {
   story: (key, vars) => t('story_' + key, vars),
   country(code) {
     if (!code) return '';
-    try { if (!regions || regions.lang !== getLang()) regions = { lang: getLang(), names: new Intl.DisplayNames([getLang()], { type: 'region' }) }; return regions.names.of(code) || code; } catch { return code; }
+    return regionName(code) || code;
   },
 };
 
