@@ -905,10 +905,17 @@ export class Px3 extends Px {
     this.tween(A, B, u, Math.round(x) - 2, Math.round(y), globalThis.TWEEN);
   }
   /** What was written into buf by hand since the last sync, into hi, unmoved. */
-  sync() {
-    const b = this.buf, m = this.mir, w = this.w;
-    const k6 = this.k; this.k = 3; this.tgt = this.hi;
-    for (let k = 0; k < b.length; k++) if (b[k] !== m[k]) { m[k] = b[k]; const i = k % w, j = (k / w) | 0; this._hi(i, j, b[k], 0, 0); if (this.used6) this._un6(i * 3, j * 3, 3); }
+  sync() {   // (runs several times a frame over every pixel: _hi's 3 x 3 written here, row by row)
+    const b = this.buf, m = this.mir, w = this.w, h = this.h, hi = this.hi, W3 = w * 3, six = this.used6;
+    const k6 = this.k; this.k = 3; this.tgt = hi;
+    for (let j = 0, k = 0; j < h; j++) for (let i = 0; i < w; i++, k++) {
+      const v = b[k];
+      if (v === m[k]) continue;
+      m[k] = v;
+      let q = j * 3 * W3 + i * 3;
+      hi[q] = hi[q + 1] = hi[q + 2] = v; q += W3; hi[q] = hi[q + 1] = hi[q + 2] = v; q += W3; hi[q] = hi[q + 1] = hi[q + 2] = v;
+      if (six) this._un6(i * 3, j * 3, 3);
+    }
     this.fine(k6);
   }
   /** The journey's colour passes (post(), journey.js), on hi: a sepia place, muted, off air, the sleep timer's last
