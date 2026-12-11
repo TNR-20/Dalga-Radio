@@ -38,6 +38,8 @@ import server  # noqa: E402  (reuses its schedule adapters)
 # Must match FILE_KINDS in public/js/backend.js.
 FILE_KINDS = {"trt", "ntv", "bbc", "wnyc"}   # NTS and KEXP allow browsers: the page reads those live
 MARKER = ".dalga-build"
+FILE_LIMIT = 20000   # files Cloudflare Pages takes in one deploy (free plan): past it the deploy fails, the site stops updating
+FILE_STOP = 19000    # so the build stops here first, loudly (tools/seo.py keeps the pages under its FILE_BUDGET)
 
 
 def prepare(out):
@@ -285,6 +287,11 @@ def main():
         seo.write(out, args.site_url, stations, limit=args.seo_limit)
     write_regions(out)
     version_assets(out, args.site_url)   # last: it points every page (the search pages too) at the versioned files
+    files = sum(len(names) for _, _, names in os.walk(out))
+    print(f"Files: {files:,} of the {FILE_LIMIT:,} a Cloudflare Pages deploy takes.")
+    if files > FILE_STOP:
+        sys.exit(f"Too many files: {files:,}, over {FILE_STOP:,}. Cloudflare Pages fails a deploy past {FILE_LIMIT:,}: "
+                 "lower FILE_BUDGET or the pages a country in tools/seo.py.")
 
 
 if __name__ == "__main__":

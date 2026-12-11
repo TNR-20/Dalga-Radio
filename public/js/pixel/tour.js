@@ -89,6 +89,10 @@ export function startTour({ player, now, linked = false, askForPlay = null }) {
   // each frame closes ~1 - e^(-dt/85ms) of the gap (about a quarter second). Still motion: they jump.
   let lastT = 0, boxAt = null, cardAt = null;
   const mix = (a, b, k) => { const o = {}; for (const q in b) o[q] = Math.abs(b[q] - a[q]) < 0.5 ? b[q] : a[q] + (b[q] - a[q]) * k; return o; };
+  // Once the frame and the card have arrived, a frame where nothing they follow has moved (the lit thing, the
+  // scroll, the screen, the card's size) changes nothing: it's skipped, so the browser isn't made to restyle and
+  // lay out the page 60 times a second for the same picture (a new visitor's first seconds, 2026-12-11).
+  let still = '';
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = lastT ? Math.min(64, now - lastT) : 16;
@@ -98,6 +102,8 @@ export function startTour({ player, now, linked = false, askForPlay = null }) {
     if (!target || !target.isConnected) return;
     const r = cur.rect ? cur.rect() : cur.kids ? kidsRect(target) : target.getBoundingClientRect(), p = 8, W = innerWidth, H = innerHeight;
     const sx = scrollX, sy = scrollY;
+    const seen = [r.left, r.top, r.width, r.height, sx, sy, W, H, card.offsetWidth, card.offsetHeight, k === 1].join();
+    if (seen === still) return;
     const goal = { x: r.left - p + sx, y: r.top - p + sy, w: r.width + p * 2, h: r.height + p * 2 };
     boxAt = boxAt ? mix(boxAt, goal, k) : goal;
     // whole pixels, so the four blocks meet without seams. They sit at the screen's corner and are moved there with
@@ -111,8 +117,10 @@ export function startTour({ player, now, linked = false, askForPlay = null }) {
     Object.assign(bottom.style, { left: '0', top: '0', width: '100%', height: `${Math.max(0, H - y - h)}px`, transform: at(0, y + h) });
     Object.assign(left.style, { left: '0', top: '0', width: `${Math.max(0, x)}px`, height: `${h}px`, transform: at(0, y) });
     Object.assign(right.style, { left: '0', top: '0', width: `${Math.max(0, W - x - w)}px`, height: `${h}px`, transform: at(x + w, y) });
+    const arrived = (a, b) => a.x === b.x && a.y === b.y && (a.w === undefined || (a.w === b.w && a.h === b.h));
+    still = '';
     card.classList.remove('up', 'down');
-    if (cur.dock) { card.style.left = card.style.top = ''; cardAt = null; return; }
+    if (cur.dock) { card.style.left = card.style.top = ''; cardAt = null; if (arrived(boxAt, goal)) still = seen; return; }
     const cw = card.offsetWidth, ch = card.offsetHeight;
     // where the card goes, from where the thing really is (the frame may still be on its way)
     const rx = r.left - p, ry = r.top - p, rh = r.height + p * 2;
@@ -136,6 +144,7 @@ export function startTour({ player, now, linked = false, askForPlay = null }) {
     cardAt = cardAt ? mix(cardAt, cgoal, k) : cgoal;
     card.style.left = `${cardAt.x - sx}px`;
     card.style.top = `${cardAt.y - sy}px`;
+    if (arrived(boxAt, goal) && arrived(cardAt, cgoal)) still = seen;
   }
 
   // the box around several things (the station and its play buttons)
@@ -167,6 +176,7 @@ export function startTour({ player, now, linked = false, askForPlay = null }) {
     stop?.(); stop = null;
     if (!keys) { addEventListener('keydown', onKey, true); keys = true; }
     cur = step;
+    still = '';
     card.className = 'tour-card' + (step.cls ? ' ' + step.cls : '');
     card.innerHTML = step.html;
     void card.offsetWidth;

@@ -1039,7 +1039,7 @@ function playingSmoke(J, e, f) { return J.speed > 1 ? e.beat || (TICK20 && f % 9
 
 function makeSpinner(canvas) {
   const g = canvas.getContext('2d');
-  let key = '', N = 0, src = null, img = null, out = null, LR = 0, holeR = 0, labelBg = 0;
+  let key = '', N = 0, src = null, img = null, out = null, LR = 0, holeR = 0, labelBg = 0, drawn = null;
   const draw = function (st, label, playing, t) {
     const size = canvas.clientWidth;
     if (!size) return;
@@ -1056,9 +1056,11 @@ function makeSpinner(canvas) {
       src = new Uint32Array(N * N);
       for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const c = grid[y][x]; src[y * N + x] = c == null ? 0 : col(tok[c] || c); }
       img = g.createImageData(N, N); out = new Uint32Array(img.data.buffer);
-      LR = grid.labelR; holeR = N >= 48 ? 1.6 : 1.25; labelBg = col(grid.labelBg);
+      LR = grid.labelR; holeR = N >= 48 ? 1.6 : 1.25; labelBg = col(grid.labelBg); drawn = null;
     }
     const ang = playing ? Math.round(t * 2.2 * 8) / 8 : 0, ca = Math.cos(ang), sa = Math.sin(ang), c = N / 2;
+    if (ang === drawn) return;   // the record as it is already (stopped, or between its eighth-radian steps)
+    drawn = ang;
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const dx = x + 0.5 - c, dy = y + 0.5 - c, d = Math.hypot(dx, dy);
       if (d >= LR || d < holeR) { out[y * N + x] = src[y * N + x]; continue; }
@@ -1067,7 +1069,7 @@ function makeSpinner(canvas) {
     }
     g.putImageData(img, 0, 0);
   };
-  draw.reset = () => { key = ''; };   // set the canvas up again on the next frame (fresh memory)
+  draw.reset = () => { key = ''; drawn = null; };   // set the canvas up again on the next frame (fresh memory)
   return draw;
 }
 
@@ -1162,12 +1164,23 @@ export function startScene({ canvas, wrap, discCanvas, getNow, player, labelOf, 
   // they don't always hand them back (the radio kept playing while the scene stood still). So the loop can
   // be started again: each start makes the chain before it stop at its next frame, so only one ever runs.
   let generation = 0, lastTick = performance.now(), work = 0;   // work: the ms a frame takes, on average
+  // While the page loads, the scene draws 20 frames a second, as it did before it went to the screen's own pace: the
+  // steps are sized to the rate (F20), so it moves the same, and the page gets the time to show itself first (a phone's
+  // first seconds, 2026-12-11). Once it has loaded and the browser has had a quiet moment, or after 6 s at most, the
+  // screen's pace again.
+  let settled = !!hooks.paused;   // (the app's own scene page has no page loading around it)
+  if (!settled) {
+    globalThis.dalgaSetFPS(20);
+    const quiet = () => (globalThis.requestIdleCallback || (fn => setTimeout(fn, 300)))(() => { settled = true; }, { timeout: 1500 });
+    if (document.readyState === 'complete') quiet(); else addEventListener('load', quiet, { once: true });
+    setTimeout(() => { settled = true; }, 6000);
+  }
   function run() {
     const mine = ++generation;
     const loop = now => {
       if (mine !== generation) return;
       // (the screen's pace, pixkit.js: 20 while the scene is out of sight, at most 30 when the listener picked 30 fps)
-      dalgaPace(now, work, !inView.has(wrap) ? 20 : hooks.fps?.() === 30 ? 30 : 79);
+      dalgaPace(now, work, !settled || !inView.has(wrap) ? 20 : hooks.fps?.() === 30 ? 30 : 79);
       lastTick = performance.now();
       requestAnimationFrame(loop);
       if (now < last) last = 0;   // a clock that went back never holds the frames up
