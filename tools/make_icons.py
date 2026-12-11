@@ -1,14 +1,18 @@
-"""Draw Dalga's site icon from one 16x16 pixel grid.
+"""Draw Dalga's site icon from the little radio's 16x16 pixel grid.
 
     python tools/make_icons.py
 
-Writes public/favicon.svg (browser tabs), public/favicon.ico (16 + 32 px, for
-browsers and tools that ask for /favicon.ico) and public/apple-touch-icon.png
+Writes public/favicon.svg (browser tabs), public/favicon.ico (16, 32 and 48 px,
+for browsers and tools that ask for /favicon.ico) and public/apple-touch-icon.png
 (180 px, phone home screens). Edit HERO below and run it again.
 
 The picture: the pixel page's little radio character (heroSprite() in
 public/js/pixel/pixkit.js) in its plain outfit: tomato body, cream face with a
-smile, antenna with a mustard tip, arms and feet. Same colours as the sprite (MC).
+smile, antenna with a mustard tip, arms. Same colours as the sprite (MC).
+Framed like the iOS app's icon (the close-up the user picked, 2 Dec 2026): its
+face fills a paper tile and the body runs off the bottom edge, feet unseen. The
+home-screen icon uses the app's own 13-cell framing; the tab icons use the same
+close-up on 16 cells, so every pixel stays one size at 16, 32 and 48 px.
 """
 import os
 import struct
@@ -49,6 +53,20 @@ HERO = [
 ]
 
 
+def window(grid, x0, y0, n):
+    """n x n cells of the grid from (x0, y0); empty outside it."""
+    h, w = len(grid), len(grid[0])
+    return ["".join(grid[y][x] if 0 <= y < h and 0 <= x < w else "." for x in range(x0, x0 + n))
+            for y in range(y0, y0 + n)]
+
+
+# the app icon (docs/design/build.py in the app's repo, option C): 13 cells, the arms touch the sides, the body is
+# cut off below the speaker grille
+APP = window(HERO, 1, -1, 13)
+# the same close-up for browser tabs: 16 cells (so 16, 32 and 48 px are whole pixels), the body down to the edge
+TAB = window(HERO, 0, -2, 16)
+
+
 def tiled(grid):
     """The character on a paper tile with its corner pixels cut away (the pixel page's stepped corners)."""
     n = len(grid)
@@ -82,17 +100,16 @@ def svg(grid):
             + "\n".join(rects) + "\n</svg>\n")
 
 
-def pixels(grid, size, scale, background=None):
-    """RGBA rows: the grid scaled up by whole pixels and centred on a size x size canvas."""
+def pixels(grid, size, background=None):
+    """RGBA rows: the grid filling a size x size canvas edge to edge (nearest cell, so cells differ by a pixel at
+    most when size isn't a multiple of the grid)."""
     n = len(grid)
-    off = (size - n * scale) // 2
     bg = (*rgb(background), 255) if background else (0, 0, 0, 0)
     rows = []
     for py in range(size):
         row = []
         for px in range(size):
-            gx, gy = (px - off) // scale, (py - off) // scale
-            ch = grid[gy][gx] if 0 <= gx < n and 0 <= gy < n and px >= off and py >= off else "."
+            ch = grid[py * n // size][px * n // size]
             row.append((*rgb(PAL[ch]), 255) if ch != "." else bg)
         rows.append(row)
     return rows
@@ -124,13 +141,13 @@ def ico(images):
 
 
 def main():
-    tile = tiled(HERO)
+    tile = tiled(TAB)
     with open(os.path.join(PUBLIC, "favicon.svg"), "w", encoding="utf-8", newline="\n") as f:
         f.write(svg(tile))
     with open(os.path.join(PUBLIC, "favicon.ico"), "wb") as f:
-        f.write(ico([(16, png(pixels(tile, 16, 1))), (32, png(pixels(tile, 32, 2)))]))
+        f.write(ico([(n, png(pixels(tile, n))) for n in (16, 32, 48)]))
     with open(os.path.join(PUBLIC, "apple-touch-icon.png"), "wb") as f:
-        f.write(png(pixels(HERO, 180, 10, PAPER)))
+        f.write(png(pixels(APP, 180, PAPER)))   # (iOS rounds the corners itself)
     print("wrote public/favicon.svg, public/favicon.ico, public/apple-touch-icon.png")
 
 
