@@ -136,6 +136,30 @@ const ROUTE = (() => {
   try { return JSON.parse(document.getElementById('dalga-route')?.textContent || 'null') || {}; } catch { return {}; }
 })();
 
+/** A link to any station, on any page: ?station=<its Radio Browser id> (or a hand-picked station's id). Only some
+ *  stations have a page of their own, so the iOS app's Share sends the others this way, on their country's page. */
+const LINKED = new URLSearchParams(location.search).get('station')?.trim() || null;
+const LINKED_UUID = /^(?:rb-)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i.exec(LINKED || '')?.[1]?.toLowerCase();
+
+/** The linked station's details from Radio Browser: `soon` as the page starts (null after 3 seconds without an
+ *  answer), `late` whenever the answer comes (null for an unknown id, or none in 20 seconds). */
+function linkedStation() {
+  const by = (ms, promise) => Promise.race([promise, new Promise(resolve => setTimeout(resolve, ms, null))]);
+  if (!LINKED_UUID) return { soon: Promise.resolve(null), late: Promise.resolve(null) };
+  const late = by(20000, backend.lookup(['rb-' + LINKED_UUID]).then(found => found[0] || null, () => null));
+  return { soon: by(3000, late), late };
+}
+
+/** Once another station plays, the link no longer says what's on: drop it, so reloading or copying the address
+ *  doesn't bring the linked station back. */
+function letGoOfLink(st) {
+  if (!LINKED || st.id === LINKED || st.id === 'rb-' + LINKED_UUID) return;
+  const url = new URL(location.href);
+  if (!url.searchParams.has('station')) return;
+  url.searchParams.delete('station');
+  history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+}
+
 // ------------------------------------------------------------------ stations
 
 function stationById(id) {
@@ -657,6 +681,12 @@ function renderPlayer() {
     $('#favIcon').innerHTML = icon(on ? 'starFill' : 'star', 18);
     $('#favText').textContent = t(on ? 'favOn' : 'favOff');
   }
+  const share = $('#shareBtn');
+  share.hidden = !st;
+  if (st) {
+    share.setAttribute('aria-label', t('shareStation', { name: st.name }));
+    share.title = t('shareStation', { name: st.name });
+  }
 
   const track = currentTrack(st);
   const info = st ? onAirFor(st) : null;
@@ -977,6 +1007,7 @@ function selectStation(st, { play = true, keepRolls = false } = {}) {
   if (!st) return;
   const changed = state.current?.id !== st.id;
   if (changed && !keepRolls) rolled.length = ahead.length = 0;
+  if (changed) letGoOfLink(st);
   state.current = st;
   syncSaved();
   keepExtra(st);
@@ -1173,6 +1204,49 @@ async function recoverFavorites() {
   }
 }
 
+// ---- share: a link that opens and plays the station (?station=, LINKED above)
+
+/** The address that opens `st`: this page when it's the station's own; else its country's page (this one, or the one
+ *  this station page sits in) with ?station=, or the home page in this page's language with it. */
+function shareUrl(st) {
+  const url = new URL(location.href);
+  url.search = url.hash = '';
+  const onPage = ROUTE.station && (state.byId.get(ROUTE.station.id) || ROUTE.station);
+  if (onPage?.id === st.id) return url.href;
+  if (ROUTE.country !== st.country) {
+    url.pathname = onPage?.country === st.country ? url.pathname.replace(/[^/]+\/?$/, '') : ROUTE.lang ? `/${ROUTE.lang}/` : '/';
+  }
+  url.searchParams.set('station', st.uuid || st.id.replace(/^rb-/, ''));
+  return url.href;
+}
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  const area = document.createElement('textarea');   // (older browsers, and pages the clipboard isn't open to)
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.cssText = 'position: fixed; top: 0; opacity: 0;';
+  document.body.appendChild(area);
+  area.select();
+  let done = false;
+  try { done = document.execCommand('copy'); } catch {}
+  area.remove();
+  return done;
+}
+
+/** Phones and tablets: the device's share sheet. Computers: the link is copied (picked 11 Dec). */
+async function shareStation(st) {
+  if (!st) return;
+  const url = shareUrl(st);
+  if (typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({ title: `${st.name} — Dalga`, url }); return; } catch (err) {
+      if (err?.name === 'AbortError') return;   // closed without sharing
+    }
+  }
+  if (await copyText(url)) toast(t('linkCopied'));
+  else toast(url, 8000);   // nothing could copy it: at least it can be read off
+}
+
 let toastTimer;
 function toast(msg, ms = 3200) {
   const el = $('#toast');
@@ -1345,6 +1419,7 @@ $('#prevBtn').addEventListener('click', () => step(-1));
 $('#nextBtn').addEventListener('click', () => step(1));
 $('#randomBtn')?.addEventListener('click', playRandom);
 $('#favBtn').addEventListener('click', () => toggleFav(state.current));
+$('#shareBtn').addEventListener('click', () => shareStation(state.current));
 $('#muteBtn').addEventListener('click', toggleMute);
 volInput.addEventListener('input', () => setVolume(volInput.value / 100));
 volInput.addEventListener('wheel', e => { e.preventDefault(); setVolume(player.volume + (e.deltaY < 0 ? 0.04 : -0.04)); }, { passive: false });
@@ -1597,6 +1672,7 @@ let booted = false;
 async function boot() {
   fillIcons();
   renderTabs();   // the first tab's country name needs no strings, only Intl
+  const linking = linkedStation();   // (asked now, while the language and the stations load)
   await setLang(getLang());
   player.setVolume(store.get('volume', 0.8));
   player.setMuted(store.get('muted', false));
@@ -1615,8 +1691,10 @@ async function boot() {
   if (!['home', 'world', 'favs'].includes(state.tab)) state.tab = 'home';   // 'tr' from before the first tab followed the listener
   if (state.place !== 'picks' && state.place !== 'top' && !isCountry(state.place)) state.place = 'picks';
   let last = stationById(store.get('last', null));
-  // a station's own page opens on that station, and the shelves on its country
-  const routed = ROUTE.station && (state.byId.get(ROUTE.station.id) || (ROUTE.station.stream ? ROUTE.station : null));
+  // a station's own page opens on that station, and the shelves on its country; so does a link to a station
+  const linked = (LINKED && state.byId.get(LINKED)) || await linking.soon;
+  const waiting = Boolean(LINKED_UUID && !linked);   // Radio Browser hasn't said yet which station the link is
+  const routed = linked || (ROUTE.station && (state.byId.get(ROUTE.station.id) || (ROUTE.station.stream ? ROUTE.station : null)));
   if (routed) last = routed;
   const routeCountry = isCountry(ROUTE.country) ? ROUTE.country : routed && isCountry(routed.country) ? routed.country : null;
   if (routeCountry) {
@@ -1626,10 +1704,17 @@ async function boot() {
     state.tab = 'world';
     if (!isCountry(state.place)) state.place = 'top';
   }
-  if (last) selectStation(last, { play: false });
+  if (last && !waiting) selectStation(last, { play: false });
   booted = true;
   renderAll();
-  if (last && resumes) resumeOnOpen();
+  if (last && resumes && !waiting) resumeOnOpen();
+  // a slow answer: the linked station (or, without one, the station from last time) once it comes, unless a
+  // station was picked meanwhile
+  if (waiting) linking.late.then(st => {
+    if (state.current || !(st ||= last)) return;
+    selectStation(st, { play: false });
+    if (resumes) resumeOnOpen();
+  });
   recoverFavorites();
   // css/pixel.css kept room for the program bar and the line under the song (<html data-guide, data-small>, from
   // tools/seo.py). Once the first answers are in, each is drawn or isn't coming: let the room go, so a row that stays
@@ -1650,6 +1735,8 @@ export const dalga = {
   player,
   /** A page made for one station or country (tools/seo.py): {station}, {country} or {world}; {} for the home page. */
   route: ROUTE,
+  /** The page was opened from a link to a station (?station=), whether or not it has a page of its own. */
+  linked: Boolean(ROUTE.station || LINKED),
   /** fn(station, { track, program }) → MediaMetadata artwork for the lock screen, or null for the Dalga logo. */
   setArtwork(fn) { artworkFor = fn; updateMediaSession(); },
   /** fn() → true when it has shown that the browser wants a tap to start (instead of the toast); null for the toast. */

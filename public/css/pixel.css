@@ -235,7 +235,7 @@
    The app takes each flag away once its row is drawn or isn't coming (app.js boot, pixel/main.js stationNames). */
 [data-skin="pixel"] #line:empty { display: block; min-height: 1.3em; min-height: 1lh; }
 [data-skin="pixel"] .peek { min-height: 1.25em; }
-[data-skin="pixel"][data-station] #favBtn[hidden] { display: inline-flex !important; visibility: hidden; }
+[data-skin="pixel"][data-station] :is(#favBtn, #shareBtn)[hidden] { display: inline-flex !important; visibility: hidden; }
 [data-skin="pixel"][data-station] #peek[hidden] { display: flex !important; visibility: hidden; }
 [data-skin="pixel"][data-guide] #bar[hidden] { display: block !important; visibility: hidden; }
 [data-skin="pixel"][data-small] #small:empty { display: block; min-height: 1.5em; min-height: 1lh; }
@@ -545,10 +545,16 @@
   [data-skin="pixel"] .peek { font-size: 12.5px; gap: 8px; }
   /* the favorite button is just the star, beside the name: the song and the buttons come up a row,
      so the stations start sooner. Its words stay for screen readers. */
-  [data-skin="pixel"] .station-row { flex-wrap: nowrap; align-items: flex-start; justify-content: space-between; gap: 10px; }
-  [data-skin="pixel"] .station { font-size: 32px; }
+  /* Share is a square too (picked 11 Dec): the two stand in a column of their own at the right, the star beside the
+     tag and Share beside the name, so the name keeps its width. */
+  [data-skin="pixel"] .player { grid-template-columns: 104px minmax(0, 1fr) 40px; }
+  [data-skin="pixel"] .station-row { display: contents; }
+  [data-skin="pixel"] .tag { grid-column: 2; grid-row: 2; align-self: end; justify-self: start; }
+  [data-skin="pixel"] .station { grid-column: 2; grid-row: 3; align-self: start; font-size: 32px; }
+  [data-skin="pixel"] #favBtn { grid-column: 3; grid-row: 2; align-self: end; }
+  [data-skin="pixel"] #shareBtn { grid-column: 3; grid-row: 3; align-self: start; }
   [data-skin="pixel"] .fav-btn { width: 40px; height: 40px; padding: 0; justify-content: center; }
-  [data-skin="pixel"] #favText { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  [data-skin="pixel"] :is(#favText, #shareText) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   /* the song (or the welcome line) gets two lines before it's cut short */
   [data-skin="pixel"] .line { grid-column: 1 / -1; white-space: normal; overflow-wrap: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.25; }
   [data-skin="pixel"] .line:empty { display: none; }
@@ -604,7 +610,7 @@
 /* everything in the player may shrink rather than push the page sideways */
 [data-skin="pixel"] :is(.volume, .volume input, .station-row, .controls > *, .browse-search, .browse-search input) { min-width: 0; }
 [data-skin="pixel"] .fav-btn { max-width: 100%; overflow: hidden; }
-[data-skin="pixel"] #favText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+[data-skin="pixel"] :is(#favText, #shareText) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 [data-skin="pixel"] .transport > * { flex: none; }   /* the buttons keep their shape; the row makes room instead */
 [data-skin="pixel"] .tag { max-width: 100%; overflow: hidden; }
 [data-skin="pixel"] #tagText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

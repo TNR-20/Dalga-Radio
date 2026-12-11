@@ -212,7 +212,7 @@ const scene = startScene({
 renderNotes(store.get());
 
 // ---- the first-visit tour (tour.js): new visitors only, once; a station's own link gets the short one
-startTour({ player: dalga.player, now: dalga.now, linked: Boolean(dalga.route.station), askForPlay: dalga.setAskForPlay });
+startTour({ player: dalga.player, now: dalga.now, linked: dalga.linked, askForPlay: dalga.setAskForPlay });
 
 // ---- off air: once the scene has gone dark around the radio (journey.js), a card drops in saying the station isn't
 // answering, with the die to roll for another one (overlays.js). It goes when anything plays again.
