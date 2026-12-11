@@ -681,6 +681,12 @@ function renderPlayer() {
     $('#favIcon').innerHTML = icon(on ? 'starFill' : 'star', 18);
     $('#favText').textContent = t(on ? 'favOn' : 'favOff');
   }
+  const share = $('#shareBtn');
+  share.hidden = !st;
+  if (st) {
+    share.setAttribute('aria-label', t('shareStation', { name: st.name }));
+    share.title = t('shareStation', { name: st.name });
+  }
 
   const track = currentTrack(st);
   const info = st ? onAirFor(st) : null;
@@ -1198,6 +1204,49 @@ async function recoverFavorites() {
   }
 }
 
+// ---- share: a link that opens and plays the station (?station=, LINKED above)
+
+/** The address that opens `st`: this page when it's the station's own; else its country's page (this one, or the one
+ *  this station page sits in) with ?station=, or the home page in this page's language with it. */
+function shareUrl(st) {
+  const url = new URL(location.href);
+  url.search = url.hash = '';
+  const onPage = ROUTE.station && (state.byId.get(ROUTE.station.id) || ROUTE.station);
+  if (onPage?.id === st.id) return url.href;
+  if (ROUTE.country !== st.country) {
+    url.pathname = onPage?.country === st.country ? url.pathname.replace(/[^/]+\/?$/, '') : ROUTE.lang ? `/${ROUTE.lang}/` : '/';
+  }
+  url.searchParams.set('station', st.uuid || st.id.replace(/^rb-/, ''));
+  return url.href;
+}
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  const area = document.createElement('textarea');   // (older browsers, and pages the clipboard isn't open to)
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.style.cssText = 'position: fixed; top: 0; opacity: 0;';
+  document.body.appendChild(area);
+  area.select();
+  let done = false;
+  try { done = document.execCommand('copy'); } catch {}
+  area.remove();
+  return done;
+}
+
+/** Phones and tablets: the device's share sheet. Computers: the link is copied (picked 11 Dec). */
+async function shareStation(st) {
+  if (!st) return;
+  const url = shareUrl(st);
+  if (typeof navigator.share === 'function' && matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({ title: `${st.name} — Dalga`, url }); return; } catch (err) {
+      if (err?.name === 'AbortError') return;   // closed without sharing
+    }
+  }
+  if (await copyText(url)) toast(t('linkCopied'));
+  else toast(url, 8000);   // nothing could copy it: at least it can be read off
+}
+
 let toastTimer;
 function toast(msg, ms = 3200) {
   const el = $('#toast');
@@ -1370,6 +1419,7 @@ $('#prevBtn').addEventListener('click', () => step(-1));
 $('#nextBtn').addEventListener('click', () => step(1));
 $('#randomBtn')?.addEventListener('click', playRandom);
 $('#favBtn').addEventListener('click', () => toggleFav(state.current));
+$('#shareBtn').addEventListener('click', () => shareStation(state.current));
 $('#muteBtn').addEventListener('click', toggleMute);
 volInput.addEventListener('input', () => setVolume(volInput.value / 100));
 volInput.addEventListener('wheel', e => { e.preventDefault(); setVolume(player.volume + (e.deltaY < 0 ? 0.04 : -0.04)); }, { passive: false });

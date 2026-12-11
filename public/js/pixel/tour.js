@@ -298,7 +298,7 @@ export function startTour({ player, now, linked = false, askForPlay = null }) {
     if (over) return;
     again = play;
     skip = 2;
-    const lit = () => around($('discCanvas'), $('tag'), $('stationName'), $('favBtn'), $('line'), $('playBtn').closest('.transport-wrap'));
+    const lit = () => around($('discCanvas'), $('tag'), $('stationName'), $('favBtn'), $('shareBtn'), $('line'), $('playBtn').closest('.transport-wrap'));
     startStep({ el: () => $('playBtn'), rect: lit, point: () => $('playBtn'),
       html: `${count(3)}<p class="tour-text">${t('tourPlay')}</p><p class="tour-sub">${t('tourPlaySub')}</p>` }, () => {});
   }

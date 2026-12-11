@@ -14,6 +14,7 @@ export const ICONS = {
   moon: ['..XXX..', '.XXX..X', 'XXX....', 'XXX....', 'XXX....', '.XXX...', '..XXX..'],
   sun: ['...X...', '.X...X.', '..XXX..', 'X.XXX.X', '..XXX..', '.X...X.', '...X...'],
   star: ['...X...', '..XXX..', 'XXXXXXX', '.XXXXX.', '..XXX..', '.XX.XX.', '.X...X.'],
+  share: ['...X...', '..XXX..', '.X.X.X.', '...X...', 'X..X..X', 'X.....X', 'XXXXXXX'],   // (the iOS app's Share key)
   starLine: ['...X...', '..X.X..', 'XX...XX', '.X...X.', '..XXX..', '.XX.XX.', '.X...X.'],
   globe: ['..XXX..', '.X.X.X.', 'XXXXXXX', 'X..X..X', 'XXXXXXX', '.X.X.X.', '..XXX..'],
   search: ['.XXX...', 'X...X..', 'X...X..', 'X...X..', '.XXXX..', '....XX.', '.....XX'],
