@@ -548,6 +548,7 @@ svg { display: block; flex: none; }
 
 .content { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 36px; align-items: start; margin-top: 4px; }
 .list { display: flex; flex-direction: column; gap: 30px; min-width: 0; }
+.list-part, .shelf-break { display: contents; }   /* the list is drawn in parts around fixed breaks (showList in app.js) */
 .shelf { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .shelf-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .shelf-dot { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #191614; display: inline-flex; align-items: center; justify-content: center; }

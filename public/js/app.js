@@ -311,29 +311,54 @@ function renderCats() {
     cats.map(c => `<button type="button" class="cat" data-cat="${c.id}" aria-pressed="${state.cat === c.id}" title="${esc(t('stationsN', { n: fmtNum(counts[c.id]) }))}">${catDisc(c.disc)}${esc(t(c.label))}</button>`).join('');
 }
 
+// Breaks in the shelves: in a country's (or the world's) full set of shelves, a break after the 3rd shelf, and on long
+// lists another after the 8th. On dalgaradio.com js/ads.js puts an ad shelf in each; elsewhere they stay empty.
+// The list is drawn in parts around the breaks and the breaks are never redrawn, so an ad that has arrived stays put
+// while the shelves change around it (moving an ad would load it again).
+const BREAKS = [{ after: 3, min: 4 }, { after: 8, min: 10 }];   // min: how many shelves the list needs for the break
+
+/** Puts the list on screen: `shelves` (one html string per shelf), with breaks between them when `feed`, then `after`. */
+function showList(shelves, after = '', feed = false) {
+  const list = $('#list');
+  if (!list.querySelector(':scope > .list-part')) {
+    list.innerHTML = '<div class="list-part"></div>' +
+      BREAKS.map(() => '<div class="shelf-break" hidden></div><div class="list-part"></div>').join('');
+  }
+  const parts = list.querySelectorAll(':scope > .list-part');
+  const breaks = list.querySelectorAll(':scope > .shelf-break');
+  let from = 0;
+  BREAKS.forEach((b, i) => {
+    const on = feed && shelves.length >= b.min;
+    breaks[i].hidden = !on;
+    parts[i].innerHTML = on ? shelves.slice(from, b.after).join('') : '';
+    if (on) from = b.after;
+  });
+  parts[BREAKS.length].innerHTML = shelves.slice(from).join('') + after;
+}
+
 let lastCols = 0;
 function renderList() {
-  const list = $('#list');
   lastCols = shelfCols();
   if (state.search.open && state.search.q.trim()) { renderSearch(); return; }
   const base = listFor(state.tab);
   const place = activePlace();
   const atlas = place && place !== 'picks' ? state.atlas.get(place) || { loading: true } : null;
-  let html = base.length ? shelvesHtml(base) : '';
-  if (atlas) html += atlasFootHtml(atlas, base.length, place);
-  list.innerHTML = html || `<p class="empty">${esc(state.tab === 'favs' ? t('favsEmpty') : t('noMatch'))}</p>`;
+  const shelves = base.length ? shelvesHtml(base) : [];
+  let after = atlas ? atlasFootHtml(atlas, base.length, place) : '';
+  if (!shelves.length && !after) after = `<p class="empty">${esc(state.tab === 'favs' ? t('favsEmpty') : t('noMatch'))}</p>`;
+  showList(shelves, after, state.cat === 'all' && state.tab !== 'favs');
 }
 
+/** The shelves to show, one html string each. */
 function shelvesHtml(base) {
   if (state.cat === 'all') {
     return CATS
       .map(c => ({ c, items: base.filter(s => categoryOf(s) === c.id) }))
       .filter(g => g.items.length)
-      .map(g => shelfHtml({ title: t(g.c.title), dot: g.c.disc, catId: g.c.id }, g.items, { truncate: true }))
-      .join('');
+      .map(g => shelfHtml({ title: t(g.c.title), dot: g.c.disc, catId: g.c.id }, g.items, { truncate: true }));
   }
   const c = CATS.find(x => x.id === state.cat);
-  return shelfHtml({ title: t(c.title), dot: c.disc }, base.filter(s => categoryOf(s) === c.id));
+  return [shelfHtml({ title: t(c.title), dot: c.disc }, base.filter(s => categoryOf(s) === c.id))];
 }
 
 /** Under a country's shelves: loading, an error with retry, or how many there are and "load more". */
@@ -533,7 +558,6 @@ const placeChip = code => `<button type="button" class="place" data-open-place="
   countryCount(code) ? `<span class="pill-n">${esc(fmtNum(countryCount(code)))}</span>` : ''}</button>`;
 
 function renderSearch() {
-  const list = $('#list');
   const s = state.search;
   const q = s.q.trim();
   const { country, rest, restText, suggest } = readQuery(q, searchCountries());
@@ -572,7 +596,7 @@ function renderSearch() {
   if (s.loading) html += `<p class="loading-row">${esc(t('searching'))}…</p>`;
   else if (world.length) html += shelfHtml({ title: t('searchWorld'), dot: 'world' }, world);
   if (!html) html = `<p class="empty">${esc(s.results ? t('searchNone') : t('searchHint'))}</p>`;
-  list.innerHTML = html;
+  showList([], html);   // no breaks in search results
 }
 
 /** Leave the search for a country's full list: the first tab when it's the listener's own country. */

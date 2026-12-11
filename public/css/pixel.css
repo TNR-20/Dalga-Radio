@@ -425,8 +425,8 @@
 /* ---------------------------------------------------------------- ads (dalgaradio.com only: tools/seo.py writes the boxes,
    public/js/ads.js fills them). Wide screens: one tall ad in each empty margin beside the player, hanging outside the
    app (its content is 1084px wide around the middle, so the rails start 20px past it). Narrower screens: one ad in the
-   about text instead. Never in the player or the scene, and never near the phone mini player. A box Google leaves
-   empty hides itself. */
+   about text instead. Every screen: an ad shelf in the breaks between the station shelves. Never in the player or the
+   scene, and never near the phone mini player. A box Google leaves empty hides itself. */
 
 [data-skin="pixel"] .ad-label { margin: 0 0 5px; font: 600 11px/1.2 var(--f-tag); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); visibility: hidden; }
 [data-skin="pixel"] .ad-slot:has(ins[data-ad-status="filled"]) .ad-label { visibility: visible; }   /* no label over an empty box (before an ad arrives, or before AdSense approves the site) */
@@ -442,7 +442,14 @@
 }
 @media (min-width: 1480px) { [data-skin="pixel"] .ad-rail { --w: 160px; } }
 @media (min-width: 1800px) { [data-skin="pixel"] .ad-rail { --w: 300px; } }
-[data-skin="pixel"] .ad-rail.ad-cramped { display: none; }   /* its ad came in wider than the margin now has room for (ads.js) */
+[data-skin="pixel"] .ad-slot.ad-cramped { display: none; }   /* its ad came in wider than there is now room for (ads.js) */
+/* the ad shelf: the label where a shelf's name goes, the ad in the middle, a plank under it. Until it asks for an ad
+   it takes no room (the margin gives back the list's 30px gap), and it shows its label and plank only with an ad in. */
+[data-skin="pixel"] .ad-shelf { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+[data-skin="pixel"] .ad-shelf .ad-label { align-self: flex-start; margin: 0; }
+[data-skin="pixel"] .ad-shelf .plank { align-self: stretch; visibility: hidden; }
+[data-skin="pixel"] .ad-shelf:has(ins[data-ad-status="filled"]) .plank { visibility: visible; }
+[data-skin="pixel"] .ad-shelf:not([data-filled]) { height: 0; margin-top: -30px; overflow: hidden; }
 
 /* ---------------------------------------------------------------- off air: the card over the darkened scene */
 

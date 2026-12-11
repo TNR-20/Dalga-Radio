@@ -35,7 +35,8 @@ Ads (Google AdSense, since 2026-11-30): the app pages and the privacy pages get 
 (that is how AdSense recognises the site and shows its consent message in the EEA, UK and Switzerland; the privacy
 pages' "Change your cookie choices" button reopens that message), every page the account tag. The app pages also get the
 ad boxes and js/ads.js, which fills them: one tall ad in each empty margin beside the player on wide screens,
-one in the "about" text on narrower ones. The text pages and the 404 page carry no ads. Local runs
+one in the "about" text on narrower ones, and on every screen an ad shelf between the station shelves (after the
+3rd and, on long lists, the 8th). The text pages and the 404 page carry no ads. Local runs
 (server.py) never see any of it.
 
 Visitor statistics (Cloudflare Web Analytics and Google Analytics 4, since 2026-11-30) are not added here: they are
@@ -89,7 +90,7 @@ EN_SLUG = {"TR": "turkey"}   # what English speakers search for
 # too; the ad unit ids live in public/js/ads.js.
 ADSENSE_CLIENT = "ca-pub-9236645995870114"
 CONTACT = "tanerapps20@gmail.com"   # shown on the privacy and about pages (the owner's choice)
-POLICY_DATE = {"en": "8 December 2026", "tr": "8 Aralık 2026"}
+POLICY_DATE = {"en": "11 December 2026", "tr": "11 Aralık 2026"}
 
 esc = lambda s: html.escape(str(s), quote=True)  # noqa: E731
 
@@ -1862,7 +1863,7 @@ DOCS = {
 </ul>
 <p>Neither service learns your name or email address, and we can't tell who you are from them. You can block Google Analytics with Google's <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">opt-out browser add-on</a>.</p>
 <h3>Ads</h3>
-<p>Dalga is free because of ads from Google AdSense. They appear beside the player on wide screens and under the station information on smaller ones. They are never inside the player and don't play sound.</p>
+<p>Dalga is free because of ads from Google AdSense. They appear between the station shelves, and also beside the player on wide screens or under the station information on smaller ones. They are never inside the player and don't play sound.</p>
 <ul>
 <li>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites.</li>
 <li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet.</li>
@@ -1903,7 +1904,7 @@ DOCS = {
 <li>A little pixel world above the player moves with the music and changes with where the station is.</li>
 </ul>
 <h3>Free, with a few ads</h3>
-<p>Dalga is free to use. To keep it that way, it shows a few ads from Google AdSense: beside the player on wide screens, and under the station information on smaller ones. They are never inside the player and never play sound. The <a href="{privacy}">privacy policy</a> explains how ads use cookies.</p>
+<p>Dalga is free to use. To keep it that way, it shows a few ads from Google AdSense: between the station shelves, beside the player on wide screens, and under the station information on smaller ones. They are never inside the player and never play sound. The <a href="{privacy}">privacy policy</a> explains how ads use cookies.</p>
 <h3>Stations</h3>
 <p>Missing a station, or found one that doesn't play? Most stations come from Radio Browser, where anyone can add or fix one at <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>. For anything else, write to us.</p>
 <h3>Contact</h3>
@@ -1938,7 +1939,7 @@ DOCS = {
 </ul>
 <p>İki hizmet de adını ya da e-posta adresini öğrenmez; bunlardan kim olduğunu anlayamayız. Google Analytics'i Google'ın <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">devre dışı bırakma eklentisiyle</a> engelleyebilirsin.</p>
 <h3>Reklamlar</h3>
-<p>Dalga'nın ücretsiz olmasını Google AdSense reklamları sağlıyor. Reklamlar geniş ekranlarda çaların yanında, küçük ekranlarda istasyon bilgilerinin altında görünür. Hiçbir zaman çaların içinde olmaz ve ses çalmaz.</p>
+<p>Dalga'nın ücretsiz olmasını Google AdSense reklamları sağlıyor. Reklamlar istasyon rafları arasında, ayrıca geniş ekranlarda çaların yanında, küçük ekranlarda istasyon bilgilerinin altında görünür. Hiçbir zaman çaların içinde olmaz ve ses çalmaz.</p>
 <ul>
 <li>Google dahil üçüncü taraf sağlayıcılar, bu siteye ya da başka sitelere önceki ziyaretlerine göre reklam göstermek için çerez kullanır.</li>
 <li>Google'ın reklam çerezlerini kullanması, Google'ın ve iş ortaklarının sana bu siteye ve/veya internetteki başka sitelere yaptığın ziyaretlere göre reklam göstermesini sağlar.</li>
@@ -1979,7 +1980,7 @@ DOCS = {
 <li>Çaların üstündeki küçük piksel dünya müzikle birlikte hareket eder, istasyonun ülkesine göre değişir.</li>
 </ul>
 <h3>Ücretsiz, birkaç reklamla</h3>
-<p>Dalga'yı kullanmak ücretsiz. Böyle kalsın diye Google AdSense'ten birkaç reklam gösterir: geniş ekranlarda çaların yanında, küçük ekranlarda istasyon bilgilerinin altında. Reklamlar hiçbir zaman çaların içinde olmaz ve ses çalmaz. Reklamların çerezleri nasıl kullandığını <a href="{privacy}">gizlilik politikası</a> anlatıyor.</p>
+<p>Dalga'yı kullanmak ücretsiz. Böyle kalsın diye Google AdSense'ten birkaç reklam gösterir: istasyon rafları arasında, geniş ekranlarda çaların yanında, küçük ekranlarda istasyon bilgilerinin altında. Reklamlar hiçbir zaman çaların içinde olmaz ve ses çalmaz. Reklamların çerezleri nasıl kullandığını <a href="{privacy}">gizlilik politikası</a> anlatıyor.</p>
 <h3>İstasyonlar</h3>
 <p>Aradığın bir istasyon yok mu, ya da çalmayan bir istasyon mu buldun? İstasyonların çoğu Radio Browser'dan gelir; herkes <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a> adresinde istasyon ekleyip düzeltebilir. Başka her şey için bize yaz.</p>
 <h3>İletişim</h3>
@@ -2638,6 +2639,9 @@ def ad_box(lang, kind):
     label = f'<p class="ad-label" data-i18n="adLabel">{esc(T[lang]["ad_label"])}</p>'
     if kind == "about":
         return f'<div class="ad-slot ad-about" data-slot="about">{label}</div>\n'
+    if kind == "shelf":   # one per break between the shelves (BREAKS in js/app.js); js/ads.js moves them in
+        plank = '<div class="plank" aria-hidden="true"></div>'
+        return "".join(f'<div class="ad-slot ad-shelf" data-slot="shelf" hidden>{label}{plank}</div>\n' for _ in range(2))
     return "".join(f'<aside class="ad-slot ad-rail ad-rail-{side}" data-slot="rail">{label}</aside>\n' for side in "lr")
 
 
@@ -2745,8 +2749,9 @@ class Writer:
         else:
             if ads:
                 about_html = with_about_ad(about_html, lang)
-                # the rails hang beside the app (after it in the page), and js/ads.js fills the boxes
-                page, found = re.subn(r"(</footer>\s*</div>\n)", lambda m: m.group(1) + ad_box(lang, "rail"), page, count=1)
+                # the rails hang beside the app (after it in the page), the shelf ads wait there until js/ads.js
+                # moves them between the shelves, and js/ads.js fills the boxes
+                page, found = re.subn(r"(</footer>\s*</div>\n)", lambda m: m.group(1) + ad_box(lang, "rail") + ad_box(lang, "shelf"), page, count=1)
                 assert found == 1, "no end of the app to put the side ads after"
                 main_js = '<script type="module" src="js/pixel/main.js"></script>'
                 assert main_js in page
