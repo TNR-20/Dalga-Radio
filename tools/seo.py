@@ -34,10 +34,10 @@ Also the plain text pages every site with ads needs, in English and Turkish: /pr
 Ads (Google AdSense, since 2026-11-30): the app pages and the privacy pages get the AdSense script in their <head>
 (that is how AdSense recognises the site and shows its consent message in the EEA, UK and Switzerland; the privacy
 pages' "Change your cookie choices" button reopens that message), every page the account tag. The app pages also get the
-ad boxes and js/ads.js, which fills them: one tall ad in each empty margin beside the player on wide screens,
-one in the "about" text on narrower ones, and on every screen an ad shelf between the station shelves (after the
-3rd and, on long lists, the 8th). The text pages and the 404 page carry no ads. Local runs
-(server.py) never see any of it.
+ad boxes and js/ads.js, which fills them: one tall ad in each empty margin beside the player on wide screens
+(on a computer the right one follows the scroll), one in the "about" text on narrower ones, and on every screen an
+ad shelf between the station shelves (after the 3rd and, on long lists, the 8th). The text pages and the 404 page
+carry no ads. Local runs (server.py) never see any of it.
 
 Visitor statistics (Cloudflare Web Analytics and Google Analytics 4, since 2026-11-30) are not added here: they are
 in public/index.html's <head>, which every page here is built from, and they only switch on at dalgaradio.com. The
@@ -2642,7 +2642,9 @@ def ad_box(lang, kind):
     if kind == "shelf":   # one per break between the shelves (BREAKS in js/app.js); js/ads.js moves them in
         plank = '<div class="plank" aria-hidden="true"></div>'
         return "".join(f'<div class="ad-slot ad-shelf" data-slot="shelf" hidden>{label}{plank}</div>\n' for _ in range(2))
-    return "".join(f'<aside class="ad-slot ad-rail ad-rail-{side}" data-slot="rail">{label}</aside>\n' for side in "lr")
+    # a rail is a column from the player down to the footer; its inner box is what follows the scroll (js/ads.js)
+    return "".join(f'<aside class="ad-slot ad-rail ad-rail-{side}" data-slot="rail"><div class="ad-rail-in">{label}</div></aside>\n'
+                   for side in "lr")
 
 
 def with_about_ad(about_html, lang):

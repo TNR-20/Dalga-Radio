@@ -424,9 +424,10 @@
 
 /* ---------------------------------------------------------------- ads (dalgaradio.com only: tools/seo.py writes the boxes,
    public/js/ads.js fills them). Wide screens: one tall ad in each empty margin beside the player, hanging outside the
-   app (its content is 1084px wide around the middle, so the rails start 20px past it). Narrower screens: one ad in the
-   about text instead. Every screen: an ad shelf in the breaks between the station shelves. Never in the player or the
-   scene, and never near the phone mini player. A box Google leaves empty hides itself. */
+   app (its content is 1084px wide around the middle, so the rails start 20px past it); on a computer the right one
+   follows the scroll. Narrower screens: one ad in the about text instead. Every screen: an ad shelf in the breaks
+   between the station shelves. Never in the player or the scene, and never near the phone mini player. A box Google
+   leaves empty hides itself. */
 
 [data-skin="pixel"] .ad-label { margin: 0 0 5px; font: 600 11px/1.2 var(--f-tag); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); visibility: hidden; }
 [data-skin="pixel"] .ad-slot:has(ins[data-ad-status="filled"]) .ad-label { visibility: visible; }   /* no label over an empty box (before an ad arrives, or before AdSense approves the site) */
@@ -436,6 +437,9 @@
 [data-skin="pixel"] .ad-about { margin: 18px 0 8px; text-align: center; }
 @media (min-width: 1400px) {   /* same width as WIDE in ads.js */
   [data-skin="pixel"] .ad-rail { --w: 120px; display: block; position: absolute; top: var(--rail-top, 128px); width: var(--w); text-align: center; }
+  /* on a computer the right rail is a column down to the end of the app, and its ad follows the scroll in it (ads.js) */
+  [data-skin="pixel"] .ad-rail-r.ad-follow { height: var(--rail-h, auto); }
+  [data-skin="pixel"] .ad-rail-r.ad-follow .ad-rail-in { position: sticky; top: 16px; }
   [data-skin="pixel"] .ad-rail-l { left: calc(50% - 562px - var(--w)); }
   [data-skin="pixel"] .ad-rail-r { left: calc(50% + 562px); }
   [data-skin="pixel"] .ad-about { display: none; }
