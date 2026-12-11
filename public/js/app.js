@@ -136,6 +136,30 @@ const ROUTE = (() => {
   try { return JSON.parse(document.getElementById('dalga-route')?.textContent || 'null') || {}; } catch { return {}; }
 })();
 
+/** A link to any station, on any page: ?station=<its Radio Browser id> (or a hand-picked station's id). Only some
+ *  stations have a page of their own, so the iOS app's Share sends the others this way, on their country's page. */
+const LINKED = new URLSearchParams(location.search).get('station')?.trim() || null;
+const LINKED_UUID = /^(?:rb-)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i.exec(LINKED || '')?.[1]?.toLowerCase();
+
+/** The linked station's details from Radio Browser: `soon` as the page starts (null after 3 seconds without an
+ *  answer), `late` whenever the answer comes (null for an unknown id, or none in 20 seconds). */
+function linkedStation() {
+  const by = (ms, promise) => Promise.race([promise, new Promise(resolve => setTimeout(resolve, ms, null))]);
+  if (!LINKED_UUID) return { soon: Promise.resolve(null), late: Promise.resolve(null) };
+  const late = by(20000, backend.lookup(['rb-' + LINKED_UUID]).then(found => found[0] || null, () => null));
+  return { soon: by(3000, late), late };
+}
+
+/** Once another station plays, the link no longer says what's on: drop it, so reloading or copying the address
+ *  doesn't bring the linked station back. */
+function letGoOfLink(st) {
+  if (!LINKED || st.id === LINKED || st.id === 'rb-' + LINKED_UUID) return;
+  const url = new URL(location.href);
+  if (!url.searchParams.has('station')) return;
+  url.searchParams.delete('station');
+  history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+}
+
 // ------------------------------------------------------------------ stations
 
 function stationById(id) {
@@ -977,6 +1001,7 @@ function selectStation(st, { play = true, keepRolls = false } = {}) {
   if (!st) return;
   const changed = state.current?.id !== st.id;
   if (changed && !keepRolls) rolled.length = ahead.length = 0;
+  if (changed) letGoOfLink(st);
   state.current = st;
   syncSaved();
   keepExtra(st);
@@ -1597,6 +1622,7 @@ let booted = false;
 async function boot() {
   fillIcons();
   renderTabs();   // the first tab's country name needs no strings, only Intl
+  const linking = linkedStation();   // (asked now, while the language and the stations load)
   await setLang(getLang());
   player.setVolume(store.get('volume', 0.8));
   player.setMuted(store.get('muted', false));
@@ -1615,8 +1641,10 @@ async function boot() {
   if (!['home', 'world', 'favs'].includes(state.tab)) state.tab = 'home';   // 'tr' from before the first tab followed the listener
   if (state.place !== 'picks' && state.place !== 'top' && !isCountry(state.place)) state.place = 'picks';
   let last = stationById(store.get('last', null));
-  // a station's own page opens on that station, and the shelves on its country
-  const routed = ROUTE.station && (state.byId.get(ROUTE.station.id) || (ROUTE.station.stream ? ROUTE.station : null));
+  // a station's own page opens on that station, and the shelves on its country; so does a link to a station
+  const linked = (LINKED && state.byId.get(LINKED)) || await linking.soon;
+  const waiting = Boolean(LINKED_UUID && !linked);   // Radio Browser hasn't said yet which station the link is
+  const routed = linked || (ROUTE.station && (state.byId.get(ROUTE.station.id) || (ROUTE.station.stream ? ROUTE.station : null)));
   if (routed) last = routed;
   const routeCountry = isCountry(ROUTE.country) ? ROUTE.country : routed && isCountry(routed.country) ? routed.country : null;
   if (routeCountry) {
@@ -1626,10 +1654,17 @@ async function boot() {
     state.tab = 'world';
     if (!isCountry(state.place)) state.place = 'top';
   }
-  if (last) selectStation(last, { play: false });
+  if (last && !waiting) selectStation(last, { play: false });
   booted = true;
   renderAll();
-  if (last && resumes) resumeOnOpen();
+  if (last && resumes && !waiting) resumeOnOpen();
+  // a slow answer: the linked station (or, without one, the station from last time) once it comes, unless a
+  // station was picked meanwhile
+  if (waiting) linking.late.then(st => {
+    if (state.current || !(st ||= last)) return;
+    selectStation(st, { play: false });
+    if (resumes) resumeOnOpen();
+  });
   recoverFavorites();
   // css/pixel.css kept room for the program bar and the line under the song (<html data-guide, data-small>, from
   // tools/seo.py). Once the first answers are in, each is drawn or isn't coming: let the room go, so a row that stays
@@ -1650,6 +1685,8 @@ export const dalga = {
   player,
   /** A page made for one station or country (tools/seo.py): {station}, {country} or {world}; {} for the home page. */
   route: ROUTE,
+  /** The page was opened from a link to a station (?station=), whether or not it has a page of its own. */
+  linked: Boolean(ROUTE.station || LINKED),
   /** fn(station, { track, program }) → MediaMetadata artwork for the lock screen, or null for the Dalga logo. */
   setArtwork(fn) { artworkFor = fn; updateMediaSession(); },
   /** fn() → true when it has shown that the browser wants a tap to start (instead of the toast); null for the toast. */
