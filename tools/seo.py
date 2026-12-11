@@ -74,6 +74,10 @@ MORE_LINKS = 12          # "more radio from ..." links on a station page
 MAX_PAGES = 40           # directory station pages a country keeps at most: today's TOP_STATIONS, then earlier ones
 STATE_PATH = ("data", "seo-pages.json")   # the pages a build made, read back from the live site by the next build
 LOST_FILE = os.path.join(ROOT, "data", "seo_lost.txt")   # pages lost before builds kept them (Search Console, 2026-12)
+FILE_BUDGET = 18000      # files in the whole site at most: Cloudflare Pages takes 20,000 a deploy (free plan) and fails
+                         # past that, so kept pages give way first (fit_budget); tools/build_static.py stops at 19,000
+LATER_FILES = 60         # files written after the budget is counted besides the station and country pages (404, the
+                         # about and privacy pages, sitemap, robots, the saved state, js/regions/, data/assets.json)
 GONE_DAYS = 400          # how long an address that is gone keeps its redirect
 GONE_MAX = 1900          # and how many at most (Cloudflare Pages takes 2,000 lines in _redirects)
 HOME_COUNTRIES = 24      # countries linked from the home page
@@ -2324,6 +2328,31 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
     return model
 
 
+def fit_budget(out, model):
+    """Keep the whole site under FILE_BUDGET files: with every page in place, drop kept station pages (those beyond
+    today's TOP_STATIONS), least listened first, a station's pages in every language together, until it fits. Their
+    addresses then redirect like any page that's gone (gone_pages), and the next build doesn't bring them back.
+    Today's most listened and the hand-picked stations always stay. Returns the stations dropped and the files
+    counted."""
+    have = sum(len(files) for _, _, files in os.walk(out))   # the app, its data, the directory lists, so far
+    total = (have + len(T) * (len(model) + 2) + LATER_FILES   # each country, the homes and country lists, in every language
+             + sum(len(station_langs(c["code"])) for c in model for s in c["stations"]))
+    kept = sorted(((s["row"].get("clickcount") or 0, c["code"], s["slug"], id(s)) for c in model for s in c["stations"]
+                   if s.get("kept")))
+    drop = set()
+    for _, code, _, key in kept:
+        if total <= FILE_BUDGET:
+            break
+        drop.add(key)
+        total -= len(station_langs(code))
+    if total > FILE_BUDGET:
+        raise RuntimeError(f"{total:,} files even without kept pages, over FILE_BUDGET ({FILE_BUDGET:,}): "
+                           "fewer pages a country (TOP_STATIONS) or fewer languages")
+    for c in model:
+        c["stations"] = [s for s in c["stations"] if id(s) not in drop]
+    return len(drop), total
+
+
 # ------------------------------------------------------------------ pages from one build to the next
 # Each build saves the station and country pages it made (STATE_PATH, served with the site) and the next one reads
 # that back from the live site. A station page stays while its station is in the directory, even after it drops
@@ -2755,6 +2784,7 @@ def write(out, site, handpicked, limit=None):
     extra = fetch_by_uuid(missing) if missing else {}
     model = build_model(handpicked, [c for c in countries if c["code"] in codes], rows, names, limit,
                         earlier={code: e.get("stations", {}) for code, e in prev.items()}, extra=extra)
+    dropped, files = fit_budget(out, model)
     with open(os.path.join(out, "index.html"), encoding="utf-8") as fh:
         template = adsense_head(fh.read())
     w = Writer(out, site, template)
@@ -2947,8 +2977,9 @@ def write(out, site, handpicked, limit=None):
         fh.write("# search pages that are gone: to their country, or a station of the same name (tools/seo.py, gone_pages)\n")
         fh.writelines(f"{path} {to} 301\n" for path, (to, _) in sorted(gone.items()))
     kept = sum(1 for c in model for s in c["stations"] if s.get("kept"))
-    print(f"Earlier pages: {kept} kept beyond today's top {TOP_STATIONS}, {len(gone)} redirects, "
-          f"{len(extra)} stations looked up by uuid")
+    print(f"Earlier pages: {kept} kept beyond today's top {TOP_STATIONS}"
+          + (f" ({dropped} least listened left out to stay under {FILE_BUDGET:,} files)" if dropped else "")
+          + f", {len(gone)} redirects, {len(extra)} stations looked up by uuid; about {files:,} files in all")
 
     # ---- sitemap, robots, headers
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as fh:
