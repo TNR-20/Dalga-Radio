@@ -74,7 +74,7 @@ LIST_DIR = ("data", "directory")   # where the saved lists go (read by js/backen
 MORE_LINKS = 12          # "more radio from ..." links on a station page
 MAX_PAGES = 40           # directory station pages a country keeps at most: today's TOP_STATIONS, then earlier ones
 STATE_PATH = ("data", "seo-pages.json")   # the pages a build made, read back from the live site by the next build
-LOST_FILE = os.path.join(ROOT, "data", "seo_lost.txt")   # pages lost before builds kept them (Search Console, 2026-12)
+LOST_FILE = os.path.join(ROOT, "data", "seo_lost.txt")   # pages lost before builds kept them (Search Console, 2026-12; read every build)
 FILE_BUDGET = 18000      # files in the whole site at most: Cloudflare Pages takes 20,000 a deploy (free plan) and fails
                          # past that, so kept pages give way first (fit_budget); tools/build_static.py stops at 19,000
 LATER_FILES = 60         # files written after the budget is counted besides the station and country pages (404, the
@@ -2403,18 +2403,39 @@ def previous_pages(site, names):
     raw = fetch_live(f"{site}/{'/'.join(STATE_PATH)}")
     if raw is not None:
         data = json.loads(raw)
-        return data.get("countries", {}), data.get("gone", {}), data.get("changed", {})
+        prev, gone = data.get("countries", {}), data.get("gone", {})
+        # addresses added to LOST_FILE since: the ones no build has made or redirected yet join the earlier pages,
+        # so each gets its station's page back if it's still on air, else a redirect (never a 404 again)
+        added, new = 0, [p for p in lost_paths() if p not in gone]
+        for code, e in pages_from_paths(new, names).items():
+            if code not in prev:   # a country the live site has no pages for: only the languages its lost ones had
+                used = {lang for lang, s in e["slug"].items() for p in new
+                        if path_lang(p) == lang and p.startswith(f"{PREFIX[lang]}/{RADIO[lang]}/{s}/")}
+                prev[code] = {"slug": {lang: e["slug"][lang] for lang in used}, "stations": {}}
+            for slug in e["stations"]:
+                if slug not in prev[code].setdefault("stations", {}):
+                    prev[code]["stations"][slug] = None
+                    added += 1
+        if added:
+            print(f"  seo: {added} lost addresses from {os.path.basename(LOST_FILE)} join the earlier pages")
+        return prev, gone, data.get("changed", {})
     # the first build that keeps pages: the addresses in the live sitemap (no uuids: build_model finds the stations
     # by name), and the ones Search Console listed as lost before pages were kept (LOST_FILE)
     paths = []
     raw = fetch_live(f"{site}/sitemap.xml")
     if raw:
         paths += [urlsplit(html.unescape(u)).path for u in re.findall(r"<loc>([^<]+)</loc>", raw.decode("utf-8"))]
-    if os.path.exists(LOST_FILE):
-        with open(LOST_FILE, encoding="utf-8") as fh:
-            paths += [urlsplit(line.strip()).path for line in fh if line.strip() and not line.startswith("#")]
+    paths += lost_paths()
     print(f"  seo: no {'/'.join(STATE_PATH)} online yet; earlier pages from the sitemap ({len(paths)} addresses)")
     return pages_from_paths(paths, names), {}, {}
+
+
+def lost_paths():
+    """The addresses in LOST_FILE (pages search engines know that early builds dropped)."""
+    if not os.path.exists(LOST_FILE):
+        return []
+    with open(LOST_FILE, encoding="utf-8") as fh:
+        return [urlsplit(line.strip()).path for line in fh if line.strip() and not line.startswith("#")]
 
 
 def fetch_by_uuid(uuids):

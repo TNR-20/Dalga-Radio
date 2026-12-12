@@ -1,7 +1,8 @@
-# Search pages lost before builds kept them: the addresses Google Search Console listed on 2026-12-10 as
-# "Not found (404)" or "Excluded by 'noindex' tag" (station pages that had dropped out of their country's top 20).
-# tools/seo.py reads this once, on the first build that keeps pages (no data/seo-pages.json online yet): a station
-# still on air gets its page back at the same address, the others a redirect to their country.
+# Search pages lost before builds kept them: the addresses Google Search Console listed as "Not found (404)" or
+# "Excluded by 'noindex' tag" on 2026-12-10, and those it listed on 2026-12-12 that weren't here yet (station pages
+# that had dropped out of their country's top 20). tools/seo.py reads this on every build (previous_pages): an
+# address no build has made or redirected yet gets its station's page back at the same address if the station is
+# still on air, else a redirect to its country. Add any address Search Console reports as lost later.
 /radio/romania/tequila-romania-radio-manele-romania/
 /radio/india/bollywood-classic-songs/
 /radio/australia/612-abc-brisbane/
@@ -109,3 +110,33 @@
 /radio/romania/radio-gmusic-colinde/
 /radio/spain/flaix-fm/
 /radio/argentina/fm-horizonte-historica-94-3/
+/radio/albania/nest-radio/
+/radio/albania/radio-ngjallja/
+/radio/algeria/jow-radio-jow-charki/
+/radio/argentina/continental-590-am-bs-as-version-3/
+/radio/china/big-b-radio/
+/radio/cyprus/jujube-radio-dance-hits/
+/radio/cyprus/jujube-radio-love-songs/
+/radio/georgia/fm/
+/radio/georgia/lf-radio/
+/radio/ghana/ghana-waves-radio/
+/radio/guatemala/orion-stereo/
+/radio/japan/j-pop-powerplay/
+/radio/latvia/retro-fm-70s-80s-90s/
+/radio/latvia/your-city-radio/
+/radio/malawi/amaryllis-e-radio/
+/radio/moldova/radio-relax-lo-fi/
+/radio/nepal/radio-sambridha-nepal-nesdo-fm-92-6/
+/radio/nicaragua/super-hits-nicaragua/
+/radio/norway/hamar-radioen/
+/radio/panama/fm99/
+/radio/russia/station-1ac9f2d6/
+/radio/slovenia/radio-maribor/
+/radio/slovenia/radio-nula-classics/
+/radio/south-africa/classic-fm/
+/radio/spain/esradio-asturias/
+/radio/thailand/best-radio-fm-89-0-mhz/
+/radio/thailand/station-6d95c3a9/
+/radio/uganda/christmas-choir/
+/radio/ukraine/station-d4d42ef7/
+/tr/radyo/turkiye/genc-kral-fm/
