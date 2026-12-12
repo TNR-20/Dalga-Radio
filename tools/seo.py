@@ -50,6 +50,8 @@ import html
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import time
 import unicodedata
@@ -82,7 +84,11 @@ LATER_FILES = 60         # files written after the budget is counted besides the
 GONE_DAYS = 400          # how long an address that is gone keeps its redirect
 GONE_MAX = 1900          # and how many at most (Cloudflare Pages takes 2,000 lines in _redirects)
 HOME_COUNTRIES = 24      # countries linked from the home page
-OG_IMAGE = "og-image.png"
+OG_IMAGE = "og-image.png"   # the share picture of the pages without a card of their own (home, all countries, ...)
+CARD_DIR = os.path.join(ROOT, "card")   # the share cards of country and station pages (card/draw.js, drawn on request
+                                        # by functions/og/[[path]].js from the <meta name="dalga:card"> written here)
+CARD_LANGS = {"en", "tr", "es", "pt", "sv", "fr", "de", "it", "nl", "ru", "uk", "pl", "id", "vi", "az"}   # pages whose
+# words the cards' pixel fonts can write (Latin and Cyrillic); the others show their English page's card
 LOGO = ("apple-touch-icon.png", 180)   # the little radio: the Organization's logo in the home page's structured data
 NAMES_FILE = os.path.join(ROOT, "data", "country_names.json")
 EN_SLUG = {"TR": "turkey"}   # what English speakers search for
@@ -2693,6 +2699,106 @@ def doc_body(page, inner, lang):
             '<script type="module" src="js/doc.js"></script>\n' + page[end:])
 
 
+# ------------------------------------------------------------------ share cards
+
+def card_letters():
+    """The letters the cards can write: (Jersey 10's, Pixelify Sans's), as card/art.js has them."""
+    found = {}
+    with open(os.path.join(CARD_DIR, "art.js"), encoding="utf-8") as fh:
+        for line in fh:
+            for name in ("JERSEY", "PIXELIFY"):
+                if line.startswith(f"export const {name} = "):
+                    found[name] = json.loads(line.split(" = ", 1)[1].rstrip().rstrip(";"))
+    return set(found["JERSEY"]), set(found["PIXELIFY"]["56"])
+
+
+def card_text(text, letters):
+    """`text` as a card can write it: as it is when one of its fonts has every letter (Cyrillic: Pixelify Sans, as in
+    the player), else in Latin letters (tools/translit.py, each word it wrote with a capital), with any letter still
+    missing as its plain letter ("ộ" as "o") or left out."""
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    jersey, pixelify = letters
+    fits = lambda t, have: all(ch in have or ch == " " for ch in t)  # noqa: E731
+    if fits(text, jersey) or fits(text, pixelify):
+        return text
+    if any(translit.foreign(ch) for ch in text):
+        before = set(text.split(" "))
+        text = " ".join(w[:1].upper() + w[1:] if w not in before and w == w.lower() else w
+                        for w in translit.latin(text).split(" ") if w)
+    out = []
+    for ch in text:
+        ch = CARD_PLAIN.get(ch, ch)
+        plain = unicodedata.normalize("NFD", ch)[0]
+        out.append(ch if ch in jersey or ch == " " else plain if plain in jersey else "")
+    return re.sub(r"\s+", " ", "".join(out)).strip()
+
+
+CARD_PLAIN = {"ə": "e", "Ə": "E"}   # letters neither font has and that have no accent to drop (Azərbaycan: Azerbaycan)
+
+
+def first_places():
+    """{country code: place} without Node: the first place of the country's list in public/js/pixel/geo.js that
+    needs nothing around it (the market for Türkiye, the highway for the US)."""
+    with open(os.path.join(ROOT, "public", "js", "pixel", "geo.js"), encoding="utf-8") as fh:
+        src = fh.read()
+    regions = src[src.index("const REGION_LIST"):src.index("export const REGIONS")]
+    needs = src[src.index("const NEEDS = {"):]
+    needs = set(re.findall(r"(\w+): '", needs[:needs.index("};")]))
+    out = {}
+    for codes, lands in re.findall(r"\['([A-Z ]+)', '([a-z ]+)'\]", regions):
+        for code in codes.split():
+            out[code] = next((land for land in lands.split() if land not in needs), "city")
+    return out
+
+
+def card_places(model):
+    """{country code, or code/slug for a station: place} for every card: where the pixel page takes the station first,
+    picked by the page's own code (card/pick.js in Node, which the Cloudflare build has). Without Node, or if it
+    fails, each country's first place (first_places), so a build never stops over a card."""
+    stations = {}
+    for c in model:
+        stations[c["code"]] = {"country": c["code"]}
+        for s in c["stations"]:
+            st = s["st"]
+            stations[f'{c["code"]}/{s["slug"]}'] = {**{k: st[k] for k in ("id", "name", "city", "genres", "tags") if st.get(k)},
+                                                    "country": c["code"]}
+    node = shutil.which("node")
+    if node:
+        try:
+            bundle = os.path.join(CARD_DIR, "brain.js")
+            subprocess.run([sys.executable, os.path.join(ROOT, "tools", "brain_bundle.py"), bundle], check=True, capture_output=True)
+            with open(bundle, "a", encoding="utf-8", newline="\n") as fh:
+                fh.write("\nexport default globalThis.DalgaBrain;\n")
+            done = subprocess.run([node, os.path.join(CARD_DIR, "pick.js")], input=json.dumps(stations).encode(),
+                                  capture_output=True, timeout=600, cwd=ROOT)
+            if done.returncode == 0:
+                places = json.loads(done.stdout)
+                print(f"Cards: {len(places)} places picked by the pixel page's own code (Node)")
+                return places
+            print("  seo: card places: node failed:", done.stderr.decode("utf-8", "replace")[-400:])
+        except Exception as exc:  # the cards then show each country's first place
+            print("  seo: card places:", repr(exc)[:200])
+    first = first_places()
+    print(f"Cards: no Node here, so each country's first place ({len(stations)} cards)")
+    return {key: first.get(key.split("/")[0], "city") for key in stations}
+
+
+def card_version():
+    """Changes when the cards' drawing does (their addresses carry it, so shared links get the new picture)."""
+    digest = hashlib.sha256()
+    for name in ("art.js", "draw.js"):
+        with open(os.path.join(CARD_DIR, name), "rb") as fh:
+            digest.update(fh.read())
+    return digest.hexdigest()[:8]
+
+
+def card_for(site, path, name, sub, place, letters, version):
+    """A page's share card: what it says, and its address (/og/<page>.png?v=<hash of all that>)."""
+    card = {"name": card_text(name, letters), "sub": card_text(sub, letters), "place": place}
+    v = hashlib.sha256((version + json.dumps(card, ensure_ascii=False, sort_keys=True)).encode()).hexdigest()[:10]
+    return {**card, "url": f"{site}/og{path.rstrip('/')}.png?v={v}", "own": True}
+
+
 # ------------------------------------------------------------------ the page itself
 
 class Writer:
@@ -2703,7 +2809,7 @@ class Writer:
         self.hashes = {}     # address -> hash of what search engines read there (for the sitemap's lastmod)
 
     def page(self, path, *, lang, title, desc, about_html, alternates=None, route=None, ld=(), h1=None,
-             robots=None, file=None, sitemap=True, ads=True, doc=False, flags=()):
+             robots=None, file=None, sitemap=True, ads=True, doc=False, flags=(), card=None):
         if path:   # the page's own text, not the app around it (that changes with every release) nor the route's
             # stream addresses (some carry a token that changes daily)
             text = json.dumps([title, desc, h1, about_html, list(ld), alternates], ensure_ascii=False, sort_keys=True)
@@ -2734,13 +2840,16 @@ class Writer:
                 f'<meta property="og:title" content="{esc(title)}">',
                 f'<meta property="og:description" content="{esc(desc)}">',
                 f'<meta property="og:url" content="{esc(url)}">',
-                f'<meta property="og:image" content="{self.site}/{OG_IMAGE}">',
+                f'<meta property="og:image" content="{esc(card["url"]) if card else f"{self.site}/{OG_IMAGE}"}">',
+                '<meta property="og:image:type" content="image/png">',
                 '<meta property="og:image:width" content="1200">',
                 '<meta property="og:image:height" content="630">',
-                f'<meta property="og:image:alt" content="{esc(SITE_NAME)}">',
+                f'<meta property="og:image:alt" content="{esc(card["name"] if card else SITE_NAME)}">',
                 f'<meta property="og:locale" content="{T[lang]["locale"]}">',
                 '<meta name="twitter:card" content="summary_large_image">',
             ]
+            if card and card.get("own"):   # what functions/og/[[path]].js draws for this page's card
+                head.append(f'<meta name="dalga:card" content="{esc(json.dumps({k: card[k] for k in ("name", "sub", "place")}, ensure_ascii=False))}">')
         for item in ld:
             head.append('<script type="application/ld+json">' + json.dumps(item, ensure_ascii=False).replace("</", "<\\/") + "</script>")
         if route:
@@ -2813,6 +2922,8 @@ def write(out, site, handpicked, limit=None):
     model = build_model(handpicked, [c for c in countries if c["code"] in codes], rows, names, limit,
                         earlier={code: e.get("stations", {}) for code, e in prev.items()}, extra=extra)
     dropped, files = fit_budget(out, model)
+    # share cards: where each one is (the pixel page's first place for it), the letters they can write
+    places, letters, card_v = card_places(model), card_letters(), card_version()
     with open(os.path.join(out, "index.html"), encoding="utf-8") as fh:
         template = adsense_head(fh.read())
     w = Writer(out, site, template)
@@ -2894,11 +3005,14 @@ def write(out, site, handpicked, limit=None):
                      + link_list([(o["name"][lang], country_path(o, lang), "") for o in others], "links links-cols")
                      + f'\n<p><a class="about-more" href="{indexes[lang]}">{esc(L["all_countries"].format(n=n))} ›</a></p>\n'
                      + lang_links(lang, alt_country))
+            card_lang = lang if lang in CARD_LANGS else "en"
+            card = card_for(w.site, alt_country[card_lang], c["name"][card_lang], " · ".join(top), places[c["code"]], letters, card_v)
             w.page(alt_country[lang], lang=lang, title=fit(L["country_title"], wide=L.get("wide", False), country=country, of=of, vivo=vivo),
                    desc=longest([L["country_desc"].format(top=comma.join(top[:k]), country=country, of=of, vivo=vivo) + more
                                  for k in (3, 2, 1) for more in (L["country_desc2"], "")], wide=L.get("wide", False)),
                    about_html=about(inner), alternates=alt_country, ld=[crumbs_ld(trail, w.site)],
-                   route={"country": c["code"], **({"lang": lang} if lang != "en" else {})})
+                   route={"country": c["code"], **({"lang": lang} if lang != "en" else {})},
+                   card={**card, "own": card_lang == lang})
             pages += 1
 
         # "more radio from": the next stations by address, not by today's ranking, so the links (and with them the
@@ -2913,6 +3027,8 @@ def write(out, site, handpicked, limit=None):
             for lang in langs:
                 L, of = country_lines(lang, c)
                 country, place, name = c["name"][lang], place_of(st, c, lang), st["name"]
+                card_lang = lang if lang in CARD_LANGS else "en"
+                card = card_for(w.site, alts[card_lang], name, place_of(st, c, card_lang), places[f'{c["code"]}/{s["slug"]}'], letters, card_v)
                 comma = L.get("comma", ", ")
                 tags = tags_of(s, lang)
                 tagline = (st.get(f"tagline_{lang}") if lang != "en" else None) or st.get("tagline") or ""
@@ -2962,7 +3078,8 @@ def write(out, site, handpicked, limit=None):
                        desc=desc, about_html=about(inner), alternates=alts if len(langs) > 1 else None,
                        ld=[crumbs_ld(trail, w.site), station_ld(s, c, row, w.site + alts[lang], lang)], h1=name,
                        flags=["station"] + (["guide", "small"] if guide else ["small"] if song else []),
-                       route={"station": route_st, **({"lang": lang} if lang != "en" else {})})
+                       route={"station": route_st, **({"lang": lang} if lang != "en" else {})},
+                       card={**card, "own": card_lang == lang})
                 pages += 1
 
     # ---- not found: the app with a note, for any address that isn't a page

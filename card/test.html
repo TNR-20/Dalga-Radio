@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Try the share cards in a browser: python -m http.server from the repo's root, then open /card/test.html
+     (card/brain.js comes from the build, or: python tools/build_static.py writes it; see card_brain there). -->
+<html lang="en">
+<head><meta charset="utf-8"><title>cards</title>
+<style>body { background: #222; color: #ddd; font: 14px system-ui; } img { width: 600px; image-rendering: pixelated; display: block; margin: 8px 0 20px; }</style>
+</head>
+<body>
+<pre id="log"></pre>
+<div id="cards"></div>
+<script type="module">
+import brain from './brain.js';
+import { drawCard } from './draw.js';
+import { placeFor } from './place.js';
+
+const STATIONS = [
+  [{ id: 'trt-fm', name: 'TRT FM', country: 'TR', city: 'Ankara', genres: ['pop'] }, 'TRT FM', 'Ankara, Türkiye'],
+  [{ id: 'rb-7641fc64', name: 'Classic FM', country: 'ZA', city: 'Johannesburg', tags: ['classical'] }, 'Classic FM', 'Johannesburg, South Africa'],
+  [{ id: 'rb-de1', name: 'Deutschlandfunk Kultur', country: 'DE', city: 'Berlin', tags: ['culture', 'news'] }, 'Deutschlandfunk Kultur', 'Berlin, Germany'],
+  [{ id: 'rb-us1', name: 'WNYC 93.9 FM', country: 'US', city: 'New York', tags: ['news', 'talk'] }, 'WNYC 93.9 FM', 'New York, United States'],
+  [{ id: 'rb-ru1', name: 'Русское Радио', country: 'RU', city: 'Москва', tags: ['pop'] }, 'Русское Радио', 'Москва, Россия'],
+  [{ id: 'rb-jp1', name: 'J-Pop Powerplay', country: 'JP', city: 'Tokyo', tags: ['jpop'] }, 'J-Pop Powerplay', 'Tokyo, Japan'],
+  [{ id: 'rb-vn1', name: 'VOV Giao thông Hà Nội', country: 'VN', city: 'Hà Nội', tags: ['news'] }, 'VOV Giao thông Hà Nội', 'Hà Nội, Việt Nam'],
+  [{ id: 'rb-long', name: 'Radio Sambridha Nepal NESDO FM 92.6 Biratnagar Morang', country: 'NP', city: '', tags: [] }, 'Radio Sambridha Nepal NESDO FM 92.6 Biratnagar Morang', 'Nepal'],
+  [{ country: 'DE' }, 'Germany', 'Deutschlandfunk · SWR3 · Bayern 3 · 1LIVE'],
+];
+const log = s => { document.getElementById('log').textContent += s + '\n'; };
+const times = [];
+for (const [st, name, sub] of STATIONS) {
+  const t0 = performance.now();
+  const place = await placeFor(brain, st);
+  const t1 = performance.now();
+  const png = await drawCard({ place, name, sub });
+  const t2 = performance.now();
+  times.push([t1 - t0, t2 - t1]);
+  log(`${name.padEnd(56)} ${place.padEnd(11)} pick ${(t1 - t0).toFixed(1)} ms  draw ${(t2 - t1).toFixed(1)} ms  ${(png.length / 1024).toFixed(0)} KB`);
+  const img = document.createElement('img');
+  img.src = URL.createObjectURL(new Blob([png], { type: 'image/png' }));
+  document.getElementById('cards').append(img);
+}
+// again, warm: what a busy function would spend
+const t0 = performance.now();
+for (const [st, name, sub] of STATIONS) await drawCard({ place: await placeFor(brain, st), name, sub });
+log(`warm: ${((performance.now() - t0) / STATIONS.length).toFixed(1)} ms a card`);
+document.title = 'done';
+</script>
+</body>
+</html>

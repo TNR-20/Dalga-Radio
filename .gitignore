@@ -5,3 +5,6 @@ export/
 __pycache__/
 # local editor/assistant settings
 .claude/
+
+# the brain bundle the build writes for card/pick.js (tools/seo.py, card_places)
+card/brain.js

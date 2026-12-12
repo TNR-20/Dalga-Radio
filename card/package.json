@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "The share cards (see draw.js). Not a package: this file only tells Node that these files are ES modules."
+}

@@ -1,0 +1,106 @@
+<!doctype html>
+<!-- Read by tools/card_art.py in headless Chrome: the share cards' letters, as data (it prints them into #out).
+     Jersey 10 (station names, as in the player) sits on a pixel grid, so its letters are read cell by cell and can
+     be drawn at any whole scale. Pixelify Sans (the small lines, and names in Cyrillic, as the player's fallback) is
+     not on a grid: its letters are read at the sizes the card uses, with four levels of ink at the edges. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Pixelify+Sans:wght@600&display=block" rel="stylesheet">
+</head>
+<body>
+<pre id="out">waiting</pre>
+<script>
+const RANGES = [[0x20, 0x7e], [0xa0, 0x24f], [0x370, 0x3ff], [0x400, 0x4ff], [0x1e00, 0x1eff], [0x2010, 0x2027], [0x20a0, 0x20bf], [0x2116, 0x2122]];
+const CHARS = RANGES.flatMap(([a, b]) => Array.from({ length: b - a + 1 }, (_, i) => String.fromCodePoint(a + i)));
+const EM_PER_CELL = 18.6;            // Jersey 10: 18.6 grid cells to the em (a capital is 10 tall)
+const PIXELIFY_SIZES = [56, 40, 28, 21];
+
+const canvas = document.createElement('canvas');
+const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+function ink(font, ch, w, h, x0, base) {
+  canvas.width = w; canvas.height = h;
+  ctx.clearRect(0, 0, w, h);
+  ctx.font = font; ctx.fillStyle = '#000'; ctx.textBaseline = 'alphabetic';
+  ctx.fillText(ch, x0, base);
+  return ctx.getImageData(0, 0, w, h).data;
+}
+// a letter the font doesn't have comes out of the fallback font, exactly as the fallback alone draws it
+function has(family, weight, ch) {
+  if (ch === ' ' || ch === ' ') return true;
+  const a = ink(`${weight} 40px "${family}", "Courier New"`, ch, 80, 80, 10, 56);
+  const b = ink(`${weight} 40px "Courier New"`, ch, 80, 80, 10, 56);
+  let diff = 0, any = 0;
+  for (let i = 3; i < a.length; i += 4) { if (a[i] !== b[i]) diff++; if (a[i]) any++; }
+  return diff > 0 && any > 0;
+}
+
+function jersey() {
+  const pitch = 10, size = pitch * EM_PER_CELL, out = {};
+  for (const ch of CHARS) {
+    if (!has('Jersey 10', 400, ch)) continue;
+    ctx.font = `400 ${size}px "Jersey 10"`;
+    const adv = Math.round(ctx.measureText(ch).width / pitch);
+    const W = (adv + 8) * pitch, H = 30 * pitch, X0 = 4 * pitch, BASE = 20 * pitch;
+    const d = ink(`400 ${size}px "Jersey 10"`, ch, W, H, X0, BASE);
+    const cells = [];
+    let top = Infinity, bottom = -Infinity, left = Infinity, right = -Infinity;
+    for (let j = -20; j < 10; j++) for (let i = -4; i < adv + 4; i++) {
+      const x = X0 + i * pitch + pitch / 2, y = BASE + j * pitch + pitch / 2;
+      if (d[(Math.floor(y) * W + Math.floor(x)) * 4 + 3] >= 128) {
+        cells.push([i, j]); top = Math.min(top, j); bottom = Math.max(bottom, j); left = Math.min(left, i); right = Math.max(right, i);
+      }
+    }
+    if (!cells.length) { out[ch] = [adv]; continue; }
+    const w = right - left + 1, h = bottom - top + 1, bits = new Array(w * h).fill(0);
+    for (const [i, j] of cells) bits[(j - top) * w + (i - left)] = 1;
+    out[ch] = [adv, left, top, w, h, pack(bits, 1)];
+  }
+  return out;
+}
+
+function pixelify(size) {
+  const out = {}, font = `600 ${size}px "Pixelify Sans"`;
+  for (const ch of CHARS) {
+    if (!has('Pixelify Sans', 600, ch)) continue;
+    ctx.font = font;
+    const m = ctx.measureText(ch), adv = Math.round(m.width);
+    const W = adv + size * 2, H = size * 3, X0 = size, BASE = size * 2;
+    const d = ink(font, ch, W, H, X0, BASE);
+    let top = Infinity, bottom = -Infinity, left = Infinity, right = -Infinity;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] >= 32) {
+      top = Math.min(top, y); bottom = Math.max(bottom, y); left = Math.min(left, x); right = Math.max(right, x);
+    }
+    if (top === Infinity) { out[ch] = [adv]; continue; }
+    const w = right - left + 1, h = bottom - top + 1, levels = new Array(w * h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) levels[y * w + x] = Math.round(d[((top + y) * W + left + x) * 4 + 3] / 85);
+    out[ch] = [adv, left - X0, top - BASE, w, h, pack(levels, 2)];
+  }
+  // Google's Pixelify Sans lacks a few Cyrillic letters (О, П): where the Latin one looks the same, it stands in
+  // (a name with a letter still missing, like П, comes out in Latin letters: card_text in tools/seo.py)
+  for (const [cyr, lat] of Object.entries(SAME_AS_LATIN)) if (!out[cyr] && out[lat]) out[cyr] = out[lat];
+  return out;
+}
+const SAME_AS_LATIN = { 'А': 'A', 'В': 'B', 'Е': 'E', 'К': 'K', 'М': 'M', 'Н': 'H', 'О': 'O', 'Р': 'P', 'С': 'C', 'Т': 'T',
+  'Х': 'X', 'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'у': 'y', 'х': 'x', 'Ѕ': 'S', 'І': 'I', 'Ј': 'J', 'і': 'i', 'ј': 'j' };
+
+// bits (1 or 2 a cell) packed into bytes, base64
+function pack(values, bitsEach) {
+  const bytes = new Uint8Array(Math.ceil(values.length * bitsEach / 8));
+  values.forEach((v, i) => { const at = i * bitsEach; bytes[at >> 3] |= v << (at & 7); });
+  let s = ''; for (const b of bytes) s += String.fromCharCode(b);
+  return btoa(s);
+}
+
+(async () => {
+  // Google Fonts sends each alphabet as its own file, fetched when text needs it: ask for all of them first
+  await document.fonts.load('400 20px "Jersey 10"', CHARS.join(''));
+  await document.fonts.load('600 20px "Pixelify Sans"', CHARS.join(''));
+  const data = { jersey: jersey(), pixelify: {} };
+  for (const size of PIXELIFY_SIZES) data.pixelify[size] = pixelify(size);
+  document.getElementById('out').textContent = JSON.stringify(data);
+})();
+</script>
+</body>
+</html>
