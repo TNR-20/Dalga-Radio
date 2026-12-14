@@ -96,7 +96,7 @@ EN_SLUG = {"TR": "turkey"}   # what English speakers search for
 # too; the ad unit ids live in public/js/ads.js.
 ADSENSE_CLIENT = "ca-pub-9236645995870114"
 CONTACT = "tanerapps20@gmail.com"   # shown on the privacy and about pages (the owner's choice)
-POLICY_DATE = {"en": "11 December 2026", "tr": "11 Aralık 2026"}
+POLICY_DATE = {"en": "14 December 2026", "tr": "14 Aralık 2026"}
 
 esc = lambda s: html.escape(str(s), quote=True)  # noqa: E731
 
@@ -1843,11 +1843,11 @@ ABOUT_PATH = {"en": "/about/", "tr": "/tr/hakkinda/"}
 DOCS = {
     "en": {
         "privacy_title": f"Privacy Policy | {SITE_NAME}",
-        "privacy_desc": ("What Dalga Playful Radio and its iPhone and iPad app keep, which services they talk to, how use "
-                         "is counted, and how Google AdSense ads and cookies work."),
+        "privacy_desc": ("What Dalga Playful Radio and its apps for iPhone, iPad and Android keep, which services they talk to, how "
+                         "use is counted, and how ads and cookies work."),
         "privacy": """<h1 id="aboutTitle">Privacy policy</h1>
 <p class="doc-date">Last updated: {date}</p>
-<p>Dalga Playful Radio (dalgaradio.com) is a free website for listening to radio stations from around the world. This page explains what the site keeps, what other services see when you use it, and how ads work here. The Dalga app for iPhone and iPad has its own section below. Questions are welcome at {mail}.</p>
+<p>Dalga Playful Radio (dalgaradio.com) is a free website for listening to radio stations from around the world. This page explains what the site keeps, what other services see when you use it, and how ads work here. The Dalga apps for iPhone, iPad and Android each have their own section below. Questions are welcome at {mail}.</p>
 <h3>No account, nothing to sign up for</h3>
 <p>Dalga has no accounts, sign-up or newsletter. We don't ask for your name, email address or location.</p>
 <h3>What stays in your browser</h3>
@@ -1893,6 +1893,14 @@ DOCS = {
 <li><strong>The song finder.</strong> On a station that doesn't say what's playing, the app can name the song with Apple's ShazamKit. It listens to the stream, never the microphone: Apple gets a short fingerprint of the sound, not a recording. The songs it finds stay on your phone, and Firebase only counts how often it looks and finds. "Find songs by ear" in Settings turns it off.</li>
 <li><strong>The alarm.</strong> When you set a radio alarm, iOS asks once whether Dalga may set alarms. It rings with a Dalga chime; tap Listen and your station plays. Your alarms stay on your phone and aren't counted.</li>
 </ul>
+<h3>The Dalga app for Android</h3>
+<p>The Android app works like the iPhone app above: no account, the same counting with Firebase and GameAnalytics, the same crash reports and settings from Firebase, the same window when your phone's region is in the EEA, the UK or Switzerland, and the same switches in Settings. What's different on Android:</p>
+<ul>
+<li><strong>On your phone.</strong> Your favorites, recent stations, settings, notes and the little radio's wardrobe are kept in the app. If your phone backs up its apps to your Google account, they go into that backup, so a new phone can get them back. We can't see them.</li>
+<li><strong>Android's details, not Apple's.</strong> GameAnalytics and crash reports get the device model and the Android version. Firebase and GameAnalytics each use an ID made for this install.</li>
+<li><strong>No advertising ID, no tracking.</strong> The app doesn't use Google's advertising ID and doesn't track you across other companies' apps or websites.</li>
+<li><strong>No song finder or alarm.</strong> The Android app has neither, so it never listens to a stream to name a song.</li>
+</ul>
 <h3>Children</h3>
 <p>Dalga is a site for a general audience and isn't directed at children under 13 (16 in some countries). We don't knowingly collect personal information from children.</p>
 <h3>Changes and contact</h3>
@@ -1919,11 +1927,11 @@ DOCS = {
     },
     "tr": {
         "privacy_title": f"Gizlilik Politikası | {SITE_NAME}",
-        "privacy_desc": ("Dalga Playful Radio ve iPhone ile iPad uygulaması neleri saklar, hangi hizmetlere bağlanır, "
-                         "kullanım nasıl sayılır, reklamlar ve çerezler nasıl çalışır."),
+        "privacy_desc": ("Dalga Playful Radio ve iPhone, iPad ve Android uygulamaları neleri saklar, hangi hizmetlere bağlanır, "
+                         "kullanım nasıl sayılır, reklamlar nasıl çalışır."),
         "privacy": """<h1 id="aboutTitle">Gizlilik politikası</h1>
 <p class="doc-date">Son güncelleme: {date}</p>
-<p>Dalga Playful Radio (dalgaradio.com), dünyanın dört bir yanından radyo dinlemek için ücretsiz bir web sitesi. Bu sayfa sitenin neleri sakladığını, siteyi kullanırken başka hizmetlerin neleri gördüğünü ve reklamların burada nasıl çalıştığını anlatır. iPhone ve iPad için Dalga uygulamasının kendi bölümü aşağıda. Soruların için: {mail}.</p>
+<p>Dalga Playful Radio (dalgaradio.com), dünyanın dört bir yanından radyo dinlemek için ücretsiz bir web sitesi. Bu sayfa sitenin neleri sakladığını, siteyi kullanırken başka hizmetlerin neleri gördüğünü ve reklamların burada nasıl çalıştığını anlatır. iPhone, iPad ve Android için Dalga uygulamalarının her birinin kendi bölümü aşağıda. Soruların için: {mail}.</p>
 <h3>Hesap yok, üyelik yok</h3>
 <p>Dalga'da hesap, üyelik ya da bülten yok. Adını, e-posta adresini ya da konumunu sormayız.</p>
 <h3>Tarayıcında kalanlar</h3>
@@ -1968,6 +1976,14 @@ DOCS = {
 <li><strong>Reklam kimliği yok, izleme yok.</strong> Uygulama Apple'ın reklam kimliğini kullanmaz ve seni başka şirketlerin uygulamalarında ya da sitelerinde izlemez; bu yüzden izleme izni de istemez. Şarkı adlarını, aramada yazdığın kelimeleri, adını ya da tam konumunu asla göndermez. Firebase ve GameAnalytics yaklaşık konumunu (ülkeni ya da şehrini) IP adresinden çıkarır.</li>
 <li><strong>Şarkı bulucu.</strong> Ne çaldığını söylemeyen bir istasyonda uygulama şarkıyı Apple'ın ShazamKit'iyle bulabilir. Yayını dinler, mikrofonu asla: Apple'a sesin kısa bir parmak izi gider, kayıt değil. Bulduğu şarkılar telefonunda kalır; Firebase yalnızca kaç kez aradığını ve bulduğunu sayar. Ayarlar'daki "Şarkıyı kulaktan bul" ile kapatabilirsin.</li>
 <li><strong>Alarm.</strong> Bir radyo alarmı kurduğunda iOS, Dalga'nın alarm kurup kuramayacağını bir kez sorar. Alarm bir Dalga zil sesiyle çalar; Dinle'ye dokununca istasyonun açılır. Alarmların telefonunda kalır ve sayılmaz.</li>
+</ul>
+<h3><span lang="en">Android</span> için Dalga uygulaması</h3>
+<p>Android uygulaması da yukarıdaki iPhone uygulaması gibi çalışır: hesap yok; Firebase ve GameAnalytics ile aynı sayım, aynı çökme raporları ve Firebase'den ayarlar; telefonunun bölgesi Avrupa Ekonomik Alanı, Birleşik Krallık ya da İsviçre'deyse aynı pencere ve Ayarlar'da aynı düğmeler. Android'de farklı olanlar:</p>
+<ul>
+<li><strong>Telefonunda kalanlar.</strong> Favorilerin, son dinlediğin radyolar, ayarların, notaların ve küçük radyonun gardırobu uygulamada saklanır. Telefonun uygulamalarını Google hesabına yedekliyorsa bunlar da o yedeğe girer; böylece yeni bir telefona geri gelebilir. Biz bunları göremeyiz.</li>
+<li><strong>Apple'ınkiler değil, Android'in bilgileri.</strong> GameAnalytics'e ve çökme raporlarına cihaz modeli ve Android sürümü gider. Firebase ve GameAnalytics'in her biri bu kurulum için üretilen bir kimlik kullanır.</li>
+<li><strong>Reklam kimliği yok, izleme yok.</strong> Uygulama Google'ın reklam kimliğini kullanmaz ve seni başka şirketlerin uygulamalarında ya da sitelerinde izlemez.</li>
+<li><strong>Şarkı bulucu ve alarm yok.</strong> Android uygulamasında ikisi de yok; bu yüzden şarkı adını bulmak için yayını hiç dinlemez.</li>
 </ul>
 <h3>Çocuklar</h3>
 <p>Dalga genel kitleye yönelik bir sitedir; 13 yaşından (bazı ülkelerde 16) küçük çocuklara yönelik değildir. Çocuklardan bilerek kişisel bilgi toplamayız.</p>
