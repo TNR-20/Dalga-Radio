@@ -329,7 +329,7 @@ class Journey {
     if (playing && !reduced) {
       if (e.beat && this.hop <= 0) { this.hop = this.hopMax = 8; this.hopH = (2 + e.bass * 4) * (0.4 + v * 0.8); }
       if (e.beat && !this.muted && e.beats % 2 === 0) this.rings.push({ r: 4, max: 4 + v * 18 });
-      if (e.beat && v > 0.92 && !this.calm) this.shake = 2;
+      if (e.beat && v > 0.92 && !this.calm) this.shake = 1;   // (a single dip down, not a jump up and down)
       if (e.drop) {
         this.hop = this.hopMax = 14; this.hopH = 10; this.cheer = 18; this.say('!', 30);
         if (L.drop) L.drop(this, e);
