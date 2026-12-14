@@ -82,7 +82,7 @@ Dalga is drawn in pixels: the player card opens with a little pixel radio on a j
 - The corner card says where it's broadcasting from.
 
 **Your controls show up in the scene:**
-- **Volume:** sound rings come out of the radio, wider the louder it plays. At full volume the picture jumps on the beat; turning it down makes the radio go "shh". A small meter shows while you change it.
+- **Volume:** sound rings come out of the radio, wider the louder it plays; turning it down makes the radio go "shh". A small meter shows while you change it.
 - **Mute:** the colour drains out of the world.
 - **Sleep timer:** the radio puts on a nightcap, and the last five minutes slowly get darker.
 - **Favorites:** adding one floats a heart balloon.

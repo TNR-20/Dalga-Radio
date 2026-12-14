@@ -5,7 +5,7 @@
 //                 otherwise the station's genre has a few lands it moves through in turn.
 //   how it moves: switching stations sends a big pixel wave over the screen; a new song closes and opens an iris.
 //                 The louder the music the faster the radio goes; it hops on beats and cheers on drops.
-//   your controls show: volume sends rings out of the radio (at full volume the scene shakes on the beat),
+//   your controls show: volume sends rings out of the radio,
 //                 mute drains the colour, the sleep timer brings out a nightcap, a new favourite floats a heart.
 //   the world:    the real time of day, moon phase and season; weather comes and goes; events happen on the way.
 //   play:         notes to collect (some need a jump: tap!), unlockable outfits, and almost everything can be tapped.
@@ -329,7 +329,6 @@ class Journey {
     if (playing && !reduced) {
       if (e.beat && this.hop <= 0) { this.hop = this.hopMax = 8; this.hopH = (2 + e.bass * 4) * (0.4 + v * 0.8); }
       if (e.beat && !this.muted && e.beats % 2 === 0) this.rings.push({ r: 4, max: 4 + v * 18 });
-      if (e.beat && v > 0.92 && !this.calm) this.shake = 1;   // (a single dip down, not a jump up and down)
       if (e.drop) {
         this.hop = this.hopMax = 14; this.hopH = 10; this.cheer = 18; this.say('!', 30);
         if (L.drop) L.drop(this, e);
@@ -880,7 +879,7 @@ class Journey {
       const left = (this.sleepUntil - Date.now()) / 1000;
       if (left < 300) { const k = clamp(1 - left / 300) * 0.55, dark = col('#0B0A14'); for (let y = 0; y < H; y++) for (let x = 0; x < this.W; x++) if (bayer(x, y) < k) b[y * this.W + x] = dark; }
     }
-    if (this.shake > 0 && !this.calm) {   // full volume: the picture jumps on the beat
+    if (this.shake > 0 && !this.calm) {   // a jolt: going off air, a lightning strike
       const W = this.W;
       if (Math.ceil(this.shake - 1e-6) % 2) b.copyWithin(W, 0, b.length - W); else b.copyWithin(0, W);
     }

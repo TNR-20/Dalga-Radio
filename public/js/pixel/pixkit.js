@@ -919,7 +919,7 @@ export class Px3 extends Px {
     this.fine(k6);
   }
   /** The journey's colour passes (post(), journey.js), on hi: a sepia place, muted, off air, the sleep timer's last
-   *  minutes, the shake at full volume. */
+   *  minutes, a jolt (off air, lightning). */
   post3(J) {
     this._post3(J, this.hi, 3);
     if (this.used6) { this._post3(J, this.hi6, 6); if (J.shake > 0) { this.y6[0] -= 6; this.y6[1] += 6; } }
