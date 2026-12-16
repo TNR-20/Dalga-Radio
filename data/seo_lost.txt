@@ -1,5 +1,5 @@
 # Search pages lost before builds kept them: the addresses Google Search Console listed as "Not found (404)" or
-# "Excluded by 'noindex' tag" on 2026-12-10, and those it listed on 2026-12-12 that weren't here yet (station pages
+# "Excluded by 'noindex' tag" on 2026-12-10, and those it listed on 2026-12-12 and 2026-12-16 that weren't here yet (station pages
 # that had dropped out of their country's top 20). tools/seo.py reads this on every build (previous_pages): an
 # address no build has made or redirected yet gets its station's page back at the same address if the station is
 # still on air, else a redirect to its country. Add any address Search Console reports as lost later.
@@ -140,3 +140,32 @@
 /radio/uganda/christmas-choir/
 /radio/ukraine/station-d4d42ef7/
 /tr/radyo/turkiye/genc-kral-fm/
+/radio/angola/radio-kairos-angola/
+/radio/bulgaria/radio-energy-nrj-bulgaria/
+/radio/china/fm891/
+/radio/china/shanghai-fm-101-101/
+/radio/china/station-d3eda505/
+/radio/hong-kong/station-d1ef34d7/
+/radio/kenya/radio-47/
+/radio/latvia/ehr-ru-remixes/
+/radio/latvia/european-hit-radio-top-40-ru/
+/radio/latvia/lounge-private/
+/radio/latvia/pieci-ukrainu-muzika/
+/radio/latvia/radio-7/
+/radio/latvia/radio-swh-spin/
+/radio/latvia/retro-fm/
+/radio/latvia/station-56f934e9/
+/radio/lithuania/cool-radio/
+/radio/malawi/timveni-radio/
+/radio/nepal/online-radio-darpan/
+/radio/nicaragua/radio-comunidad/
+/radio/paraguay/yeshua-online/
+/radio/peru/stereolima/
+/radio/romania/clasic-radio-vivaldi-bucuresti/
+/radio/serbia/radio-sloboda-kraljevo/
+/radio/south-korea/mbc/
+/radio/sri-lanka/radio-plus-hitz/
+/radio/taiwan/am-1296/
+/radio/tanzania/kulola-fm-radio/
+/radio/u-s-outlying-islands/iheart-2000s-radio/
+/radio/zambia/chikuni-community-radio-station/
