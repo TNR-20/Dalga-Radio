@@ -263,6 +263,7 @@ T = {
         "f_country": "Country", "f_city": "City", "f_genres": "Genres", "f_language": "Language",
         "f_stream": "Stream", "f_site": "Website", "official_site": "Official website",
         "more_from": "More radio from {country}",
+        "f_rank": "Popularity in {country}", "f_votes": "Listener votes", "f_checked": "Stream checked", "similar": "Similar stations",
         "home": "Home",
         "nf_title": f"Page not found | {SITE_NAME}",
         "nf_h2": "This page isn't here",
@@ -319,6 +320,7 @@ T = {
         "f_country": "Ülke", "f_city": "Şehir", "f_genres": "Tür", "f_language": "Dil",
         "f_stream": "Yayın", "f_site": "Web sitesi", "official_site": "Resmî site",
         "more_from": "Diğer {country} radyoları",
+        "f_rank": "{country} sıralaması", "f_votes": "Dinleyici oyu", "f_checked": "Yayın kontrolü", "similar": "Benzer radyolar",
         "home": "Ana sayfa",
         "nf_title": f"Sayfa bulunamadı | {SITE_NAME}",
         "nf_h2": "Bu sayfa burada değil",
@@ -386,6 +388,7 @@ T = {
         "f_country": "País", "f_city": "Ciudad", "f_genres": "Géneros", "f_language": "Idioma",
         "f_stream": "Formato", "f_site": "Sitio web", "official_site": "Sitio oficial",
         "more_from": "Más radios de {country}",
+        "f_rank": "Popularidad en {country}", "f_votes": "Votos de oyentes", "f_checked": "Señal comprobada", "similar": "Emisoras similares",
         "home": "Inicio",
         "ad_label": "Anuncios",
     },
@@ -457,6 +460,7 @@ T = {
         "f_country": "País", "f_city": "Cidade", "f_genres": "Gêneros", "f_language": "Idioma",
         "f_stream": "Formato", "f_site": "Site", "official_site": "Site oficial",
         "more_from": "Mais rádios deste país",
+        "f_rank": "Popularidade no país", "f_votes": "Votos dos ouvintes", "f_checked": "Transmissão verificada", "similar": "Rádios parecidas",
         "more_from_of": "Mais rádios {of}",
         "home": "Início",
         "ad_label": "Anúncios",
@@ -513,6 +517,7 @@ T = {
         "f_country": "Land", "f_city": "Stad", "f_genres": "Genrer", "f_language": "Språk",
         "f_stream": "Format", "f_site": "Webbplats", "official_site": "Officiell webbplats",
         "more_from": "Mer radio från {country}",
+        "f_rank": "Popularitet i {country}", "f_votes": "Lyssnarröster", "f_checked": "Strömmen kontrollerad", "similar": "Liknande kanaler",
         "home": "Start",
         "ad_label": "Annonser",
     },
@@ -570,6 +575,7 @@ T = {
         "f_country": "الدولة", "f_city": "المدينة", "f_genres": "الأنواع", "f_language": "اللغة",
         "f_stream": "الصيغة", "f_site": "الموقع", "official_site": "الموقع الرسمي",
         "more_from": "المزيد من إذاعات {country}",
+        "f_rank": "الشعبية في {country}", "f_votes": "أصوات المستمعين", "f_checked": "آخر فحص للبث", "similar": "إذاعات مشابهة",
         "home": "الرئيسية",
         "ad_label": "إعلانات",
     },
@@ -644,6 +650,7 @@ T = {
         "f_country": "Pays", "f_city": "Ville", "f_genres": "Genres", "f_language": "Langue",
         "f_stream": "Format", "f_site": "Site web", "official_site": "Site officiel",
         "more_from": "Autres stations de ce pays",
+        "f_rank": "Popularité dans le pays", "f_votes": "Votes des auditeurs", "f_checked": "Flux vérifié le", "similar": "Stations similaires",
         "more_from_of": "Autres stations {of}",
         "home": "Accueil",
         "ad_label": "Publicités",
@@ -730,6 +737,7 @@ T = {
         "f_country": "Land", "f_city": "Stadt", "f_genres": "Genres", "f_language": "Sprache",
         "f_stream": "Format", "f_site": "Website", "official_site": "Offizielle Website",
         "more_from": "Mehr Sender aus {country}",
+        "f_rank": "Beliebtheit im Land", "f_votes": "Hörerstimmen", "f_checked": "Stream geprüft am", "similar": "Ähnliche Sender",
         "more_from_of": "Mehr Sender {of}",
         "home": "Start",
         "ad_label": "Anzeigen",
@@ -809,6 +817,7 @@ T = {
         "f_country": "Paese", "f_city": "Città", "f_genres": "Generi", "f_language": "Lingua",
         "f_stream": "Formato", "f_site": "Sito web", "official_site": "Sito ufficiale",
         "more_from": "Altre radio di questo paese",
+        "f_rank": "Popolarità nel paese", "f_votes": "Voti degli ascoltatori", "f_checked": "Stream verificato il", "similar": "Radio simili",
         "more_from_of": "Altre radio {of}",
         "home": "Home",
         "ad_label": "Annunci",
@@ -885,6 +894,7 @@ T = {
         "f_country": "Land", "f_city": "Stad", "f_genres": "Genres", "f_language": "Taal",
         "f_stream": "Formaat", "f_site": "Website", "official_site": "Officiële website",
         "more_from": "Meer zenders uit {country}",
+        "f_rank": "Populariteit in {country}", "f_votes": "Stemmen van luisteraars", "f_checked": "Stream gecontroleerd op", "similar": "Vergelijkbare zenders",
         "more_from_of": "Meer zenders {of}",
         "home": "Home",
         "ad_label": "Advertenties",
@@ -945,6 +955,7 @@ T = {
         "f_country": "国", "f_city": "都市", "f_genres": "ジャンル", "f_language": "言語",
         "f_stream": "形式", "f_site": "ウェブサイト", "official_site": "公式サイト",
         "more_from": "{country}のほかの放送局",
+        "f_rank": "{country}での人気順位", "f_votes": "リスナーの投票", "f_checked": "配信の確認日", "similar": "似ている放送局",
         "home": "ホーム",
         "ad_label": "広告",
     },
@@ -1001,6 +1012,7 @@ T = {
         "f_country": "나라", "f_city": "도시", "f_genres": "장르", "f_language": "언어",
         "f_stream": "형식", "f_site": "웹사이트", "official_site": "공식 웹사이트",
         "more_from": "{country}의 다른 방송국",
+        "f_rank": "{country} 인기 순위", "f_votes": "청취자 투표", "f_checked": "스트림 확인일", "similar": "비슷한 방송국",
         "home": "홈",
         "ad_label": "광고",
     },
@@ -1057,6 +1069,7 @@ T = {
         "f_country": "国家/地区", "f_city": "城市", "f_genres": "类型", "f_language": "语言",
         "f_stream": "格式", "f_site": "网站", "official_site": "官方网站",
         "more_from": "更多{country}电台",
+        "f_rank": "{country}人气排名", "f_votes": "听众投票", "f_checked": "直播流检查日期", "similar": "相似电台",
         "home": "首页",
         "ad_label": "广告",
     },
@@ -1179,6 +1192,7 @@ T = {
         "f_country": "Страна", "f_city": "Город", "f_genres": "Жанры", "f_language": "Язык",
         "f_stream": "Формат", "f_site": "Сайт", "official_site": "Официальный сайт",
         "more_from": "Другие станции этой страны",
+        "f_rank": "Популярность в стране", "f_votes": "Голоса слушателей", "f_checked": "Поток проверен", "similar": "Похожие станции",
         "more_from_of": "Другие станции {of}",
         "home": "Главная",
         "ad_label": "Реклама",
@@ -1300,6 +1314,7 @@ T = {
         "f_country": "Країна", "f_city": "Місто", "f_genres": "Жанри", "f_language": "Мова",
         "f_stream": "Формат", "f_site": "Сайт", "official_site": "Офіційний сайт",
         "more_from": "Інші станції цієї країни",
+        "f_rank": "Популярність у країні", "f_votes": "Голоси слухачів", "f_checked": "Потік перевірено", "similar": "Схожі станції",
         "more_from_of": "Інші станції {of}",
         "home": "Головна",
         "ad_label": "Реклама",
@@ -1416,6 +1431,7 @@ T = {
         "f_country": "Kraj", "f_city": "Miasto", "f_genres": "Gatunki", "f_language": "Język",
         "f_stream": "Format", "f_site": "Strona", "official_site": "Oficjalna strona",
         "more_from": "Więcej stacji z tego kraju",
+        "f_rank": "Popularność w kraju", "f_votes": "Głosy słuchaczy", "f_checked": "Strumień sprawdzony", "similar": "Podobne stacje",
         "more_from_of": "Więcej stacji {of}",
         "home": "Start",
         "ad_label": "Reklamy",
@@ -1530,6 +1546,7 @@ T = {
         "f_country": "Χώρα", "f_city": "Πόλη", "f_genres": "Είδη", "f_language": "Γλώσσα",
         "f_stream": "Μορφή", "f_site": "Ιστότοπος", "official_site": "Επίσημος ιστότοπος",
         "more_from": "Περισσότεροι σταθμοί αυτής της χώρας",
+        "f_rank": "Δημοτικότητα στη χώρα", "f_votes": "Ψήφοι ακροατών", "f_checked": "Έλεγχος ροής", "similar": "Παρόμοιοι σταθμοί",
         "more_from_of": "Περισσότεροι σταθμοί {of}",
         "home": "Αρχική",
         "ad_label": "Διαφημίσεις",
@@ -1589,6 +1606,7 @@ T = {
         "f_country": "Negara", "f_city": "Kota", "f_genres": "Genre", "f_language": "Bahasa",
         "f_stream": "Format", "f_site": "Situs", "official_site": "Situs resmi",
         "more_from": "Stasiun lain dari {country}",
+        "f_rank": "Popularitas di {country}", "f_votes": "Suara pendengar", "f_checked": "Siaran dicek", "similar": "Stasiun serupa",
         "home": "Beranda",
         "ad_label": "Iklan",
     },
@@ -1647,6 +1665,7 @@ T = {
         "f_country": "Quốc gia", "f_city": "Thành phố", "f_genres": "Thể loại", "f_language": "Ngôn ngữ",
         "f_stream": "Định dạng", "f_site": "Trang web", "official_site": "Trang web chính thức",
         "more_from": "Thêm đài của {country}",
+        "f_rank": "Độ phổ biến tại {country}", "f_votes": "Lượt bình chọn", "f_checked": "Ngày kiểm tra luồng", "similar": "Đài tương tự",
         "home": "Trang chủ",
         "ad_label": "Quảng cáo",
     },
@@ -1705,6 +1724,7 @@ T = {
         "f_country": "देश", "f_city": "शहर", "f_genres": "शैलियाँ", "f_language": "भाषा",
         "f_stream": "फ़ॉर्मेट", "f_site": "वेबसाइट", "official_site": "आधिकारिक वेबसाइट",
         "more_from": "{country} के और स्टेशन",
+        "f_rank": "{country} में लोकप्रियता", "f_votes": "श्रोताओं के वोट", "f_checked": "स्ट्रीम जाँच की तारीख़", "similar": "मिलते-जुलते स्टेशन",
         "home": "होम",
         "ad_label": "विज्ञापन",
     },
@@ -1763,6 +1783,7 @@ T = {
         "f_country": "کشور", "f_city": "شهر", "f_genres": "سبک‌ها", "f_language": "زبان",
         "f_stream": "فرمت", "f_site": "وب‌سایت", "official_site": "وب‌سایت رسمی",
         "more_from": "ایستگاه‌های دیگر {country}",
+        "f_rank": "محبوبیت در {country}", "f_votes": "رأی شنوندگان", "f_checked": "تاریخ بررسی پخش", "similar": "ایستگاه‌های مشابه",
         "home": "خانه",
         "ad_label": "تبلیغات",
     },
@@ -1821,6 +1842,7 @@ T = {
         "f_country": "Ölkə", "f_city": "Şəhər", "f_genres": "Janrlar", "f_language": "Dil",
         "f_stream": "Format", "f_site": "Sayt", "official_site": "Rəsmi sayt",
         "more_from": "Bu ölkədən daha çox stansiya",
+        "f_rank": "Ölkədə populyarlıq", "f_votes": "Dinləyici səsləri", "f_checked": "Yayım yoxlanılıb", "similar": "Oxşar stansiyalar",
         "home": "Ana səhifə",
         "ad_label": "Reklamlar",
     },
@@ -2104,11 +2126,14 @@ def base_name(name, code=""):
     places = country_words(code) if code else set()
     while len(words) > 1:
         cut = next((k for k in (3, 2, 1) if len(words) > k and "-".join(words[-k:]) in places), 0)
+        if (not cut and len(words) > 2 and words[-2].isdigit() and words[-1].isdigit() and len(words[-1]) == 1
+                and 87 <= int(words[-2]) <= 108):   # an FM frequency: "KEXP 90.3" is "KEXP"
+            cut = 2
         if not cut and words[-1] not in DUP_TAIL:
             break
         words = words[:-(cut or 1)]
     base = "".join(words)
-    return base if len(base) >= 4 else full
+    return base if len(base) >= 4 and "-".join(words) not in places else full   # "Bahrain FM 93.3" isn't "Bahrain"
 
 
 def page_worthy(name):
@@ -2376,7 +2401,9 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
             continue
         entry = {"code": code, "count": c["count"], "name": {lang: names[code][lang] for lang in T},
                  "slug": country_slugs(code, names),
-                 "stations": [], "listed": []}
+                 "stations": [], "listed": [],
+                 # a station's place in the country's list, most listened first (Radio Browser's clicks, last 24 h)
+                 "rank": {r["stationuuid"]: i + 1 for i, r in enumerate(every)}}
         used_slugs, used_uuids, taken = set(), set(), {base_name(p["name"], code) for p in picks}
         entry["moved"] = {}   # {earlier address: new one}: pages that move to an address with words (weak_slug)
         for p in picks:
@@ -2731,6 +2758,30 @@ TAG_GENRE = {"news": "news", "pop": "pop", "talk": "talk", "rock": "rock", "danc
              "electronic": "electronic", "electronica": "electronic", "chillout": "chill", "chill": "chill",
              "hip-hop": "hiphop", "hip hop": "hiphop", "hiphop": "hiphop", "world music": "world", "eclectic": "eclectic",
              "arabesk": "arabesk", "pop music": "pop", "rock music": "rock", "news talk": "news"}   # directory tag: GENRE key
+
+
+SIMILAR = 6   # "similar stations" links on a station page (the rest of MORE_LINKS go to "more radio from")
+VAGUE = {"music", "radio", "hits", "variety", "entertainment", "local", "fm", "am", "community", "publicradio",
+         "localradio", "communityradio", "online", "webradio", "internetradio"}   # tags too broad to make two alike
+
+
+def similar_stations(s, stations):
+    """The station pages most like `s` in its country: shared genres (a hand-picked station's GENRE keys, the
+    directory's tags read the same way through TAG_GENRE) and the same city. By score, then address, so they only
+    change when the stations or their tags do."""
+    def kinds(o):
+        if o["pick"]:
+            return set(o["st"].get("genres", []))
+        return {TAG_GENRE.get(t.lower(), norm_name(t)) for t in o["st"].get("tags", []) if norm_name(t) not in VAGUE} - {""}
+    mine, city = kinds(s), norm_name(s["st"].get("city") or "")
+    scored = []
+    for o in stations:
+        if o is s:
+            continue
+        score = len(mine & kinds(o)) + (2 if city and norm_name(o["st"].get("city") or "") == city else 0)
+        if score:
+            scored.append((-score, o["slug"], o))
+    return [o for _, _, o in sorted(scored, key=lambda x: x[:2])[:SIMILAR]]
 
 
 def has_guide(st):
@@ -3195,7 +3246,8 @@ def write(out, site, handpicked, limit=None):
             langs = station_langs(c["code"])
             alts = {lang: station_path(c, s, lang) for lang in langs}
             si = by_slug.index(s)
-            ring = by_slug[si + 1:] + by_slug[:si]
+            alike = similar_stations(s, c["stations"])
+            ring = [o for o in by_slug[si + 1:] + by_slug[:si] if o not in alike]
             for lang in langs:
                 L, of = country_lines(lang, c)
                 country, place, name = c["name"][lang], place_of(st, c, lang), st["name"]
@@ -3225,6 +3277,7 @@ def write(out, site, handpicked, limit=None):
                 else:
                     p = L["station_p_plain"].format(name=name, place=place)
                 facts = [(L["f_country"], f'<a href="{esc(country_path(c, lang))}">{esc(country)}</a>')]
+                daily = []   # facts that change every day: shown, but not what the page's lastmod follows
                 if st.get("city") and norm_name(st["city"]) != norm_name(country):
                     facts.append((L["f_city"], esc(st["city"])))
                 if tags:
@@ -3232,19 +3285,31 @@ def write(out, site, handpicked, limit=None):
                 language = (row.get("language") or "").strip()
                 if language and lang == "en":
                     facts.append((L["f_language"], esc(", ".join(x.strip().title() for x in language.split(",")[:3] if x.strip()))))
-                if st.get("codec"):
+                rank = c["rank"].get(row.get("stationuuid"))
+                if rank:
+                    daily.append((L["f_rank"].format(country=country, of=of), f"#{rank}"))
+                if (row.get("votes") or 0) > 0:
+                    daily.append((L["f_votes"], f'{row["votes"]:,}'.replace(",", L["thousands"])))
+                if st.get("codec") and st["codec"] != "UNKNOWN":
                     facts.append((L["f_stream"], esc(st["codec"].upper() + (f' · {st["bitrate"]} kbps' if st.get("bitrate") else ""))))
+                checked = str(row.get("lastcheckoktime_iso") or row.get("lastcheckoktime") or "")[:10]
+                if row.get("lastcheckok") == 1 and re.fullmatch(r"\d{4}-\d\d-\d\d", checked):
+                    daily.append((L["f_checked"], checked))
                 if (st.get("homepage") or "").startswith(("http://", "https://")):
                     facts.append((L["f_site"], f'<a href="{esc(st["homepage"])}" target="_blank" rel="noopener nofollow">{esc(L["official_site"])}</a>'))
-                more = [(o["st"]["name"], station_path(c, o, lang if lang in langs else "en"),
-                         o["st"].get("city", "")) for o in ring[:MORE_LINKS]]
+                link = lambda o: (o["st"]["name"], station_path(c, o, lang), o["st"].get("city", ""))  # noqa: E731
+                more = [link(o) for o in ring[:MORE_LINKS - len(alike)]]
+                dl = lambda items: '<dl class="facts">' + "".join(f"<div><dt>{esc(k)}</dt><dd>{v}</dd></div>" for k, v in items) + "</dl>\n"  # noqa: E731
                 trail = [(SITE_NAME, homes[lang]), (L["radio_by_country"], indexes[lang]),
                          (country, country_path(c, lang)), (name, alts[lang])]
-                inner = (crumbs(trail) + f'\n<h2 id="aboutTitle">{esc(L["station_h2"].format(name=name))}</h2>\n<p>{esc(p)}</p>\n'
-                         + '<dl class="facts">' + "".join(f"<div><dt>{esc(k)}</dt><dd>{v}</dd></div>" for k, v in facts) + "</dl>\n"
-                         + f'<p>{esc(L["station_p_play"].format(extra=L["station_play_guide"] if guide else "", vivo=live_word.strip()))}</p>\n'
-                         + (f'<h3>{esc(L["more_from"].format(country=country, of=of))}</h3>\n' + link_list(more, "links links-cols") if more else "")
-                         + lang_links(lang, alts))
+                site_fact = facts.pop() if facts[-1][0] == L["f_site"] else None   # the website stays last
+                shown = facts + daily + ([site_fact] if site_fact else [])
+                rest = (f'<p>{esc(L["station_p_play"].format(extra=L["station_play_guide"] if guide else "", vivo=live_word.strip()))}</p>\n'
+                        + (f'<h3>{esc(L["similar"])}</h3>\n' + link_list([link(o) for o in alike], "links links-cols") if alike else "")
+                        + (f'<h3>{esc(L["more_from"].format(country=country, of=of))}</h3>\n' + link_list(more, "links links-cols") if more else "")
+                        + lang_links(lang, alts))
+                head = crumbs(trail) + f'\n<h2 id="aboutTitle">{esc(L["station_h2"].format(name=name))}</h2>\n<p>{esc(p)}</p>\n'
+                inner = head + dl(shown) + rest
                 route_st = {"id": st["id"]} if s["pick"] else st
                 # the city in the title where there is one ("Kral Pop Canlı Dinle — İstanbul, Türkiye"): what local
                 # searches add to a station's name. Not a Latin-letter city in a title of another script.
@@ -3257,7 +3322,8 @@ def write(out, site, handpicked, limit=None):
                        ld=[crumbs_ld(trail, w.site), station_ld(s, c, row, w.site + alts[lang], lang)], h1=name,
                        flags=["station"] + (["guide", "small"] if guide else ["small"] if song else []),
                        route={"station": route_st, **({"lang": lang} if lang != "en" else {})},
-                       card={**card, "own": card_lang == lang})
+                       card={**card, "own": card_lang == lang},
+                       stable=[desc, head + dl(facts + ([site_fact] if site_fact else [])) + rest])
                 pages += 1
 
     # ---- not found: the app with a note, for any address that isn't a page
