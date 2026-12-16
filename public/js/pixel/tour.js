@@ -14,7 +14,8 @@
 //   Someone who comes in on a station's own link is there to listen to it (the user, 2026-12-03), so there's no hello
 //   and no getting started. When the browser wants a tap before any sound, step 1 lights Play ("Tap play"; it takes
 //   the place of the toast); once the station plays, 4 and 5 follow, counted 2 / 3 and 3 / 3. If it plays by itself,
-//   only 4 and 5 (1 / 2 and 2 / 2). The die card comes later as usual.
+//   only 4 and 5 (1 / 2 and 2 / 2). The die card comes later as usual. Since 2026-12-17 the other pages made for
+//   search (countries, genres, the lists) get this short tour too (main.js): no hello, nothing dimmed on arrival.
 //   It shows once, only to new visitors (nothing played, saved or collected yet). It can't be skipped (the user's
 //   choice, 2026-11-30): no Skip, and Escape doesn't end it. The one required step is picking a station, so if the
 //   shelves never come (no connection), the tour ends by itself rather than hold the page.

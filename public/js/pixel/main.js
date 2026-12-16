@@ -211,8 +211,12 @@ const scene = startScene({
 });
 renderNotes(store.get());
 
-// ---- the first-visit tour (tour.js): new visitors only, once; a station's own link gets the short one
-startTour({ player: dalga.player, now: dalga.now, linked: dalga.linked, askForPlay: dalga.setAskForPlay });
+// ---- the first-visit tour (tour.js): new visitors only, once; a station's own link gets the short one, and so does
+// every other page made for search (a country, a genre, the lists: route.country or route.world): someone who searched
+// "jazz radio" came for the list under the player, so nothing dims the page on arrival (the user, 2026-12-17).
+// The full tour is the home page's.
+startTour({ player: dalga.player, now: dalga.now, askForPlay: dalga.setAskForPlay,
+            linked: dalga.linked || Boolean(dalga.route.country || dalga.route.world) });
 
 // ---- off air: once the scene has gone dark around the radio (journey.js), a card drops in saying the station isn't
 // answering, with the die to roll for another one (overlays.js). It goes when anything plays again.

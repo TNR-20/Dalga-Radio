@@ -274,6 +274,9 @@ T = {
         "genre_title": (f'{{Genre}} Radio — Live Stations from Around the World | {BRAND}', f'{{Genre}} Radio — Listen Live Online | {BRAND}', f'{{Genre}} Radio | {BRAND}'),
         "genre_desc": 'Listen to {top} and more {genre} radio live from around the world. Free in your browser, nothing to install.',
         "genre_h2": '{Genre} radio', "genre_p": 'Live {genre} radio from around the world, the most listened first. Pick a station to listen.',
+        "cg_title": (f'{{Genre}} Radio in {{country}} — Listen Live Online | {BRAND}', f'{{Genre}} Radio in {{country}} — Listen Live | {BRAND}', f'{{Genre}} Radio in {{country}} | {BRAND}'),
+        "cg_desc": 'Listen to {top} and more {genre} radio from {country} live. Free in your browser, nothing to install.',
+        "cg_h2": '{Genre} radio in {country}', "cg_p": 'Live {genre} radio from {country}, the most listened first. Pick a station to listen.',
         "home": "Home",
         "nf_title": f"Page not found | {SITE_NAME}",
         "nf_h2": "This page isn't here",
@@ -337,6 +340,9 @@ T = {
         "genre_title": (f'{{Genre}} Radyoları — Canlı Radyo Dinle | {BRAND}', f'{{Genre}} Radyoları | {BRAND}'),
         "genre_desc": '{top} ve dünyanın her yerinden diğer {genre} radyoları canlı. Tarayıcında ücretsiz dinle, kurulum yok.',
         "genre_h2": '{Genre} radyoları', "genre_p": 'Dünyanın her yerinden canlı {genre} radyoları, en çok dinlenenler başta. Dinlemek için bir istasyon seç.',
+        "cg_title": (f'{{country}} {{Genre}} Radyoları — Canlı Radyo Dinle | {BRAND}', f'{{country}} {{Genre}} Radyoları | {BRAND}'),
+        "cg_desc": '{top} ve diğer {country} {genre} radyoları canlı. Tarayıcında ücretsiz dinle, kurulum yok.',
+        "cg_h2": '{country} {genre} radyoları', "cg_p": 'Canlı {country} {genre} radyoları, en çok dinlenenler başta. Dinlemek için bir istasyon seç.',
         "home": "Ana sayfa",
         "nf_title": f"Sayfa bulunamadı | {SITE_NAME}",
         "nf_h2": "Bu sayfa burada değil",
@@ -411,6 +417,9 @@ T = {
         "genre_title": (f'{{Genre}}: radios en vivo de todo el mundo | {BRAND}', f'{{Genre}}: radios en vivo | {BRAND}'),
         "genre_desc": 'Escucha {top} y más radios de {genre} en vivo de todo el mundo. Gratis en tu navegador, sin instalar nada.',
         "genre_h2": '{Genre}: radios en vivo', "genre_p": 'Radios de {genre} en vivo de todo el mundo, las más escuchadas primero. Elige una emisora para escuchar.',
+        "cg_title": (f'Radios de {{genre}} en {{country}} {{vivo}} — Escuchar online | {BRAND}', f'Radios de {{genre}} en {{country}} | {BRAND}'),
+        "cg_desc": 'Escucha {top} y más radios de {genre} de {country} {vivo}. Gratis en tu navegador, sin instalar nada.',
+        "cg_h2": 'Radios de {genre} en {country}', "cg_p": 'Radios de {genre} de {country} {vivo}, las más escuchadas primero. Elige una emisora para escuchar.',
         "home": "Inicio",
         "ad_label": "Anuncios",
     },
@@ -489,6 +498,9 @@ T = {
         "genre_title": (f'{{Genre}}: rádios ao vivo do mundo todo | {BRAND}', f'{{Genre}}: rádios ao vivo | {BRAND}'),
         "genre_desc": 'Ouça {top} e mais rádios de {genre} ao vivo do mundo todo. Grátis no navegador, sem instalar nada.',
         "genre_h2": '{Genre}: rádios ao vivo', "genre_p": 'Rádios de {genre} ao vivo do mundo todo, as mais ouvidas primeiro. Escolha uma rádio para ouvir.',
+        "cg_title": (f'{{Genre}}: rádios {{vivo}} — {{country}} | {BRAND}', f'{{Genre}}: rádios — {{country}} | {BRAND}'),
+        "cg_desc": 'Ouça {top} e mais rádios de {genre} {vivo} — {country}. Grátis no navegador, sem instalar nada.',
+        "cg_h2": '{Genre}: rádios {vivo} — {country}', "cg_p": 'Rádios de {genre} {vivo} — {country}: as mais ouvidas primeiro. Escolha uma rádio para ouvir.',
         "more_from_of": "Mais rádios {of}",
         "home": "Início",
         "ad_label": "Anúncios",
@@ -552,6 +564,9 @@ T = {
         "genre_title": (f'{{Genre}}: liveradio från hela världen | {BRAND}', f'{{Genre}}: liveradio | {BRAND}'),
         "genre_desc": 'Lyssna på {top} och mer {genre} live från hela världen. Gratis i webbläsaren, inget att installera.',
         "genre_h2": '{Genre}: liveradio', "genre_p": '{Genre} live från hela världen, de mest lyssnade först. Välj en kanal för att lyssna.',
+        "cg_title": (f'{{Genre}} i {{country}} — Lyssna live online | {BRAND}', f'{{Genre}} i {{country}} | {BRAND}'),
+        "cg_desc": 'Lyssna på {top} och mer {genre} från {country} live. Gratis i webbläsaren, inget att installera.',
+        "cg_h2": '{Genre} i {country}', "cg_p": '{Genre} live från {country}, de mest lyssnade först. Välj en kanal för att lyssna.',
         "home": "Start",
         "ad_label": "Annonser",
     },
@@ -616,6 +631,9 @@ T = {
         "genre_title": (f'إذاعات {{genre}} بث مباشر من أنحاء العالم | {BRAND}', f'إذاعات {{genre}} بث مباشر | {BRAND}'),
         "genre_desc": 'استمع إلى {top} والمزيد من إذاعات {genre} بث مباشر من أنحاء العالم. مجاناً في متصفحك، دون تثبيت.',
         "genre_h2": 'إذاعات {genre}', "genre_p": 'إذاعات {genre} بث مباشر من أنحاء العالم، الأكثر استماعاً أولاً. اختر إذاعة للاستماع.',
+        "cg_title": (f'إذاعات {{genre}} في {{country}} بث مباشر | {BRAND}', f'إذاعات {{genre}} في {{country}} | {BRAND}'),
+        "cg_desc": 'استمع إلى {top} والمزيد من إذاعات {genre} في {country} بث مباشر. مجاناً في متصفحك، دون تثبيت.',
+        "cg_h2": 'إذاعات {genre} في {country}', "cg_p": 'إذاعات {genre} في {country} بث مباشر، الأكثر استماعاً أولاً. اختر إذاعة للاستماع.',
         "home": "الرئيسية",
         "ad_label": "إعلانات",
     },
@@ -697,6 +715,9 @@ T = {
         "genre_title": (f'{{Genre}} : radios en direct du monde entier | {BRAND}', f'{{Genre}} : radios en direct | {BRAND}'),
         "genre_desc": 'Écoutez {top} et d’autres radios en direct, genre {genre}, du monde entier. Gratuit dans votre navigateur, rien à installer.',
         "genre_h2": '{Genre} : radios en direct', "genre_p": 'Radios en direct, genre {genre}, du monde entier : les plus écoutées d’abord. Choisissez une station pour écouter.',
+        "cg_title": (f'{{Genre}} : radios en direct — {{country}} | {BRAND}', f'{{Genre}} — {{country}} | {BRAND}'),
+        "cg_desc": 'Écoutez {top} et d’autres radios en direct ({genre}) — {country}. Gratuit dans votre navigateur, rien à installer.',
+        "cg_h2": '{Genre} : radios en direct — {country}', "cg_p": 'Radios en direct ({genre}) — {country} : les plus écoutées d’abord. Choisissez une station pour écouter.',
         "more_from_of": "Autres stations {of}",
         "home": "Accueil",
         "ad_label": "Publicités",
@@ -790,6 +811,9 @@ T = {
         "genre_title": (f'{{Genre}}: Radiosender live aus aller Welt | {BRAND}', f'{{Genre}}: Radio live hören | {BRAND}', f'{{Genre}}: Radio live | {BRAND}'),
         "genre_desc": 'Hör {top} und weitere Sender live, Genre {genre}, aus aller Welt. Kostenlos im Browser, ohne Installation.',
         "genre_h2": '{Genre}: Radiosender live', "genre_p": 'Sender live im Genre {genre}, aus aller Welt, die meistgehörten zuerst. Wähl einen Sender zum Hören.',
+        "cg_title": (f'{{Genre}}: Radiosender live — {{country}} | {BRAND}', f'{{Genre}}: Radio live — {{country}} | {BRAND}'),
+        "cg_desc": 'Hör {top} und weitere Sender live, Genre {genre} — {country}. Kostenlos im Browser, ohne Installation.',
+        "cg_h2": '{Genre}: Radiosender live — {country}', "cg_p": 'Sender live im Genre {genre} — {country}, die meistgehörten zuerst. Wähl einen Sender zum Hören.',
         "more_from_of": "Mehr Sender {of}",
         "home": "Start",
         "ad_label": "Anzeigen",
@@ -876,6 +900,9 @@ T = {
         "genre_title": (f'{{Genre}}: radio in diretta da tutto il mondo | {BRAND}', f'{{Genre}}: radio in diretta | {BRAND}'),
         "genre_desc": 'Ascolta {top} e altre radio in diretta, genere {genre}, da tutto il mondo. Gratis nel browser, senza installare nulla.',
         "genre_h2": '{Genre}: radio in diretta', "genre_p": 'Radio in diretta, genere {genre}, da tutto il mondo: le più ascoltate per prime. Scegli una stazione per ascoltarla.',
+        "cg_title": (f'{{Genre}}: radio in diretta — {{country}} | {BRAND}', f'{{Genre}}: radio — {{country}} | {BRAND}'),
+        "cg_desc": 'Ascolta {top} e altre radio in diretta, genere {genre} — {country}. Gratis nel browser, senza installare nulla.',
+        "cg_h2": '{Genre}: radio in diretta — {country}', "cg_p": 'Radio in diretta, genere {genre} — {country}: le più ascoltate per prime. Scegli una stazione per ascoltarla.',
         "more_from_of": "Altre radio {of}",
         "home": "Home",
         "ad_label": "Annunci",
@@ -959,6 +986,9 @@ T = {
         "genre_title": (f'{{Genre}}: live radio van over de hele wereld | {BRAND}', f'{{Genre}}: live radio | {BRAND}'),
         "genre_desc": 'Luister naar {top} en meer live radio, genre {genre}, van over de hele wereld. Gratis in je browser, niets te installeren.',
         "genre_h2": '{Genre}: live radio', "genre_p": 'Live radio, genre {genre}, van over de hele wereld, de best beluisterde eerst. Kies een zender om te luisteren.',
+        "cg_title": (f'{{Genre}} in {{country}}: live radio | {BRAND}', f'{{Genre}} in {{country}} | {BRAND}'),
+        "cg_desc": 'Luister naar {top} en meer live radio, genre {genre}, in {country}. Gratis in je browser, niets te installeren.',
+        "cg_h2": '{Genre} in {country}: live radio', "cg_p": 'Live radio, genre {genre}, in {country}, de best beluisterde eerst. Kies een zender om te luisteren.',
         "more_from_of": "Meer zenders {of}",
         "home": "Home",
         "ad_label": "Advertenties",
@@ -1026,6 +1056,9 @@ T = {
         "genre_title": (f'{{genre}}のラジオをライブで聴く — 世界の放送局 | {BRAND}', f'{{genre}}のラジオをライブで聴く | {BRAND}'),
         "genre_desc": '{top}など、世界中の{genre}のラジオをライブで。ブラウザで無料、インストール不要。',
         "genre_h2": '{genre}のラジオ', "genre_p": '世界中の{genre}のライブラジオ。人気の高い順に並んでいます。放送局を選んで聴いてください。',
+        "cg_title": (f'{{country}}の{{genre}}ラジオをライブで聴く | {BRAND}', f'{{country}}の{{genre}}ラジオ | {BRAND}'),
+        "cg_desc": '{top}など、{country}の{genre}のラジオをライブで。ブラウザで無料、インストール不要。',
+        "cg_h2": '{country}の{genre}ラジオ', "cg_p": '{country}の{genre}のライブラジオ。人気の高い順に並んでいます。放送局を選んで聴いてください。',
         "home": "ホーム",
         "ad_label": "広告",
     },
@@ -1089,6 +1122,9 @@ T = {
         "genre_title": (f'{{genre}} 라디오 실시간 듣기 — 세계 방송국 | {BRAND}', f'{{genre}} 라디오 실시간 듣기 | {BRAND}'),
         "genre_desc": '{top} 등 전 세계 {genre} 라디오를 실시간으로. 브라우저에서 무료, 설치 필요 없음.',
         "genre_h2": '{genre} 라디오', "genre_p": '전 세계 {genre} 실시간 라디오, 인기순입니다. 방송국을 골라 들어 보세요.',
+        "cg_title": (f'{{country}} {{genre}} 라디오 실시간 듣기 | {BRAND}', f'{{country}} {{genre}} 라디오 | {BRAND}'),
+        "cg_desc": '{top} 등 {country}의 {genre} 라디오를 실시간으로. 브라우저에서 무료, 설치 필요 없음.',
+        "cg_h2": '{country} {genre} 라디오', "cg_p": '{country}의 {genre} 실시간 라디오, 인기순입니다. 방송국을 골라 들어 보세요.',
         "home": "홈",
         "ad_label": "광고",
     },
@@ -1152,6 +1188,9 @@ T = {
         "genre_title": (f'{{genre}}电台在线收听 — 世界各地的直播电台 | {BRAND}', f'{{genre}}电台在线收听 | {BRAND}'),
         "genre_desc": '在线收听{top}等世界各地的{genre}电台。在浏览器中免费收听，无需安装。',
         "genre_h2": '{genre}电台', "genre_p": '世界各地的{genre}直播电台，按收听人数排列。选择一个电台即可收听。',
+        "cg_title": (f'{{country}}{{genre}}电台在线收听 | {BRAND}', f'{{country}}{{genre}}电台 | {BRAND}'),
+        "cg_desc": '在线收听{top}等{country}的{genre}电台。在浏览器中免费收听，无需安装。',
+        "cg_h2": '{country}{genre}电台', "cg_p": '{country}的{genre}直播电台，按收听人数排列。选择一个电台即可收听。',
         "home": "首页",
         "ad_label": "广告",
     },
@@ -1281,6 +1320,9 @@ T = {
         "genre_title": (f'{{Genre}}: радио онлайн со всего мира | {BRAND}', f'{{Genre}}: радио онлайн | {BRAND}'),
         "genre_desc": 'Слушайте {top} и другие станции онлайн, жанр «{genre}», со всего мира. Бесплатно в браузере, без установки.',
         "genre_h2": '{Genre}: радио онлайн', "genre_p": 'Радио онлайн в жанре «{genre}» со всего мира, самые популярные — первыми. Выберите станцию, чтобы слушать.',
+        "cg_title": (f'{{Genre}}: радио онлайн — {{country}} | {BRAND}', f'{{Genre}} — {{country}} | {BRAND}'),
+        "cg_desc": 'Слушайте {top} и другие станции онлайн, жанр «{genre}» — {country}. Бесплатно в браузере, без установки.',
+        "cg_h2": '{Genre}: радио онлайн — {country}', "cg_p": 'Радио онлайн в жанре «{genre}» — {country}, самые популярные — первыми. Выберите станцию, чтобы слушать.',
         "more_from_of": "Другие станции {of}",
         "home": "Главная",
         "ad_label": "Реклама",
@@ -1409,6 +1451,9 @@ T = {
         "genre_title": (f'{{Genre}}: радіо онлайн з усього світу | {BRAND}', f'{{Genre}}: радіо онлайн | {BRAND}'),
         "genre_desc": 'Слухайте {top} та інші станції онлайн, жанр «{genre}», з усього світу. Безкоштовно в браузері, без встановлення.',
         "genre_h2": '{Genre}: радіо онлайн', "genre_p": 'Радіо онлайн у жанрі «{genre}» з усього світу, найпопулярніші — першими. Оберіть станцію, щоб слухати.',
+        "cg_title": (f'{{Genre}}: радіо онлайн — {{country}} | {BRAND}', f'{{Genre}} — {{country}} | {BRAND}'),
+        "cg_desc": 'Слухайте {top} та інші станції онлайн, жанр «{genre}» — {country}. Безкоштовно в браузері, без встановлення.',
+        "cg_h2": '{Genre}: радіо онлайн — {country}', "cg_p": 'Радіо онлайн у жанрі «{genre}» — {country}, найпопулярніші — першими. Оберіть станцію, щоб слухати.',
         "more_from_of": "Інші станції {of}",
         "home": "Головна",
         "ad_label": "Реклама",
@@ -1532,6 +1577,9 @@ T = {
         "genre_title": (f'{{Genre}}: radio online z całego świata | {BRAND}', f'{{Genre}}: radio online | {BRAND}'),
         "genre_desc": 'Słuchaj {top} i innych stacji online, gatunek: {genre}, z całego świata. Za darmo w przeglądarce, bez instalacji.',
         "genre_h2": '{Genre}: radio online', "genre_p": 'Radio online, gatunek: {genre}, z całego świata — najchętniej słuchane najpierw. Wybierz stację, aby słuchać.',
+        "cg_title": (f'{{Genre}}: radio online — {{country}} | {BRAND}', f'{{Genre}} — {{country}} | {BRAND}'),
+        "cg_desc": 'Słuchaj {top} i innych stacji online, gatunek: {genre} — {country}. Za darmo w przeglądarce, bez instalacji.',
+        "cg_h2": '{Genre}: radio online — {country}', "cg_p": 'Radio online, gatunek: {genre} — {country}, najchętniej słuchane najpierw. Wybierz stację, aby słuchać.',
         "more_from_of": "Więcej stacji {of}",
         "home": "Start",
         "ad_label": "Reklamy",
@@ -1653,6 +1701,9 @@ T = {
         "genre_title": (f'{{Genre}}: ραδιόφωνο online από όλο τον κόσμο | {BRAND}', f'{{Genre}}: ραδιόφωνο online | {BRAND}'),
         "genre_desc": 'Άκου {top} και άλλους σταθμούς online, είδος: {genre}, από όλο τον κόσμο. Δωρεάν στον browser, χωρίς εγκατάσταση.',
         "genre_h2": '{Genre}: ραδιόφωνο online', "genre_p": 'Ραδιόφωνο online, είδος: {genre}, από όλο τον κόσμο — οι πιο δημοφιλείς πρώτα. Διάλεξε σταθμό για να ακούσεις.',
+        "cg_title": (f'{{Genre}}: ραδιόφωνο online — {{country}} | {BRAND}', f'{{Genre}} — {{country}} | {BRAND}'),
+        "cg_desc": 'Άκου {top} και άλλους σταθμούς online, είδος: {genre} — {country}. Δωρεάν στον browser, χωρίς εγκατάσταση.',
+        "cg_h2": '{Genre}: ραδιόφωνο online — {country}', "cg_p": 'Ραδιόφωνο online, είδος: {genre} — {country}, οι πιο δημοφιλείς πρώτα. Διάλεξε σταθμό για να ακούσεις.',
         "more_from_of": "Περισσότεροι σταθμοί {of}",
         "home": "Αρχική",
         "ad_label": "Διαφημίσεις",
@@ -1719,6 +1770,9 @@ T = {
         "genre_title": (f'Radio {{Genre}} Online — Stasiun dari Seluruh Dunia | {BRAND}', f'Radio {{Genre}} Online | {BRAND}'),
         "genre_desc": 'Dengarkan {top} dan radio {genre} lainnya secara live dari seluruh dunia. Gratis di browser, tanpa instalasi.',
         "genre_h2": 'Radio {genre}', "genre_p": 'Radio {genre} live dari seluruh dunia, yang paling banyak didengar lebih dulu. Pilih stasiun untuk mendengarkan.',
+        "cg_title": (f'Radio {{Genre}} {{country}} Online — Dengarkan Gratis | {BRAND}', f'Radio {{Genre}} {{country}} Online | {BRAND}'),
+        "cg_desc": 'Dengarkan {top} dan radio {genre} lainnya dari {country} secara live. Gratis di browser, tanpa instalasi.',
+        "cg_h2": 'Radio {genre} {country}', "cg_p": 'Radio {genre} live dari {country}, yang paling banyak didengar lebih dulu. Pilih stasiun untuk mendengarkan.',
         "home": "Beranda",
         "ad_label": "Iklan",
     },
@@ -1784,6 +1838,9 @@ T = {
         "genre_title": (f'Radio {{genre}} trực tuyến — Đài khắp thế giới | {BRAND}', f'Radio {{genre}} trực tuyến | {BRAND}'),
         "genre_desc": 'Nghe {top} và các đài {genre} khác trực tuyến từ khắp thế giới. Miễn phí trên trình duyệt, không cần cài đặt.',
         "genre_h2": 'Radio {genre}', "genre_p": 'Radio {genre} trực tuyến từ khắp thế giới, đài được nghe nhiều nhất trước. Chọn một đài để nghe.',
+        "cg_title": (f'Radio {{genre}} {{country}} trực tuyến | {BRAND}', f'Radio {{genre}} {{country}} | {BRAND}'),
+        "cg_desc": 'Nghe {top} và các đài {genre} khác của {country} trực tuyến. Miễn phí trên trình duyệt, không cần cài đặt.',
+        "cg_h2": 'Radio {genre} {country}', "cg_p": 'Radio {genre} trực tuyến của {country}, đài được nghe nhiều nhất trước. Chọn một đài để nghe.',
         "home": "Trang chủ",
         "ad_label": "Quảng cáo",
     },
@@ -1849,6 +1906,9 @@ T = {
         "genre_title": (f'{{genre}} रेडियो ऑनलाइन — दुनिया भर के स्टेशन | {BRAND}', f'{{genre}} रेडियो ऑनलाइन | {BRAND}'),
         "genre_desc": '{top} और दुनिया भर के दूसरे {genre} रेडियो स्टेशन लाइव सुनें। ब्राउज़र में मुफ़्त, कुछ इंस्टॉल नहीं करना।',
         "genre_h2": '{genre} रेडियो', "genre_p": 'दुनिया भर के लाइव {genre} रेडियो, सबसे ज़्यादा सुने जाने वाले पहले। सुनने के लिए कोई स्टेशन चुनें।',
+        "cg_title": (f'{{country}} के {{genre}} रेडियो स्टेशन — ऑनलाइन सुनें | {BRAND}', f'{{country}} के {{genre}} रेडियो स्टेशन | {BRAND}'),
+        "cg_desc": '{top} और {country} के दूसरे {genre} रेडियो स्टेशन लाइव सुनें। ब्राउज़र में मुफ़्त, कुछ इंस्टॉल नहीं करना।',
+        "cg_h2": '{country} के {genre} रेडियो स्टेशन', "cg_p": '{country} के लाइव {genre} रेडियो, सबसे ज़्यादा सुने जाने वाले पहले। सुनने के लिए कोई स्टेशन चुनें।',
         "home": "होम",
         "ad_label": "विज्ञापन",
     },
@@ -1914,6 +1974,9 @@ T = {
         "genre_title": (f'رادیو {{genre}} آنلاین — ایستگاه\u200cهای سراسر جهان | {BRAND}', f'رادیو {{genre}} آنلاین | {BRAND}'),
         "genre_desc": '{top} و ایستگاه\u200cهای دیگر {genre} را زنده از سراسر جهان گوش بده. رایگان در مرورگر، بدون نصب.',
         "genre_h2": 'رادیو {genre}', "genre_p": 'رادیوی زنده {genre} از سراسر جهان، پرشنونده\u200cترین\u200cها اول. برای گوش دادن یک ایستگاه انتخاب کن.',
+        "cg_title": (f'رادیو {{genre}} {{country}} آنلاین | {BRAND}', f'رادیو {{genre}} {{country}} | {BRAND}'),
+        "cg_desc": '{top} و ایستگاه\u200cهای دیگر {genre} {country} را زنده گوش بده. رایگان در مرورگر، بدون نصب.',
+        "cg_h2": 'رادیو {genre} {country}', "cg_p": 'رادیوی زنده {genre} {country}، پرشنونده\u200cترین\u200cها اول. برای گوش دادن یک ایستگاه انتخاب کن.',
         "home": "خانه",
         "ad_label": "تبلیغات",
     },
@@ -1979,6 +2042,9 @@ T = {
         "genre_title": (f'{{Genre}}: bütün dünyadan onlayn radio | {BRAND}', f'{{Genre}}: onlayn radio | {BRAND}'),
         "genre_desc": '{top} və digər {genre} stansiyalarını bütün dünyadan canlı dinlə. Brauzerdə pulsuz, quraşdırmadan.',
         "genre_h2": '{Genre}: onlayn radio', "genre_p": 'Bütün dünyadan canlı {genre} radiosu, ən çox dinlənənlər əvvəldə. Dinləmək üçün bir stansiya seç.',
+        "cg_title": (f'{{Genre}}: onlayn radio — {{country}} | {BRAND}', f'{{Genre}} — {{country}} | {BRAND}'),
+        "cg_desc": '{top} və digər {genre} stansiyalarını canlı dinlə — {country}. Brauzerdə pulsuz, quraşdırmadan.',
+        "cg_h2": '{Genre}: onlayn radio — {country}', "cg_p": 'Canlı {genre} radiosu — {country}, ən çox dinlənənlər əvvəldə. Dinləmək üçün bir stansiya seç.',
         "home": "Ana səhifə",
         "ad_label": "Reklamlar",
     },
@@ -2926,20 +2992,50 @@ HUB_RULES = [   # GENRE key, and the directory tags that belong to it (a tag can
     ("dance", r"\b(dance|disco)\b"), ("oldies", r"\b(oldies|retro|classic hits|nostalgi[ae]|nostalji)\b"),
     ("folk", r"\b(folk|folklore|folclore|volksmusik|türkü)\b"), ("world", r"\bworld music\b|^world$")]
 HUB_MIN, HUB_COUNTRIES, HUB_LIST = 12, 3, 60   # a genre page needs 12 station pages from 3 countries; it lists 60
+# a genre in one country (/radio/turkey/genre/arabesk/, /tr/radyo/turkiye/tur/turku/): the country's stations of that
+# genre among the LIST_LIMIT most listened the build downloads, whether or not they have a page (those that don't open
+# on their country's page, ?station=), in English and the country's own languages. Also genres one country plays.
+COUNTRY_RULES = HUB_RULES + [("arabesk", r"\barabesk\b"),
+                             ("turkish-classical", r"(türk sanat|sanat müziği|\btsm\b|turkish classical|fasıl)")]
+CG_MIN, CG_LIST = 8, 40   # stations a genre needs in a country for a page of its own; how many it lists
+CG_WORD = {("TR", "folk"): {"tr": "türkü", "en": "Turkish folk"}}   # what a country calls a genre ("türkü radyo")
 GENRE_DIR = {"tr": "tur", "es": "genero", "pt": "genero", "it": "genere", "pl": "gatunek", "vi": "the-loai", "az": "janr"}
 
 
 def hub_of(tag):
-    """The genre page a directory tag belongs to first, or None."""
+    """The genre (page) a directory tag belongs to first, or None."""
     tag = str(tag).lower()
-    return next((key for key, rule in HUB_RULES if re.search(rule, tag)), None)
+    return next((key for key, rule in COUNTRY_RULES if re.search(rule, tag)), None)
 
 
-def station_hubs(s):
+def cg_word(code, key, lang):
+    return CG_WORD.get((code, key), {}).get(lang) or GENRE[lang][key]
+
+
+def cg_path(c, key, lang):
+    """A genre's page in one country: /radio/turkey/genre/rock/, /tr/radyo/turkiye/tur/turku/."""
+    word = cg_word(c["code"], key, "en" if lang in NON_LATIN or T[lang].get("en_slugs") else lang)
+    return f"{country_path(c, lang)}{GENRE_DIR.get(lang, 'genre')}/{latin_slug(word) or latin_slug(GENRE['en'][key])}/"
+
+
+def genre_keys(name, tags, rules, first=3):
+    """The genres a directory station is about: its name says so ("Nostalgie", "Rock Antenne"), or one of its first
+    tags does (3; 1 for the closest). Tags further down are often everything a station plays ("news, pop, rock, …")."""
+    name = str(name).lower()
+    return {key for key, rule in rules if re.search(rule, name) or any(re.search(rule, str(t).lower()) for t in tags[:first])}
+
+
+def station_hubs(s, first=3):
     """Every genre page a station belongs on."""
     if s["pick"]:
         return set(s["st"].get("genres", [])) & {key for key, _ in HUB_RULES}
-    return {key for t in s["st"].get("tags", []) for key, rule in HUB_RULES if re.search(rule, str(t).lower())}
+    return genre_keys(s["st"]["name"], s["st"].get("tags", []), HUB_RULES, first)
+
+
+def closest(close, loose, enough):
+    """A genre's stations: those whose name or first tag says it, when there are enough of them (enough(list)), else
+    those whose first 3 tags do."""
+    return close if enough(close) else loose
 
 
 def genres_path(lang):
@@ -3358,15 +3454,56 @@ def write(out, site, handpicked, limit=None):
                 picks_pages.append(q.pop(0))
     pages = 0
     # genre pages: each genre's station pages, most listened first (Radio Browser's clicks)
-    hubs = {}
+    close, loose = {}, {}
     for c in model:
         for s in c["stations"]:
+            for key in station_hubs(s, 1):
+                close.setdefault(key, []).append((c, s))
             for key in station_hubs(s):
-                hubs.setdefault(key, []).append((c, s))
-    hubs = {key: sorted(v, key=lambda cs: (-(cs[1]["row"].get("clickcount") or 0), cs[0]["code"], cs[1]["slug"]))
-            for key, v in hubs.items() if len(v) >= HUB_MIN and len({c["code"] for c, _ in v}) >= HUB_COUNTRIES}
+                loose.setdefault(key, []).append((c, s))
+    enough = lambda v: len(v) >= HUB_MIN and len({c["code"] for c, _ in v}) >= HUB_COUNTRIES  # noqa: E731
+    hubs = {key: sorted(closest(close.get(key, []), v, enough),
+                        key=lambda cs: (-(cs[1]["row"].get("clickcount") or 0), cs[0]["code"], cs[1]["slug"]))
+            for key, v in loose.items() if enough(v)}
     hub_order = [key for key, _ in HUB_RULES if key in hubs]
     genre_index = {lang: genres_path(lang) for lang in T}
+    # a genre in one country: {(code, key): [{"name", "s": its station page or None, "uuid", "city"}]}
+    cgs, cg_keys = {}, [key for key, _ in COUNTRY_RULES]
+    for c in model:
+        if c["code"] not in rows or any(GENRE_DIR.get(lang, "genre") == s["slug"] for s in c["stations"]
+                                        for lang in station_langs(c["code"])):
+            continue
+        page_of = {}
+        for s in c["stations"]:
+            uuid = s["st"].get("uuid") or s["row"].get("stationuuid")
+            if uuid:
+                page_of.setdefault(uuid, s)
+        found = {}
+        for st in server.rb_stations(rows[c["code"]], "atlas"):
+            if page_worthy(st["name"]):
+                s = page_of.get(st["uuid"])
+                near = genre_keys(st["name"], st.get("tags", []), COUNTRY_RULES, 1)
+                for key in genre_keys(st["name"], st.get("tags", []), COUNTRY_RULES):
+                    found.setdefault(key, []).append({"name": (s or {"st": st})["st"]["name"], "s": s, "uuid": st["uuid"],
+                                                      "city": st.get("city", ""), "rank": c["rank"].get(st["uuid"], 10 ** 6),
+                                                      "close": key in near})
+        for s in c["stations"]:   # hand-picked stations by their GENRE keys
+            if s["pick"]:
+                for key in set(s["st"].get("genres", [])) & set(cg_keys):
+                    found.setdefault(key, []).append({"name": s["st"]["name"], "s": s, "uuid": None, "city": s["st"].get("city", ""),
+                                                      "rank": c["rank"].get(s["row"].get("stationuuid"), 10 ** 6), "close": True})
+        for key, items in found.items():
+            def distinct(items):
+                once = {}
+                for item in sorted(items, key=lambda i: (i["rank"], i["s"] is None, i["name"])):   # most listened first
+                    once.setdefault(base_name(item["name"], c["code"]), item)
+                return list(once.values())
+            chosen = closest(distinct([i for i in items if i["close"]]), distinct(items), lambda v: len(v) >= CG_MIN)
+            if len(chosen) >= CG_MIN:
+                cgs[(c["code"], key)] = chosen[:CG_LIST]
+    cg_of = {}   # code -> its genres with a page, in COUNTRY_RULES order
+    for code, key in sorted(cgs, key=lambda ck: cg_keys.index(ck[1])):
+        cg_of.setdefault(code, []).append(key)
 
     # ---- homes
     homes = {lang: home_path(lang) for lang in T}
@@ -3432,6 +3569,9 @@ def write(out, site, handpicked, limit=None):
                      + link_list([(s["st"]["name"], station_path(c, s, st_lang(s)),
                                    " · ".join(x for x in [s["st"].get("city", ""), comma.join(tags_of(s, lang)[:2])] if x))
                                   for s in c["stations"]], "links links-cols")
+                     + (f'\n<h3>{esc(cap(L["radio_by_genre"], lang))}</h3>\n'
+                        + link_list([(cap(cg_word(c["code"], k, lang), lang), cg_path(c, k, lang), "") for k in cg_of[c["code"]]],
+                                    "links links-cols") if c["code"] in cg_of and lang in station_langs(c["code"]) else "")
                      + f'\n<h3>{esc(L["more_countries"])}</h3>\n'
                      + link_list([(o["name"][lang], country_link(o, lang), "") for o in others], "links links-cols")
                      + f'\n<p><a class="about-more" href="{indexes[lang]}">{esc(L["all_countries"].format(n=n))} ›</a></p>\n'
@@ -3447,7 +3587,8 @@ def write(out, site, handpicked, limit=None):
                    # its lastmod moves when stations come or go, not with the daily count and order
                    stable=[sorted((s["st"]["name"], station_path(c, s, st_lang(s))) for s in c["stations"]),
                            sorted(s["st"]["name"] for s in heard), sorted(top), sorted(top_genres) if lang == "en" else [],
-                           sorted(country_link(o, lang) for o in others)])
+                           sorted(country_link(o, lang) for o in others),
+                           cg_of.get(c["code"], []) if lang in station_langs(c["code"]) else []])
             pages += 1
 
         # "more radio from": the next stations by address, not by today's ranking, so the links (and with them the
@@ -3493,7 +3634,9 @@ def write(out, site, handpicked, limit=None):
                 if st.get("city") and norm_name(st["city"]) != norm_name(country):
                     facts.append((L["f_city"], esc(st["city"])))
                 if tags:
-                    facts.append((L["f_genres"], comma.join(f'<a href="{esc(genre_path(k, lang))}">{esc(word)}</a>' if k in hubs
+                    href = lambda k: (cg_path(c, k, lang) if (c["code"], k) in cgs else genre_path(k, lang) if k in hubs  # noqa: E731
+                                      else None)
+                    facts.append((L["f_genres"], comma.join(f'<a href="{esc(href(k))}">{esc(word)}</a>' if href(k)
                                                             else esc(word) for word, k in tag_pairs(s, lang))))
                 language = (row.get("language") or "").strip()
                 if language and lang == "en":
@@ -3563,6 +3706,10 @@ def write(out, site, handpicked, limit=None):
                      f'<p>{esc(L["genre_p"].format(Genre=cap(word, lang), genre=word))}</p>\n'
                      + link_list([(s["st"]["name"], on_page(c, s), " · ".join(x for x in (c["name"][lang], s["st"].get("city", "")) if x))
                                   for c, s in listed], "links links-cols")
+                     + (f'\n<h3>{esc(L["radio_by_country"])}</h3>\n'
+                        + link_list(sorted([(c["name"][lang], cg_path(c, k, lang), "") for c in model if (c["code"], k) in cgs
+                                            and lang in station_langs(c["code"])], key=lambda x: unicodedata.normalize("NFKD", x[0]).lower()),
+                                    "links links-cols") if any((c["code"], k) in cgs and lang in station_langs(c["code"]) for c in model) else "")
                      + f'\n<h3>{esc(cap(L["radio_by_genre"], lang))}</h3>\n'
                      + link_list([(cap(GENRE[lang][o], lang), genre_path(o, lang), "") for o in hub_order if o != k], "links links-cols")
                      + "\n" + lang_links(lang, alts))
@@ -3577,6 +3724,46 @@ def write(out, site, handpicked, limit=None):
                    route={"world": True, **({"lang": lang} if lang != "en" else {})},
                    # its lastmod moves when its stations come or go, not with their daily order
                    stable=[sorted(on_page(c, s) for c, s in hubs[k])], hash_ld=False)
+            pages += 1
+
+    # ---- a genre in one country, in English and the country's own languages
+    by_code = {c["code"]: c for c in model}
+    for (code, k), items in cgs.items():
+        c = by_code[code]
+        langs = station_langs(code)
+        alts = {lang: cg_path(c, k, lang) for lang in langs}
+        for lang in langs:
+            L, of = country_lines(lang, c)
+            wide, comma = L.get("wide", False), L.get("comma", ", ")
+            country = c["name"][lang]
+            named = EN_TITLE.get(code, country) if lang == "en" else country
+            vivo = L.get(f"live_{code}", L["live"]).strip()
+            word = cg_word(code, k, lang)
+            href = lambda i: (station_path(c, i["s"], lang) if i["s"] else f'{country_path(c, lang)}?station={i["uuid"]}')  # noqa: E731
+            top = [i["name"] for i in items[:3]]
+            h1 = L["cg_h2"].format(Genre=cap(word, lang), genre=word, country=named, vivo=vivo)
+            crumb = [(SITE_NAME, homes[lang]), (L["radio_by_country"], indexes[lang]), (country, country_path(c, lang)),
+                     (cap(word, lang), alts[lang])]
+            more = [(cap(cg_word(code, o, lang), lang), cg_path(c, o, lang), "") for o in cg_of[code] if o != k]
+            inner = (crumbs(crumb) + f'\n<h2 id="aboutTitle">{esc(h1)}</h2>\n'
+                     f'<p>{esc(L["cg_p"].format(Genre=cap(word, lang), genre=word, country=country, vivo=vivo))}</p>\n'
+                     + link_list([(i["name"], href(i), "" if norm_name(i["city"]) in norm_name(i["name"]) else i["city"])
+                                  for i in items], "links links-cols")
+                     + (f'\n<h3>{esc(cap(L["radio_by_genre"], lang))}</h3>\n' + link_list(more, "links links-cols") if more else "")
+                     + (f'\n<p><a class="about-more" href="{genre_path(k, lang)}">{esc(L["genre_h2"].format(Genre=cap(GENRE[lang][k], lang), genre=GENRE[lang][k]))} ›</a></p>'
+                        if k in hubs else "")
+                     + "\n" + lang_links(lang, alts))
+            item_list = {"@context": "https://schema.org", "@type": "ItemList", "name": h1,
+                         "itemListOrder": "https://schema.org/ItemListOrderDescending", "numberOfItems": len(items),
+                         "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": i["name"], "url": w.site + href(i)}
+                                             for n, i in enumerate(items)]}
+            w.page(alts[lang], lang=lang,
+                   title=fit(L["cg_title"], wide=wide, Genre=cap(word, lang, title=True), genre=word, country=named, vivo=vivo),
+                   desc=longest([L["cg_desc"].format(top=comma.join(top[:n]), genre=word, Genre=cap(word, lang), country=country, vivo=vivo)
+                                 for n in (3, 2, 1)], wide=wide),
+                   about_html=about(inner), alternates=alts if len(alts) > 1 else None, ld=[crumbs_ld(crumb, w.site), item_list],
+                   route={"country": code, **({"lang": lang} if lang != "en" else {})},
+                   stable=[sorted(i["name"] for i in items), sorted(alts.values()), [m[1] for m in more]], hash_ld=False)
             pages += 1
 
     # ---- not found: the app with a note, for any address that isn't a page
