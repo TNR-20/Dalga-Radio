@@ -91,6 +91,10 @@ INDEXNOW_MAX = 10000     # addresses a submission takes at most
 GONE_DAYS = 400          # how long an address that is gone keeps its redirect
 GONE_MAX = 1900          # and how many at most (Cloudflare Pages takes 2,000 lines in _redirects)
 HOME_COUNTRIES = 24      # countries linked from the home page
+SMALL_COUNTRY = 3        # a country with this many station pages or fewer has country pages only in English and its
+                         # own languages (station_langs): a Hindi page for Anguilla's one station helps no one. Its
+                         # other languages' addresses answer 404 by design (gone_pages leaves them out: a redirect
+                         # each would take ~1,000 of the 2,000 lines _redirects allows)
 OG_IMAGE = "og-image.png"   # the share picture of the pages without a card of their own (home, all countries, ...)
 CARD_DIR = os.path.join(ROOT, "card")   # the share cards of country and station pages (card/draw.js, drawn on request
                                         # by functions/og/[[path]].js from the <meta name="dalga:card"> written here)
@@ -2473,6 +2477,7 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
                 break
             if slug not in used_slugs and st["uuid"] not in used_uuids and base_name(st["name"], code) not in taken:
                 add(st, place(st, slug), kept=True)
+        entry["langs"] = [lang for lang in T if len(entry["stations"]) > SMALL_COUNTRY or lang in station_langs(code)]
         model.append(entry)
         if limit and len(model) >= limit:
             break
@@ -2486,7 +2491,7 @@ def fit_budget(out, model):
     doesn't bring them back. Today's most listened and the hand-picked stations always stay (they may use the
     reserve, never FILE_BUDGET). Returns the stations dropped and the files counted."""
     have = sum(len(files) for _, _, files in os.walk(out))   # the app, its data, the directory lists, so far
-    total = (have + len(T) * (len(model) + 2) + LATER_FILES   # each country, the homes and country lists, in every language
+    total = (have + len(T) * 2 + sum(len(c["langs"]) for c in model) + LATER_FILES   # homes, country lists, countries
              + sum(len(station_langs(c["code"])) for c in model for s in c["stations"]))
     kept = sorted(((s["row"].get("clickcount") or 0, c["code"], s["slug"], id(s)) for c in model for s in c["stations"]
                    if s.get("kept")))
@@ -2648,6 +2653,8 @@ def gone_pages(prev, gone, model, built, unchecked):
         for lang in T:
             if lang not in e["slug"]:   # that build had no pages in this language yet
                 continue
+            if c and lang not in c["langs"]:   # a small country's page in a language it no longer has: 404 by design
+                continue
             old = f"{PREFIX[lang]}/{RADIO[lang]}/{e['slug'][lang]}/"
             to = country_path(c, lang) if c else index_path(lang)
             out.setdefault(old, [to, today])
@@ -2702,6 +2709,12 @@ def same_name_pages(model):
 
 def country_path(c, lang):
     return f"{PREFIX[lang]}/{RADIO[lang]}/{c['slug'][lang]}/"
+
+
+def country_link(c, lang):
+    """Where a link to a country goes from a page in `lang`: its page in that language, or its English one for a
+    small country that has none (SMALL_COUNTRY)."""
+    return country_path(c, lang if lang in c.get("langs", T) else "en")
 
 
 def station_langs(code):
@@ -3168,7 +3181,7 @@ def write(out, site, handpicked, limit=None):
                   c["name"][lang]) for c, s in picks_pages][:24]
         inner = (f'<h2 id="aboutTitle">{esc(L["home_h2"])}</h2>\n<p>{esc(L["home_p"].format(n=n))}</p>\n'
                  f'<h3>{esc(L["popular_countries"])}</h3>\n'
-                 + link_list([(c["name"][lang], country_path(c, lang), "") for c in top], "links links-cols")
+                 + link_list([(c["name"][lang], country_link(c, lang), "") for c in top], "links links-cols")
                  + f'\n<p><a class="about-more" href="{index_path(lang)}">{esc(L["all_countries"].format(n=n))} ›</a></p>\n'
                  f'<h3>{esc(L["handpicked"])}</h3>\n' + link_list(picks, "links links-cols")
                  + "\n" + lang_links(lang, homes))
@@ -3183,7 +3196,7 @@ def write(out, site, handpicked, limit=None):
     for lang, L in T.items():
         trail = [(SITE_NAME, homes[lang]), (L["radio_by_country"], indexes[lang])]
         inner = (crumbs(trail) + f'\n<h2 id="aboutTitle">{esc(L["index_h2"])}</h2>\n<p>{esc(L["index_p"].format(n=n))}</p>\n'
-                 + link_list([(c["name"][lang], country_path(c, lang), f'{c["count"]:,}'.replace(",", L["thousands"]))
+                 + link_list([(c["name"][lang], country_link(c, lang), f'{c["count"]:,}'.replace(",", L["thousands"]))
                               for c in by_alpha[lang]], "links links-cols")
                  + "\n" + lang_links(lang, indexes))
         w.page(indexes[lang], lang=lang, title=L["index_title"].format(n=n), desc=longest([L["index_desc"].format(n=n)], wide=L.get("wide", False)),
@@ -3194,8 +3207,8 @@ def write(out, site, handpicked, limit=None):
     # ---- each country, each station
     for ci, c in enumerate(model):
         others = [o for o in model[:HOME_COUNTRIES + 1] if o is not c][:12]
-        alt_country = {lang: country_path(c, lang) for lang in T}
-        for lang in T:
+        alt_country = {lang: country_path(c, lang) for lang in c["langs"]}
+        for lang in c["langs"]:
             L, of = country_lines(lang, c)
             country, comma = c["name"][lang], L.get("comma", ", ")   # Arabic "،"
             st_lang = lambda s: lang if lang in station_langs(c["code"]) else "en"  # noqa: E731
@@ -3223,7 +3236,7 @@ def write(out, site, handpicked, limit=None):
                                    " · ".join(x for x in [s["st"].get("city", ""), comma.join(tags_of(s, lang)[:2])] if x))
                                   for s in c["stations"]], "links links-cols")
                      + f'\n<h3>{esc(L["more_countries"])}</h3>\n'
-                     + link_list([(o["name"][lang], country_path(o, lang), "") for o in others], "links links-cols")
+                     + link_list([(o["name"][lang], country_link(o, lang), "") for o in others], "links links-cols")
                      + f'\n<p><a class="about-more" href="{indexes[lang]}">{esc(L["all_countries"].format(n=n))} ›</a></p>\n'
                      + lang_links(lang, alt_country))
             card_lang = lang if lang in CARD_LANGS else "en"
@@ -3237,7 +3250,7 @@ def write(out, site, handpicked, limit=None):
                    # its lastmod moves when stations come or go, not with the daily count and order
                    stable=[sorted((s["st"]["name"], station_path(c, s, st_lang(s))) for s in c["stations"]),
                            sorted(s["st"]["name"] for s in heard), sorted(top), sorted(top_genres) if lang == "en" else [],
-                           sorted(country_path(o, lang) for o in others)])
+                           sorted(country_link(o, lang) for o in others)])
             pages += 1
 
         # "more radio from": the next stations by address, not by today's ranking, so the links (and with them the
