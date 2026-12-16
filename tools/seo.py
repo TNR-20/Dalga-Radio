@@ -56,6 +56,7 @@ import sys
 import time
 import unicodedata
 import urllib.error
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlsplit
 
@@ -79,8 +80,14 @@ STATE_PATH = ("data", "seo-pages.json")   # the pages a build made, read back fr
 LOST_FILE = os.path.join(ROOT, "data", "seo_lost.txt")   # pages lost before builds kept them (Search Console, 2026-12; read every build)
 FILE_BUDGET = 18000      # files in the whole site at most: Cloudflare Pages takes 20,000 a deploy (free plan) and fails
                          # past that, so kept pages give way first (fit_budget); tools/build_static.py stops at 19,000
-LATER_FILES = 60         # files written after the budget is counted besides the station and country pages (404, the
-                         # about and privacy pages, sitemap, robots, the saved state, js/regions/, data/assets.json)
+HUB_RESERVE = 3000       # of those, files kept free for the genre and city pages to come: kept station pages (the least
+                         # listened, thinnest pages) stop growing at FILE_BUDGET - HUB_RESERVE. Lower it as hubs arrive.
+LATER_FILES = 110        # files written after the budget is counted besides the station and country pages (404, the
+                         # about and privacy pages, the sitemaps (two a language), robots, the saved state, the IndexNow
+                         # key, js/regions/, data/assets.json)
+INDEXNOW_KEY = "6f2d9c41b8e04a7d93c5e1f0a2b7d846"   # served as /<key>.txt: proves to Bing, Yandex, Naver… that the
+                         # pages a build sends them (indexnow) are ours. Public by design.
+INDEXNOW_MAX = 10000     # addresses a submission takes at most
 GONE_DAYS = 400          # how long an address that is gone keeps its redirect
 GONE_MAX = 1900          # and how many at most (Cloudflare Pages takes 2,000 lines in _redirects)
 HOME_COUNTRIES = 24      # countries linked from the home page
@@ -92,6 +99,8 @@ CARD_LANGS = {"en", "tr", "es", "pt", "sv", "fr", "de", "it", "nl", "ru", "uk", 
 LOGO = ("apple-touch-icon.png", 180)   # the little radio: the Organization's logo in the home page's structured data
 NAMES_FILE = os.path.join(ROOT, "data", "country_names.json")
 EN_SLUG = {"TR": "turkey"}   # what English speakers search for
+EN_TITLE = {"TR": "Turkey (Türkiye)"}   # and the name an English country page's title and heading use (the rest of
+                         # the page says Türkiye): searchers type "turkey", the country's name is Türkiye
 # Google AdSense publisher: the owner's AdSense account (the same one as Search Console). public/ads.txt names it
 # too; the ad unit ids live in public/js/ads.js.
 ADSENSE_CLIENT = "ca-pub-9236645995870114"
@@ -293,6 +302,7 @@ T = {
         "country_list": "{country} istasyonları",
         "more_countries": "Diğer ülkeler",
         "station_title": (f"{{name}}{{live}} Dinle — Online Radyo | {BRAND}", f"{{name}}{{live}} Dinle | {BRAND}"),
+        "station_title_place": (f"{{name}}{{live}} Dinle — {{place}} | {BRAND}",),   # where the city is known
         "live": " Canlı",
         "station_desc": "{name} canlı yayını, {place}{what}. Tarayıcında ücretsiz dinle, kurulum yok{extra}.",
         "station_desc_short": "{name} canlı yayını, {place}{what}. Ücretsiz dinle, kurulum yok{extra}.",
@@ -2012,6 +2022,7 @@ DOCS = {
 }
 
 OTHER_LANGS = "es pt sv ar fr de it nl ja ko zh ru uk pl el id vi hi fa az".split()   # all under /<lang>/radio/
+NON_LATIN = {"ar", "fa", "hi", "ru", "uk", "el", "ja", "ko", "zh"}   # languages not written in Latin letters
 PREFIX = {"en": "", "tr": "/tr", **{lang: f"/{lang}" for lang in OTHER_LANGS}}
 RADIO = {"en": "radio", "tr": "radyo", **dict.fromkeys(OTHER_LANGS, "radio")}
 
@@ -2067,9 +2078,37 @@ def norm_name(name):
     return re.sub(r"[\W_]+", "", str(name).lower())
 
 
-def base_name(name):
-    """'Deutschlandfunk | DLF' and 'Deutschlandfunk' are one station."""
-    return norm_name(re.split(r"\s+[|•·–—-]\s+", str(name))[0])
+DUP_TAIL = {"fm", "am", "hd", "radio", "radyo", "online", "live", "stream", "web", "webradio", "official", "oficial"}
+_COUNTRY_WORDS = {}
+
+
+def country_words(code):
+    """A country's names and code as address words ("turkey", "turkiye", "tr"): what the directory adds to a
+    station's name when the same station is listed twice ("Joy Turk Turkey", "Kiss FM España")."""
+    if code not in _COUNTRY_WORDS:
+        names = load_names().get(code, {})
+        _COUNTRY_WORDS[code] = {code.lower(), latin_slug(EN_SLUG.get(code, "")), *map(latin_slug, names.values())} - {""}
+    return _COUNTRY_WORDS[code]
+
+
+def base_name(name, code=""):
+    """One station under the names the directory lists it by: 'Deutschlandfunk | DLF' and 'Deutschlandfunk';
+    'JOY TÜRK', 'Joy Türk FM' and 'Joy Turk Turkey'; 'Classic FM' and 'Classic FM HD'. Endings like FM, HD or the
+    country's name drop off only while 4+ letters or digits stay ('Joy FM' and 'Joy' are two stations), and a name
+    with letters of another script is compared whole."""
+    head = re.split(r"\s+[|•·–—-]\s+", str(name))[0]
+    words = latin_slug(head).split("-")
+    full = "".join(words)
+    if not full or any(map(translit.foreign, head)):
+        return norm_name(head)
+    places = country_words(code) if code else set()
+    while len(words) > 1:
+        cut = next((k for k in (3, 2, 1) if len(words) > k and "-".join(words[-k:]) in places), 0)
+        if not cut and words[-1] not in DUP_TAIL:
+            break
+        words = words[:-(cut or 1)]
+    base = "".join(words)
+    return base if len(base) >= 4 else full
 
 
 def page_worthy(name):
@@ -2303,7 +2342,7 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
         entry = {"code": code, "count": c["count"], "name": {lang: names[code][lang] for lang in T},
                  "slug": country_slugs(code, names),
                  "stations": [], "listed": []}
-        used_slugs, used_uuids, taken = set(), set(), {base_name(p["name"]) for p in picks}
+        used_slugs, used_uuids, taken = set(), set(), {base_name(p["name"], code) for p in picks}
         entry["moved"] = {}   # {earlier address: new one}: pages that move to an address with words (weak_slug)
         for p in picks:
             slug = slugify(p["id"])
@@ -2313,7 +2352,7 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
         def add(st, slug, kept=False):
             used_slugs.add(slug)
             used_uuids.add(st["uuid"])
-            taken.add(base_name(st["name"]))
+            taken.add(base_name(st["name"], code))
             entry["stations"].append({"slug": slug, "pick": False, "kept": kept, "st": st,
                                       "row": info.get(st["uuid"]) or extra.get(st["uuid"]) or {}})
 
@@ -2337,7 +2376,7 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
         top = 0
         for st in directory:
             entry["listed"].append(st)
-            if top >= TOP_STATIONS or base_name(st["name"]) in taken or not page_worthy(st["name"]):
+            if top >= TOP_STATIONS or base_name(st["name"], code) in taken or not page_worthy(st["name"]):
                 continue
             slug = place(st, slug_of.get(st["uuid"]))
             if slug in used_slugs:
@@ -2368,7 +2407,7 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
         for _, slug, st in sorted(kept, key=lambda k: k[:2]):
             if len(entry["stations"]) - len(picks) >= MAX_PAGES:
                 break
-            if slug not in used_slugs and st["uuid"] not in used_uuids and base_name(st["name"]) not in taken:
+            if slug not in used_slugs and st["uuid"] not in used_uuids and base_name(st["name"], code) not in taken:
                 add(st, place(st, slug), kept=True)
         model.append(entry)
         if limit and len(model) >= limit:
@@ -2377,11 +2416,11 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
 
 
 def fit_budget(out, model):
-    """Keep the whole site under FILE_BUDGET files: with every page in place, drop kept station pages (those beyond
-    today's TOP_STATIONS), least listened first, a station's pages in every language together, until it fits. Their
-    addresses then redirect like any page that's gone (gone_pages), and the next build doesn't bring them back.
-    Today's most listened and the hand-picked stations always stay. Returns the stations dropped and the files
-    counted."""
+    """Keep the whole site under FILE_BUDGET files, with HUB_RESERVE of them free: with every page in place, drop kept
+    station pages (those beyond today's TOP_STATIONS), least listened first, a station's pages in every language
+    together, until it fits. Their addresses then redirect like any page that's gone (gone_pages), and the next build
+    doesn't bring them back. Today's most listened and the hand-picked stations always stay (they may use the
+    reserve, never FILE_BUDGET). Returns the stations dropped and the files counted."""
     have = sum(len(files) for _, _, files in os.walk(out))   # the app, its data, the directory lists, so far
     total = (have + len(T) * (len(model) + 2) + LATER_FILES   # each country, the homes and country lists, in every language
              + sum(len(station_langs(c["code"])) for c in model for s in c["stations"]))
@@ -2389,7 +2428,7 @@ def fit_budget(out, model):
                    if s.get("kept")))
     drop = set()
     for _, code, _, key in kept:
-        if total <= FILE_BUDGET:
+        if total <= FILE_BUDGET - HUB_RESERVE:
             break
         drop.add(key)
         total -= len(station_langs(code))
@@ -2427,6 +2466,26 @@ def fetch_live(url):
     raise RuntimeError(f"can't read {url} ({err!r}); its earlier pages are needed to build")
 
 
+def indexnow(site, urls):
+    """Tell Bing, Yandex, Naver, Seznam… (IndexNow; Google doesn't take part) about pages whose text changed. These
+    are the previous build's changes, which are live by now: this build's own are sent by the next one, as a search
+    engine that came at once would find the old page, or none. Only from the real site's builds (Cloudflare,
+    branch main); trouble here never stops a build."""
+    if not urls or os.environ.get("CF_PAGES") != "1" or os.environ.get("CF_PAGES_BRANCH", "main") != "main":
+        return
+    host = urlsplit(site).hostname
+    for start in range(0, len(urls), INDEXNOW_MAX):
+        body = json.dumps({"host": host, "key": INDEXNOW_KEY, "keyLocation": f"{site}/{INDEXNOW_KEY}.txt",
+                           "urlList": urls[start:start + INDEXNOW_MAX]}).encode()
+        req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, method="POST",
+                                     headers={"Content-Type": "application/json; charset=utf-8"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as res:
+                print(f"  seo: IndexNow took {len(urls[start:start + INDEXNOW_MAX])} changed pages ({res.status})")
+        except Exception as exc:  # 4xx/5xx or no answer: the sitemap still has them
+            print(f"  seo: IndexNow didn't take {len(urls[start:start + INDEXNOW_MAX])} pages ({exc!r})"[:160])
+
+
 def pages_from_paths(paths, names):
     """{code: {"slug": …, "stations": {slug: None}}} for the country and station addresses among `paths`."""
     code_of = {(lang, slug): code for code in names for lang, slug in country_slugs(code, names).items()}
@@ -2446,7 +2505,8 @@ def pages_from_paths(paths, names):
 
 def previous_pages(site, names):
     """What the live site publishes now: ({code: {"slug": {lang: slug}, "stations": {slug: uuid, "pick" or None}}},
-    {gone path: [where it points, since]}, {path: [hash of its text, the day that last changed]})."""
+    {gone path: [where it points, since]}, {path: [hash of its text, the day that last changed]}, [the addresses whose
+    text that build changed: live now, so this build tells search engines about them (indexnow)])."""
     raw = fetch_live(f"{site}/{'/'.join(STATE_PATH)}")
     if raw is not None:
         data = json.loads(raw)
@@ -2465,16 +2525,18 @@ def previous_pages(site, names):
                     added += 1
         if added:
             print(f"  seo: {added} lost addresses from {os.path.basename(LOST_FILE)} join the earlier pages")
-        return prev, gone, data.get("changed", {})
+        return prev, gone, data.get("changed", {}), data.get("fresh", [])
     # the first build that keeps pages: the addresses in the live sitemap (no uuids: build_model finds the stations
     # by name), and the ones Search Console listed as lost before pages were kept (LOST_FILE)
     paths = []
     raw = fetch_live(f"{site}/sitemap.xml")
+    if raw and b"<sitemapindex" in raw:   # one sitemap per language and kind (since 2026-12-16)
+        raw = b"".join(fetch_live(html.unescape(u)) or b"" for u in re.findall(r"<loc>([^<]+)</loc>", raw.decode("utf-8")))
     if raw:
         paths += [urlsplit(html.unescape(u)).path for u in re.findall(r"<loc>([^<]+)</loc>", raw.decode("utf-8"))]
     paths += lost_paths()
     print(f"  seo: no {'/'.join(STATE_PATH)} online yet; earlier pages from the sitemap ({len(paths)} addresses)")
-    return pages_from_paths(paths, names), {}, {}
+    return pages_from_paths(paths, names), {}, {}, []
 
 
 def lost_paths():
@@ -2544,7 +2606,9 @@ def gone_pages(prev, gone, model, built, unchecked):
             to = index_path(path_lang(path))
         if to in same_name and path.count("/") == to.count("/") + 1:   # a station's page, sent to its country
             slug = path.rstrip("/").rsplit("/", 1)[1]
-            page = same_name[to].get(slug) or same_name[to].get(re.sub(r"-[0-9a-f]{6}$", "", slug))
+            bare = re.sub(r"-[0-9a-f]{6}$", "", slug)
+            page = (same_name[to].get(slug) or same_name[to].get(bare)   # or the same station under another of its
+                    or same_name[to].get("=" + base_name(bare.replace("-", " "), same_name[to]["\0code"])))   # names
             if page and page != path and page in built:
                 to = page
         result[path] = [to, since]
@@ -2554,15 +2618,19 @@ def gone_pages(prev, gone, model, built, unchecked):
 def same_name_pages(model):
     """{country page: {a station name's address: that station's page}} for this build's station pages, in every
     language they have: where an earlier page whose station has gone finds the station that replaced it. Both the
-    name's address and its Latin letters alone count ("nostalgie-belgique"), as the old address may be either."""
+    name's address and its Latin letters alone count ("nostalgie-belgique"), as the old address may be either, and
+    "=" + its base_name, where a page of the same station under another name went (joy-turk-fm to joy-turk). The
+    key "\\0code" is the country's code."""
     out = {}
     for c in model:
         for lang in station_langs(c["code"]):
-            pages = out.setdefault(country_path(c, lang), {})
+            pages = out.setdefault(country_path(c, lang), {"\0code": c["code"]})
             for s in c["stations"]:
+                page = f"{country_path(c, lang)}{s['slug']}/"
                 for name in (slugify(s["st"]["name"], c["code"]), latin_slug(s["st"]["name"])):
                     if name:
-                        pages.setdefault(name, f"{country_path(c, lang)}{s['slug']}/")
+                        pages.setdefault(name, page)
+                pages.setdefault("=" + base_name(s["st"]["name"], c["code"]), page)
     return out
 
 
@@ -2602,6 +2670,8 @@ def place_of(st, c, lang):
         city = re.sub(r"\s*\(([^)]*)\)", r", \1", city).strip(" ,")   # "São Paulo (SP)": "São Paulo, SP"
     country = c["name"][lang]
     comma = T[lang].get("comma", ", ")
+    for name in c["name"].values():   # "Nairobi, Kenya": the country comes after it anyway
+        city = re.sub(rf"\s*[,/(–-]\s*{re.escape(name)}\)?$", "", city, flags=re.I)
     if not city or norm_name(city) in {norm_name(name) for name in c["name"].values()}:   # "Hong Kong" on /zh/: 香港
         return country
     return T[lang].get("place", "{city}{comma}{country}").format(city=city, comma=comma, country=country)  # ja: 日本・Tokyo
@@ -2851,10 +2921,12 @@ class Writer:
         self.hashes = {}     # address -> hash of what search engines read there (for the sitemap's lastmod)
 
     def page(self, path, *, lang, title, desc, about_html, alternates=None, route=None, ld=(), h1=None,
-             robots=None, file=None, sitemap=True, ads=True, doc=False, flags=(), card=None):
+             robots=None, file=None, sitemap=True, ads=True, doc=False, flags=(), card=None, stable=None):
         if path:   # the page's own text, not the app around it (that changes with every release) nor the route's
-            # stream addresses (some carry a token that changes daily)
-            text = json.dumps([title, desc, h1, about_html, list(ld), alternates], ensure_ascii=False, sort_keys=True)
+            # stream addresses (some carry a token that changes daily). `stable`: what stands for the text where parts
+            # of it change every build without saying anything new (a country's station count, today's order)
+            text = json.dumps([title, h1, list(ld), alternates, stable] if stable is not None
+                              else [title, desc, h1, about_html, list(ld), alternates], ensure_ascii=False, sort_keys=True)
             self.hashes[path] = hashlib.sha256(text.encode()).hexdigest()[:12]
         page = self.template
         # flags: what the app will show at once, so css/pixel.css keeps the room for it (data-station, data-guide, ...)
@@ -2871,6 +2943,7 @@ class Writer:
             head.append(f'<meta name="robots" content="{robots}">')
         if path:
             url = self.site + path
+            head.append(f'<meta http-equiv="content-language" content="{lang}">')   # Bing reads this more than hreflang
             head.append(f'<link rel="canonical" href="{esc(url)}">')
             for alt_lang, alt_path in sorted((alternates or {}).items()):
                 head.append(f'<link rel="alternate" hreflang="{alt_lang}" href="{esc(self.site + alt_path)}">')
@@ -2955,7 +3028,7 @@ def write(out, site, handpicked, limit=None):
     app_codes = list(dict.fromkeys([c["code"] for c in countries] + sorted({s["country"] for s in handpicked if s.get("country")})))
     app_data.write(out, handpicked, countries, app_codes[: (limit or None)], fallback_rows=rows)
     # the pages the live site has now: they stay while their station is on air, the others redirect (gone_pages)
-    prev, gone, changed = previous_pages(site.rstrip("/"), names)
+    prev, gone, changed, fresh = previous_pages(site.rstrip("/"), names)
     unchecked = (set(codes) - set(rows)) | ({code for code in prev if code not in codes} if limit else set())
     listed = {code: {r["stationuuid"] for r in rows[code]} for code in rows}
     missing = {uuid for code, e in prev.items() if code in rows for uuid in e.get("stations", {}).values()
@@ -3024,7 +3097,11 @@ def write(out, site, handpicked, limit=None):
             st_lang = lambda s: lang if lang in station_langs(c["code"]) else "en"  # noqa: E731
             vivo = L.get(f"live_{c['code']}", L["live"]).strip()   # Spanish: "en directo" in Spain, else "en vivo"
             top = [s["st"]["name"] for s in c["stations"][:3]]
-            top_links = [f'<a href="{esc(station_path(c, s, st_lang(s)))}">{esc(s["st"]["name"])}</a>' for s in c["stations"][:3]]
+            # "the most listened right now": today's most listened directory stations (Radio Browser's clicks), not the
+            # hand-picked ones the station list starts with
+            heard = [s for s in c["stations"] if not s["pick"] and not s.get("kept")][:3] or c["stations"][:3]
+            top_links = [f'<a href="{esc(station_path(c, s, st_lang(s)))}">{esc(s["st"]["name"])}</a>' for s in heard]
+            named = EN_TITLE.get(c["code"], country) if lang == "en" else country   # "Turkey (Türkiye)"
             genres = {}
             for st in c["listed"]:
                 for g in [g for g in (nice_tag(g).lower() for g in st.get("tags", [])) if g][:3]:
@@ -3035,7 +3112,7 @@ def write(out, site, handpicked, limit=None):
             if top_genres and lang == "en":
                 p1 += esc(L["country_genres"].format(genres=", ".join(top_genres)))
             count = f'{c["count"]:,}'.replace(",", L["thousands"])
-            inner = (crumbs(trail) + f'\n<h2 id="aboutTitle">{esc(L["country_h2"].format(country=country, of=of, vivo=vivo))}</h2>\n'
+            inner = (crumbs(trail) + f'\n<h2 id="aboutTitle">{esc(L["country_h2"].format(country=named, of=of, vivo=vivo))}</h2>\n'
                      f'<p>{p1}</p>\n<p>{esc(L["country_p2"].format(count=count, country=country, of=of, vivo=vivo))}</p>\n'
                      f'<h3>{esc(L["country_list"].format(country=country, of=of))}</h3>\n'
                      + link_list([(s["st"]["name"], station_path(c, s, st_lang(s)),
@@ -3047,12 +3124,16 @@ def write(out, site, handpicked, limit=None):
                      + lang_links(lang, alt_country))
             card_lang = lang if lang in CARD_LANGS else "en"
             card = card_for(w.site, alt_country[card_lang], c["name"][card_lang], " · ".join(top), places[c["code"]], letters, card_v)
-            w.page(alt_country[lang], lang=lang, title=fit(L["country_title"], wide=L.get("wide", False), country=country, of=of, vivo=vivo),
+            w.page(alt_country[lang], lang=lang, title=fit(L["country_title"], wide=L.get("wide", False), country=named, of=of, vivo=vivo),
                    desc=longest([L["country_desc"].format(top=comma.join(top[:k]), country=country, of=of, vivo=vivo) + more
                                  for k in (3, 2, 1) for more in (L["country_desc2"], "")], wide=L.get("wide", False)),
                    about_html=about(inner), alternates=alt_country, ld=[crumbs_ld(trail, w.site)],
                    route={"country": c["code"], **({"lang": lang} if lang != "en" else {})},
-                   card={**card, "own": card_lang == lang})
+                   card={**card, "own": card_lang == lang},
+                   # its lastmod moves when stations come or go, not with the daily count and order
+                   stable=[sorted((s["st"]["name"], station_path(c, s, st_lang(s))) for s in c["stations"]),
+                           sorted(s["st"]["name"] for s in heard), sorted(top), sorted(top_genres) if lang == "en" else [],
+                           sorted(country_path(o, lang) for o in others)])
             pages += 1
 
         # "more radio from": the next stations by address, not by today's ranking, so the links (and with them the
@@ -3114,7 +3195,13 @@ def write(out, site, handpicked, limit=None):
                          + (f'<h3>{esc(L["more_from"].format(country=country, of=of))}</h3>\n' + link_list(more, "links links-cols") if more else "")
                          + lang_links(lang, alts))
                 route_st = {"id": st["id"]} if s["pick"] else st
-                w.page(alts[lang], lang=lang, title=fit(L["station_title"], wide=L.get("wide", False), name=title_name(name), live=live, country=country),
+                # the city in the title where there is one ("Kral Pop Canlı Dinle — İstanbul, Türkiye"): what local
+                # searches add to a station's name. Not a Latin-letter city in a title of another script.
+                titles = L["station_title"]
+                if place != country and (lang not in NON_LATIN or not re.search(r"[A-Za-z]", st.get("city") or "")):
+                    titles = (*L.get("station_title_place", ()),
+                              *[t.replace("{country}", "{place}") for t in titles if "{country}" in t], *titles)
+                w.page(alts[lang], lang=lang, title=fit(titles, wide=L.get("wide", False), name=title_name(name), live=live, country=country, place=place),
                        desc=desc, about_html=about(inner), alternates=alts if len(langs) > 1 else None,
                        ld=[crumbs_ld(trail, w.site), station_ld(s, c, row, w.site + alts[lang], lang)], h1=name,
                        flags=["station"] + (["guide", "small"] if guide else ["small"] if song else []),
@@ -3154,10 +3241,12 @@ def write(out, site, handpicked, limit=None):
                                                              for s in c["stations"]}}
     # the day each page's text last changed (the sitemap's lastmod): kept from the last build while the text is the same
     today = time.strftime("%Y-%m-%d", time.gmtime())
+    in_sitemap = {url[len(w.site):] for url in w.urls}
+    now_fresh = sorted(path for path, h in w.hashes.items() if path in in_sitemap and changed.get(path, [None])[0] != h)
     changed = {path: (changed[path] if changed.get(path, [None])[0] == h else [h, today]) for path, h in w.hashes.items()}
     with open(os.path.join(out, *STATE_PATH), "w", encoding="utf-8", newline="\n") as fh:
-        json.dump({"updated": int(time.time()), "countries": state, "gone": gone, "changed": changed}, fh,
-                  ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+        json.dump({"updated": int(time.time()), "countries": state, "gone": gone, "changed": changed, "fresh": now_fresh},
+                  fh, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     with open(os.path.join(out, "_redirects"), "a", encoding="utf-8", newline="\n") as fh:
         fh.write("# search pages that are gone: to their country, or a station of the same name (tools/seo.py, gone_pages)\n")
         fh.writelines(f"{path} {to} 301\n" for path, (to, _) in sorted(gone.items()))
@@ -3166,12 +3255,28 @@ def write(out, site, handpicked, limit=None):
           + (f" ({dropped} least listened left out to stay under {FILE_BUDGET:,} files)" if dropped else "")
           + f", {len(gone)} redirects, {len(extra)} stations looked up by uuid; about {files:,} files in all")
 
-    # ---- sitemap, robots, headers
+    # ---- sitemaps (one for each language's station pages, one for its other pages, so Search Console counts what
+    # is indexed of each), robots, headers
+    parts = {}
+    for url in w.urls:
+        path = url[len(w.site):]
+        lang = path_lang(path)
+        depth = len([p for p in path.split("/") if p]) - (1 if PREFIX[lang] else 0)
+        parts.setdefault(f"sitemap-{lang}-{'stations' if depth == 3 else 'pages'}.xml", []).append((url, changed[path][1]))
+    xmlns = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+    for name, urls in parts.items():
+        with open(os.path.join(out, name), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset {xmlns}>\n')
+            fh.writelines(f"  <url><loc>{esc(url)}</loc><lastmod>{day}</lastmod></url>\n" for url, day in urls)
+            fh.write("</urlset>\n")
     with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
-        for url in w.urls:
-            fh.write(f"  <url><loc>{esc(url)}</loc><lastmod>{changed[url[len(w.site):]][1]}</lastmod></url>\n")
-        fh.write("</urlset>\n")
+        fh.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex {xmlns}>\n')
+        fh.writelines(f"  <sitemap><loc>{w.site}/{name}</loc><lastmod>{max(day for _, day in parts[name])}</lastmod></sitemap>\n"
+                      for name in sorted(parts))
+        fh.write("</sitemapindex>\n")
+    with open(os.path.join(out, f"{INDEXNOW_KEY}.txt"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(INDEXNOW_KEY)
+    indexnow(w.site, [w.site + path for path in fresh if path in in_sitemap])
     with open(os.path.join(out, "robots.txt"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {w.site}/sitemap.xml\n")
     with open(os.path.join(out, "_headers"), "a", encoding="utf-8", newline="\n") as fh:
