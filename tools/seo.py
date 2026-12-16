@@ -2138,9 +2138,34 @@ def title_name(name):
     return re.sub(r"\s+", " ", str(name)).strip(" |-–—•·")
 
 
+# directory tags that say where a station is or how it's sent, not what it plays: Radio Browser's regions, platforms
+# and stream formats. Shown as genres they read "GOLD 905 (Singapore): melisten", "Genres: africa, tz, tanzania".
+# Country names and codes go too (not_genre), in every language.
+NOT_GENRES = {norm_name(t) for t in (
+    "africa", "asia", "europe", "america", "américa", "oceania", "caribbean", "antilles", "middle-east", "far-east",
+    "central-america", "centroamérica", "south-america", "north-america", "latin-america", "eastern-europe",
+    "central-europe", "western-europe", "northern-europe", "southern-europe", "rest-asia", "rest-europe",
+    "rest-world", "england", "scotland", "wales", "kktc", "north cyprus",
+    "melisten", "acir", "acir online", "mrcrosby", "radio", "internet radio", "web radio", "webradio", "online radio",
+    "digital radio", "dab", "dab+", "aac", "aac+", "mp3", "ogg", "24/7", "no ads", "estación", "gachibass", "gachimuchi")}
+GENRE_NAMES = {"indie"}   # genres that are also a country's name somewhere (India in Polish)
+_places = None
+
+
+def not_genre(tag):
+    global _places
+    if _places is None:
+        names = load_names()
+        _places = {norm_name(x) for code, row in names.items() for x in [code, *row.values(), *country_slugs(code, names).values()]}
+    n = norm_name(tag)
+    return (not n or n in NOT_GENRES or (n in _places and n not in GENRE_NAMES)
+            or re.fullmatch(r"(fm|am)?\d+(fm|am|mhz|khz|kbps|kbit)?", n) is not None)   # "102.5 FM", "974", "192kbps"
+
+
 def nice_tag(tag):
+    """A directory tag as a page shows it, or "" for one that isn't worth showing (too long, or not_genre)."""
     tag = re.sub(r"\s+", " ", str(tag)).strip()
-    return tag if len(tag) <= 24 else ""
+    return tag if len(tag) <= 24 and not not_genre(tag) else ""
 
 
 def join_words(words, lang):
@@ -2586,7 +2611,8 @@ def tags_of(s, lang):
     st = s["st"]
     if s["pick"]:
         return [GENRE[lang].get(g, g) for g in st.get("genres", [])]
-    return [t for t in (nice_tag(t) for t in st.get("tags", [])[:4]) if t]
+    city = norm_name(st.get("city") or "")
+    return [t for t in (nice_tag(t) for t in st.get("tags", [])) if t and norm_name(t) != city][:4]
 
 
 def has_guide(st):
@@ -3001,10 +3027,8 @@ def write(out, site, handpicked, limit=None):
             top_links = [f'<a href="{esc(station_path(c, s, st_lang(s)))}">{esc(s["st"]["name"])}</a>' for s in c["stations"][:3]]
             genres = {}
             for st in c["listed"]:
-                for g in st.get("tags", [])[:3]:
-                    g = nice_tag(g).lower()
-                    if g and norm_name(g) not in (norm_name(country), norm_name(c["code"])):
-                        genres[g] = genres.get(g, 0) + 1
+                for g in [g for g in (nice_tag(g).lower() for g in st.get("tags", [])) if g][:3]:
+                    genres[g] = genres.get(g, 0) + 1
             top_genres = [g for g, k in sorted(genres.items(), key=lambda kv: -kv[1]) if k >= 2][:5]
             trail = [(SITE_NAME, homes[lang]), (L["radio_by_country"], indexes[lang]), (country, alt_country[lang])]
             p1 = esc(L["country_p"].format(country=country, of=of, top="\x00")).replace("\x00", join_words(top_links, lang))
