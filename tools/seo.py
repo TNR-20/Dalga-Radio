@@ -2140,6 +2140,41 @@ def ui_text(key, lang):
     return found.group(1).replace("\\'", "'")
 
 
+_UI = {}
+UI_ENTRY = re.compile(r"""([A-Za-z_]\w*|'[\w-]+')\s*:\s*'((?:[^'\\\n]|\\.)*)'""")
+
+
+def ui_strings(lang):
+    """Every line of the app's own text in `lang`, English where the language has none (as js/i18n.js does)."""
+    if lang not in _UI:
+        def read(path, start, end):
+            with open(os.path.join(server.PUBLIC, "js", path), encoding="utf-8") as fh:
+                src = fh.read()
+            src = src[src.index(start):]
+            src = re.sub(r"^\s*//.*$", "", src[:src.index(end)], flags=re.M)
+            return {k.strip("'"): re.sub(r"\\(.)", lambda m: "\n" if m.group(1) == "n" else m.group(1), v)
+                    for k, v in UI_ENTRY.findall(src)}
+        _UI[lang] = read("i18n.js", "const EN = {", "\n};")
+        if lang != "en":
+            _UI[lang] = {**_UI[lang], **read(os.path.join("lang", f"{lang}.js"), "export default {", "\n};")}
+    return _UI[lang]
+
+
+def localize_ui(page, lang):
+    """The app's own words in the page's language from the start: what js/i18n.js (applyI18n) writes once it runs.
+    Search engines read the page before (or without) its scripts, and a German page whose buttons, guide and footer
+    say "Program guide" and "Search a station" reads as an English page with a German title."""
+    words = ui_strings(lang)
+    page = re.sub(r'(<[a-z][\w-]*\b[^>]*\bdata-i18n="([\w-]+)"[^>]*>)([^<]*)(?=<)',
+                  lambda m: m.group(1) + (esc(words[m.group(2)]) if m.group(2) in words else m.group(3)), page)
+    page = re.sub(r'<[a-z][\w-]*\b[^>]*\bdata-i18n-ph="([\w-]+)"[^>]*>',
+                  lambda m: re.sub(r'placeholder="[^"]*"', f'placeholder="{esc(words.get(m.group(1), ""))}"', m.group(0)), page)
+    page = re.sub(r'(<[a-z][\w-]*\b[^>]*?)(\s)data-i18n-aria="([\w-]+)"',
+                  lambda m: f'{m.group(1)}{m.group(2)}aria-label="{esc(words.get(m.group(3), ""))}" '
+                            f'title="{esc(words.get(m.group(3), ""))}" data-i18n-aria="{m.group(3)}"', page)
+    return page.replace('<span id="langLabel">EN</span>', f'<span id="langLabel">{lang.upper()}</span>', 1)
+
+
 def width(text, wide=False):
     """How long a text looks in a search result: with wide, Japanese and Chinese characters count twice, as they
     take about twice the room of a Latin letter (a Japanese title shows about 30 of them)."""
@@ -2682,7 +2717,20 @@ def tags_of(s, lang):
     if s["pick"]:
         return [GENRE[lang].get(g, g) for g in st.get("genres", [])]
     city = norm_name(st.get("city") or "")
-    return [t for t in (nice_tag(t) for t in st.get("tags", [])) if t and norm_name(t) != city][:4]
+    tags = [t for t in (nice_tag(t) for t in st.get("tags", [])) if t and norm_name(t) != city]
+    if lang != "en":   # the directory's English tags in the page's language: "news" is "Nachrichten" on /de/
+        tags = [GENRE[lang].get(TAG_GENRE.get(t.lower()), t) for t in tags]
+    once = {}   # and each once ("news" and "noticias" on /es/)
+    for t in tags:
+        once.setdefault(norm_name(t), t)
+    return list(once.values())[:4]
+
+
+TAG_GENRE = {"news": "news", "pop": "pop", "talk": "talk", "rock": "rock", "dance": "dance", "jazz": "jazz",
+             "classical": "classical", "classical music": "classical", "folk": "folk", "oldies": "oldies",
+             "electronic": "electronic", "electronica": "electronic", "chillout": "chill", "chill": "chill",
+             "hip-hop": "hiphop", "hip hop": "hiphop", "hiphop": "hiphop", "world music": "world", "eclectic": "eclectic",
+             "arabesk": "arabesk", "pop music": "pop", "rock music": "rock", "news talk": "news"}   # directory tag: GENRE key
 
 
 def has_guide(st):
@@ -2919,6 +2967,7 @@ class Writer:
         self.urls = []
         self.paths = set()   # every address that is a page
         self.hashes = {}     # address -> hash of what search engines read there (for the sitemap's lastmod)
+        self.localized = {}  # lang -> the template in that language (localize_ui)
 
     def page(self, path, *, lang, title, desc, about_html, alternates=None, route=None, ld=(), h1=None,
              robots=None, file=None, sitemap=True, ads=True, doc=False, flags=(), card=None, stable=None):
@@ -2928,7 +2977,9 @@ class Writer:
             text = json.dumps([title, h1, list(ld), alternates, stable] if stable is not None
                               else [title, desc, h1, about_html, list(ld), alternates], ensure_ascii=False, sort_keys=True)
             self.hashes[path] = hashlib.sha256(text.encode()).hexdigest()[:12]
-        page = self.template
+        if lang not in self.localized:
+            self.localized[lang] = localize_ui(self.template, lang)
+        page = self.localized[lang]
         # flags: what the app will show at once, so css/pixel.css keeps the room for it (data-station, data-guide, ...)
         rtl = ' dir="rtl"' if T[lang].get("rtl") else ""   # Arabic: the app sets it too, but only once it runs
         if rtl:   # and the about text stays right to left whatever language the app is in
