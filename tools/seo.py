@@ -2409,7 +2409,9 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
         for p in picks:
             slug = slugify(p["id"])
             used_slugs.add(slug)
-            entry["stations"].append({"slug": slug, "pick": True, "st": p, "row": {}})
+            # its directory entry, if it has one under the same name: for its rank and votes (not its stream)
+            row = next((r for r in every if base_name(r.get("name", ""), code) == base_name(p["name"], code)), {})
+            entry["stations"].append({"slug": slug, "pick": True, "st": p, "row": row})
 
         def add(st, slug, kept=False):
             used_slugs.add(slug)
@@ -3293,7 +3295,7 @@ def write(out, site, handpicked, limit=None):
                 if st.get("codec") and st["codec"] != "UNKNOWN":
                     facts.append((L["f_stream"], esc(st["codec"].upper() + (f' · {st["bitrate"]} kbps' if st.get("bitrate") else ""))))
                 checked = str(row.get("lastcheckoktime_iso") or row.get("lastcheckoktime") or "")[:10]
-                if row.get("lastcheckok") == 1 and re.fullmatch(r"\d{4}-\d\d-\d\d", checked):
+                if row.get("lastcheckok") == 1 and not s["pick"] and re.fullmatch(r"\d{4}-\d\d-\d\d", checked):
                     daily.append((L["f_checked"], checked))
                 if (st.get("homepage") or "").startswith(("http://", "https://")):
                     facts.append((L["f_site"], f'<a href="{esc(st["homepage"])}" target="_blank" rel="noopener nofollow">{esc(L["official_site"])}</a>'))
