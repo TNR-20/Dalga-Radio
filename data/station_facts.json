@@ -1,10 +1,24 @@
 {
  "_comment": "Broadcast frequencies from each station's own site, its owner's, or its country's official register, checked by hand (tools/seo.py load_facts). key: Radio Browser uuid, or a hand-picked station's id. city: the city that frequency is for. A station without a published frequency isn't here: never guess one.",
  "stations": {
+  "2b3e3298-f129-440a-853e-0b3876be1d68": {
+   "name": "ADN Radio",
+   "frequency": "91.7 FM",
+   "city": "Santiago",
+   "source": "https://www.adnradio.cl/page/frecuencias.html",
+   "checked": "2026-12-17"
+  },
   "al-arabiya-99": {
    "name": "Al Arabiya 99 FM",
    "frequency": "99.0 FM",
    "source": "https://www.arn.ae/",
+   "checked": "2026-12-17"
+  },
+  "075e5897-3bb9-4eaf-a418-ebdd7cba957e": {
+   "name": "Al Arabiya FM",
+   "frequency": "103.5 FM",
+   "city": "Riyadh",
+   "source": "https://www.alarabiya.fm/",
    "checked": "2026-12-17"
   },
   "alem-fm": {
@@ -12,6 +26,13 @@
    "frequency": "89.2 FM",
    "city": "İstanbul",
    "source": "https://www.alemfm.com/",
+   "checked": "2026-12-17"
+  },
+  "df4fc0be-f064-41fc-9b3e-d729f0a8fa1c": {
+   "name": "Cadena 3 Cordoba",
+   "frequency": "100.5 FM",
+   "city": "Córdoba",
+   "source": "https://comercial.cadena3.com/emisoras.asp?emisora=cadena-3",
    "checked": "2026-12-17"
   },
   "01dd57ed-db38-4b33-bd4e-7a5ee8bcfe50": {
@@ -56,6 +77,13 @@
    "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios/france-info",
    "checked": "2026-12-17"
   },
+  "javeriana-estereo": {
+   "name": "Javeriana Estéreo",
+   "frequency": "91.9 FM",
+   "city": "Bogotá",
+   "source": "https://javerianaestereo.com/",
+   "checked": "2026-12-17"
+  },
   "joy-fm": {
    "name": "Joy FM",
    "frequency": "100.6 FM",
@@ -98,6 +126,13 @@
    "source": "https://www.kralmuzik.com.tr/frekanslar",
    "checked": "2026-12-17"
   },
+  "2d8f8886-b167-44a0-a3e3-39deacad13f5": {
+   "name": "La Nueva Unica",
+   "frequency": "94.5 FM",
+   "city": "Quito",
+   "source": "https://radiounica945.com/index.php/cobertura/",
+   "checked": "2026-12-17"
+  },
   "18ad8ae6-019d-4782-8faa-fb348d9fcae0": {
    "name": "LOS40",
    "frequency": "93.9 FM",
@@ -105,11 +140,25 @@
    "source": "https://los40.com/emisoras/",
    "checked": "2026-12-17"
   },
+  "83255f04-4467-4120-b951-65dc3bc942d7": {
+   "name": "LOS40",
+   "frequency": "101.7 FM",
+   "city": "Ciudad de México",
+   "source": "https://los40.com.mx/emisoras/",
+   "checked": "2026-12-17"
+  },
   "de39fc19-0636-4d05-acbb-2aba2c0d1f7a": {
    "name": "LOS40 Classic",
    "frequency": "88.9 FM",
    "city": "Madrid",
    "source": "https://los40.com/emisoras/",
+   "checked": "2026-12-17"
+  },
+  "bb03737b-2116-42c3-ae23-81de72bbf729": {
+   "name": "LOS40 Colombia",
+   "frequency": "100.4 FM",
+   "city": "Bogotá",
+   "source": "https://los40.com.co/emisoras/",
    "checked": "2026-12-17"
   },
   "bc6840d8-645e-4ba0-ab6c-76f37808d2c7": {
@@ -124,6 +173,13 @@
    "frequency": "97.2 FM",
    "city": "İstanbul",
    "source": "https://metrofm.com.tr/frekanslar",
+   "checked": "2026-12-17"
+  },
+  "948f53ca-9253-4383-8339-83aea217ec17": {
+   "name": "MFM RADIO",
+   "frequency": "106 FM",
+   "city": "Casablanca",
+   "source": "https://mfmradio.ma/%d8%aa%d8%b1%d8%af%d8%af%d8%a7%d8%aa-%d8%b1%d8%a7%d8%af%d9%8a%d9%88-%d8%a5%d9%85-%d8%a5%d9%81-%d8%a5%d9%85/",
    "checked": "2026-12-17"
   },
   "5581b3e0-266f-435d-add6-4e8d3b369abf": {
@@ -145,6 +201,13 @@
    "frequency": "94.9 FM",
    "city": "Tunis",
    "source": "https://www.mosaiquefm.net/fr/actualite-mosaique-fm-tunisie/19305/mosaique-fm-est-sur-tout-le-territoire-vous-l-avez-capte",
+   "checked": "2026-12-17"
+  },
+  "medi-1-radio": {
+   "name": "Médi 1 Radio",
+   "frequency": "95.3 FM",
+   "city": "Tanger",
+   "source": "https://www.medi1.com/fr/frequences",
    "checked": "2026-12-17"
   },
   "d39ab442-6c34-4097-afd0-e298ac21e50c": {
@@ -196,6 +259,27 @@
    "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
    "checked": "2026-12-17"
   },
+  "radio-beethoven": {
+   "name": "Radio Beethoven",
+   "frequency": "97.7 FM",
+   "city": "Santiago",
+   "source": "https://www.beethovenfm.cl/",
+   "checked": "2026-12-17"
+  },
+  "4402d9dc-6092-418a-8d6f-a837fd2d0cc5": {
+   "name": "Radio Canela Pichincha",
+   "frequency": "106.5 FM",
+   "city": "Pichincha",
+   "source": "https://canelaradio.com/radioenvivo/",
+   "checked": "2026-12-17"
+  },
+  "a29da81b-602e-4d1f-b27a-44823d94e1ed": {
+   "name": "Radio Exitosa",
+   "frequency": "95.5 FM",
+   "city": "Lima",
+   "source": "https://www.exitosanoticias.pe/codigo-de-etica-mtc-2021",
+   "checked": "2026-12-17"
+  },
   "6972ced7-6ab8-4f15-8a26-d02a758fb15e": {
    "name": "RADIO KISS",
    "frequency": "98.1 FM",
@@ -210,11 +294,32 @@
    "source": "https://www.marca.com/radio/2026/03/11/deporte-suena-fuerte-sur-madrid-nace-radio-marca-madrid-sur-92-7-fm.html",
    "checked": "2026-12-17"
   },
+  "radio-nacional-colombia": {
+   "name": "Radio Nacional de Colombia",
+   "frequency": "95.9 FM",
+   "city": "Bogotá",
+   "source": "https://www.rtvc.gov.co/noticia/dia-mundial-de-la-radio-2023-radio-nacional-de-colombia-radionica",
+   "checked": "2026-12-17"
+  },
+  "nacional-folklorica": {
+   "name": "Radio Nacional Folklórica",
+   "frequency": "98.7 FM",
+   "city": "Buenos Aires",
+   "source": "https://www.radionacional.com.ar/visitamos-fm-98-7-nacional-folklorica/",
+   "checked": "2026-12-17"
+  },
   "0c773186-a382-4978-8e01-5650d325132d": {
    "name": "Radio Oxígeno",
    "frequency": "102.1 FM",
    "city": "Lima",
    "source": "https://www.oxigeno.com.pe/frecuencias",
+   "checked": "2026-12-17"
+  },
+  "ecff50d1-ed5d-4845-b1ff-3ec2e8c1ef43": {
+   "name": "Radio Panamericana",
+   "frequency": "101.1 FM",
+   "city": "Lima",
+   "source": "https://www.gpr.com.pe/",
    "checked": "2026-12-17"
   },
   "1d047835-06d4-4fc4-93a7-b6511f02a7a6": {
@@ -362,6 +467,13 @@
    "frequency": "103.6 FM",
    "city": "Ankara",
    "source": "https://radyo.trt.net.tr/frekanslar/ankara-cankaya",
+   "checked": "2026-12-17"
+  },
+  "e94d2675-8292-4093-9a2e-443864cdd224": {
+   "name": "UNIVERSAL: La estación de los clásicos",
+   "frequency": "88.1 FM",
+   "city": "Ciudad de México",
+   "source": "https://www.universal881.com/",
    "checked": "2026-12-17"
   },
   "virgin-radio-tr": {
