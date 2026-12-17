@@ -3113,7 +3113,8 @@ def tag_pairs(s, lang):
         city = norm_name(st.get("city") or "")
         raw = [t for t in (nice_tag(t) for t in st.get("tags", [])) if t and norm_name(t) != city]
         # the directory's English tags in the page's language: "news" is "Nachrichten" on /de/
-        pairs = [(GENRE[lang].get(TAG_GENRE.get(t.lower()), t) if lang != "en" else t, hub_of(t)) for t in raw]
+        pairs = [(GENRE[lang].get(TAG_GENRE.get(t.lower()))
+                  or TAG_WORDS.get(TAG_OTHER.get(t.lower()), {}).get(lang) or t if lang != "en" else t, hub_of(t)) for t in raw]
     once = {}   # and each once ("news" and "noticias" on /es/)
     for word, key in pairs:
         once.setdefault(norm_name(word), (word, key))
@@ -3128,7 +3129,27 @@ TAG_GENRE = {"news": "news", "pop": "pop", "talk": "talk", "rock": "rock", "danc
              "classical": "classical", "classical music": "classical", "folk": "folk", "oldies": "oldies",
              "electronic": "electronic", "electronica": "electronic", "chillout": "chill", "chill": "chill",
              "hip-hop": "hiphop", "hip hop": "hiphop", "hiphop": "hiphop", "world music": "world", "eclectic": "eclectic",
-             "arabesk": "arabesk", "pop music": "pop", "rock music": "rock", "news talk": "news"}   # directory tag: GENRE key
+             "arabesk": "arabesk", "pop music": "pop", "rock music": "rock", "news talk": "news", "information": "news",
+             "local news": "news", "variety": "eclectic", "talk radio": "talk"}   # directory tag: GENRE key
+TAG_OTHER = {"sports": "sports", "sport": "sports", "christian": "christian", "gospel": "christian", "catholic": "christian",
+             "christian music": "christian", "islamic": "islamic", "islam": "islamic", "quran": "islamic",
+             "religious": "religious", "religion": "religious", "culture": "culture", "hits": "hits", "top 40": "hits",
+             "classic rock": "classic rock", "entertainment": "entertainment", "local": "local", "local radio": "local",
+             "public radio": "public radio", "public service": "public radio", "christmas": "christmas",
+             "christmas music": "christmas"}   # directory tag: TAG_WORDS key
+TAG_WORDS = {   # common directory tags no genre page covers, in each page's language (tag_pairs)
+    'sports': {'tr': 'spor', 'es': 'deportes', 'pt': 'esportes', 'sv': 'sport', 'ar': 'رياضة', 'fr': 'sport', 'de': 'Sport', 'it': 'sport', 'nl': 'sport', 'ja': 'スポーツ', 'ko': '스포츠', 'zh': '体育', 'ru': 'спорт', 'uk': 'спорт', 'pl': 'sport', 'el': 'αθλητικά', 'id': 'olahraga', 'vi': 'thể thao', 'hi': 'खेल', 'fa': 'ورزش', 'az': 'idman'},
+    'christian': {'tr': 'Hristiyan', 'es': 'cristiana', 'pt': 'cristã', 'sv': 'kristen', 'ar': 'مسيحية', 'fr': 'chrétienne', 'de': 'christlich', 'it': 'cristiana', 'nl': 'christelijk', 'ja': 'キリスト教', 'ko': '기독교', 'zh': '基督教', 'ru': 'христианское', 'uk': 'християнське', 'pl': 'chrześcijańskie', 'el': 'χριστιανικό', 'id': 'Kristen', 'vi': 'Cơ Đốc', 'hi': 'ईसाई', 'fa': 'مسیحی', 'az': 'xristian'},
+    'islamic': {'tr': 'İslami', 'es': 'islámica', 'pt': 'islâmica', 'sv': 'islamisk', 'ar': 'إسلامي', 'fr': 'islamique', 'de': 'islamisch', 'it': 'islamica', 'nl': 'islamitisch', 'ja': 'イスラム', 'ko': '이슬람', 'zh': '伊斯兰', 'ru': 'исламское', 'uk': 'ісламське', 'pl': 'islamskie', 'el': 'ισλαμικό', 'id': 'Islami', 'vi': 'Hồi giáo', 'hi': 'इस्लामी', 'fa': 'اسلامی', 'az': 'islami'},
+    'religious': {'tr': 'dini', 'es': 'religiosa', 'pt': 'religiosa', 'sv': 'religiös', 'ar': 'ديني', 'fr': 'religieuse', 'de': 'religiös', 'it': 'religiosa', 'nl': 'religieus', 'ja': '宗教', 'ko': '종교', 'zh': '宗教', 'ru': 'религиозное', 'uk': 'релігійне', 'pl': 'religijne', 'el': 'θρησκευτικό', 'id': 'religi', 'vi': 'tôn giáo', 'hi': 'धार्मिक', 'fa': 'مذهبی', 'az': 'dini'},
+    'culture': {'tr': 'kültür', 'es': 'cultura', 'pt': 'cultura', 'sv': 'kultur', 'ar': 'ثقافة', 'fr': 'culture', 'de': 'Kultur', 'it': 'cultura', 'nl': 'cultuur', 'ja': '文化', 'ko': '문화', 'zh': '文化', 'ru': 'культура', 'uk': 'культура', 'pl': 'kultura', 'el': 'πολιτισμός', 'id': 'budaya', 'vi': 'văn hóa', 'hi': 'संस्कृति', 'fa': 'فرهنگ', 'az': 'mədəniyyət'},
+    'hits': {'tr': 'hit şarkılar', 'es': 'éxitos', 'pt': 'sucessos', 'sv': 'hits', 'ar': 'أغاني ناجحة', 'fr': 'tubes', 'de': 'Hits', 'it': 'successi', 'nl': 'hits', 'ja': 'ヒット曲', 'ko': '히트곡', 'zh': '热门歌曲', 'ru': 'хиты', 'uk': 'хіти', 'pl': 'przeboje', 'el': 'επιτυχίες', 'id': 'lagu hits', 'vi': 'bài hit', 'hi': 'हिट गाने', 'fa': 'آهنگ\u200cهای پرطرفدار', 'az': 'hitlər'},
+    'classic rock': {'tr': 'klasik rock', 'es': 'rock clásico', 'pt': 'rock clássico', 'sv': 'klassisk rock', 'ar': 'روك كلاسيكي', 'fr': 'rock classique', 'de': 'Classic Rock', 'it': 'rock classico', 'nl': 'classic rock', 'ja': 'クラシックロック', 'ko': '클래식 록', 'zh': '经典摇滚', 'ru': 'классический рок', 'uk': 'класичний рок', 'pl': 'klasyczny rock', 'el': 'κλασικό ροκ', 'id': 'rock klasik', 'vi': 'rock cổ điển', 'hi': 'क्लासिक रॉक', 'fa': 'راک کلاسیک', 'az': 'klassik rok'},
+    'entertainment': {'tr': 'eğlence', 'es': 'entretenimiento', 'pt': 'entretenimento', 'sv': 'underhållning', 'ar': 'ترفيه', 'fr': 'divertissement', 'de': 'Unterhaltung', 'it': 'intrattenimento', 'nl': 'entertainment', 'ja': 'エンタメ', 'ko': '엔터테인먼트', 'zh': '娱乐', 'ru': 'развлечения', 'uk': 'розваги', 'pl': 'rozrywka', 'el': 'ψυχαγωγία', 'id': 'hiburan', 'vi': 'giải trí', 'hi': 'मनोरंजन', 'fa': 'سرگرمی', 'az': 'əyləncə'},
+    'local': {'tr': 'yerel', 'es': 'local', 'pt': 'local', 'sv': 'lokal', 'ar': 'محلي', 'fr': 'local', 'de': 'lokal', 'it': 'locale', 'nl': 'lokaal', 'ja': '地元', 'ko': '지역', 'zh': '本地', 'ru': 'местное', 'uk': 'місцеве', 'pl': 'lokalne', 'el': 'τοπικό', 'id': 'lokal', 'vi': 'địa phương', 'hi': 'स्थानीय', 'fa': 'محلی', 'az': 'yerli'},
+    'public radio': {'tr': 'kamu radyosu', 'es': 'radio pública', 'pt': 'rádio pública', 'sv': 'public service', 'ar': 'إذاعة عامة', 'fr': 'radio publique', 'de': 'öffentlich-rechtlich', 'it': 'radio pubblica', 'nl': 'publieke omroep', 'ja': '公共放送', 'ko': '공영 방송', 'zh': '公共电台', 'ru': 'общественное радио', 'uk': 'суспільне радіо', 'pl': 'radio publiczne', 'el': 'δημόσιο ραδιόφωνο', 'id': 'radio publik', 'vi': 'đài công cộng', 'hi': 'सार्वजनिक रेडियो', 'fa': 'رادیو عمومی', 'az': 'ictimai radio'},
+    'christmas': {'tr': 'Noel', 'es': 'Navidad', 'pt': 'Natal', 'sv': 'jul', 'ar': 'عيد الميلاد', 'fr': 'Noël', 'de': 'Weihnachten', 'it': 'Natale', 'nl': 'kerst', 'ja': 'クリスマス', 'ko': '크리스마스', 'zh': '圣诞', 'ru': 'Рождество', 'uk': 'Різдво', 'pl': 'Boże Narodzenie', 'el': 'Χριστούγεννα', 'id': 'Natal', 'vi': 'Giáng sinh', 'hi': 'क्रिसमस', 'fa': 'کریسمس', 'az': 'Milad'},
+}
 
 # ------------------------------------------------------------------ genre pages
 # /radio/genre/jazz/ (/tr/radyo/tur/caz/, /de/radio/genre/jazz/ …): a genre's most listened station pages from around
@@ -3938,7 +3959,9 @@ def write(out, site, handpicked, limit=None):
                     facts.append((L["f_genres"], comma.join(f'<a href="{esc(href(k))}">{esc(word)}</a>' if href(k)
                                                             else esc(word) for word, k in tag_pairs(s, lang))))
                 language = (row.get("language") or "").strip()
-                if language and lang == "en":
+                if lang != "en" and lang in [x.strip() for x in (row.get("languagecodes") or "").split(",")]:
+                    facts.append((L["f_language"], esc(LANG_NAME[lang])))
+                elif language and lang == "en":
                     facts.append((L["f_language"], esc(", ".join(x.strip().title() for x in language.split(",")[:3] if x.strip()))))
                 rank = c["rank"].get(row.get("stationuuid"))
                 if rank:
