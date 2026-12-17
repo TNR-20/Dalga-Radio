@@ -335,7 +335,6 @@ const EN = {
   tourStation: 'Pick a station',
   tourStationSub: 'Tap any record to play it.',
   tourPlay: 'Tap play',
-  tourPlaySub: 'Your browser needs one tap first.',
   tourTuning: 'Tuning in…',
   tourScene: 'Your playful radio',
   tourSceneSub: 'It moves with the music. Tap to interact anytime.',

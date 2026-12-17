@@ -337,7 +337,6 @@ export default {
   tourStation: 'Escolha uma rádio',
   tourStationSub: 'Toque num disco para ouvir.',
   tourPlay: 'Toque no play',
-  tourPlaySub: 'Seu navegador precisa de um toque antes.',
   tourTuning: 'Sintonizando…',
   tourScene: 'Seu radinho brincalhão',
   tourSceneSub: 'Ela se mexe com a música. Toque para interagir quando quiser.',

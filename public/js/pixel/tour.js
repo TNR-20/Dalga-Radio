@@ -301,7 +301,9 @@ export function startTour({ player, now, linked = false, askForPlay = null }) {
     skip = 2;
     const lit = () => around($('discCanvas'), $('tag'), $('stationName'), $('favBtn'), $('shareBtn'), $('line'), $('playBtn').closest('.transport-wrap'));
     startStep({ el: () => $('playBtn'), rect: lit, point: () => $('playBtn'),
-      html: `${count(3)}<p class="tour-text">${t('tourPlay')}</p><p class="tour-sub">${t('tourPlaySub')}</p>` }, () => {});
+      // one short line: a second one was the largest text on a phone's first screen and came late, so search engines
+      // measured station pages as loading in 6.6 s (PageSpeed, 2026-12-17; the user chose to drop it)
+      html: `${count(3)}<p class="tour-text">${t('tourPlay')}</p>` }, () => {});
   }
   // while it connects: a word on the scene, nothing dimmed; a station that doesn't answer sends you back to step 1
   function tuning(s) {

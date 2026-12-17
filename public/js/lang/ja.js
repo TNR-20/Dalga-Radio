@@ -333,7 +333,6 @@ export default {
   tourStation: '放送局を選ぼう',
   tourStationSub: 'レコードをタップすると再生します。',
   tourPlay: '再生をタップ',
-  tourPlaySub: 'ブラウザは最初に一度タップが必要です。',
   tourTuning: '接続中…',
   tourScene: 'あなたの遊び好きなラジオ',
   tourSceneSub: '音楽に合わせて動きます。タップでいつでもインタラクションできます。',

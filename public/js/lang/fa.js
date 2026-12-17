@@ -333,7 +333,6 @@ export default {
   tourStation: 'یک ایستگاه انتخاب کن',
   tourStationSub: 'برای گوش دادن روی یک صفحه بزن.',
   tourPlay: 'دکمه‌ی پخش را بزن',
-  tourPlaySub: 'مرورگرت اول یک لمس می‌خواهد.',
   tourTuning: 'در حال اتصال…',
   tourScene: 'رادیوی بازیگوش تو',
   tourSceneSub: 'با موسیقی حرکت می‌کند. هر وقت خواستی برای تعامل رویش بزن.',

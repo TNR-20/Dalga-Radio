@@ -343,7 +343,6 @@ export default {
   tourStation: 'Wybierz stację',
   tourStationSub: 'Dotknij płyty, żeby słuchać.',
   tourPlay: 'Dotknij „Graj”',
-  tourPlaySub: 'Przeglądarka potrzebuje najpierw jednego dotknięcia.',
   tourTuning: 'Łączenie…',
   tourScene: 'Twoje figlarne radyjko',
   tourSceneSub: 'Rusza się w rytm muzyki. Dotknij, aby wejść z nim w interakcję, kiedy chcesz.',

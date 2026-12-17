@@ -333,7 +333,6 @@ export default {
   tourStation: 'Chọn một đài',
   tourStationSub: 'Chạm vào một đĩa nhạc để nghe.',
   tourPlay: 'Chạm vào nút phát',
-  tourPlaySub: 'Trình duyệt cần một lần chạm trước.',
   tourTuning: 'Đang kết nối…',
   tourScene: 'Chiếc radio tinh nghịch của bạn',
   tourSceneSub: 'Nó chuyển động theo nhạc. Chạm để tương tác bất cứ lúc nào.',

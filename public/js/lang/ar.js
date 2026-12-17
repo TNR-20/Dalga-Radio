@@ -349,7 +349,6 @@ export default {
   tourStation: 'اختر محطة',
   tourStationSub: 'المس أسطوانة للاستماع.',
   tourPlay: 'المس زر التشغيل',
-  tourPlaySub: 'متصفحك يحتاج إلى لمسة واحدة أولًا.',
   tourTuning: 'جارٍ الاتصال…',
   tourScene: 'راديوك المرح',
   tourSceneSub: 'تتحرك مع الموسيقى. المسها للتفاعل متى شئت.',

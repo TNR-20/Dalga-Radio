@@ -337,7 +337,6 @@ export default {
   tourStation: 'Διάλεξε σταθμό',
   tourStationSub: 'Πάτα έναν δίσκο για να ακούσεις.',
   tourPlay: 'Πάτα αναπαραγωγή',
-  tourPlaySub: 'Ο browser σου θέλει πρώτα ένα πάτημα.',
   tourTuning: 'Σύνδεση…',
   tourScene: 'Το παιχνιδιάρικο ραδιοφωνάκι σου',
   tourSceneSub: 'Κινείται με τη μουσική. Πάτα για να αλληλεπιδράσεις όποτε θες.',

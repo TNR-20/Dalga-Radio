@@ -333,7 +333,6 @@ export default {
   tourStation: 'Bir radio seç',
   tourStationSub: 'Dinləmək üçün bir plastinkaya toxun.',
   tourPlay: 'Oxut düyməsinə toxun',
-  tourPlaySub: 'Brauzerin əvvəlcə bir toxunuş istəyir.',
   tourTuning: 'Qoşulur…',
   tourScene: 'Sənin oynaq radion',
   tourSceneSub: 'Musiqi ilə birlikdə hərəkət edir. Qarşılıqlı əlaqə üçün istədiyin vaxt toxun.',
