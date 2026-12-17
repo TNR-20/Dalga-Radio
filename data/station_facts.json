@@ -1,6 +1,19 @@
 {
  "_comment": "Broadcast frequencies from each station's own site, its owner's, or its country's official register, checked by hand (tools/seo.py load_facts). key: Radio Browser uuid, or a hand-picked station's id. city: the city that frequency is for. A station without a published frequency isn't here: never guess one.",
  "stations": {
+  "al-arabiya-99": {
+   "name": "Al Arabiya 99 FM",
+   "frequency": "99.0 FM",
+   "source": "https://www.arn.ae/",
+   "checked": "2026-12-17"
+  },
+  "alem-fm": {
+   "name": "Alem FM",
+   "frequency": "89.2 FM",
+   "city": "İstanbul",
+   "source": "https://www.alemfm.com/",
+   "checked": "2026-12-17"
+  },
   "01dd57ed-db38-4b33-bd4e-7a5ee8bcfe50": {
    "name": "Cadena SER Sevilla",
    "frequency": "103.2 FM",
@@ -22,6 +35,13 @@
    "source": "https://static.ofcom.org.uk/static/radiolicensing/html/radio-stations/analogue/an000001ba4classicfm.htm",
    "checked": "2026-12-17"
   },
+  "935f5161-7201-4e08-8d2a-ddb826e8ba28": {
+   "name": "Diwan FM",
+   "frequency": "91.2 FM",
+   "city": "Sfax",
+   "source": "https://diwanfm.net/",
+   "checked": "2026-12-17"
+  },
   "1746e2b4-6382-4f8f-aa62-e027813d2516": {
    "name": "Europa FM",
    "frequency": "106.7 FM",
@@ -36,6 +56,13 @@
    "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios/france-info",
    "checked": "2026-12-17"
   },
+  "joy-fm": {
+   "name": "Joy FM",
+   "frequency": "100.6 FM",
+   "city": "İstanbul",
+   "source": "https://karnaval.com/frekanslar",
+   "checked": "2026-12-17"
+  },
   "joy-turk": {
    "name": "Joy Türk",
    "frequency": "89.0 FM",
@@ -48,6 +75,13 @@
    "frequency": "89.6 FM",
    "city": "İstanbul",
    "source": "https://kafaradyo.com/",
+   "checked": "2026-12-17"
+  },
+  "fc04c24b-1a01-4ec6-b7d3-64eba89e075f": {
+   "name": "Kalp FM",
+   "frequency": "89.4 FM",
+   "city": "İstanbul",
+   "source": "https://kalpfm.com/",
    "checked": "2026-12-17"
   },
   "kral-fm": {
@@ -92,11 +126,25 @@
    "source": "https://metrofm.com.tr/frekanslar",
    "checked": "2026-12-17"
   },
+  "5581b3e0-266f-435d-add6-4e8d3b369abf": {
+   "name": "MFM Tunisie",
+   "frequency": "105.5 FM",
+   "city": "Mahdia",
+   "source": "https://haica.tn/ar/project-details/%d8%a5%d8%b0%d8%a7%d8%b9%d8%a9-%d8%a3%d9%85-%d8%a3%d9%81-%d8%a3%d9%85/",
+   "checked": "2026-12-17"
+  },
   "1e4941ec-37db-4741-8dc9-e486537bdaa8": {
    "name": "MIX FM Malaysia",
    "frequency": "94.5 FM",
    "city": "Kuala Lumpur",
    "source": "https://syok.my/en/viral/astro-radio-fresh-morning-line-up-hitz-mix-lite",
+   "checked": "2026-12-17"
+  },
+  "ac0180a1-25fb-4ea6-a8ae-8f1bc5688b49": {
+   "name": "Mosaique FM",
+   "frequency": "94.9 FM",
+   "city": "Tunis",
+   "source": "https://www.mosaiquefm.net/fr/actualite-mosaique-fm-tunisie/19305/mosaique-fm-est-sur-tout-le-territoire-vous-l-avez-capte",
    "checked": "2026-12-17"
   },
   "d39ab442-6c34-4097-afd0-e298ac21e50c": {
@@ -120,6 +168,13 @@
    "source": "https://www.nporadio2.nl/frequenties",
    "checked": "2026-12-17"
   },
+  "c6d59222-e9e0-4c0e-a1b0-1b6372e21131": {
+   "name": "Olímpica Stereo(Bogotá)",
+   "frequency": "105.9 FM",
+   "city": "Bogotá",
+   "source": "https://olimpicastereo.com.co/ciudades/bogota",
+   "checked": "2026-12-17"
+  },
   "polskie-radio-trojka": {
    "name": "Polskie Radio Trójka",
    "frequency": "98.8 FM",
@@ -134,6 +189,13 @@
    "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
    "checked": "2026-12-17"
   },
+  "power-turk": {
+   "name": "PowerTürk",
+   "frequency": "99.8 FM",
+   "city": "İstanbul",
+   "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
+   "checked": "2026-12-17"
+  },
   "6972ced7-6ab8-4f15-8a26-d02a758fb15e": {
    "name": "RADIO KISS",
    "frequency": "98.1 FM",
@@ -146,6 +208,13 @@
    "frequency": "103.5 FM",
    "city": "Madrid",
    "source": "https://www.marca.com/radio/2026/03/11/deporte-suena-fuerte-sur-madrid-nace-radio-marca-madrid-sur-92-7-fm.html",
+   "checked": "2026-12-17"
+  },
+  "0c773186-a382-4978-8e01-5650d325132d": {
+   "name": "Radio Oxígeno",
+   "frequency": "102.1 FM",
+   "city": "Lima",
+   "source": "https://www.oxigeno.com.pe/frecuencias",
    "checked": "2026-12-17"
   },
   "1d047835-06d4-4fc4-93a7-b6511f02a7a6": {
@@ -183,6 +252,20 @@
    "source": "https://radyoseymen.com.tr/index.php/hakkimizda/",
    "checked": "2026-12-17"
   },
+  "0e545fd4-cbd9-4836-81d2-e183bb02da79": {
+   "name": "Radyo Sputnik",
+   "frequency": "97.8 FM",
+   "city": "İstanbul",
+   "source": "https://anlatilaninotesi.com.tr/docs/rs_fm_radyo_frekans.html",
+   "checked": "2026-12-17"
+  },
+  "7046d480-674a-415f-8736-395600b5c7fd": {
+   "name": "Radyo Turkuvaz",
+   "frequency": "93.6 FM",
+   "city": "İstanbul",
+   "source": "https://www.turkuvazradyolar.com/frekanslar",
+   "checked": "2026-12-17"
+  },
   "3bbd0c70-fb75-416d-8e80-babeff39904c": {
    "name": "RDS - Radio Dimensione Suono",
    "frequency": "103.0 FM",
@@ -202,6 +285,13 @@
    "frequency": "104.3 FM",
    "city": "Paris",
    "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios/rtl",
+   "checked": "2026-12-17"
+  },
+  "show-radyo": {
+   "name": "Show Radyo",
+   "frequency": "89.8 FM",
+   "city": "İstanbul",
+   "source": "https://www.showradyo.com.tr/frekanslar",
    "checked": "2026-12-17"
   },
   "studio-brussel": {
@@ -246,9 +336,23 @@
    "source": "https://radyo.trt.net.tr/frekanslar/ankara-cankaya",
    "checked": "2026-12-17"
   },
+  "trt-nagme": {
+   "name": "TRT Nağme",
+   "frequency": "102.8 FM",
+   "city": "Ankara",
+   "source": "https://radyo.trt.net.tr/frekanslar/ankara-cankaya",
+   "checked": "2026-12-17"
+  },
   "trt-radyo-1": {
    "name": "TRT Radyo 1",
    "frequency": "93.3 FM",
+   "city": "Ankara",
+   "source": "https://radyo.trt.net.tr/frekanslar/ankara-cankaya",
+   "checked": "2026-12-17"
+  },
+  "trt-radyo-3": {
+   "name": "TRT Radyo 3",
+   "frequency": "91.2 FM",
    "city": "Ankara",
    "source": "https://radyo.trt.net.tr/frekanslar/ankara-cankaya",
    "checked": "2026-12-17"

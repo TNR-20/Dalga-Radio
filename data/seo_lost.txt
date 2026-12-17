@@ -198,3 +198,5 @@
 /radio/sweden/hackerspace-radio/
 /radio/vietnam/tnt-atlanta-radio/
 /radio/zambia/smooth-90-1fm/
+/radio/turkey/radyo-ilahi/
+/tr/radyo/turkiye/radyo-ilahi/
