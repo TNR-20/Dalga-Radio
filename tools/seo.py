@@ -271,6 +271,7 @@ T = {
                           f"{{name}}{{live}} — Listen Online | {BRAND}", f"{{name}}{{live}} | {BRAND}"),
         "live": " Live",
         "station_desc": "Listen to {name} live from {place}{what}. Free in your browser, nothing to install{extra}.",
+        "station_desc_long": "Listen to {name} live from {place}{what}. Free in your browser, with no sign-up and no app: the station's own stream{extra}.",   # when it fits (Bing: descriptions too short)
         "station_desc_short": "Listen to {name} live from {place}{what}. Free, nothing to install{extra}.",
         "station_what": ": {what}",
         "station_extra_guide": ", with the program guide",
@@ -342,6 +343,7 @@ T = {
         "station_title_place": (f"{{name}}{{live}} Dinle — {{place}} | {BRAND}",),   # where the city is known
         "live": " Canlı",
         "station_desc": "{name} canlı yayını, {place}{what}. Tarayıcında ücretsiz dinle, kurulum yok{extra}.",
+        "station_desc_long": '{name} canlı yayını, {place}{what}. Tarayıcında ücretsiz dinle; üyelik yok, uygulama yok, istasyonun kendi yayını{extra}.',   # when it fits (Bing: descriptions too short)
         "station_desc_short": "{name} canlı yayını, {place}{what}. Ücretsiz dinle, kurulum yok{extra}.",
         "station_what": ": {what}",
         "station_extra_guide": "; yayın akışı da burada",
@@ -423,6 +425,7 @@ T = {
         "live": " en vivo",
         "live_ES": " en directo",
         "station_desc": "Escucha {name}{live} desde {place}{what}. Gratis en tu navegador, sin instalar nada{extra}.",
+        "station_desc_long": 'Escucha {name}{live} desde {place}{what}. Gratis en tu navegador, sin registro ni app: la señal de la propia emisora{extra}.',   # when it fits (Bing: descriptions too short)
         "station_desc_short": "Escucha {name}{live} desde {place}{what}. Gratis, sin instalar nada{extra}.",
         "station_what": ": {what}",
         "station_extra_guide": ", con su programación",
@@ -508,6 +511,7 @@ T = {
         "live": " ao vivo",
         "live_PT": " em direto",
         "station_desc": "Ouça {name}{live} ({place}){what}. Grátis no seu navegador, sem instalar nada{extra}.",
+        "station_desc_long": 'Ouça {name}{live} ({place}){what}. Grátis no seu navegador, sem cadastro nem app: o sinal da própria rádio{extra}.',   # when it fits (Bing: descriptions too short)
         "station_desc_short": "Ouça {name}{live} ({place}){what}. Grátis, sem instalar nada{extra}.",
         "station_what": ": {what}",
         "station_extra_guide": ", com a programação",
@@ -737,6 +741,7 @@ T = {
                           f"{{name}}{{live}} — Radio en ligne | {BRAND}", f"{{name}}{{live}} | {BRAND}", "{name}{live}"),
         "live": " en direct",
         "station_desc": "Écoute {name}{live} ({place}){what}. Gratuit dans ton navigateur, rien à installer{extra}.",
+        "station_desc_long": 'Écoute {name}{live} ({place}){what}. Gratuit dans ton navigateur, sans inscription ni appli : le flux de la station elle-même{extra}.',   # when it fits (Bing: descriptions too short)
         "station_desc_short": "Écoute {name}{live} ({place}){what}. Gratuit, rien à installer{extra}.",
         "station_what": " : {what}",
         "station_extra_guide": ", avec le programme",
@@ -837,6 +842,7 @@ T = {
                           f"{{name}}{{live}} | {BRAND}", "{name}{live}"),
         "live": " live",
         "station_desc": "Höre {name}{live} ({place}){what}. Kostenlos im Browser, ohne Installation{extra}.",
+        "station_desc_long": 'Höre {name}{live} ({place}){what}. Kostenlos im Browser, ohne Anmeldung und ohne App: der eigene Stream des Senders{extra}.',   # when it fits (Bing: descriptions too short)
         "station_desc_short": "Höre {name}{live} ({place}){what}. Kostenlos, ohne Installation{extra}.",
         "station_what": ": {what}",
         "station_extra_guide": ", mit Programm",
@@ -3948,7 +3954,8 @@ def write(out, site, handpicked, limit=None):
                 extras = list(dict.fromkeys((L["station_extra_guide"] if g else "") + (song_line(g) if so else "")
                                             for g in (guide, False) for so in (song, False)))
                 desc = longest([L[key].format(name=title_name(name), live=live, place=pl, what=L["station_what"].format(what=wh) if wh else "", extra=ex)
-                                for key in ("station_desc", "station_desc_short") for pl in dict.fromkeys((place, country))
+                                for key in ("station_desc_long", "station_desc", "station_desc_short") if key in L
+                                for pl in dict.fromkeys((place, country))
                                 for wh in whats for ex in extras], wide=L.get("wide", False))
                 if s["pick"] and tagline:
                     p = L["station_p_handpicked"].format(name=name, place=place, genres=join_words(tags[:2], lang) or "radio", tagline=tagline)
