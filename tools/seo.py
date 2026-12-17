@@ -3521,6 +3521,13 @@ def with_about_ad(about_html, lang):
     return about_html
 
 
+def sub_heads(about_html):
+    """Where the about heading is the page's <h1>, its sections' headings go up a level with it, looking the same
+    (css/pixel.css .about h2.sub): an <h3> right under the <h1> skips one, which screen readers and page checks
+    (PageSpeed, 2026-12-17) count against the page."""
+    return re.sub(r"<h3>(.*?)</h3>", r'<h2 class="sub">\1</h2>', about_html)
+
+
 def doc_body(page, inner, lang):
     """A text page: the header (logo, and a way back to the radio instead of the player's buttons), one card of
     text and a footer. No player, no ads; js/doc.js draws the logo."""
@@ -3714,6 +3721,7 @@ class Writer:
             page = page.replace(player_h1, '<h2 class="station" id="stationName" dir="auto">Dalga</h2>', 1)
             about_html, found = re.subn(r'<h2 id="aboutTitle">(.*?)</h2>', r'<h1 id="aboutTitle">\1</h1>', about_html, count=1)
             assert found == 1, "no about heading to make the page's <h1>"
+            about_html = sub_heads(about_html)
             # the player's line says "Pick any station below…" from the start (the app writes the same words), so
             # it doesn't push the page down when the app starts: on phones it takes two lines
             line = '<p class="line" id="line" dir="auto"></p>'
@@ -3725,7 +3733,7 @@ class Writer:
             assert ADSENSE_SCRIPT in page
             page = page.replace(ADSENSE_SCRIPT, "", 1)
         if doc:
-            page = doc_body(page, about_html, lang)
+            page = doc_body(page, sub_heads(about_html), lang)
         else:
             if ads:
                 about_html = with_about_ad(about_html, lang)
@@ -3736,8 +3744,8 @@ class Writer:
                 main_js = '<script type="module" src="js/pixel/main.js"></script>'
                 assert main_js in page
                 page = page.replace(main_js, main_js + '\n<script type="module" src="js/ads.js"></script>', 1)
-            assert '<footer class="foot">' in page
-            page = page.replace('<footer class="foot">', about_html + '  <footer class="foot">', 1)
+            assert page.count("</main>") == 1
+            page = page.replace("</main>", about_html + "  </main>", 1)
         target = file or os.path.join(self.out, *[p for p in path.split("/") if p], "index.html")
         os.makedirs(os.path.dirname(target), exist_ok=True)
         with open(target, "w", encoding="utf-8", newline="\n") as fh:

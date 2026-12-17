@@ -390,7 +390,8 @@
 }
 /* the about heading is the page's <h1> where no station has a page (home, countries), an <h2> under a station's name */
 [data-skin="pixel"] .about h2, [data-skin="pixel"] section.about h1 { margin: 6px 0 8px; font: 400 34px/1 var(--f-display); }
-[data-skin="pixel"] .about h3 {
+/* h2.sub: the same small heading where the about heading is the page's <h1> (seo.py), so no level is skipped */
+[data-skin="pixel"] .about h3, [data-skin="pixel"] .about h2.sub {
   margin: 20px 0 8px;
   font: 600 13px/1.2 var(--f-tag);
   letter-spacing: 0.14em;

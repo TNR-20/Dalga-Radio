@@ -78,6 +78,9 @@
     </nav>
   </header>
 
+  <!-- the page's main landmark; laid out as if it weren't there (css: .main) -->
+  <main class="main">
+
   <!-- ============ the player: a scene that listens, then the record and controls ============ -->
   <section class="player" id="player" data-state="idle" aria-label="Player">
     <div class="scene-wrap" id="sceneWrap">
@@ -173,6 +176,8 @@
       <p class="guide-foot" id="guideFoot"></p>
     </aside>
   </div>
+
+  </main>
 
   <footer class="foot">
     <span data-i18n="footDir">Station directory:</span> <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">Radio Browser</a> · <span data-i18n="footData">Program guides and song titles come from each station's public feeds.</span>

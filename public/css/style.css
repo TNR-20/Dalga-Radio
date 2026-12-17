@@ -67,6 +67,8 @@ svg { display: block; flex: none; }
 [data-icon] { display: inline-flex; }
 :focus-visible { outline: 3px solid var(--tomato); outline-offset: 3px; }
 
+/* <main> only says where the page's own content is (screen readers, page checks): its children stay the app's */
+.main { display: contents; }
 .app {
   max-width: 1180px;
   margin: 0 auto;
