@@ -1,5 +1,5 @@
 # Search pages lost before builds kept them: the addresses Google Search Console listed as "Not found (404)" or
-# "Excluded by 'noindex' tag" on 2026-12-10, and those it listed on 2026-12-12 and 2026-12-16 that weren't here yet (station pages
+# "Excluded by 'noindex' tag" on 2026-12-10, and those it listed on 2026-12-12, 2026-12-16 and 2026-12-17 that weren't here yet (station pages
 # that had dropped out of their country's top 20). tools/seo.py reads this on every build (previous_pages): an
 # address no build has made or redirected yet gets its station's page back at the same address if the station is
 # still on air, else a redirect to its country. Add any address Search Console reports as lost later.
@@ -169,3 +169,32 @@
 /radio/tanzania/kulola-fm-radio/
 /radio/u-s-outlying-islands/iheart-2000s-radio/
 /radio/zambia/chikuni-community-radio-station/
+/radio/albania/radio-dashuria/
+/radio/angola/radio-namibe/
+/radio/armenia/jazz-fm-106-9-yerevan-radio/
+/radio/australia/mibl-radio-instrumental/
+/radio/bolivia/radio-constelacion/
+/radio/costa-rica/radio-la-zona-cr/
+/radio/cote-divoire/radio-media-ci-bouake/
+/radio/dominican-republic/tesoro-fm/
+/radio/ecuador/forever-radio-92-5/
+/radio/estonia/hps-bassline/
+/radio/finland/yle-radio-suomi-kajaani/
+/radio/ghana/360africa-radio/
+/radio/honduras/radio-estereo-centro/
+/radio/hungary/laza-radio-mulatos/
+/radio/jamaica/newstalk-93-fm/
+/radio/latvia/ehr/
+/radio/latvia/station-89fc08e6/
+/radio/latvia/xradio/
+/radio/lebanon/radio-orient-88-3-fm/
+/radio/moldova/muz-fm-moldova/
+/radio/new-zealand/radioactive-fm-88-6fm/
+/radio/nicaragua/cawtv/
+/radio/russia/radio-record-trancehouse/
+/radio/saudi-arabia/universal-health-radio/
+/radio/slovakia/radio-suita/
+/radio/south-africa/mfm/
+/radio/sweden/hackerspace-radio/
+/radio/vietnam/tnt-atlanta-radio/
+/radio/zambia/smooth-90-1fm/
