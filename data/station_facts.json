@@ -1,6 +1,13 @@
 {
  "_comment": "Broadcast frequencies from each station's own site, its owner's, or its country's official register, checked by hand (tools/seo.py load_facts). key: Radio Browser uuid, or a hand-picked station's id. city: the city that frequency is for. A station without a published frequency isn't here: never guess one.",
  "stations": {
+  "radio-702": {
+   "name": "702",
+   "frequency": "92.7 FM",
+   "city": "Johannesburg",
+   "source": "https://www.gov.za/news/icasa-grants-radio-702-frequencies-27-mar-2006",
+   "checked": "2026-12-17"
+  },
   "2b3e3298-f129-440a-853e-0b3876be1d68": {
    "name": "ADN Radio",
    "frequency": "91.7 FM",
@@ -56,12 +63,26 @@
    "source": "https://static.ofcom.org.uk/static/radiolicensing/html/radio-stations/analogue/an000001ba4classicfm.htm",
    "checked": "2026-12-17"
   },
+  "00526b4f-47a3-432d-baca-f914c1273f0b": {
+   "name": "Cope Madrid FM",
+   "frequency": "106.3 FM",
+   "source": "https://www.cope.es/emisoras",
+   "checked": "2026-12-17",
+   "city": "Madrid"
+  },
   "935f5161-7201-4e08-8d2a-ddb826e8ba28": {
    "name": "Diwan FM",
    "frequency": "91.2 FM",
    "city": "Sfax",
    "source": "https://diwanfm.net/",
    "checked": "2026-12-17"
+  },
+  "9618310a-0601-11e8-ae97-52543be04c81": {
+   "name": "ECR - East Coast Radio -KwaZulu Natal",
+   "frequency": "94 FM",
+   "source": "https://ecr.co.za/shows/how-to-listen",
+   "checked": "2026-12-17",
+   "city": "Durban"
   },
   "1746e2b4-6382-4f8f-aa62-e027813d2516": {
    "name": "Europa FM",
@@ -76,6 +97,20 @@
    "city": "Paris",
    "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios/france-info",
    "checked": "2026-12-17"
+  },
+  "france-inter": {
+   "name": "France Inter",
+   "frequency": "87.8 FM",
+   "source": "https://www.arcom.fr/assistance/faq/radio",
+   "checked": "2026-12-17",
+   "city": "Paris"
+  },
+  "36eda7e3-abdb-419e-9c6f-8c69398c88bf": {
+   "name": "Inooro FM",
+   "frequency": "98.9 FM",
+   "source": "https://citizen.digital/article/pomp-and-colour-as-inooro-fm-celebrates-23rd-anniversary-n386895",
+   "checked": "2026-12-17",
+   "city": "Nairobi"
   },
   "javeriana-estereo": {
    "name": "Javeriana Estéreo",
@@ -111,6 +146,13 @@
    "city": "İstanbul",
    "source": "https://kalpfm.com/",
    "checked": "2026-12-17"
+  },
+  "6f865173-8dc8-48e7-bbb8-c30a0261c074": {
+   "name": "Kiss FM España",
+   "frequency": "102.7 FM",
+   "source": "https://www.kissfm.es/emisoras/",
+   "checked": "2026-12-17",
+   "city": "Madrid"
   },
   "kral-fm": {
    "name": "Kral FM",
@@ -203,6 +245,13 @@
    "source": "https://www.mosaiquefm.net/fr/actualite-mosaique-fm-tunisie/19305/mosaique-fm-est-sur-tout-le-territoire-vous-l-avez-capte",
    "checked": "2026-12-17"
   },
+  "48acbf47-f731-4c22-91b2-385d2fbb76c9": {
+   "name": "MR1 - Kossuth Rádió",
+   "frequency": "107.8 FM",
+   "source": "https://english.nmhh.hu/article/185578/Technical_data_of_UHFFM_national_public_service_radio_broadcasting_transmitters",
+   "checked": "2026-12-17",
+   "city": "Budapest"
+  },
   "medi-1-radio": {
    "name": "Médi 1 Radio",
    "frequency": "95.3 FM",
@@ -259,6 +308,13 @@
    "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
    "checked": "2026-12-17"
   },
+  "c8bc598e-5783-4e43-9aaa-6ae4153b490d": {
+   "name": "Radijo stotis M-1",
+   "frequency": "106.8 FM",
+   "source": "https://m-1.15min.lt/",
+   "checked": "2026-12-17",
+   "city": "Vilnius"
+  },
   "radio-beethoven": {
    "name": "Radio Beethoven",
    "frequency": "97.7 FM",
@@ -280,12 +336,32 @@
    "source": "https://www.exitosanoticias.pe/codigo-de-etica-mtc-2021",
    "checked": "2026-12-17"
   },
+  "46e6c158-0a8f-459a-8416-ec97e3c49d02": {
+   "name": "Radio Garuda",
+   "frequency": "105.7 FM",
+   "source": "https://rtv-garudasuriname.com/",
+   "checked": "2026-12-17"
+  },
+  "91828462-6d40-4ca4-b71a-a0d3246e65a3": {
+   "name": "Radio Hauraki",
+   "frequency": "99 FM",
+   "source": "https://www.hauraki.co.nz/listen/listen-live-frequencies/",
+   "checked": "2026-12-17",
+   "city": "Auckland"
+  },
   "6972ced7-6ab8-4f15-8a26-d02a758fb15e": {
    "name": "RADIO KISS",
    "frequency": "98.1 FM",
    "city": "Prague",
    "source": "https://www.kiss.cz/frekvence/",
    "checked": "2026-12-17"
+  },
+  "42dad1c8-cbd2-4fea-85da-451f8da17bfd": {
+   "name": "Radio M plus",
+   "frequency": "106.2 FM",
+   "source": "https://radiom.ba/",
+   "checked": "2026-12-17",
+   "city": "Sarajevo"
   },
   "03c2c0cb-0f42-411c-bfd3-51d74da92609": {
    "name": "Radio Marca",
@@ -378,6 +454,13 @@
    "source": "https://www.rds.it/frequenze/lazio",
    "checked": "2026-12-17"
   },
+  "e46649e5-adff-42fb-b991-74d3de402576": {
+   "name": "ROCK FM",
+   "frequency": "101.7 FM",
+   "source": "https://www.rockfm.fm/emisoras",
+   "checked": "2026-12-17",
+   "city": "Madrid"
+  },
   "2da259ce-c76a-4996-8a89-23f200f6ac1c": {
    "name": "RTHK radio 2",
    "frequency": "94.8 FM",
@@ -391,6 +474,13 @@
    "city": "Paris",
    "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios/rtl",
    "checked": "2026-12-17"
+  },
+  "eac6a047-c06e-42bf-a504-09ace8f810a3": {
+   "name": "Rádio BLANÍK",
+   "frequency": "87.8 FM",
+   "source": "https://radioblanik.cz/jak-poslouchat-radio",
+   "checked": "2026-12-17",
+   "city": "Praha"
   },
   "show-radyo": {
    "name": "Show Radyo",
@@ -426,6 +516,13 @@
    "city": "Johannesburg",
    "source": "https://www.gov.za/news/icasa-grants-radio-702-frequencies-27-mar-2006",
    "checked": "2026-12-17"
+  },
+  "55274882-6130-4c33-bb2b-72012215dca1": {
+   "name": "The Sound",
+   "frequency": "93.8 FM",
+   "source": "https://www.rova.nz/radio/the-sound",
+   "checked": "2026-12-17",
+   "city": "Auckland"
   },
   "triple-j": {
    "name": "triple j",
@@ -482,6 +579,13 @@
    "city": "İstanbul",
    "source": "https://karnaval.com/frekanslar",
    "checked": "2026-12-17"
+  },
+  "561665cf-3adf-41b5-b94b-1e9d8d534bdf": {
+   "name": "რადიო სივრცე (Radio Sivrce)",
+   "frequency": "98.5 FM",
+   "source": "https://spnews.io/ka/about",
+   "checked": "2026-12-17",
+   "city": "Tbilisi"
   }
  }
 }
