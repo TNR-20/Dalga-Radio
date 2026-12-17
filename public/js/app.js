@@ -980,8 +980,8 @@ async function runWorldSearch() {
   s.results = [...list(0), ...reordered, ...list(2), ...list(3)].filter(once).slice(0, 60);
   s.loading = false;
   renderList();
-  // how the search went, never what was typed
-  trackSettled('station_search', { search_country: country || 'none', search_results: s.results.length + (s.inPlace?.length || 0) });
+  // how the search went, never what was typed (not a city page's own search: the visitor didn't type it)
+  if (s.q !== ROUTE.q) trackSettled('station_search', { search_country: country || 'none', search_results: s.results.length + (s.inPlace?.length || 0) });
 }
 
 /** The search field is always on screen: "open" focuses it, closing clears it. */
@@ -1207,16 +1207,26 @@ async function recoverFavorites() {
   }
 }
 
-// ---- a genre's page (route.cat): once its shelf is in, the page glides down to it, the genre the visitor clicked
-// for (the user, 2026-12-17: "Türkiye türkü radyoları" should open on the türkü records, not on the player). Not once
-// they've scrolled or picked another shelf. A record from it starts in the player, which the page glides back up to.
+// ---- a genre's page (route.cat) or a city's (route.q): once the lists are in, the page shows what the visitor
+// clicked for and glides down to it (the user, 2026-12-17: "Türkiye türkü radyoları" should open on the türkü records,
+// "İstanbul radyoları" on İstanbul's, not on the player). A genre opens its shelf; a city is typed into the search,
+// which finds stations by city. Not once they've scrolled or picked something else. A record from it starts in the
+// player, which the page glides back up to.
 function snapToShelf() {
-  if (!ROUTE.cat) return;
-  let tries = 0;
+  if (!ROUTE.cat && !ROUTE.q) return;
+  let tries = 0, typed = false;
   (function wait() {
-    if (window.scrollY > 40 || state.cat !== ROUTE.cat) return;
+    if (window.scrollY > 40 || (ROUTE.cat && state.cat !== ROUTE.cat) || (typed && state.search.q !== ROUTE.q)) return;
     if (!document.querySelector('#list .rec')) { if (++tries < 60) setTimeout(wait, 150); return; }
-    const to = $('#cats').hidden ? $('#list') : $('#cats');
+    if (ROUTE.q && !typed) {   // typed once the country's list is in, so the search finds its stations
+      const input = $('#searchInput');
+      input.value = ROUTE.q;
+      input.dispatchEvent(new Event('input'));
+      typed = true;
+      setTimeout(wait, 300);
+      return;
+    }
+    const to = ROUTE.q ? $('#searchInput') : $('#cats').hidden ? $('#list') : $('#cats');
     window.scrollTo({ top: to.getBoundingClientRect().top + window.scrollY - 12, behavior: glide() });
   })();
 }
