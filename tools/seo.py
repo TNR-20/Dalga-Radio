@@ -64,6 +64,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 import server  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import about_pages  # noqa: E402
 import translit  # noqa: E402
 
 SITE_NAME = "Dalga Playful Radio"
@@ -2370,6 +2372,12 @@ DOCS = {
 <p><a class="about-more" href="{index}">Ülkelere göre radyolar ›</a></p>""",
     },
 }
+# the About page in more languages (tools/about_pages.py): the languages most of the site's visitors read. They link to
+# the English privacy policy, and say so; their header and footer words are in T.
+ABOUT_PATH.update(about_pages.PATHS)
+DOCS.update(about_pages.PAGES)
+for _lang, _words in about_pages.WORDS.items():
+    T[_lang].update(_words)
 
 OTHER_LANGS = "es pt sv ar fr de it nl ja ko zh ru uk pl el id vi hi fa az".split()   # all under /<lang>/radio/
 NON_LATIN = {"ar", "fa", "hi", "ru", "uk", "el", "ja", "ko", "zh"}   # languages not written in Latin letters
@@ -2579,6 +2587,16 @@ def ui_strings(lang):
         if lang != "en":
             _UI[lang] = {**_UI[lang], **read(os.path.join("lang", f"{lang}.js"), "export default {", "\n};")}
     return _UI[lang]
+
+
+def foot_links(page, lang):
+    """The footer's About and Privacy links in the page's language (data-href-<lang> in index.html, which app.js
+    renderFootLinks follows when the language changes): a Spanish page linked crawlers to the English About page."""
+    def one(m):
+        tag = m.group(0)
+        own = re.search(rf'\bdata-href-{lang}="([^"]*)"', tag)
+        return re.sub(r'\bhref="[^"]*"', f'href="{own.group(1)}"', tag, count=1) if own else tag
+    return re.sub(r'<a href="[^"]*"[^>]*\bdata-href-en="[^"]*"[^>]*>', one, page)
 
 
 def localize_ui(page, lang):
@@ -3556,7 +3574,7 @@ def doc_body(page, inner, lang):
     assert found == 1
     start, end = page.index("</header>") + len("</header>"), page.index("</body>")
     foot = (f'<footer class="foot"><a href="{ABOUT_PATH[lang]}">{esc(L["about_link"])}</a> · '
-            f'<a href="{PRIVACY_PATH[lang]}">{esc(L["privacy_link"])}</a> · <a href="{home}">dalgaradio.com</a></footer>')
+            f'<a href="{PRIVACY_PATH.get(lang, PRIVACY_PATH["en"])}">{esc(L["privacy_link"])}</a> · <a href="{home}">dalgaradio.com</a></footer>')
     return (page[:start] + f'\n\n  <main class="about doc" aria-labelledby="aboutTitle">\n{inner}\n  </main>\n\n  {foot}\n</div>\n'
             '<script type="module" src="js/doc.js"></script>\n' + page[end:])
 
@@ -3670,6 +3688,10 @@ class Writer:
         self.paths = set()   # every address that is a page
         self.hashes = {}     # address -> hash of what search engines read there (for the sitemap's lastmod)
         self.localized = {}  # lang -> the template in that language (localize_ui)
+        for lang, path in ABOUT_PATH.items():   # the footer's About link knows every language's page (foot_links)
+            assert f'data-href-{lang}="{path.lstrip("/")}"' in template, f"index.html's About link lacks {lang}: {path}"
+        for lang, path in PRIVACY_PATH.items():
+            assert f'data-href-{lang}="{path.lstrip("/")}"' in template, f"index.html's Privacy link lacks {lang}: {path}"
 
     def page(self, path, *, lang, title, desc, about_html, alternates=None, route=None, ld=(), h1=None, line=None,
              robots=None, file=None, sitemap=True, ads=True, doc=False, flags=(), card=None, stable=None, hash_ld=True):
@@ -3680,7 +3702,7 @@ class Writer:
                               else [title, desc, h1, about_html, list(ld), alternates], ensure_ascii=False, sort_keys=True)
             self.hashes[path] = hashlib.sha256(text.encode()).hexdigest()[:12]
         if lang not in self.localized:
-            self.localized[lang] = localize_ui(self.template, lang)
+            self.localized[lang] = foot_links(localize_ui(self.template, lang), lang)
         page = self.localized[lang]
         # flags: what the app will show at once, so css/pixel.css keeps the room for it (data-station, data-guide, ...)
         rtl = ' dir="rtl"' if T[lang].get("rtl") else ""   # Arabic: the app sets it too, but only once it runs
@@ -4251,15 +4273,17 @@ def write(out, site, handpicked, limit=None):
     mail = f'<!--email_off--><a href="mailto:{CONTACT}">{CONTACT}</a><!--/email_off-->'
     for lang, D in DOCS.items():
         def fill(text, lang=lang):
-            for key, value in {"{mail}": mail, "{date}": POLICY_DATE[lang], "{n}": str(n),
-                               "{privacy}": PRIVACY_PATH[lang], "{index}": index_path(lang)}.items():
+            for key, value in {"{mail}": mail, "{date}": POLICY_DATE.get(lang, ""), "{n}": str(n),
+                               "{privacy}": PRIVACY_PATH.get(lang, PRIVACY_PATH["en"]), "{index}": index_path(lang)}.items():
                 text = text.replace(key, value)
             return text
-        w.page(PRIVACY_PATH[lang], lang=lang, title=D["privacy_title"], desc=longest([D["privacy_desc"]]),
-               about_html=fill(D["privacy"]), alternates=PRIVACY_PATH, doc=True)
+        if lang in PRIVACY_PATH:
+            w.page(PRIVACY_PATH[lang], lang=lang, title=D["privacy_title"], desc=longest([D["privacy_desc"]]),
+                   about_html=fill(D["privacy"]), alternates=PRIVACY_PATH, doc=True)
+            pages += 1
         w.page(ABOUT_PATH[lang], lang=lang, title=D["about_title"], desc=longest([fill(D["about_desc"])]),
                about_html=fill(D["about"]), alternates=ABOUT_PATH, doc=True)
-        pages += 2
+        pages += 1
 
     # ---- what this build published, for the next one, and redirects for the addresses that are gone
     gone = gone_pages(prev, gone, model, w.paths, unchecked)

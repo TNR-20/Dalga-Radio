@@ -1737,12 +1737,11 @@ function fillIcons(root = document) {
   for (const el of root.querySelectorAll('[data-icon]')) el.innerHTML = icon(el.dataset.icon, Number(el.dataset.size) || 18);
 }
 
-/** The footer's About and Privacy pages exist in English and Turkish: Turkish speakers get theirs. */
+/** The footer's About page in the listener's language where there is one (data-href-<lang>; tools/seo.py ABOUT_PATH),
+ *  the privacy policy in Turkish or English. */
 function renderFootLinks() {
-  for (const a of document.querySelectorAll('[data-href-tr]')) {
-    a.dataset.hrefEn ??= a.getAttribute('href');
-    a.setAttribute('href', getLang() === 'tr' ? a.dataset.hrefTr : a.dataset.hrefEn);
-  }
+  const key = 'href' + getLang()[0].toUpperCase() + getLang().slice(1);
+  for (const a of document.querySelectorAll('[data-href-en]')) a.setAttribute('href', a.dataset[key] || a.dataset.hrefEn);
 }
 
 function renderAll() {
