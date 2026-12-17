@@ -4,7 +4,7 @@ import { Player } from './player.js';
 import * as backend from './backend.js';
 import { icon, discSVG, catDisc, genreOf, LABELS } from './icons.js';
 import { fold, matches, countryIndex, readQuery } from './find.js';
-import { CATS, categoryOf } from './shelves.js';
+import { CATS, categoryOf as shelfOf } from './shelves.js';
 import { track, trackSettled } from './stats.js';
 
 // ------------------------------------------------------------------ helpers
@@ -329,7 +329,11 @@ function renderCats() {
   const base = listFor(state.tab);
   const counts = {};
   for (const s of base) counts[categoryOf(s)] = (counts[categoryOf(s)] || 0) + 1;
-  if (state.cat !== 'all' && !counts[state.cat] && base.length) state.cat = 'all';   // (not while the list is still loading)
+  // (not while the list is still loading: a country's few hand-picked stations come first, and a genre page's shelf
+  // was lost to "All" before the rest arrived, as on /radio/greece/genre/jazz/)
+  const place = activePlace(), atlas = place && place !== 'picks' ? state.atlas.get(place) : null;
+  const loading = Boolean(place && place !== 'picks' && (!atlas || atlas.loading));
+  if (state.cat !== 'all' && !counts[state.cat] && base.length && !loading) state.cat = 'all';
   const cats = CATS.filter(c => counts[c.id]);
   bar.hidden = cats.length < 2 || (state.search.open && !!state.search.q.trim());
   if (bar.hidden) return;
@@ -468,6 +472,10 @@ function choosePlace(place, { pin = false } = {}) {
 /** A genre page's own stations (route.shelf): directory stations come whole, hand-picked ones by id. */
 const routeShelf = () => (Array.isArray(ROUTE.shelf) ? ROUTE.shelf : [])
   .map(s => state.byId.get(s?.id) || (s?.stream && String(s.id).startsWith('rb-') ? s : null)).filter(Boolean);
+/** The shelf a station goes on (shelves.js), but a genre page's own stations go on that genre's shelf: the page names
+ *  them, so that's where the visitor looks ("Instrumental Jazz" would go to Chill by its tags, on the jazz page). */
+const PAGE_SHELF = new Set(ROUTE.cat && Array.isArray(ROUTE.shelf) ? ROUTE.shelf.map(s => s?.id) : []);
+const categoryOf = st => (PAGE_SHELF.has(st.id) ? ROUTE.cat : shelfOf(st));
 
 /** Fetch a country's (or the world's) most listened stations; `more` fetches the next page. */
 async function loadPlace(place, more = false) {
@@ -488,7 +496,7 @@ async function loadPlace(place, more = false) {
     // a genre's page: its own stations (route.shelf, the ones its search result names) first on the world's list, so
     // its shelf opens on them. The world's most listened alone has few of most genres (jazz: three classical stations
     // and a pop one, what searchers see, 2026-12-17)
-    const first = place === 'top' && !atlas.stations && ROUTE.world ? routeShelf() : [];
+    const first = !atlas.stations && ((place === 'top' && ROUTE.world) || (place === ROUTE.country && ROUTE.cat)) ? routeShelf() : [];
     const seen = new Set([...(atlas.stations || []), ...first].map(s => s.id));
     atlas.stations = [...(atlas.stations || []), ...first, ...data.stations.filter(s => !seen.has(s.id))];
     atlas.next = data.next;
@@ -596,7 +604,8 @@ function renderSearch() {
   const s = state.search;
   const q = s.q.trim();
   const { country, rest, restText, suggest } = readQuery(q, searchCountries());
-  const onlyCountry = country && !rest;
+  const city = cityScope(q);
+  const onlyCountry = country && !rest && !city;
   const shown = [];
   const fresh = items => {
     const twin = twinOf(shown, { exact: true });
@@ -607,7 +616,7 @@ function renderSearch() {
   };
   let html = '';
   // countries half-typed in the search ("germ", "jap"): a way straight to their stations
-  if (suggest.length && !country) {
+  if (suggest.length && !country && !city) {
     const codes = [...suggest].sort((a, b) => countryCount(b) - countryCount(a)).slice(0, 6);
     html += `<section class="shelf"><div class="shelf-head">${shelfDot('world')}<h2 class="shelf-title">${esc(t('searchCountries'))}</h2></div>
       <div class="places search-places">${codes.map(placeChip).join('')}</div></section>`;
@@ -617,12 +626,16 @@ function renderSearch() {
     const items = fresh(placeList(country));
     if (items.length) html += shelfHtml({ title: countryName(country), place: country, count: countryCount(country) }, items, { truncate: true });
     else if (!atlas || atlas.loading) html += `<p class="loading-row">${esc(t('loadingStations'))}…</p>`;
-  } else if (country) {   // "rock germany": rock in Germany
+  } else if (country && !city) {   // "rock germany": rock in Germany
     const own = state.stations.filter(st => st.country === country && matches(stationText(st), rest));
     const items = fresh([...own, ...(s.place === country && s.rest === rest ? s.inPlace || [] : [])]);
     if (items.length) html += shelfHtml({ title: `${countryName(country)} · ${restText}`, place: country }, items);
+  } else if (city) {   // a city's page: the city's stations, in its country (cityScope); the page's own first
+    const own = state.stations.filter(st => st.country === city && matches(stationText(st), q));
+    const items = fresh([...routeShelf(), ...own, ...(s.place === city && s.rest === q ? s.inPlace || [] : [])]);
+    if (items.length) html += shelfHtml({ title: `${q} · ${countryName(city)}`, place: city }, items);
   }
-  if (!onlyCountry) {   // hand-picked and saved stations
+  if (!onlyCountry && !city) {   // hand-picked and saved stations
     const pool = [...state.stations, ...Object.values(state.extra).filter(st => !state.byId.has(st.id))];
     const local = fresh(pool.filter(st => matches(stationText(st), q)));
     // all hand-picked (a first visit, a city's page): "Dalga picks", not "In your lists" (they have none yet)
@@ -947,6 +960,10 @@ async function fetchOnAir() {
   } catch (err) { console.warn(err); }
 }
 
+/** A city's page (route.q in route.country) searches the city in that country: Santa Fe, Argentina, not Santa Fe,
+ *  New Mexico (what searchers see, 2026-12-17). Only while the search is still the page's own words. */
+const cityScope = q => (ROUTE.q && isCountry(ROUTE.country) && q === String(ROUTE.q).trim() ? ROUTE.country : null);
+
 // words that are in a great many station names: the rarest word of a query finds more of what was meant
 const COMMON = new Set(['radio', 'radyo', 'fm', 'am', 'the', 'station', 'music', 'muzik', 'online', 'live', 'web', 'hits']);
 
@@ -959,9 +976,10 @@ async function runWorldSearch() {
   const seq = ++s.seq;
   if (fold(q).length < 2) { s.results = s.inPlace = null; s.loading = false; renderList(); return; }
   const { country, rest } = readQuery(q, searchCountries());
+  const city = cityScope(q);
   s.loading = true;
   renderList();
-  if (country && !rest) {   // only a country: its own list is the answer (names with "usa" in them are not)
+  if (country && !rest && !city) {   // only a country: its own list is the answer (names with "usa" in them are not)
     loadPlace(country);
     s.results = []; s.inPlace = null; s.loading = false;
     renderList();
@@ -970,7 +988,10 @@ async function runWorldSearch() {
   }
   const words = fold(q).split(' ');
   const key = words.filter(w => !COMMON.has(w)).reduce((a, b) => (b.length > a.length ? b : a), '');
-  const ask = params => backend.search({ limit: '30', ...params });
+  // each question gets 12 seconds: one that hangs doesn't keep the others' answers from ever showing (Radio Browser
+  // takes 6-8 seconds for some searches by region, so not less)
+  const ask = params => Promise.race([backend.search({ limit: '30', ...params }),
+    new Promise((_, no) => setTimeout(no, 12000, new Error('search timed out')))]);
   const got = await Promise.allSettled([
     ask({ name: q }),
     words.length > 1 && key.length >= 2 ? ask({ name: key, limit: '100' }) : null,
@@ -978,16 +999,22 @@ async function runWorldSearch() {
     ask({ tag: q }),
     country && rest ? ask({ countrycode: country, name: rest }) : null,
     country && rest ? ask({ countrycode: country, tag: rest }) : null,
+    city ? ask({ countrycode: city, state: q, limit: '60' }) : null,
   ]);
   if (seq !== s.seq) return;
   const list = i => (got[i].status === 'fulfilled' && got[i].value?.stations) || [];
   const seen = new Set();
   const once = st => !seen.has(st.id) && seen.add(st.id);
-  s.place = country;
-  s.rest = rest;
-  s.inPlace = country && rest ? [...list(4), ...list(5)].filter(once) : null;
+  s.place = city || country;
+  s.rest = city ? q : rest;
   const reordered = list(1).filter(st => matches([st.name, st.city, ...(st.tags || [])].join(' '), q));
-  s.results = [...list(0), ...reordered, ...list(2), ...list(3)].filter(once).slice(0, 60);
+  if (city) {   // the city's stations, then the country's others with its name: one shelf, no world results
+    s.inPlace = [...list(6), ...[...list(0), ...reordered, ...list(2), ...list(3)].filter(st => st.country === city)].filter(once);
+    s.results = [];
+  } else {
+    s.inPlace = country && rest ? [...list(4), ...list(5)].filter(once) : null;
+    s.results = [...list(0), ...reordered, ...list(2), ...list(3)].filter(once).slice(0, 60);
+  }
   s.loading = false;
   renderList();
   // how the search went, never what was typed (not a city page's own search: the visitor didn't type it)
@@ -1224,8 +1251,10 @@ async function recoverFavorites() {
 // player, which the page glides back up to. A country's page (route.country alone) glides to its tabs, its name on
 // the first one: a search result naming TRT FM or KEXP opened on "Pick a record" with the stations below the first
 // screen (what searchers see, 2026-12-17).
+// "Radio by country" and "Radio by genre" (route.world alone) glide there too: to the World tab's countries and
+// genres, which is what their search results offer.
 function snapToShelf() {
-  if (!ROUTE.cat && !ROUTE.q && !ROUTE.country) return;
+  if (!ROUTE.cat && !ROUTE.q && !ROUTE.country && !ROUTE.world) return;
   let tries = 0, typed = false;
   (function wait() {
     if ((ROUTE.cat && state.cat !== ROUTE.cat) || (typed && state.search.q !== ROUTE.q)) return;   // they picked something else
@@ -1236,6 +1265,7 @@ function snapToShelf() {
       input.value = ROUTE.q;
       input.dispatchEvent(new Event('input'));
       typed = true;
+      tries = 0;   // and as long again for the search's answer
       setTimeout(wait, 300);
       return;
     }
@@ -1749,7 +1779,8 @@ async function boot() {
     else { state.tab = 'world'; state.place = routeCountry; }
   } else if (ROUTE.world) {
     state.tab = 'world';
-    if (!isCountry(state.place)) state.place = 'top';
+    // a genre's page is the world's genre (its stations are from everywhere): not the country browsed last time
+    if (!isCountry(state.place) || ROUTE.cat) state.place = 'top';
   }
   // a genre's page opens its shelf (route.cat: a CATS id), the genre the visitor came for
   if (ROUTE.cat && CATS.some(c => c.id === ROUTE.cat)) state.cat = ROUTE.cat;

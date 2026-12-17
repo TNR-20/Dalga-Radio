@@ -3256,6 +3256,7 @@ GENRE_DIR = {"tr": "tur", "es": "genero", "pt": "genero", "it": "genere", "pl": 
 # a region (Bayern, California, São Paulo): those get pages too, as people search for them. The page opens the
 # player's search on the city (route.q; app.js, snapToShelf).
 CITY_MIN, CITY_LIST = 8, 40
+CITY_SHELF = 24   # the first 24 come in the page, for its search to open on at once (route.shelf)
 CITY_DIR = {"tr": "sehir", "es": "ciudad", "pt": "cidade", "fr": "ville", "de": "stadt", "it": "citta", "nl": "stad",
             "sv": "stad", "pl": "miasto", "id": "kota", "vi": "thanh-pho", "az": "seher"}
 CITY_SKIP = {"england", "scotland", "wales", "northernireland"}   # a whole nation, not a city
@@ -3837,13 +3838,13 @@ def write(out, site, handpicked, limit=None):
                 s = page_of.get(st["uuid"])
                 near = genre_keys(st["name"], st.get("tags", []), COUNTRY_RULES, 1)
                 for key in genre_keys(st["name"], st.get("tags", []), COUNTRY_RULES):
-                    found.setdefault(key, []).append({"name": (s or {"st": st})["st"]["name"], "s": s, "uuid": st["uuid"],
+                    found.setdefault(key, []).append({"name": (s or {"st": st})["st"]["name"], "s": s, "uuid": st["uuid"], "st": st,
                                                       "city": st.get("city", ""), "rank": c["rank"].get(st["uuid"], 10 ** 6),
                                                       "close": key in near})
         for s in c["stations"]:   # hand-picked stations by their GENRE keys
             if s["pick"]:
                 for key in set(s["st"].get("genres", [])) & set(cg_keys):
-                    found.setdefault(key, []).append({"name": s["st"]["name"], "s": s, "uuid": None, "city": s["st"].get("city", ""),
+                    found.setdefault(key, []).append({"name": s["st"]["name"], "s": s, "uuid": None, "st": s["st"], "city": s["st"].get("city", ""),
                                                       "rank": c["rank"].get(s["row"].get("stationuuid"), 10 ** 6), "close": True})
         for key, items in found.items():
             def distinct(items):
@@ -3882,11 +3883,11 @@ def write(out, site, handpicked, limit=None):
         for st in server.rb_stations(rows[c["code"]], "atlas"):
             if page_worthy(st["name"]) and in_place(st["name"], c["code"]):
                 s = page_of.get(st["uuid"])
-                add(st.get("city"), {"name": (s or {"st": st})["st"]["name"], "s": s, "uuid": st["uuid"],
+                add(st.get("city"), {"name": (s or {"st": st})["st"]["name"], "s": s, "uuid": st["uuid"], "st": st,
                                      "rank": c["rank"].get(st["uuid"], 10 ** 6)})
         for s in c["stations"]:
             if s["pick"]:
-                add(s["st"].get("city"), {"name": s["st"]["name"], "s": s, "uuid": None,
+                add(s["st"].get("city"), {"name": s["st"]["name"], "s": s, "uuid": None, "st": s["st"],
                                           "rank": c["rank"].get(s["row"].get("stationuuid"), 10 ** 6)})
         for slug, items in found.items():
             once = {}
@@ -4176,8 +4177,12 @@ def write(out, site, handpicked, limit=None):
                    desc=longest([L["city_desc"].format(top=comma.join(top[:n]), city=name, country=country, vivo=vivo)
                                  for n in (3, 2, 1)], wide=wide),
                    about_html=about(inner), alternates=alts if len(alts) > 1 else None, ld=[crumbs_ld(crumb, w.site), item_list],
-                   # the player's search opens on the city, and the page glides down to it (app.js, snapToShelf)
-                   route={"country": code, "q": name, **({"lang": lang} if lang != "en" else {})},
+                   # the player's search opens on the city, and the page glides down to it (app.js, snapToShelf).
+                   # Its stations come with it (route.shelf): Radio Browser's search by region can take seconds, and
+                   # the page opened on an empty search while it did
+                   route={"country": code, "q": name,
+                          "shelf": [{"id": i["st"]["id"]} if i["uuid"] is None else i["st"] for i in items[:CITY_SHELF]],
+                          **({"lang": lang} if lang != "en" else {})},
                    stable=[sorted(i["name"] for i in items), sorted(alts.values()), [m[1] for m in more]], hash_ld=False)
             pages += 1
 
@@ -4217,7 +4222,10 @@ def write(out, site, handpicked, limit=None):
                    desc=longest([L["cg_desc"].format(top=comma.join(top[:n]), genre=word, Genre=cap(word, lang), country=country, vivo=vivo)
                                  for n in (3, 2, 1)], wide=wide),
                    about_html=about(inner), alternates=alts if len(alts) > 1 else None, ld=[crumbs_ld(crumb, w.site), item_list],
-                   route={"country": code, "cat": app_shelf(k, code), **({"lang": lang} if lang != "en" else {})},
+                   # its first stations first on that shelf, as on a genre's page (route.shelf; app.js, loadPlace)
+                   route={"country": code, "cat": app_shelf(k, code),
+                          "shelf": [{"id": i["st"]["id"]} if i["uuid"] is None else i["st"] for i in items[:SHELF_FIRST]],
+                          **({"lang": lang} if lang != "en" else {})},
                    stable=[sorted(i["name"] for i in items), sorted(alts.values()), [m[1] for m in more]], hash_ld=False)
             pages += 1
 

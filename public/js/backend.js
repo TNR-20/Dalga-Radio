@@ -26,8 +26,9 @@ export const isStatic = () => mode === 'static';
 const FILE_KINDS = new Set(['trt', 'ntv', 'bbc', 'wnyc']);
 const STATIC_TRACKS = new Set(['kexp', 'somafm', 'radiofrance', 'dublab']);
 
-async function getJSON(url) {
-  const res = await fetch(url, { headers: { Accept: 'application/json' } });
+async function getJSON(url, ms = 0) {
+  const signal = ms && AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined;
+  const res = await fetch(url, { headers: { Accept: 'application/json' }, signal });
   if (!res.ok) throw new Error(`${url} → ${res.status}`);
   return res.json();
 }
@@ -354,7 +355,9 @@ export async function countPlay(st) {
 async function rbGet(path, params) {
   let last;
   for (const server of await rbServers()) {
-    try { return await getJSON(`https://${server}${path}?${new URLSearchParams(params)}`); } catch (err) { last = err; }
+    // a server that doesn't answer is given 8 seconds, then the next one is asked: a city's page waited on one
+    // (Radio Browser's list has had a server down) and opened on an empty search
+    try { return await getJSON(`https://${server}${path}?${new URLSearchParams(params)}`, 8000); } catch (err) { last = err; }
   }
   throw last || new Error('Radio Browser unavailable');
 }

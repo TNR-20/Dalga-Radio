@@ -557,6 +557,9 @@ svg { display: block; flex: none; }
 .shelf-dot i { width: 18px; height: 18px; border-radius: 50%; background: var(--lb); box-shadow: inset 0 0 0 2px var(--lr, transparent); }
 .shelf-title { margin: 0; font: 400 22px/1.15 var(--f-display); }
 .shelf-count { font-size: 14px; color: var(--ink-2); white-space: nowrap; }
+/* where a long title's longest word, the count and "See all" don't fit a phone's row ("Fe & espiritualidad · 17
+   emisoras · Ver todas" pushed the page 4 px sideways), the count gives way first */
+.shelf-count { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .see-all {
   margin-left: auto;
   display: inline-flex;
