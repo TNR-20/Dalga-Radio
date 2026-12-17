@@ -3371,8 +3371,7 @@ class Writer:
         self.localized = {}  # lang -> the template in that language (localize_ui)
 
     def page(self, path, *, lang, title, desc, about_html, alternates=None, route=None, ld=(), h1=None,
-             robots=None, file=None, sitemap=True, ads=True, doc=False, flags=(), card=None, stable=None, hash_ld=True,
-             list_first=False):
+             robots=None, file=None, sitemap=True, ads=True, doc=False, flags=(), card=None, stable=None, hash_ld=True):
         if path:   # the page's own text, not the app around it (that changes with every release) nor the route's
             # stream addresses (some carry a token that changes daily). `stable`: what stands for the text where parts
             # of it change every build without saying anything new (a country's station count, today's order)
@@ -3447,7 +3446,7 @@ class Writer:
         if doc:
             page = doc_body(page, about_html, lang)
         else:
-            if ads and not list_first:   # (a list on top of the page gets no ad in it: ads stay beside and below)
+            if ads:
                 about_html = with_about_ad(about_html, lang)
                 # the rails hang beside the app (after it in the page), the shelf ads wait there until js/ads.js
                 # moves them between the shelves, and js/ads.js fills the boxes
@@ -3456,16 +3455,8 @@ class Writer:
                 main_js = '<script type="module" src="js/pixel/main.js"></script>'
                 assert main_js in page
                 page = page.replace(main_js, main_js + '\n<script type="module" src="js/ads.js"></script>', 1)
-            if list_first:
-                # a genre's page: its stations come first, above the player (the user, 2026-12-17: someone who
-                # clicked "Türkiye türkü radyoları" should land on the türkü stations, not scroll to them)
-                player = '  <section class="player" id="player"'
-                assert player in page
-                page = page.replace(player, about_html.replace('<section class="about"', '<section class="about about-first"', 1)
-                                    + player, 1)
-            else:
-                assert '<footer class="foot">' in page
-                page = page.replace('<footer class="foot">', about_html + '  <footer class="foot">', 1)
+            assert '<footer class="foot">' in page
+            page = page.replace('<footer class="foot">', about_html + '  <footer class="foot">', 1)
         target = file or os.path.join(self.out, *[p for p in path.split("/") if p], "index.html")
         os.makedirs(os.path.dirname(target), exist_ok=True)
         with open(target, "w", encoding="utf-8", newline="\n") as fh:
@@ -3790,7 +3781,8 @@ def write(out, site, handpicked, limit=None):
                    desc=longest([L["genre_desc"].format(top=comma.join(top[:n]), genre=word, Genre=cap(word, lang))
                                  for n in (3, 2, 1)], wide=wide),
                    about_html=about(inner), alternates=alts, ld=[crumbs_ld(crumb, w.site), item_list],
-                   route={"world": True, "cat": app_shelf(k), **({"lang": lang} if lang != "en" else {})}, list_first=True,
+                   # the player's shelves open on the genre, and the page glides down to them (app.js, snapToShelf)
+                   route={"world": True, "cat": app_shelf(k), **({"lang": lang} if lang != "en" else {})},
                    # its lastmod moves when its stations come or go, not with their daily order
                    stable=[sorted(on_page(c, s) for c, s in hubs[k])], hash_ld=False)
             pages += 1
@@ -3832,7 +3824,6 @@ def write(out, site, handpicked, limit=None):
                                  for n in (3, 2, 1)], wide=wide),
                    about_html=about(inner), alternates=alts if len(alts) > 1 else None, ld=[crumbs_ld(crumb, w.site), item_list],
                    route={"country": code, "cat": app_shelf(k, code), **({"lang": lang} if lang != "en" else {})},
-                   list_first=True,
                    stable=[sorted(i["name"] for i in items), sorted(alts.values()), [m[1] for m in more]], hash_ld=False)
             pages += 1
 

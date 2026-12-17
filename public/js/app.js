@@ -1204,6 +1204,20 @@ async function recoverFavorites() {
   }
 }
 
+// ---- a genre's page (route.cat): once its shelf is in, the page glides down to it, the genre the visitor clicked
+// for (the user, 2026-12-17: "Türkiye türkü radyoları" should open on the türkü records, not on the player). Not once
+// they've scrolled or picked another shelf. A record from it starts in the player, which the page glides back up to.
+function snapToShelf() {
+  if (!ROUTE.cat) return;
+  let tries = 0;
+  (function wait() {
+    if (window.scrollY > 40 || state.cat !== ROUTE.cat) return;
+    if (!document.querySelector('#list .rec')) { if (++tries < 60) setTimeout(wait, 150); return; }
+    const to = $('#cats').hidden ? $('#list') : $('#cats');
+    window.scrollTo({ top: to.getBoundingClientRect().top + window.scrollY - 12, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  })();
+}
+
 // ---- share: a link that opens and plays the station (?station=, LINKED above)
 
 /** The address that opens `st`: this page when it's the station's own; else its country's page (this one, or the one
@@ -1710,6 +1724,7 @@ async function boot() {
   if (last && !waiting) selectStation(last, { play: false });
   booted = true;
   renderAll();
+  snapToShelf();
   if (last && resumes && !waiting) resumeOnOpen();
   // a slow answer: the linked station (or, without one, the station from last time) once it comes, unless a
   // station was picked meanwhile
