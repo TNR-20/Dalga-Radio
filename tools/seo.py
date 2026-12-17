@@ -127,7 +127,7 @@ EN_TITLE = {"TR": "Turkey (Türkiye)"}   # and the name an English country page'
 # too; the ad unit ids live in public/js/ads.js.
 ADSENSE_CLIENT = "ca-pub-9236645995870114"
 CONTACT = "tanerapps20@gmail.com"   # shown on the privacy and about pages (the owner's choice)
-POLICY_DATE = {"en": "14 December 2026", "tr": "14 Aralık 2026"}
+POLICY_DATE = {"en": "17 December 2026", "tr": "17 Aralık 2026"}
 
 esc = lambda s: html.escape(str(s), quote=True)  # noqa: E731
 
@@ -2198,7 +2198,7 @@ DOCS = {
 <p>To play radio, your browser connects to other services directly. Like any website, each of them sees your IP address and basic browser details:</p>
 <ul>
 <li>The radio stations themselves: the sound comes straight from each station's own stream server or streaming provider.</li>
-<li><a href="https://www.radio-browser.info/" target="_blank" rel="noopener">Radio Browser</a>, the open station directory, for station lists and search.</li>
+<li><a href="https://www.radio-browser.info/" target="_blank" rel="noopener">Radio Browser</a>, the open station directory, for station lists and search, and to count a play when one of its stations starts (which station, nothing about you), as it asks every app to.</li>
 <li>Stations' public program guide and song title feeds (for example SomaFM, KEXP, NTS, Radio France and ABC), to show what's on.</li>
 <li>Cloudflare, which hosts dalgaradio.com and runs the small helpers that fetch station logos and some program guides. Cloudflare may keep short-lived logs for security and reliability.</li>
 <li>Google Fonts and jsDelivr, which deliver the site's fonts, country flags and a streaming library.</li>
@@ -2288,7 +2288,7 @@ DOCS = {
 <p>Radyo çalmak için tarayıcın başka hizmetlere doğrudan bağlanır. Her web sitesinde olduğu gibi, bunların her biri IP adresini ve temel tarayıcı bilgilerini görür:</p>
 <ul>
 <li>Radyo istasyonlarının kendisi: ses doğrudan her istasyonun kendi yayın sunucusundan ya da yayın sağlayıcısından gelir.</li>
-<li>İstasyon listeleri ve arama için açık istasyon rehberi <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">Radio Browser</a>.</li>
+<li>İstasyon listeleri ve arama için açık istasyon rehberi <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">Radio Browser</a>. Rehberdeki bir istasyon çalmaya başlayınca, rehberin her uygulamadan istediği gibi bu dinleme ona sayılır (hangi istasyon olduğu, senin hakkında bir şey değil).</li>
 <li>Şu an ne çaldığını göstermek için istasyonların herkese açık yayın akışı ve şarkı bilgisi kaynakları (örneğin SomaFM, KEXP, NTS, Radio France ve ABC).</li>
 <li>Cloudflare: dalgaradio.com'u barındırır, istasyon logolarını ve bazı yayın akışlarını getiren küçük yardımcıları çalıştırır. Güvenlik ve sorunsuz çalışma için kısa süreli kayıtlar tutabilir.</li>
 <li>Google Fonts ve jsDelivr: sitenin yazı tiplerini, ülke bayraklarını ve bir yayın kitaplığını sunar.</li>

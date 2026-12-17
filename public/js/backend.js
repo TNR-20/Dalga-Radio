@@ -340,6 +340,17 @@ function rbServers() {
   });
 }
 
+/** Tell Radio Browser that one of its stations started playing: its API asks every app to, so that its click counts
+ *  (the "most listened" order Dalga's lists and pages use too) follow what people listen to. It counts the station,
+ *  once a day per listener; nothing else is sent. Never in the way: a failure is ignored. */
+export async function countPlay(st) {
+  if (!st?.uuid) return;   // (hand-picked stations aren't Radio Browser's)
+  try {
+    const [server] = await rbServers();
+    await fetch(`https://${server}/json/url/${encodeURIComponent(st.uuid)}`, { mode: 'cors', credentials: 'omit', keepalive: true });
+  } catch {}
+}
+
 async function rbGet(path, params) {
   let last;
   for (const server of await rbServers()) {

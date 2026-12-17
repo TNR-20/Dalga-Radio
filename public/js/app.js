@@ -1415,7 +1415,11 @@ let counted = null;   // the station whose start was last counted, so pause and 
 player.addEventListener('state', e => {
   const playing = e.detail.state === 'playing';
   if (playing) tellLockScreen();   // first, so nothing below can keep it off the lock screen
-  if (playing && state.current && state.current.id !== counted) { counted = state.current.id; track('station_play', statsOf(state.current)); }
+  if (playing && state.current && state.current.id !== counted) {
+    counted = state.current.id;
+    track('station_play', statsOf(state.current));
+    backend.countPlay(state.current);   // Radio Browser's click count (its API asks apps to report plays)
+  }
   if ('mediaSession' in navigator) {
     navigator.mediaSession.playbackState = playing || e.detail.state === 'loading' ? 'playing' : 'paused';
   }

@@ -44,6 +44,7 @@ HOST = os.environ.get("HOST", "127.0.0.1")
 PORT = int(os.environ.get("PORT", "8080"))
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/130.0 Safari/537.36")
+RB_UA = "DalgaRadio/1.0 (+https://dalgaradio.com)"   # what Radio Browser's API asks apps to send: who is asking
 MAX_PROXY_STREAMS = 24
 
 pool = ThreadPoolExecutor(max_workers=16)
@@ -121,8 +122,8 @@ def get_bytes(url, timeout=12, headers=None):
         return resp.read()
 
 
-def get_json(url, timeout=12):
-    return json.loads(get_bytes(url, timeout, {"Accept": "application/json"}).decode("utf-8"))
+def get_json(url, timeout=12, headers=None):
+    return json.loads(get_bytes(url, timeout, {"Accept": "application/json", **(headers or {})}).decode("utf-8"))
 
 
 def ensure_public_host(host):
@@ -597,7 +598,7 @@ def rb_get(path, params):
     last = None
     for server in rb_servers():
         try:
-            return get_json(f"https://{server}{path}?{urlencode(params)}", timeout=10)
+            return get_json(f"https://{server}{path}?{urlencode(params)}", timeout=10, headers={"User-Agent": RB_UA})
         except Exception as exc:
             last = exc
     raise last or RuntimeError("radio-browser unavailable")
