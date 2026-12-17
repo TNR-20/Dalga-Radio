@@ -3713,6 +3713,29 @@ def card_for(site, path, name, sub, place, letters, version):
     return {**card, "url": f"{site}/og{path.rstrip('/')}.png?v={v}", "own": True}
 
 
+# ------------------------------------------------------------------ what a page's lastmod follows
+
+LASTMOD_HASH = "2:"   # marks the hashes of what search engines read on a page (Writer.page) made after 2026-12-17
+SAME = object()       # Writer.page's `was` when it is the page's `stable`
+
+
+def text_hash(value):
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
+
+
+def page_words(fragment):
+    """A piece of a page as its lastmod sees it: the words a reader gets and where its links go, not the markup around
+    them (classes, heading levels, landmarks, a link's target or rel), which releases change without the page saying
+    anything new. On 2026-12-17 the day's releases gave all 12,000 pages that day's date, while three in four of
+    Google's visits went to pages it already knew (Search Console's crawl stats) and 3,700 new ones waited."""
+    return [" ".join(html.unescape(re.sub(r"<[^>]+>", " ", fragment)).split()), re.findall(r'href="([^"]*)"', fragment)]
+
+
+def no_images(ld):
+    """Structured data without its images: a share card's address changes with the cards' drawing (card_version)."""
+    return [{k: v for k, v in item.items() if k != "image"} for item in ld]
+
+
 # ------------------------------------------------------------------ the page itself
 
 class Writer:
@@ -3728,13 +3751,21 @@ class Writer:
             assert f'data-href-{lang}="{path.lstrip("/")}"' in template, f"index.html's Privacy link lacks {lang}: {path}"
 
     def page(self, path, *, lang, title, desc, about_html, alternates=None, route=None, ld=(), h1=None, line=None,
-             robots=None, file=None, sitemap=True, ads=True, doc=False, flags=(), card=None, stable=None, hash_ld=True):
+             robots=None, file=None, sitemap=True, ads=True, doc=False, flags=(), card=None, stable=None, hash_ld=True,
+             was=SAME):
         if path:   # the page's own text, not the app around it (that changes with every release) nor the route's
             # stream addresses (some carry a token that changes daily). `stable`: what stands for the text where parts
-            # of it change every build without saying anything new (a country's station count, today's order)
-            text = json.dumps([title, h1, list(ld) if hash_ld else None, alternates, stable] if stable is not None
-                              else [title, desc, h1, about_html, list(ld), alternates], ensure_ascii=False, sort_keys=True)
-            self.hashes[path] = hashlib.sha256(text.encode()).hexdigest()[:12]
+            # of it change every build without saying anything new (a country's station count, today's order, the
+            # words every station page shares). Words and links only (page_words), and no share card addresses
+            # (no_images): a release that changes markup or the cards' drawing says nothing new on any page
+            marks = no_images(ld) if hash_ld else None
+            text = [title, h1, marks, alternates, stable] if stable is not None else [title, desc, h1, page_words(about_html), marks, alternates]
+            # the hash until 2026-12-17 (markup and card addresses counted), only so that moving to the new one
+            # moves no page's date (write(), unchanged); `was`: a page's `stable` then, where it differed (None: none)
+            was = stable if was is SAME else was
+            before = ([title, h1, list(ld) if hash_ld else None, alternates, was] if was is not None
+                      else [title, desc, h1, about_html, list(ld), alternates])
+            self.hashes[path] = (LASTMOD_HASH + text_hash(text), text_hash(before))
         if lang not in self.localized:
             self.localized[lang] = foot_links(localize_ui(self.template, lang), lang)
         page = self.localized[lang]
@@ -3992,9 +4023,12 @@ def write(out, site, handpicked, limit=None):
                  + link_list([(c["name"][lang], country_link(c, lang), f'{c["count"]:,}'.replace(",", L["thousands"]))
                               for c in by_alpha[lang]], "links links-cols")
                  + "\n" + lang_links(lang, indexes))
-        w.page(indexes[lang], lang=lang, title=L["index_title"].format(n=n), desc=longest([L["index_desc"].format(n=n)], wide=L.get("wide", False)),
+        index_desc = longest([L["index_desc"].format(n=n)], wide=L.get("wide", False))
+        w.page(indexes[lang], lang=lang, title=L["index_title"].format(n=n), desc=index_desc,
                about_html=about(inner), alternates=indexes, ld=[crumbs_ld(trail, w.site)],
-               route={"world": True, **({"lang": lang} if lang != "en" else {})})
+               route={"world": True, **({"lang": lang} if lang != "en" else {})},
+               # its lastmod moves when a country comes or goes, not with each country's daily station count
+               stable=[index_desc, [(c["name"][lang], country_link(c, lang)) for c in by_alpha[lang]]], was=None)
         pages += 1
 
     # ---- each country, each station
@@ -4177,7 +4211,11 @@ def write(out, site, handpicked, limit=None):
                        flags=["station"] + (["guide", "small"] if guide else ["small"] if song else []),
                        route={"station": route_st, **({"lang": lang} if lang != "en" else {})},
                        card={**card, "own": card_lang == lang},
-                       stable=[desc, head + dl(facts + ([site_fact] if site_fact else [])) + rest])
+                       # its lastmod moves when what it says about the station does (title, facts, line, links), not
+                       # with the words every station page shares (labels, "press play", the badge) nor daily facts
+                       stable=[tagline, guide, song, [page_words(v) for _, v in facts + ([site_fact] if site_fact else [])],
+                               [link(o) for o in alike], more],
+                       was=[desc, head + dl(facts + ([site_fact] if site_fact else [])) + rest])
                 pages += 1
 
     # ---- genres: the list, and a page for each
@@ -4347,8 +4385,14 @@ def write(out, site, handpicked, limit=None):
     # the day each page's text last changed (the sitemap's lastmod): kept from the last build while the text is the same
     today = time.strftime("%Y-%m-%d", time.gmtime())
     in_sitemap = {url[len(w.site):] for url in w.urls}
-    now_fresh = sorted(path for path, h in w.hashes.items() if path in in_sitemap and changed.get(path, [None])[0] != h)
-    changed = {path: (changed[path] if changed.get(path, [None])[0] == h else [h, today]) for path, h in w.hashes.items()}
+
+    def unchanged(path, now, before):
+        """The same text as the last build's: the same hash, or (a hash of the kind before LASTMOD_HASH, read from
+        the live site once) the same as that kind would be now."""
+        held = changed.get(path, [None])[0]
+        return held == now or (held is not None and not held.startswith(LASTMOD_HASH) and held == before)
+    now_fresh = sorted(path for path, (h, b) in w.hashes.items() if path in in_sitemap and not unchanged(path, h, b))
+    changed = {path: [h, changed[path][1] if unchanged(path, h, b) else today] for path, (h, b) in w.hashes.items()}
     with open(os.path.join(out, *STATE_PATH), "w", encoding="utf-8", newline="\n") as fh:
         json.dump({"updated": int(time.time()), "countries": state, "gone": gone, "changed": changed, "fresh": now_fresh},
                   fh, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
