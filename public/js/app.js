@@ -326,7 +326,7 @@ function renderCats() {
   const base = listFor(state.tab);
   const counts = {};
   for (const s of base) counts[categoryOf(s)] = (counts[categoryOf(s)] || 0) + 1;
-  if (state.cat !== 'all' && !counts[state.cat]) state.cat = 'all';
+  if (state.cat !== 'all' && !counts[state.cat] && base.length) state.cat = 'all';   // (not while the list is still loading)
   const cats = CATS.filter(c => counts[c.id]);
   bar.hidden = cats.length < 2 || (state.search.open && !!state.search.q.trim());
   if (bar.hidden) return;
@@ -1696,7 +1696,8 @@ async function boot() {
   const waiting = Boolean(LINKED_UUID && !linked);   // Radio Browser hasn't said yet which station the link is
   const routed = linked || (ROUTE.station && (state.byId.get(ROUTE.station.id) || (ROUTE.station.stream ? ROUTE.station : null)));
   if (routed) last = routed;
-  const routeCountry = isCountry(ROUTE.country) ? ROUTE.country : routed && isCountry(routed.country) ? routed.country : null;
+  // (a world genre page's station is from anywhere: its shelves stay on the world)
+  const routeCountry = isCountry(ROUTE.country) ? ROUTE.country : !ROUTE.world && routed && isCountry(routed.country) ? routed.country : null;
   if (routeCountry) {
     if (routeCountry === state.home) state.tab = 'home';
     else { state.tab = 'world'; state.place = routeCountry; }
@@ -1704,6 +1705,8 @@ async function boot() {
     state.tab = 'world';
     if (!isCountry(state.place)) state.place = 'top';
   }
+  // a genre's page opens its shelf (route.cat: a CATS id), the genre the visitor came for
+  if (ROUTE.cat && CATS.some(c => c.id === ROUTE.cat)) state.cat = ROUTE.cat;
   if (last && !waiting) selectStation(last, { play: false });
   booted = true;
   renderAll();

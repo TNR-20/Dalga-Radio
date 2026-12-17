@@ -91,6 +91,24 @@ INDEXNOW_MAX = 10000     # addresses a submission takes at most
 GONE_DAYS = 400          # how long an address that is gone keeps its redirect
 GONE_MAX = 1900          # and how many at most (Cloudflare Pages takes 2,000 lines in _redirects)
 HOME_COUNTRIES = 24      # countries linked from the home page
+# the UN's world regions (M49 subregions, by continent): a country page's "more countries" are its neighbours first
+REGIONS = {
+    "Africa": {"north": "DZ EG LY MA SD TN EH", "east": "BI KM DJ ER ET KE MG MW MU YT MZ RE RW SC SO SS UG TZ ZM ZW IO TF",
+               "middle": "AO CM CF TD CG CD GQ GA ST", "south": "BW SZ LS NA ZA",
+               "west": "BJ BF CV CI GM GH GN GW LR ML MR NE NG SH SN SL TG"},
+    "Americas": {"caribbean": "AI AG AW BS BB BQ VG KY CU CW DM DO GD GP HT JM MQ MS PR BL KN LC MF VC SX TT TC VI",
+                 "central": "BZ CR SV GT HN MX NI PA", "south": "AR BO BV BR CL CO EC FK GF GY PY PE GS SR UY VE",
+                 "north": "BM CA GL PM US"},
+    "Asia": {"central": "KZ KG TJ TM UZ", "east": "CN HK MO KP JP MN KR TW", "southeast": "BN KH ID LA MY MM PH SG TH TL VN",
+             "south": "AF BD BT IN IR MV NP PK LK", "west": "AM AZ BH CY GE IQ IL JO KW LB OM QA SA PS SY TR AE YE"},
+    "Europe": {"east": "BY BG CZ HU PL MD RO RU SK UA", "north": "AX DK EE FO FI GG IS IE IM JE LV LT NO SJ SE GB",
+               "south": "AL AD BA HR GI GR VA IT MT ME MK PT SM RS SI ES XK", "west": "AT BE FR DE LI LU MC NL CH"},
+    "Oceania": {"anz": "AU CX CC HM NZ NF", "melanesia": "FJ NC PG SB VU", "micronesia": "GU KI MH FM NR MP PW UM",
+                "polynesia": "AS CK PF NU PN WS TK TO TV WF"},
+    "Antarctica": {"aq": "AQ"},
+}
+REGION_OF = {code: (cont, sub) for cont, subs in REGIONS.items() for sub, codes in subs.items() for code in codes.split()}
+MORE_COUNTRIES = 12      # "more countries" links on a country page
 SMALL_COUNTRY = 3        # a country with this many station pages or fewer has country pages only in English and its
                          # own languages (station_langs): a Hindi page for Anguilla's one station helps no one. Its
                          # other languages' addresses answer 404 by design (gone_pages leaves them out: a redirect
@@ -2153,6 +2171,12 @@ DOCS = {
 </ul>
 <h3>Free, with a few ads</h3>
 <p>Dalga is free to use. To keep it that way, it shows a few ads from Google AdSense: between the station shelves, beside the player on wide screens, and under the station information on smaller ones. They are never inside the player and never play sound. The <a href="{privacy}">privacy policy</a> explains how ads use cookies.</p>
+<h3>Where the numbers come from</h3>
+<ul>
+<li><strong>Popularity</strong> is a station's place in its country's list by Radio Browser's clicks over the last day: the order the player shows them in.</li>
+<li><strong>Listener votes</strong> are Radio Browser's: listeners vote for stations in the apps that use it.</li>
+<li><strong>Stream checked</strong> is the day Radio Browser last found the stream working. Stations it can't reach are left out of the lists.</li>
+</ul>
 <h3>Stations</h3>
 <p>Missing a station, or found one that doesn't play? Most stations come from Radio Browser, where anyone can add or fix one at <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>. For anything else, write to us.</p>
 <h3>Contact</h3>
@@ -2237,6 +2261,12 @@ DOCS = {
 </ul>
 <h3>Ücretsiz, birkaç reklamla</h3>
 <p>Dalga'yı kullanmak ücretsiz. Böyle kalsın diye Google AdSense'ten birkaç reklam gösterir: istasyon rafları arasında, geniş ekranlarda çaların yanında, küçük ekranlarda istasyon bilgilerinin altında. Reklamlar hiçbir zaman çaların içinde olmaz ve ses çalmaz. Reklamların çerezleri nasıl kullandığını <a href="{privacy}">gizlilik politikası</a> anlatıyor.</p>
+<h3>Sayılar nereden geliyor</h3>
+<ul>
+<li><strong>Sıralama</strong>, istasyonun ülkesindeki yeri: Radio Browser'daki son bir günün tıklamalarına göre. Çalar da bu sırayla gösterir.</li>
+<li><strong>Dinleyici oyları</strong> Radio Browser'ın: dinleyiciler onu kullanan uygulamalarda istasyonlara oy verir.</li>
+<li><strong>Yayın kontrolü</strong>, Radio Browser'ın yayını en son çalışır bulduğu gün. Ulaşamadığı istasyonlar listelerde yer almaz.</li>
+</ul>
 <h3>İstasyonlar</h3>
 <p>Aradığın bir istasyon yok mu, ya da çalmayan bir istasyon mu buldun? İstasyonların çoğu Radio Browser'dan gelir; herkes <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a> adresinde istasyon ekleyip düzeltebilir. Başka her şey için bize yaz.</p>
 <h3>İletişim</h3>
@@ -2906,6 +2936,20 @@ def same_name_pages(model):
 
 # ------------------------------------------------------------------ addresses
 
+def neighbours(c, model):
+    """A country page's "more countries": its region's countries (most stations first), then its continent's, then
+    the biggest anywhere, MORE_COUNTRIES in all. Kenya's are Uganda, Tanzania, Ethiopia…, not the United States."""
+    cont, sub = REGION_OF.get(c["code"], (None, None))
+    rest = [o for o in model if o is not c]   # (model: most stations first)
+    near = [o for o in rest if REGION_OF.get(o["code"]) == (cont, sub)]
+    wider = [o for o in rest if cont and REGION_OF.get(o["code"], (None,))[0] == cont and o not in near]
+    out = []
+    for o in near + wider + rest:
+        if o not in out:
+            out.append(o)
+    return out[:MORE_COUNTRIES]
+
+
 def country_path(c, lang):
     return f"{PREFIX[lang]}/{RADIO[lang]}/{c['slug'][lang]}/"
 
@@ -2999,6 +3043,16 @@ COUNTRY_RULES = HUB_RULES + [("arabesk", r"\barabesk\b"),
                              ("turkish-classical", r"(türk sanat|sanat müziği|\btsm\b|turkish classical|fasıl)")]
 CG_MIN, CG_LIST = 8, 40   # stations a genre needs in a country for a page of its own; how many it lists
 CG_WORD = {("TR", "folk"): {"tr": "türkü", "en": "Turkish folk"}}   # what a country calls a genre ("türkü radyo")
+# the player's shelf (public/js/shelves.js CATS) a genre page opens: the genre the visitor came for
+APP_SHELF = {"pop": "pop", "news": "news", "talk": "news", "arabesk": "arabesk", "turkish-classical": "turkish",
+             "jazz": "jazz", "classical": "jazz", "rock": "rock", "eclectic": "rock", "hiphop": "urban", "oldies": "oldies",
+             "chill": "chill", "electronic": "chill", "dance": "chill", "world": "worldmusic"}
+
+
+def app_shelf(key, code=None):
+    """folk is the bağlama shelf (Türk müziği) in Türkiye, folk & country elsewhere, as in icons.js."""
+    return ("turkish" if code == "TR" else "roots") if key == "folk" else APP_SHELF.get(key)
+
 GENRE_DIR = {"tr": "tur", "es": "genero", "pt": "genero", "it": "genere", "pl": "gatunek", "vi": "the-loai", "az": "janr"}
 
 
@@ -3317,7 +3371,8 @@ class Writer:
         self.localized = {}  # lang -> the template in that language (localize_ui)
 
     def page(self, path, *, lang, title, desc, about_html, alternates=None, route=None, ld=(), h1=None,
-             robots=None, file=None, sitemap=True, ads=True, doc=False, flags=(), card=None, stable=None, hash_ld=True):
+             robots=None, file=None, sitemap=True, ads=True, doc=False, flags=(), card=None, stable=None, hash_ld=True,
+             list_first=False):
         if path:   # the page's own text, not the app around it (that changes with every release) nor the route's
             # stream addresses (some carry a token that changes daily). `stable`: what stands for the text where parts
             # of it change every build without saying anything new (a country's station count, today's order)
@@ -3392,7 +3447,7 @@ class Writer:
         if doc:
             page = doc_body(page, about_html, lang)
         else:
-            if ads:
+            if ads and not list_first:   # (a list on top of the page gets no ad in it: ads stay beside and below)
                 about_html = with_about_ad(about_html, lang)
                 # the rails hang beside the app (after it in the page), the shelf ads wait there until js/ads.js
                 # moves them between the shelves, and js/ads.js fills the boxes
@@ -3401,8 +3456,16 @@ class Writer:
                 main_js = '<script type="module" src="js/pixel/main.js"></script>'
                 assert main_js in page
                 page = page.replace(main_js, main_js + '\n<script type="module" src="js/ads.js"></script>', 1)
-            assert '<footer class="foot">' in page
-            page = page.replace('<footer class="foot">', about_html + '  <footer class="foot">', 1)
+            if list_first:
+                # a genre's page: its stations come first, above the player (the user, 2026-12-17: someone who
+                # clicked "Türkiye türkü radyoları" should land on the türkü stations, not scroll to them)
+                player = '  <section class="player" id="player"'
+                assert player in page
+                page = page.replace(player, about_html.replace('<section class="about"', '<section class="about about-first"', 1)
+                                    + player, 1)
+            else:
+                assert '<footer class="foot">' in page
+                page = page.replace('<footer class="foot">', about_html + '  <footer class="foot">', 1)
         target = file or os.path.join(self.out, *[p for p in path.split("/") if p], "index.html")
         os.makedirs(os.path.dirname(target), exist_ok=True)
         with open(target, "w", encoding="utf-8", newline="\n") as fh:
@@ -3540,7 +3603,7 @@ def write(out, site, handpicked, limit=None):
 
     # ---- each country, each station
     for ci, c in enumerate(model):
-        others = [o for o in model[:HOME_COUNTRIES + 1] if o is not c][:12]
+        others = neighbours(c, model)
         alt_country = {lang: country_path(c, lang) for lang in c["langs"]}
         for lang in c["langs"]:
             L, of = country_lines(lang, c)
@@ -3581,7 +3644,13 @@ def write(out, site, handpicked, limit=None):
             w.page(alt_country[lang], lang=lang, title=fit(L["country_title"], wide=L.get("wide", False), country=named, of=of, vivo=vivo),
                    desc=longest([L["country_desc"].format(top=comma.join(top[:k]), country=country, of=of, vivo=vivo) + more
                                  for k in (3, 2, 1) for more in (L["country_desc2"], "")], wide=L.get("wide", False)),
-                   about_html=about(inner), alternates=alt_country, ld=[crumbs_ld(trail, w.site)],
+                   about_html=about(inner), alternates=alt_country,
+                   ld=[crumbs_ld(trail, w.site),
+                       {"@context": "https://schema.org", "@type": "ItemList", "name": L["country_list"].format(country=country, of=of),
+                        "numberOfItems": len(c["stations"]),
+                        "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s["st"]["name"],
+                                             "url": w.site + station_path(c, s, st_lang(s))} for i, s in enumerate(c["stations"])]}],
+                   hash_ld=False,
                    route={"country": c["code"], **({"lang": lang} if lang != "en" else {})},
                    card={**card, "own": card_lang == lang},
                    # its lastmod moves when stations come or go, not with the daily count and order
@@ -3675,7 +3744,7 @@ def write(out, site, handpicked, limit=None):
                               *[t.replace("{country}", "{place}") for t in titles if "{country}" in t], *titles)
                 w.page(alts[lang], lang=lang, title=fit(titles, wide=L.get("wide", False), name=title_name(name), live=live, country=country, place=place),
                        desc=desc, about_html=about(inner), alternates=alts if len(langs) > 1 else None,
-                       ld=[crumbs_ld(trail, w.site), station_ld(s, c, row, w.site + alts[lang], lang)], h1=name,
+                       ld=[crumbs_ld(trail, w.site), {**station_ld(s, c, row, w.site + alts[lang], lang), "image": card["url"]}], h1=name,
                        flags=["station"] + (["guide", "small"] if guide else ["small"] if song else []),
                        route={"station": route_st, **({"lang": lang} if lang != "en" else {})},
                        card={**card, "own": card_lang == lang},
@@ -3721,7 +3790,7 @@ def write(out, site, handpicked, limit=None):
                    desc=longest([L["genre_desc"].format(top=comma.join(top[:n]), genre=word, Genre=cap(word, lang))
                                  for n in (3, 2, 1)], wide=wide),
                    about_html=about(inner), alternates=alts, ld=[crumbs_ld(crumb, w.site), item_list],
-                   route={"world": True, **({"lang": lang} if lang != "en" else {})},
+                   route={"world": True, "cat": app_shelf(k), **({"lang": lang} if lang != "en" else {})}, list_first=True,
                    # its lastmod moves when its stations come or go, not with their daily order
                    stable=[sorted(on_page(c, s) for c, s in hubs[k])], hash_ld=False)
             pages += 1
@@ -3762,7 +3831,8 @@ def write(out, site, handpicked, limit=None):
                    desc=longest([L["cg_desc"].format(top=comma.join(top[:n]), genre=word, Genre=cap(word, lang), country=country, vivo=vivo)
                                  for n in (3, 2, 1)], wide=wide),
                    about_html=about(inner), alternates=alts if len(alts) > 1 else None, ld=[crumbs_ld(crumb, w.site), item_list],
-                   route={"country": code, **({"lang": lang} if lang != "en" else {})},
+                   route={"country": code, "cat": app_shelf(k, code), **({"lang": lang} if lang != "en" else {})},
+                   list_first=True,
                    stable=[sorted(i["name"] for i in items), sorted(alts.values()), [m[1] for m in more]], hash_ld=False)
             pages += 1
 
