@@ -182,6 +182,7 @@ export default {
   item_stars: '별빛 오라',
   item_rainbowcoat: '무지개 바디',
 
+  shelfTop: '많이 듣는 방송',
   placePicks: 'Dalga 추천',
   placePicksHint: '편성표와 곡 제목까지 볼 수 있는 엄선된 방송국',
   placeTop: '전 세계 인기',

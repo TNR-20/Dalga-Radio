@@ -184,6 +184,7 @@ export default {
   item_stars: 'sterrenaura',
   item_rainbowcoat: 'regenbooglak',
 
+  shelfTop: 'Meest beluisterd',
   placePicks: 'Gekozen door Dalga',
   placePicksHint: 'Met de hand gekozen, met programmagids en titels',
   placeTop: 'Populair wereldwijd',

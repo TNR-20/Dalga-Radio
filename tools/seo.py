@@ -3244,6 +3244,14 @@ APP_SHELF = {"pop": "pop", "news": "news", "talk": "news", "arabesk": "arabesk",
              "chill": "chill", "electronic": "chill", "dance": "chill", "world": "worldmusic"}
 
 
+def shelf_item(i):
+    """A station of a page's route.shelf: a hand-picked one by its id (the app has it, and shows it rather than its
+    directory twin: TRT Türkü is "trt-turku" there, not its Radio Browser entry), a directory one whole."""
+    if i["uuid"] is None or (i["s"] and i["s"]["pick"]):
+        return {"id": (i["s"] or i)["st"]["id"]}
+    return i["st"]
+
+
 def app_shelf(key, code=None):
     """folk is the bağlama shelf (Türk müziği) in Türkiye, folk & country elsewhere, as in icons.js."""
     return ("turkish" if code == "TR" else "roots") if key == "folk" else APP_SHELF.get(key)
@@ -4181,7 +4189,7 @@ def write(out, site, handpicked, limit=None):
                    # Its stations come with it (route.shelf): Radio Browser's search by region can take seconds, and
                    # the page opened on an empty search while it did
                    route={"country": code, "q": name,
-                          "shelf": [{"id": i["st"]["id"]} if i["uuid"] is None else i["st"] for i in items[:CITY_SHELF]],
+                          "shelf": [shelf_item(i) for i in items[:CITY_SHELF]],
                           **({"lang": lang} if lang != "en" else {})},
                    stable=[sorted(i["name"] for i in items), sorted(alts.values()), [m[1] for m in more]], hash_ld=False)
             pages += 1
@@ -4224,7 +4232,7 @@ def write(out, site, handpicked, limit=None):
                    about_html=about(inner), alternates=alts if len(alts) > 1 else None, ld=[crumbs_ld(crumb, w.site), item_list],
                    # its first stations first on that shelf, as on a genre's page (route.shelf; app.js, loadPlace)
                    route={"country": code, "cat": app_shelf(k, code),
-                          "shelf": [{"id": i["st"]["id"]} if i["uuid"] is None else i["st"] for i in items[:SHELF_FIRST]],
+                          "shelf": [shelf_item(i) for i in items[:SHELF_FIRST]],
                           **({"lang": lang} if lang != "en" else {})},
                    stable=[sorted(i["name"] for i in items), sorted(alts.values()), [m[1] for m in more]], hash_ld=False)
             pages += 1

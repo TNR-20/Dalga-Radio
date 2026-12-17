@@ -183,6 +183,7 @@ export default {
   item_stars: 'un aura de estrellas',
   item_rainbowcoat: 'una pintura arcoíris',
 
+  shelfTop: 'Las más escuchadas',
   placePicks: 'Selección Dalga',
   placePicksHint: 'Elegidas a mano, con programación y títulos de canciones',
   placeTop: 'Populares en el mundo',

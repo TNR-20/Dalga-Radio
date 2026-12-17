@@ -186,6 +186,7 @@ export default {
   item_stars: 'gwiezdna aura',
   item_rainbowcoat: 'tęczowy lakier',
 
+  shelfTop: 'Najczęściej słuchane',
   placePicks: 'Dalga poleca',
   placePicksHint: 'Wybrane ręcznie, z ramówką i tytułami piosenek',
   placeTop: 'Popularne na świecie',

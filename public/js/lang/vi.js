@@ -182,6 +182,7 @@ export default {
   item_stars: 'hào quang đầy sao',
   item_rainbowcoat: 'vỏ cầu vồng',
 
+  shelfTop: 'Nghe nhiều nhất',
   placePicks: 'Dalga chọn lọc',
   placePicksHint: 'Tuyển chọn kỹ, có lịch phát sóng và tên bài hát',
   placeTop: 'Phổ biến khắp thế giới',

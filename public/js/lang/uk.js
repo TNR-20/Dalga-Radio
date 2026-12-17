@@ -186,6 +186,7 @@ export default {
   item_stars: 'зоряне сяйво',
   item_rainbowcoat: 'райдужне забарвлення',
 
+  shelfTop: 'Найпопулярніші',
   placePicks: 'Вибір Dalga',
   placePicksHint: 'Дібрані вручну, з програмою передач і назвами пісень',
   placeTop: 'Популярне у світі',

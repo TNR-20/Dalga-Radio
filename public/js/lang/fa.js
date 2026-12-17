@@ -182,6 +182,7 @@ export default {
   item_stars: 'هاله‌ی ستاره‌ای',
   item_rainbowcoat: 'روکش رنگین‌کمانی',
 
+  shelfTop: 'پرشنونده‌ترین‌ها',
   placePicks: 'انتخاب‌های Dalga',
   placePicksHint: 'دست‌چین، با برنامه‌ی پخش و نام آهنگ‌ها',
   placeTop: 'محبوب در سراسر جهان',

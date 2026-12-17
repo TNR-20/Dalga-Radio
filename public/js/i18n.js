@@ -223,6 +223,7 @@ const EN = {
   placePicks: 'Dalga picks',
   placePicksHint: 'Hand-picked, with program guides and song titles',
   placeTop: 'Popular worldwide',
+  shelfTop: 'Most listened',
   placeWorld: 'the world',
   allCountries: 'All countries',
   countryTitle: 'Choose a country',

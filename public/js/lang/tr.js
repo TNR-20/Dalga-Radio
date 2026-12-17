@@ -182,6 +182,7 @@ export default {
   item_stars: 'yıldız halesi',
   item_rainbowcoat: 'gökkuşağı kaplama',
 
+  shelfTop: 'En çok dinlenenler',
   placePicks: 'Dalga seçkisi',
   placePicksHint: 'Elle seçilmiş, yayın akışı ve şarkı bilgisiyle',
   placeTop: 'Dünyada popüler',

@@ -186,6 +186,7 @@ export default {
   item_stars: 'звёздное сияние',
   item_rainbowcoat: 'радужная окраска',
 
+  shelfTop: 'Самые популярные',
   placePicks: 'Выбор Dalga',
   placePicksHint: 'Отобраны вручную, с программой передач и названиями песен',
   placeTop: 'Популярное в мире',

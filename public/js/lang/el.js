@@ -186,6 +186,7 @@ export default {
   item_stars: 'αύρα από αστέρια',
   item_rainbowcoat: 'βαφή ουράνιου τόξου',
 
+  shelfTop: 'Οι πιο ακουσμένοι',
   placePicks: 'Επιλογές Dalga',
   placePicksHint: 'Διαλεγμένοι με το χέρι, με πρόγραμμα και τίτλους τραγουδιών',
   placeTop: 'Δημοφιλείς παγκοσμίως',

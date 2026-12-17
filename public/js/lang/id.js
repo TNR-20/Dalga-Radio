@@ -182,6 +182,7 @@ export default {
   item_stars: 'aura bintang',
   item_rainbowcoat: 'lapisan pelangi',
 
+  shelfTop: 'Paling banyak didengar',
   placePicks: 'Pilihan Dalga',
   placePicksHint: 'Dipilih langsung, lengkap dengan jadwal acara dan judul lagu',
   placeTop: 'Populer di seluruh dunia',

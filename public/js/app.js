@@ -231,7 +231,10 @@ function placeList(place) {
   const own = isCountry(place) ? state.stations.filter(s => s.country === place) : [];
   const found = state.atlas.get(place)?.stations || [];
   const dupe = twinOf(own);
-  return [...own, ...found.filter(st => !dupe(st))];
+  // a page's own stations (route.shelf) only give way to the very same name: "ERT-kosmos-jazz", named in the Greek
+  // jazz page's search result, is not hand-picked "ERT Kosmos" again
+  const same = twinOf(own, { exact: true });
+  return [...own, ...found.filter(st => !(PAGE_SHELF.has(st.id) ? same(st) : dupe(st)))];
 }
 
 /** Tells whether a directory station is one of `own` again: the same stream, or the same name in the same country.
@@ -383,13 +386,23 @@ function renderList() {
 /** The shelves to show, one html string each. */
 function shelvesHtml(base) {
   if (state.cat === 'all') {
-    return CATS
+    // a country's page: its most listened first, the stations its search result names (seo.py, country_desc)
+    const lead = !ROUTE.cat && !ROUTE.q && ROUTE.country && activePlace() === ROUTE.country && base.length > 6
+      ? [shelfHtml({ title: t('shelfTop'), dot: 'world' }, base.slice(0, 12), { truncate: true })] : [];
+    return [...lead, ...CATS
       .map(c => ({ c, items: base.filter(s => categoryOf(s) === c.id) }))
       .filter(g => g.items.length)
-      .map(g => shelfHtml({ title: t(g.c.title), dot: g.c.disc, catId: g.c.id }, g.items, { truncate: true }));
+      .map(g => shelfHtml({ title: t(g.c.title), dot: g.c.disc, catId: g.c.id }, g.items, { truncate: true }))];
   }
   const c = CATS.find(x => x.id === state.cat);
-  return [shelfHtml({ title: t(c.title), dot: c.disc }, base.filter(s => categoryOf(s) === c.id))];
+  const items = base.filter(s => categoryOf(s) === c.id);
+  // a genre page's shelf: the stations its search result names first, in that order (then the rest as they were)
+  if (c.id === ROUTE.cat && PAGE_SHELF.size) {
+    const at = [...PAGE_SHELF];
+    const rank = st => (at.includes(st.id) ? at.indexOf(st.id) : at.length);
+    items.sort((a, b) => rank(a) - rank(b));
+  }
+  return [shelfHtml({ title: t(c.title), dot: c.disc }, items)];
 }
 
 /** Under a country's shelves: loading, an error with retry, or how many there are and "load more". */

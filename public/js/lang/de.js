@@ -182,6 +182,7 @@ export default {
   item_stars: 'eine Sternenaura',
   item_rainbowcoat: 'eine Regenbogen-Lackierung',
 
+  shelfTop: 'Am meisten gehört',
   placePicks: 'Dalga-Auswahl',
   placePicksHint: 'Handverlesen, mit Sendeplänen und Songtiteln',
   placeTop: 'Weltweit beliebt',

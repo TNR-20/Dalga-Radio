@@ -198,6 +198,7 @@ export default {
   item_stars: 'هالة من النجوم',
   item_rainbowcoat: 'طلاء بألوان قوس قزح',
 
+  shelfTop: 'الأكثر استماعًا',
   placePicks: 'مختارات Dalga',
   placePicksHint: 'مختارة بعناية، مع جداول البرامج وأسماء الأغاني',
   placeTop: 'الأكثر شعبية عالميًا',

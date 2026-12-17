@@ -182,6 +182,7 @@ export default {
   item_stars: 'तारों भरी आभा',
   item_rainbowcoat: 'इंद्रधनुषी रंग',
 
+  shelfTop: 'सबसे ज़्यादा सुने गए',
   placePicks: 'Dalga की पसंद',
   placePicksHint: 'चुने हुए स्टेशन, प्रोग्राम गाइड और गानों के नाम के साथ',
   placeTop: 'दुनिया भर में लोकप्रिय',

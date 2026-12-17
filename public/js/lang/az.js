@@ -182,6 +182,7 @@ export default {
   item_stars: 'ulduzlu nur',
   item_rainbowcoat: 'göy qurşağı boyası',
 
+  shelfTop: 'Ən çox dinlənənlər',
   placePicks: 'Dalga seçimi',
   placePicksHint: 'Əllə seçilib, yayım proqramı və mahnı adları ilə',
   placeTop: 'Dünyada populyar',

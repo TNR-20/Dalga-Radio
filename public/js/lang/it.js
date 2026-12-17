@@ -184,6 +184,7 @@ export default {
   item_stars: 'aura stellata',
   item_rainbowcoat: 'vernice arcobaleno',
 
+  shelfTop: 'Le più ascoltate',
   placePicks: 'Scelte da Dalga',
   placePicksHint: 'Scelte a mano, con palinsesti e titoli delle canzoni',
   placeTop: 'Popolari nel mondo',

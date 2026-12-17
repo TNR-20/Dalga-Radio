@@ -184,6 +184,7 @@ export default {
   item_stars: 'stjärnaura',
   item_rainbowcoat: 'regnbågslack',
 
+  shelfTop: 'Mest lyssnade',
   placePicks: 'Utvalda av Dalga',
   placePicksHint: 'Handplockade, med tablåer och låttitlar',
   placeTop: 'Populärt i hela världen',

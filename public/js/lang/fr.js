@@ -183,6 +183,7 @@ export default {
   item_stars: 'une aura étoilée',
   item_rainbowcoat: 'une peinture arc-en-ciel',
 
+  shelfTop: 'Les plus écoutées',
   placePicks: 'La sélection Dalga',
   placePicksHint: 'Choisies à la main, avec programmes et titres des chansons',
   placeTop: 'Populaires dans le monde',

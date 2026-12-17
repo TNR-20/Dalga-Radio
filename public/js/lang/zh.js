@@ -182,6 +182,7 @@ export default {
   item_stars: '星光光晕',
   item_rainbowcoat: '彩虹外壳',
 
+  shelfTop: '收听最多',
   placePicks: 'Dalga 精选',
   placePicksHint: '人工精选，附节目单和歌曲名',
   placeTop: '全球热门',

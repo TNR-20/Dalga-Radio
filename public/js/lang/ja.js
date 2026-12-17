@@ -182,6 +182,7 @@ export default {
   item_stars: '星のオーラ',
   item_rainbowcoat: '虹色のボディ',
 
+  shelfTop: 'よく聴かれている局',
   placePicks: 'Dalgaのおすすめ',
   placePicksHint: '番組表と曲名がわかる、厳選した放送局',
   placeTop: '世界で人気',
