@@ -1,0 +1,271 @@
+{
+ "_comment": "Broadcast frequencies from each station's own site, its owner's, or its country's official register, checked by hand (tools/seo.py load_facts). key: Radio Browser uuid, or a hand-picked station's id. city: the city that frequency is for. A station without a published frequency isn't here: never guess one.",
+ "stations": {
+  "01dd57ed-db38-4b33-bd4e-7a5ee8bcfe50": {
+   "name": "Cadena SER Sevilla",
+   "frequency": "103.2 FM",
+   "city": "Sevilla",
+   "source": "https://cadenaser.com/radio-sevilla/",
+   "checked": "2026-12-17"
+  },
+  "cbc-radio-one": {
+   "name": "CBC Radio One",
+   "frequency": "88.5 FM",
+   "city": "Montréal",
+   "source": "https://www.cbc.ca/news/canada/montreal/daybreak-radio-show-cbc-montreal-1.3774538",
+   "checked": "2026-12-17"
+  },
+  "classic-fm": {
+   "name": "Classic FM",
+   "frequency": "100.9 FM",
+   "city": "London",
+   "source": "https://static.ofcom.org.uk/static/radiolicensing/html/radio-stations/analogue/an000001ba4classicfm.htm",
+   "checked": "2026-12-17"
+  },
+  "1746e2b4-6382-4f8f-aa62-e027813d2516": {
+   "name": "Europa FM",
+   "frequency": "106.7 FM",
+   "city": "Bucharest",
+   "source": "https://www.europafm.ro/club-vip/faq/cum-asculti-europa-fm/",
+   "checked": "2026-12-17"
+  },
+  "ab6a33e5-e8b5-4cf4-bfb7-ec0ae779cb7c": {
+   "name": "France Info",
+   "frequency": "105.5 FM",
+   "city": "Paris",
+   "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios/france-info",
+   "checked": "2026-12-17"
+  },
+  "joy-turk": {
+   "name": "Joy Türk",
+   "frequency": "89.0 FM",
+   "city": "İstanbul",
+   "source": "https://karnaval.com/frekanslar",
+   "checked": "2026-12-17"
+  },
+  "kafa-radyo": {
+   "name": "Kafa Radyo",
+   "frequency": "89.6 FM",
+   "city": "İstanbul",
+   "source": "https://kafaradyo.com/",
+   "checked": "2026-12-17"
+  },
+  "kral-fm": {
+   "name": "Kral FM",
+   "frequency": "92.0 FM",
+   "city": "İstanbul",
+   "source": "https://www.kralmuzik.com.tr/frekanslar",
+   "checked": "2026-12-17"
+  },
+  "kral-pop": {
+   "name": "Kral Pop",
+   "frequency": "94.8 FM",
+   "city": "İstanbul",
+   "source": "https://www.kralmuzik.com.tr/frekanslar",
+   "checked": "2026-12-17"
+  },
+  "18ad8ae6-019d-4782-8faa-fb348d9fcae0": {
+   "name": "LOS40",
+   "frequency": "93.9 FM",
+   "city": "Madrid",
+   "source": "https://los40.com/emisoras/",
+   "checked": "2026-12-17"
+  },
+  "de39fc19-0636-4d05-acbb-2aba2c0d1f7a": {
+   "name": "LOS40 Classic",
+   "frequency": "88.9 FM",
+   "city": "Madrid",
+   "source": "https://los40.com/emisoras/",
+   "checked": "2026-12-17"
+  },
+  "bc6840d8-645e-4ba0-ab6c-76f37808d2c7": {
+   "name": "Medellin 104.9 - Olimpica Stereo",
+   "frequency": "104.9 FM",
+   "city": "Medellín",
+   "source": "https://www.olimpicastereo.com.co/ciudades/medellin",
+   "checked": "2026-12-17"
+  },
+  "metro-fm": {
+   "name": "Metro FM",
+   "frequency": "97.2 FM",
+   "city": "İstanbul",
+   "source": "https://metrofm.com.tr/frekanslar",
+   "checked": "2026-12-17"
+  },
+  "1e4941ec-37db-4741-8dc9-e486537bdaa8": {
+   "name": "MIX FM Malaysia",
+   "frequency": "94.5 FM",
+   "city": "Kuala Lumpur",
+   "source": "https://syok.my/en/viral/astro-radio-fresh-morning-line-up-hitz-mix-lite",
+   "checked": "2026-12-17"
+  },
+  "d39ab442-6c34-4097-afd0-e298ac21e50c": {
+   "name": "Nostalgie",
+   "frequency": "90.4 FM",
+   "city": "Paris",
+   "source": "https://www.nostalgie.fr/frequences",
+   "checked": "2026-12-17"
+  },
+  "41537cc5-896b-4e5c-abf6-82449b6be5bd": {
+   "name": "NPO Radio 1",
+   "frequency": "98.9 FM",
+   "city": "Amsterdam",
+   "source": "https://www.nporadio1.nl/frequenties",
+   "checked": "2026-12-17"
+  },
+  "npo-radio-2": {
+   "name": "NPO Radio 2",
+   "frequency": "92.3 FM",
+   "city": "Amsterdam",
+   "source": "https://www.nporadio2.nl/frequenties",
+   "checked": "2026-12-17"
+  },
+  "polskie-radio-trojka": {
+   "name": "Polskie Radio Trójka",
+   "frequency": "98.8 FM",
+   "city": "Warszawa",
+   "source": "https://www2.polskieradio.pl/czestotliwosci/drukuj.aspx?program=3",
+   "checked": "2026-12-17"
+  },
+  "power-fm": {
+   "name": "Power FM",
+   "frequency": "100.0 FM",
+   "city": "İstanbul",
+   "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+   "checked": "2026-12-17"
+  },
+  "6972ced7-6ab8-4f15-8a26-d02a758fb15e": {
+   "name": "RADIO KISS",
+   "frequency": "98.1 FM",
+   "city": "Prague",
+   "source": "https://www.kiss.cz/frekvence/",
+   "checked": "2026-12-17"
+  },
+  "03c2c0cb-0f42-411c-bfd3-51d74da92609": {
+   "name": "Radio Marca",
+   "frequency": "103.5 FM",
+   "city": "Madrid",
+   "source": "https://www.marca.com/radio/2026/03/11/deporte-suena-fuerte-sur-madrid-nace-radio-marca-madrid-sur-92-7-fm.html",
+   "checked": "2026-12-17"
+  },
+  "1d047835-06d4-4fc4-93a7-b6511f02a7a6": {
+   "name": "Radio R",
+   "frequency": "105.6 FM",
+   "city": "Vilnius",
+   "source": "https://radior.lt/",
+   "checked": "2026-12-17"
+  },
+  "7a3745cd-bf32-493d-97b7-dac324354b7c": {
+   "name": "Radio Relax",
+   "frequency": "101.5 FM",
+   "city": "Kyiv",
+   "source": "https://www.radiorelax.ua/about/",
+   "checked": "2026-12-17"
+  },
+  "320f8ba3-2d7b-422c-af88-09b0b526eca5": {
+   "name": "Radio RPP Noticias",
+   "frequency": "89.7 FM",
+   "city": "Lima",
+   "source": "https://rpp.pe/audio/estaciones",
+   "checked": "2026-12-17"
+  },
+  "51f50a6c-228d-4142-ad9d-79e22f439d5e": {
+   "name": "Radyo 7",
+   "frequency": "104.6 FM",
+   "city": "İstanbul",
+   "source": "https://www.radyo7.com/frekanslar.html",
+   "checked": "2026-12-17"
+  },
+  "ad4b38ec-ee71-4f15-8196-2cb71cbac328": {
+   "name": "Radyo Seymen",
+   "frequency": "107.0 FM",
+   "city": "İstanbul",
+   "source": "https://radyoseymen.com.tr/index.php/hakkimizda/",
+   "checked": "2026-12-17"
+  },
+  "3bbd0c70-fb75-416d-8e80-babeff39904c": {
+   "name": "RDS - Radio Dimensione Suono",
+   "frequency": "103.0 FM",
+   "city": "Roma",
+   "source": "https://www.rds.it/frequenze/lazio",
+   "checked": "2026-12-17"
+  },
+  "2da259ce-c76a-4996-8a89-23f200f6ac1c": {
+   "name": "RTHK radio 2",
+   "frequency": "94.8 FM",
+   "city": "Hong Kong",
+   "source": "https://www.rthk.hk/radio/radio2",
+   "checked": "2026-12-17"
+  },
+  "042d3140-227c-4fac-9387-4903b692d5f2": {
+   "name": "RTL",
+   "frequency": "104.3 FM",
+   "city": "Paris",
+   "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios/rtl",
+   "checked": "2026-12-17"
+  },
+  "studio-brussel": {
+   "name": "Studio Brussel",
+   "frequency": "100.6 FM",
+   "city": "Vlaams-Brabant",
+   "source": "https://www.vrt.be/nl/ons-aanbod/fm-antenne",
+   "checked": "2026-12-17"
+  },
+  "ac551e97-29fe-4eb2-979f-7438ad647d15": {
+   "name": "Sveriges Radio P4 Stockholm",
+   "frequency": "103.3 FM",
+   "city": "Stockholm",
+   "source": "https://www.sverigesradio.se/artikel/1591506",
+   "checked": "2026-12-17"
+  },
+  "super-fm": {
+   "name": "Süper FM",
+   "frequency": "90.8 FM",
+   "city": "İstanbul",
+   "source": "https://karnaval.com/frekanslar",
+   "checked": "2026-12-17"
+  },
+  "0c5a3d4f-ecd6-430e-bcf4-f51ff1b13d1c": {
+   "name": "Talk Radio 702",
+   "frequency": "92.7 FM",
+   "city": "Johannesburg",
+   "source": "https://www.gov.za/news/icasa-grants-radio-702-frequencies-27-mar-2006",
+   "checked": "2026-12-17"
+  },
+  "triple-j": {
+   "name": "triple j",
+   "frequency": "105.7 FM",
+   "city": "Sydney",
+   "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+   "checked": "2026-12-17"
+  },
+  "trt-fm": {
+   "name": "TRT FM",
+   "frequency": "100.3 FM",
+   "city": "Ankara",
+   "source": "https://radyo.trt.net.tr/frekanslar/ankara-cankaya",
+   "checked": "2026-12-17"
+  },
+  "trt-radyo-1": {
+   "name": "TRT Radyo 1",
+   "frequency": "93.3 FM",
+   "city": "Ankara",
+   "source": "https://radyo.trt.net.tr/frekanslar/ankara-cankaya",
+   "checked": "2026-12-17"
+  },
+  "trt-turku": {
+   "name": "TRT Türkü",
+   "frequency": "103.6 FM",
+   "city": "Ankara",
+   "source": "https://radyo.trt.net.tr/frekanslar/ankara-cankaya",
+   "checked": "2026-12-17"
+  },
+  "virgin-radio-tr": {
+   "name": "Virgin Radio",
+   "frequency": "106.2 FM",
+   "city": "İstanbul",
+   "source": "https://karnaval.com/frekanslar",
+   "checked": "2026-12-17"
+  }
+ }
+}

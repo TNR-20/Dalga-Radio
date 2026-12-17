@@ -79,6 +79,7 @@ LIST_DIR = ("data", "directory")   # where the saved lists go (read by js/backen
 MORE_LINKS = 12          # "more radio from ..." links on a station page
 MAX_PAGES = 40           # directory station pages a country keeps at most: today's TOP_STATIONS, then earlier ones
 STATE_PATH = ("data", "seo-pages.json")   # the pages a build made, read back from the live site by the next build
+FACTS_FILE = os.path.join(ROOT, "data", "station_facts.json")   # frequencies from stations' own sites (load_facts)
 LOST_FILE = os.path.join(ROOT, "data", "seo_lost.txt")   # pages lost before builds kept them (Search Console, 2026-12; read every build)
 FILE_BUDGET = 18000      # files in the whole site at most: Cloudflare Pages takes 20,000 a deploy (free plan) and fails
                          # past that, so kept pages give way first (fit_budget); tools/build_static.py stops at 19,000
@@ -2374,6 +2375,13 @@ DOCS = {
 }
 # the About page in more languages (tools/about_pages.py): the languages most of the site's visitors read. They link to
 # the English privacy policy, and say so; their header and footer words are in T.
+# a station's frequency on its page (data/station_facts.json): the word for it in every language
+FREQ_WORD = {"en": "Frequency", "tr": "Frekans", "es": "Frecuencia", "pt": "Frequência", "sv": "Frekvens", "ar": "التردد",
+             "fr": "Fréquence", "de": "Frequenz", "it": "Frequenza", "nl": "Frequentie", "ja": "周波数", "ko": "주파수",
+             "zh": "频率", "ru": "Частота", "uk": "Частота", "pl": "Częstotliwość", "el": "Συχνότητα", "id": "Frekuensi",
+             "vi": "Tần số", "hi": "फ़्रीक्वेंसी", "fa": "فرکانس", "az": "Tezlik"}
+for _lang in T:
+    T[_lang]["f_freq"] = FREQ_WORD[_lang]
 ABOUT_PATH.update(about_pages.PATHS)
 DOCS.update(about_pages.PAGES)
 for _lang, _words in about_pages.WORDS.items():
@@ -2587,6 +2595,30 @@ def ui_strings(lang):
         if lang != "en":
             _UI[lang] = {**_UI[lang], **read(os.path.join("lang", f"{lang}.js"), "export default {", "\n};")}
     return _UI[lang]
+
+
+_FACTS = {}
+
+
+def load_facts():
+    """{station key: {"frequency", "city", "source", "checked"}}: what a station's own site (or its country's frequency
+    register) says, checked by hand (data/station_facts.json). The key is a Radio Browser uuid, or a hand-picked
+    station's id. Nothing here is guessed: a station without a published frequency isn't in the file."""
+    if not _FACTS and os.path.exists(FACTS_FILE):
+        with open(FACTS_FILE, encoding="utf-8") as fh:
+            data = json.load(fh)
+        for key, f in data["stations"].items():
+            assert f.get("frequency") and f.get("source", "").startswith("https://"), f"station_facts.json: {key}"
+            assert re.fullmatch(r"\d{2,4}(\.\d{1,2})? (FM|AM)", f["frequency"]), f"station_facts.json: {key} {f['frequency']}"
+        _FACTS.update(data["stations"])
+    return _FACTS
+
+
+def freq_in_name(freq, name):
+    """Whether a station's name already says its frequency ("Mega FM 92.7", "Blue FM 100,7", "CAPITAL 958")."""
+    number = freq.split()[0]
+    return any(re.search(rf"(?<![\d.,]){re.escape(v)}(?![\d])", name)
+               for v in {number, number.replace(".", ","), number.replace(".", "")})
 
 
 def foot_links(page, lang):
@@ -4037,9 +4069,12 @@ def write(out, site, handpicked, limit=None):
             si = by_slug.index(s)
             alike = similar_stations(s, c["stations"])
             ring = [o for o in by_slug[si + 1:] + by_slug[:si] if o not in alike]
+            known = load_facts().get(st["id"] if s["pick"] else row.get("stationuuid"))   # its own site's frequency
+            # the city its frequency is for, where the directory has none ("Radyo 7": İstanbul)
+            st_place = {**st, "city": known["city"]} if known and known.get("city") and not st.get("city") else st
             for lang in langs:
                 L, of = country_lines(lang, c)
-                country, place, name = c["name"][lang], place_of(st, c, lang), st["name"]
+                country, place, name = c["name"][lang], place_of(st_place, c, lang), st["name"]
                 card_lang = lang if lang in CARD_LANGS else "en"
                 card = card_for(w.site, alts[card_lang], name, place_of(st, c, card_lang), places[f'{c["code"]}/{s["slug"]}'], letters, card_v)
                 comma = L.get("comma", ", ")
@@ -4073,6 +4108,11 @@ def write(out, site, handpicked, limit=None):
                     facts.append((L["f_city"], f'<a href="{esc(city_path(c, cs, lang))}">{esc(st["city"])}</a>'
                                   if (c["code"], cs) in cities and lang in city_langs(c["code"], cities[(c["code"], cs)][0])
                                   else esc(st["city"])))
+                if known:   # "92.0 FM, İstanbul · kralmuzik.com.tr": where it says so, linked
+                    where = known["city"] if known.get("city") else ""
+                    facts.append((L["f_freq"], esc(known["frequency"] + (L.get("comma", ", ") + where if where else ""))
+                                  + f' · <a href="{esc(known["source"])}" target="_blank" rel="noopener nofollow">'
+                                  f'{esc(urlsplit(known["source"]).netloc.removeprefix("www."))}</a>'))
                 if tags:
                     href = lambda k: (cg_path(c, k, lang) if (c["code"], k) in cgs else genre_path(k, lang) if k in hubs  # noqa: E731
                                       else None)
@@ -4114,10 +4154,19 @@ def write(out, site, handpicked, limit=None):
                 # the city in the title where there is one ("Kral Pop Canlı Dinle — İstanbul, Türkiye"): what local
                 # searches add to a station's name. Not a Latin-letter city in a title of another script.
                 titles = L["station_title"]
-                if place != country and (lang not in NON_LATIN or not re.search(r"[A-Za-z]", st.get("city") or "")):
+                if place != country and (lang not in NON_LATIN or not re.search(r"[A-Za-z]", st_place.get("city") or "")):
                     titles = (*L.get("station_title_place", ()),
                               *[t.replace("{country}", "{place}") for t in titles if "{country}" in t], *titles)
-                w.page(alts[lang], lang=lang, title=fit(titles, wide=L.get("wide", False), name=title_name(name), live=live, country=country, place=place),
+                # its frequency after its name where the name doesn't say it ("Kral FM 92.0 Dinle — İstanbul"): what
+                # people type with it. The same titles without it follow, for when that doesn't fit
+                # (only where its frequency is for the place the title names: not İstanbul's next to "Ankara")
+                same_place = known and (not known.get("city") or norm_name(known["city"]) == norm_name(st_place.get("city") or ""))
+                freq = known["frequency"] if same_place and not freq_in_name(known["frequency"], name) else ""
+                if freq and re.search(rf"(?<![\w]){freq.split()[1]}(?![\w])", name, re.I):   # "Kral FM 92.0", not "Kral FM 92.0 FM"
+                    freq = freq.split()[0]
+                if freq:
+                    titles = (*[t.replace("{name}", "{name} {freq}") for t in titles], *titles)
+                w.page(alts[lang], lang=lang, title=fit(titles, wide=L.get("wide", False), name=title_name(name), live=live, country=country, place=place, freq=freq),
                        desc=desc, about_html=about(inner), alternates=alts if len(langs) > 1 else None,
                        ld=[crumbs_ld(trail, w.site), {**station_ld(s, c, row, w.site + alts[lang], lang), "image": card["url"]}], h1=name,
                        line=player_line(st, lang, names.get(c["code"], {}).get(lang) or names.get(c["code"], {}).get("en", "")),
