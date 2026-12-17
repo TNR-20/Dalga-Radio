@@ -2275,6 +2275,7 @@ DOCS = {
 <li><strong>Popularity</strong> is a station's place in its country's list by Radio Browser's clicks over the last day: the order the player shows them in.</li>
 <li><strong>Listener votes</strong> are Radio Browser's: listeners vote for stations in the apps that use it.</li>
 <li><strong>Stream checked</strong> is the day Radio Browser last found the stream working. Stations it can't reach are left out of the lists.</li>
+<li><strong>Frequency</strong>, where a station has one, is what its own site (or its country's frequency register) says, linked on its page.</li>
 </ul>
 <h3>Stations</h3>
 <p>Missing a station, or found one that doesn't play? Most stations come from Radio Browser, where anyone can add or fix one at <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a>. For anything else, write to us.</p>
@@ -2365,6 +2366,7 @@ DOCS = {
 <li><strong>Sıralama</strong>, istasyonun ülkesindeki yeri: Radio Browser'daki son bir günün tıklamalarına göre. Çalar da bu sırayla gösterir.</li>
 <li><strong>Dinleyici oyları</strong> Radio Browser'ın: dinleyiciler onu kullanan uygulamalarda istasyonlara oy verir.</li>
 <li><strong>Yayın kontrolü</strong>, Radio Browser'ın yayını en son çalışır bulduğu gün. Ulaşamadığı istasyonlar listelerde yer almaz.</li>
+<li><strong>Frekans</strong>, varsa, istasyonun kendi sitesinin (ya da ülkesinin frekans kaydının) yazdığıdır; sayfasında bağlantısı var.</li>
 </ul>
 <h3>İstasyonlar</h3>
 <p>Aradığın bir istasyon yok mu, ya da çalmayan bir istasyon mu buldun? İstasyonların çoğu Radio Browser'dan gelir; herkes <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">radio-browser.info</a> adresinde istasyon ekleyip düzeltebilir. Başka her şey için bize yaz.</p>
