@@ -753,19 +753,19 @@ T = {
         "f_stream": "Format", "f_site": "Site web", "official_site": "Site officiel",
         "more_from": "Autres stations de ce pays",
         "f_rank": "Popularité dans le pays", "f_votes": "Votes des auditeurs", "f_checked": "Flux vérifié le", "similar": "Stations similaires",
-        "own_h3": 'C’est votre station ?', "own_p": 'Ajoutez ce badge à votre site : il mène vos auditeurs vers cette page.',
+        "own_h3": 'C’est votre station ?', "own_p": 'Ajoute ce badge à ton site : il mène tes auditeurs vers cette page.',
         "radio_by_genre": 'Radio par genre', "genres_title": (f'Radio par genre — Stations en direct par style | {BRAND}', f'Radio par genre | {BRAND}'),
-        "genres_desc": 'La radio en direct par genre, du jazz et du rock à l’info et au classique, du monde entier. Gratuit dans votre navigateur.',
-        "genres_p": 'Choisissez un genre pour voir ses stations les plus écoutées dans le monde.',
+        "genres_desc": 'La radio en direct par genre, du jazz et du rock à l’info et au classique, du monde entier. Gratuit dans ton navigateur.',
+        "genres_p": 'Choisis un genre pour voir ses stations les plus écoutées dans le monde.',
         "genre_title": (f'{{Genre}} : radios en direct du monde entier | {BRAND}', f'{{Genre}} : radios en direct | {BRAND}'),
-        "genre_desc": 'Écoutez {top} et d’autres radios en direct, genre {genre}, du monde entier. Gratuit dans votre navigateur, rien à installer.',
-        "genre_h2": '{Genre} : radios en direct', "genre_p": 'Radios en direct, genre {genre}, du monde entier : les plus écoutées d’abord. Choisissez une station pour écouter.',
+        "genre_desc": 'Écoute {top} et d’autres radios en direct, genre {genre}, du monde entier. Gratuit dans ton navigateur, rien à installer.',
+        "genre_h2": '{Genre} : radios en direct', "genre_p": 'Radios en direct, genre {genre}, du monde entier : les plus écoutées d’abord. Choisis une station pour écouter.',
         "cg_title": (f'{{Genre}} : radios en direct — {{country}} | {BRAND}', f'{{Genre}} — {{country}} | {BRAND}'),
-        "cg_desc": 'Écoutez {top} et d’autres radios en direct ({genre}) — {country}. Gratuit dans votre navigateur, rien à installer.',
-        "cg_h2": '{Genre} : radios en direct — {country}', "cg_p": 'Radios en direct ({genre}) — {country} : les plus écoutées d’abord. Choisissez une station pour écouter.',
+        "cg_desc": 'Écoute {top} et d’autres radios en direct ({genre}) — {country}. Gratuit dans ton navigateur, rien à installer.',
+        "cg_h2": '{Genre} : radios en direct — {country}', "cg_p": 'Radios en direct ({genre}) — {country} : les plus écoutées d’abord. Choisis une station pour écouter.',
         "city_title": (f'Radios en direct : {{city}} — Écouter en ligne | {BRAND}', f'Radios : {{city}} | {BRAND}'),
-        "city_desc": 'Écoutez {top} et d’autres radios en direct — {city}, {country}. Gratuit dans votre navigateur, rien à installer.',
-        "city_h2": 'Radios en direct : {city}', "city_p": 'Radios en direct — {city}, {country} : les plus écoutées d’abord. Choisissez une station pour écouter.', "radio_by_city": 'Par ville',
+        "city_desc": 'Écoute {top} et d’autres radios en direct — {city}, {country}. Gratuit dans ton navigateur, rien à installer.',
+        "city_h2": 'Radios en direct : {city}', "city_p": 'Radios en direct — {city}, {country} : les plus écoutées d’abord. Choisis une station pour écouter.', "radio_by_city": 'Par ville',
         "more_from_of": "Autres stations {of}",
         "home": "Accueil",
         "ad_label": "Publicités",
@@ -858,14 +858,14 @@ T = {
         "genres_desc": 'Radio live nach Genre, von Jazz und Rock bis Nachrichten und Klassik, aus aller Welt. Kostenlos im Browser.',
         "genres_p": 'Wähle ein Genre und sieh seine meistgehörten Sender aus aller Welt.',
         "genre_title": (f'{{Genre}}: Radiosender live aus aller Welt | {BRAND}', f'{{Genre}}: Radio live hören | {BRAND}', f'{{Genre}}: Radio live | {BRAND}'),
-        "genre_desc": 'Hör {top} und weitere Sender live, Genre {genre}, aus aller Welt. Kostenlos im Browser, ohne Installation.',
-        "genre_h2": '{Genre}: Radiosender live', "genre_p": 'Sender live im Genre {genre}, aus aller Welt, die meistgehörten zuerst. Wähl einen Sender zum Hören.',
+        "genre_desc": 'Höre {top} und weitere Sender live, Genre {genre}, aus aller Welt. Kostenlos im Browser, ohne Installation.',
+        "genre_h2": '{Genre}: Radiosender live', "genre_p": 'Sender live im Genre {genre}, aus aller Welt, die meistgehörten zuerst. Wähle einen Sender zum Hören.',
         "cg_title": (f'{{Genre}}: Radiosender live — {{country}} | {BRAND}', f'{{Genre}}: Radio live — {{country}} | {BRAND}'),
-        "cg_desc": 'Hör {top} und weitere Sender live, Genre {genre} — {country}. Kostenlos im Browser, ohne Installation.',
-        "cg_h2": '{Genre}: Radiosender live — {country}', "cg_p": 'Sender live im Genre {genre} — {country}, die meistgehörten zuerst. Wähl einen Sender zum Hören.',
+        "cg_desc": 'Höre {top} und weitere Sender live, Genre {genre} — {country}. Kostenlos im Browser, ohne Installation.',
+        "cg_h2": '{Genre}: Radiosender live — {country}', "cg_p": 'Sender live im Genre {genre} — {country}, die meistgehörten zuerst. Wähle einen Sender zum Hören.',
         "city_title": (f'Radio {{city}} live — Sender online hören | {BRAND}', f'Radio {{city}} live | {BRAND}'),
-        "city_desc": 'Hör {top} und weitere Sender aus {city} live. Kostenlos im Browser, ohne Installation.',
-        "city_h2": 'Radiosender aus {city}', "city_p": 'Radiosender live aus {city}, die meistgehörten zuerst. Wähl einen Sender zum Hören.', "radio_by_city": 'Nach Stadt',
+        "city_desc": 'Höre {top} und weitere Sender aus {city} live. Kostenlos im Browser, ohne Installation.',
+        "city_h2": 'Radiosender aus {city}', "city_p": 'Radiosender live aus {city}, die meistgehörten zuerst. Wähle einen Sender zum Hören.', "radio_by_city": 'Nach Stadt',
         "more_from_of": "Mehr Sender {of}",
         "home": "Start",
         "ad_label": "Anzeigen",
@@ -1386,19 +1386,19 @@ T = {
         "f_stream": "Формат", "f_site": "Сайт", "official_site": "Официальный сайт",
         "more_from": "Другие станции этой страны",
         "f_rank": "Популярность в стране", "f_votes": "Голоса слушателей", "f_checked": "Поток проверен", "similar": "Похожие станции",
-        "own_h3": 'Это ваша станция?', "own_p": 'Разместите этот значок на своём сайте: он приведёт слушателей на эту страницу.',
+        "own_h3": 'Это ваша станция?', "own_p": 'Размести этот значок на своём сайте: он приведёт слушателей на эту страницу.',
         "radio_by_genre": 'Радио по жанрам', "genres_title": (f'Радио по жанрам — слушать онлайн | {BRAND}', f'Радио по жанрам | {BRAND}'),
         "genres_desc": 'Радио онлайн по жанрам — от джаза и рока до новостей и классики, со всего мира. Бесплатно в браузере.',
-        "genres_p": 'Выберите жанр, чтобы увидеть самые популярные станции со всего мира.',
+        "genres_p": 'Выбери жанр, чтобы увидеть самые популярные станции со всего мира.',
         "genre_title": (f'{{Genre}}: радио онлайн со всего мира | {BRAND}', f'{{Genre}}: радио онлайн | {BRAND}'),
-        "genre_desc": 'Слушайте {top} и другие станции онлайн, жанр «{genre}», со всего мира. Бесплатно в браузере, без установки.',
-        "genre_h2": '{Genre}: радио онлайн', "genre_p": 'Радио онлайн в жанре «{genre}» со всего мира, самые популярные — первыми. Выберите станцию, чтобы слушать.',
+        "genre_desc": 'Слушай {top} и другие станции онлайн, жанр «{genre}», со всего мира. Бесплатно в браузере, без установки.',
+        "genre_h2": '{Genre}: радио онлайн', "genre_p": 'Радио онлайн в жанре «{genre}» со всего мира, самые популярные — первыми. Выбери станцию, чтобы слушать.',
         "cg_title": (f'{{Genre}}: радио онлайн — {{country}} | {BRAND}', f'{{Genre}} — {{country}} | {BRAND}'),
-        "cg_desc": 'Слушайте {top} и другие станции онлайн, жанр «{genre}» — {country}. Бесплатно в браузере, без установки.',
-        "cg_h2": '{Genre}: радио онлайн — {country}', "cg_p": 'Радио онлайн в жанре «{genre}» — {country}, самые популярные — первыми. Выберите станцию, чтобы слушать.',
+        "cg_desc": 'Слушай {top} и другие станции онлайн, жанр «{genre}» — {country}. Бесплатно в браузере, без установки.',
+        "cg_h2": '{Genre}: радио онлайн — {country}', "cg_p": 'Радио онлайн в жанре «{genre}» — {country}, самые популярные — первыми. Выбери станцию, чтобы слушать.',
         "city_title": (f'{{city}}: радио онлайн — слушать бесплатно | {BRAND}', f'{{city}}: радио онлайн | {BRAND}'),
-        "city_desc": 'Слушайте {top} и другие станции онлайн — {city}, {country}. Бесплатно в браузере, без установки.',
-        "city_h2": '{city}: радио онлайн', "city_p": 'Радио онлайн — {city}, {country}, самые популярные — первыми. Выберите станцию, чтобы слушать.', "radio_by_city": 'По городам',
+        "city_desc": 'Слушай {top} и другие станции онлайн — {city}, {country}. Бесплатно в браузере, без установки.',
+        "city_h2": '{city}: радио онлайн', "city_p": 'Радио онлайн — {city}, {country}, самые популярные — первыми. Выбери станцию, чтобы слушать.', "radio_by_city": 'По городам',
         "more_from_of": "Другие станции {of}",
         "home": "Главная",
         "ad_label": "Реклама",
@@ -1521,19 +1521,19 @@ T = {
         "f_stream": "Формат", "f_site": "Сайт", "official_site": "Офіційний сайт",
         "more_from": "Інші станції цієї країни",
         "f_rank": "Популярність у країні", "f_votes": "Голоси слухачів", "f_checked": "Потік перевірено", "similar": "Схожі станції",
-        "own_h3": 'Це ваша станція?', "own_p": 'Розмістіть цей значок на своєму сайті: він приведе слухачів на цю сторінку.',
+        "own_h3": 'Це ваша станція?', "own_p": 'Розмісти цей значок на своєму сайті: він приведе слухачів на цю сторінку.',
         "radio_by_genre": 'Радіо за жанрами', "genres_title": (f'Радіо за жанрами — слухати онлайн | {BRAND}', f'Радіо за жанрами | {BRAND}'),
         "genres_desc": 'Радіо онлайн за жанрами — від джазу й року до новин і класики, з усього світу. Безкоштовно в браузері.',
-        "genres_p": 'Оберіть жанр, щоб побачити найпопулярніші станції з усього світу.',
+        "genres_p": 'Обери жанр, щоб побачити найпопулярніші станції з усього світу.',
         "genre_title": (f'{{Genre}}: радіо онлайн з усього світу | {BRAND}', f'{{Genre}}: радіо онлайн | {BRAND}'),
-        "genre_desc": 'Слухайте {top} та інші станції онлайн, жанр «{genre}», з усього світу. Безкоштовно в браузері, без встановлення.',
-        "genre_h2": '{Genre}: радіо онлайн', "genre_p": 'Радіо онлайн у жанрі «{genre}» з усього світу, найпопулярніші — першими. Оберіть станцію, щоб слухати.',
+        "genre_desc": 'Слухай {top} та інші станції онлайн, жанр «{genre}», з усього світу. Безкоштовно в браузері, без встановлення.',
+        "genre_h2": '{Genre}: радіо онлайн', "genre_p": 'Радіо онлайн у жанрі «{genre}» з усього світу, найпопулярніші — першими. Обери станцію, щоб слухати.',
         "cg_title": (f'{{Genre}}: радіо онлайн — {{country}} | {BRAND}', f'{{Genre}} — {{country}} | {BRAND}'),
-        "cg_desc": 'Слухайте {top} та інші станції онлайн, жанр «{genre}» — {country}. Безкоштовно в браузері, без встановлення.',
-        "cg_h2": '{Genre}: радіо онлайн — {country}', "cg_p": 'Радіо онлайн у жанрі «{genre}» — {country}, найпопулярніші — першими. Оберіть станцію, щоб слухати.',
+        "cg_desc": 'Слухай {top} та інші станції онлайн, жанр «{genre}» — {country}. Безкоштовно в браузері, без встановлення.',
+        "cg_h2": '{Genre}: радіо онлайн — {country}', "cg_p": 'Радіо онлайн у жанрі «{genre}» — {country}, найпопулярніші — першими. Обери станцію, щоб слухати.',
         "city_title": (f'{{city}}: радіо онлайн — слухати безкоштовно | {BRAND}', f'{{city}}: радіо онлайн | {BRAND}'),
-        "city_desc": 'Слухайте {top} та інші станції онлайн — {city}, {country}. Безкоштовно в браузері, без встановлення.',
-        "city_h2": '{city}: радіо онлайн', "city_p": 'Радіо онлайн — {city}, {country}, найпопулярніші — першими. Оберіть станцію, щоб слухати.', "radio_by_city": 'За містами',
+        "city_desc": 'Слухай {top} та інші станції онлайн — {city}, {country}. Безкоштовно в браузері, без встановлення.',
+        "city_h2": '{city}: радіо онлайн', "city_p": 'Радіо онлайн — {city}, {country}, найпопулярніші — першими. Обери станцію, щоб слухати.', "radio_by_city": 'За містами',
         "more_from_of": "Інші станції {of}",
         "home": "Головна",
         "ad_label": "Реклама",
@@ -2458,6 +2458,22 @@ def base_name(name, code=""):
     return base if len(base) >= 4 and "-".join(words) not in places else full   # "Bahrain FM 93.3" isn't "Bahrain"
 
 
+SCRIPT_HOMES = {"CJK": {"CN", "TW", "HK", "MO", "SG", "JP", "KR", "MY"}, "KANA": {"JP"}, "HANGUL": {"KR", "KP"},
+                "THAI": {"TH"}, "LAO": {"LA"}, "KHMER": {"KH"}, "MYANMAR": {"MM"}}
+
+
+def in_place(name, code):
+    """Does a directory station's name fit its country? Radio Browser has entries filed under the wrong one, like
+    "香港电台第一台" (Hong Kong) under Afghanistan: a name in Chinese, Japanese, Korean, Thai, Lao, Khmer or Burmese
+    letters only belongs to a country that writes them."""
+    for ch in str(name):
+        if ch.isalpha() and ord(ch) > 0x2FF:
+            homes = SCRIPT_HOMES.get(translit._script(ch))
+            if homes is not None and code not in homes:
+                return False
+    return True
+
+
 def page_worthy(name):
     """Directory names are typed by anyone: no page for '# TOP 100 DJ CHARTS @ TikTok …'-style names."""
     name = str(name).strip()
@@ -2762,7 +2778,8 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
         top = 0
         for st in directory:
             entry["listed"].append(st)
-            if top >= TOP_STATIONS or base_name(st["name"], code) in taken or not page_worthy(st["name"]):
+            if (top >= TOP_STATIONS or base_name(st["name"], code) in taken or not page_worthy(st["name"])
+                    or not in_place(st["name"], code)):
                 continue
             slug = place(st, slug_of.get(st["uuid"]))
             if slug in used_slugs:
@@ -2788,7 +2805,7 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
             st = as_station(info.get(uuid) or extra.get(uuid)) if uuid else by_slug.get(slug)
             row = (info.get(st["uuid"]) or extra.get(st["uuid"]) or {}) if st else {}
             if (st and st["country"] == code and st["stream"].startswith("https://") and row.get("lastcheckok", 1)
-                    and page_worthy(st["name"])):
+                    and page_worthy(st["name"]) and in_place(st["name"], code)):
                 kept.append((-(row.get("clickcount") or 0), slug, st))
         for _, slug, st in sorted(kept, key=lambda k: k[:2]):
             if len(entry["stations"]) - len(picks) >= MAX_PAGES:
@@ -3707,7 +3724,7 @@ def write(out, site, handpicked, limit=None):
                 page_of.setdefault(uuid, s)
         found = {}
         for st in server.rb_stations(rows[c["code"]], "atlas"):
-            if page_worthy(st["name"]):
+            if page_worthy(st["name"]) and in_place(st["name"], c["code"]):
                 s = page_of.get(st["uuid"])
                 near = genre_keys(st["name"], st.get("tags", []), COUNTRY_RULES, 1)
                 for key in genre_keys(st["name"], st.get("tags", []), COUNTRY_RULES):
@@ -3754,7 +3771,7 @@ def write(out, site, handpicked, limit=None):
             spelled.setdefault(slug, {}).setdefault(name, 0)
             spelled[slug][name] += 1
         for st in server.rb_stations(rows[c["code"]], "atlas"):
-            if page_worthy(st["name"]):
+            if page_worthy(st["name"]) and in_place(st["name"], c["code"]):
                 s = page_of.get(st["uuid"])
                 add(st.get("city"), {"name": (s or {"st": st})["st"]["name"], "s": s, "uuid": st["uuid"],
                                      "rank": c["rank"].get(st["uuid"], 10 ** 6)})
