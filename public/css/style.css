@@ -890,9 +890,10 @@ kbd { display: inline-block; min-width: 26px; padding: 2px 7px; border: 2px soli
   .mini { left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); }
 }
 
+/* the system asks for less motion: unless the Display menu's Motion is Full (the pixel page's default, data-motion) */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
-  .player .disc-label { animation: none; }
+  :root:not([data-motion="full"]) :is(*, *::before, *::after) { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  :root:not([data-motion="full"]) .player .disc-label { animation: none; }
 }
 
 /* ---------------------------------------------------------------- right to left (Arabic, Persian)

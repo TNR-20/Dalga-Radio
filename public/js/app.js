@@ -129,6 +129,9 @@ const phone = matchMedia('(max-width: 760px)');
 const compact = matchMedia('(max-width: 960px)');
 const pixelSkin = document.documentElement.dataset.skin === 'pixel';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+/** How the page scrolls to something: gliding, unless Motion is Calm (the pixel page's Display menu, data-motion; Full
+ *  by default) or, without that menu, the system asks for less motion. */
+const glide = () => { const m = document.documentElement.dataset.motion; return (m ? m === 'full' : !reducedMotion.matches) ? 'smooth' : 'auto'; };
 const PAGE_TITLE = document.title;   // what the tab says while nothing plays (each search page has its own)
 
 /** A page made for one station or country (tools/seo.py) says which: {station}, {country} or {world}. */
@@ -861,7 +864,7 @@ function renderMini() {
 new IntersectionObserver(([e]) => { playerVisible = e.isIntersecting; renderMini(); }, { threshold: 0.1 }).observe(playerEl);
 mini.addEventListener('animationend', () => mini.classList.remove('bump'));
 // back up to the player: all the way to the top, so the page's name shows above it too
-const showPlayer = () => scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+const showPlayer = () => scrollTo({ top: 0, behavior: glide() });
 
 /** Fully on screen, in what's left of the screen around a phone's keyboard? */
 function onScreen(el) {
@@ -1214,7 +1217,7 @@ function snapToShelf() {
     if (window.scrollY > 40 || state.cat !== ROUTE.cat) return;
     if (!document.querySelector('#list .rec')) { if (++tries < 60) setTimeout(wait, 150); return; }
     const to = $('#cats').hidden ? $('#list') : $('#cats');
-    window.scrollTo({ top: to.getBoundingClientRect().top + window.scrollY - 12, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    window.scrollTo({ top: to.getBoundingClientRect().top + window.scrollY - 12, behavior: glide() });
   })();
 }
 

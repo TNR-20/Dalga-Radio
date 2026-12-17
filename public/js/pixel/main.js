@@ -32,13 +32,14 @@ const captions = makeCaptions({
 const caption = captions.caption, placeCap = captions.place;
 
 // ---- the Display menu (Aa): text, text size, motion and frame rate, high contrast, captions read aloud. Kept in the browser.
-const reducedMq = matchMedia('(prefers-reduced-motion: reduce)');
+// Motion starts Full for everyone, also where the system asks for less (the user, 2026-12-17: "motion should be full
+// as default"); Calm is one tap away in the menu, and stays once picked.
 const display = (() => {
-  const base = { text: 'readable', size: 'm', motion: null, fps: 60, contrast: false, speak: true };
+  const base = { text: 'readable', size: 'm', motion: 'full', fps: 60, contrast: false, speak: true };
   try { return { ...base, ...JSON.parse(localStorage.getItem('dalga:display') || '{}') }; } catch { return base; }
 })();
 // Motion is Full or Calm (a Still saved before is Calm now); the scene draws at about 60 frames a second, or at most 30
-const motionNow = () => display.motion ? (display.motion === 'full' ? 'full' : 'calm') : reducedMq.matches ? 'calm' : 'full';
+const motionNow = () => (display.motion === 'calm' || display.motion === 'still' ? 'calm' : 'full');
 const fpsNow = () => (display.fps === 30 ? 30 : 60);
 const MOTION_HINT = { full: 'dispFullHint', calm: 'dispCalmHint' };
 function renderDisplay() {
@@ -75,7 +76,6 @@ for (const seg of document.querySelectorAll('.disp-seg')) {
 }
 for (const box of document.querySelectorAll('.disp-switch input')) box.addEventListener('change', () => { display[box.dataset.setting] = box.checked; applyDisplay(); });
 $('displayBtn').addEventListener('click', () => { renderDisplay(); $('displayDialog').showModal(); });
-reducedMq.addEventListener?.('change', () => applyDisplay(false));
 applyDisplay(false);
 
 // ---- the random button is a die: pressed, it hops and turns (CSS) while flicking through its faces,
