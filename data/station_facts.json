@@ -35,6 +35,20 @@
    "source": "https://www.alemfm.com/",
    "checked": "2026-12-17"
   },
+  "d45dff01-bb08-4703-992d-a679a0ba0b05": {
+   "name": "Antenne Bayern",
+   "frequency": "101.3 FM",
+   "city": "München",
+   "source": "https://www.blm.de/files/pdf2/privater-hoerfunk-in-bayern_frequenzen-und-empfang_web.pdf",
+   "checked": "2026-12-17"
+  },
+  "649bf9c2-9a73-45ef-b9a7-7be9bfa256dc": {
+   "name": "Best FM Ljubljana",
+   "frequency": "101.6 FM",
+   "city": "Ljubljana",
+   "source": "https://bestfm.svet24.si/",
+   "checked": "2026-12-17"
+  },
   "df4fc0be-f064-41fc-9b3e-d729f0a8fa1c": {
    "name": "Cadena 3 Cordoba",
    "frequency": "100.5 FM",
@@ -54,6 +68,13 @@
    "frequency": "88.5 FM",
    "city": "Montréal",
    "source": "https://www.cbc.ca/news/canada/montreal/daybreak-radio-show-cbc-montreal-1.3774538",
+   "checked": "2026-12-17"
+  },
+  "dff9392e-26ba-4874-af56-5e4ddbefc270": {
+   "name": "CBC Radio One Vancouver",
+   "frequency": "88.1 FM",
+   "city": "Vancouver",
+   "source": "https://www.cbc.ca/news/canada/british-columbia/programs/theearlyedition/cbc-vancouver-the-early-edition-1.3351431",
    "checked": "2026-12-17"
   },
   "classic-fm": {
@@ -147,12 +168,25 @@
    "source": "https://kalpfm.com/",
    "checked": "2026-12-17"
   },
+  "0352d949-cfe9-4c89-8540-00069791b5d6": {
+   "name": "Karadeniz FM",
+   "frequency": "98.2 FM",
+   "source": "https://www.karadenizfm.com.tr/",
+   "checked": "2026-12-17"
+  },
   "6f865173-8dc8-48e7-bbb8-c30a0261c074": {
    "name": "Kiss FM España",
    "frequency": "102.7 FM",
    "source": "https://www.kissfm.es/emisoras/",
    "checked": "2026-12-17",
    "city": "Madrid"
+  },
+  "fac2e54e-c199-46fb-afd9-e47b6f7ee5d4": {
+   "name": "Kiss Radio",
+   "frequency": "98.1 FM",
+   "city": "Praha",
+   "source": "https://kiss.cz/frekvence/",
+   "checked": "2026-12-17"
   },
   "kral-fm": {
    "name": "Kral FM",
@@ -259,6 +293,13 @@
    "source": "https://www.medi1.com/fr/frequences",
    "checked": "2026-12-17"
   },
+  "9e3b0f8e-95d3-11e9-a605-52543be04c81": {
+   "name": "NDR 2",
+   "frequency": "87.6 FM",
+   "city": "Hamburg",
+   "source": "https://www.ma-hsh.de/files/Frequenzlisten/Radio-Programme/Hamburg/Hamburg%20und%20Umgebung%20UKW%201-2024.pdf",
+   "checked": "2026-12-17"
+  },
   "d39ab442-6c34-4097-afd0-e298ac21e50c": {
    "name": "Nostalgie",
    "frequency": "90.4 FM",
@@ -308,6 +349,13 @@
    "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
    "checked": "2026-12-17"
   },
+  "130f37a8-bcba-4d2d-a39d-a1881df1f185": {
+   "name": "Qmusic (België)",
+   "frequency": "99.2 FM",
+   "city": "Antwerpen",
+   "source": "https://www.vlaamseregulatormedia.be/nl/radio-tv-en-netwerken/radio/particuliere-radio-omroeporganisaties-landelijke-radio",
+   "checked": "2026-12-17"
+  },
   "c8bc598e-5783-4e43-9aaa-6ae4153b490d": {
    "name": "Radijo stotis M-1",
    "frequency": "106.8 FM",
@@ -327,6 +375,20 @@
    "frequency": "106.5 FM",
    "city": "Pichincha",
    "source": "https://canelaradio.com/radioenvivo/",
+   "checked": "2026-12-17"
+  },
+  "8890f793-36f4-4218-8f53-3d34a75db66a": {
+   "name": "Radio Classique",
+   "frequency": "101.1 FM",
+   "city": "Paris",
+   "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--paris-75000",
+   "checked": "2026-12-17"
+  },
+  "aef24e0c-78ed-4048-bc2b-8e32e351d9fa": {
+   "name": "Radio Energy NRJ Bulgaria",
+   "frequency": "89.5 FM",
+   "city": "Sofia",
+   "source": "https://www.radioenergy.bg/page/radionrj-frequency",
    "checked": "2026-12-17"
   },
   "a29da81b-602e-4d1f-b27a-44823d94e1ed": {
@@ -368,6 +430,19 @@
    "frequency": "103.5 FM",
    "city": "Madrid",
    "source": "https://www.marca.com/radio/2026/03/11/deporte-suena-fuerte-sur-madrid-nace-radio-marca-madrid-sur-92-7-fm.html",
+   "checked": "2026-12-17"
+  },
+  "94074efd-84b4-44b5-bc77-d09c1e4d73b1": {
+   "name": "Radio Miljacka",
+   "frequency": "95.2 FM",
+   "source": "https://radiomiljacka.ba/",
+   "checked": "2026-12-17"
+  },
+  "bd4c6426-6d27-42a9-a1d1-d0084cba5138": {
+   "name": "Radio Monastir",
+   "frequency": "106.1 FM",
+   "city": "Monastir",
+   "source": "https://haica.tn/ar/project-details/%D8%A5%D8%B0%D8%A7%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D8%B3%D8%AA%D9%8A%D8%B1/",
    "checked": "2026-12-17"
   },
   "radio-nacional-colombia": {
@@ -419,6 +494,13 @@
    "source": "https://rpp.pe/audio/estaciones",
    "checked": "2026-12-17"
   },
+  "dd641269-eb06-4b43-8c6e-e4f8882e8cbb": {
+   "name": "Radio Sportiva",
+   "frequency": "94.2 FM",
+   "city": "Pisa",
+   "source": "https://www.radiosportiva.com/frequenze/",
+   "checked": "2026-12-17"
+  },
   "51f50a6c-228d-4142-ad9d-79e22f439d5e": {
    "name": "Radyo 7",
    "frequency": "104.6 FM",
@@ -466,6 +548,12 @@
    "frequency": "94.8 FM",
    "city": "Hong Kong",
    "source": "https://www.rthk.hk/radio/radio2",
+   "checked": "2026-12-17"
+  },
+  "f27f962c-b42a-4674-9b50-30216165b108": {
+   "name": "RTHK Radio 5",
+   "frequency": "783 AM",
+   "source": "https://www.ofca.gov.hk/filemanager/ofca/common/datagovhk/analogue_sound_broadcasting_frequency_en.csv",
    "checked": "2026-12-17"
   },
   "042d3140-227c-4fac-9387-4903b692d5f2": {
@@ -578,6 +666,13 @@
    "frequency": "106.2 FM",
    "city": "İstanbul",
    "source": "https://karnaval.com/frekanslar",
+   "checked": "2026-12-17"
+  },
+  "7ce50274-160a-43b6-a023-782897576f9e": {
+   "name": "VOV Giao thông Hà Nội",
+   "frequency": "91 FM",
+   "city": "Hà Nội",
+   "source": "https://vovgiaothong.vn/newsaudio/lo-trinh-nao-de-dien-hoa-he-thong-xe-buyt-d46944.html",
    "checked": "2026-12-17"
   },
   "561665cf-3adf-41b5-b94b-1e9d8d534bdf": {
