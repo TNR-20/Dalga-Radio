@@ -2584,7 +2584,8 @@ NOT_GENRES = {norm_name(t) for t in (
     "central-europe", "western-europe", "northern-europe", "southern-europe", "rest-asia", "rest-europe",
     "rest-world", "england", "scotland", "wales", "kktc", "north cyprus",
     "melisten", "acir", "acir online", "mrcrosby", "radio", "internet radio", "web radio", "webradio", "online radio",
-    "digital radio", "dab", "dab+", "aac", "aac+", "mp3", "ogg", "24/7", "no ads", "estación", "gachibass", "gachimuchi")}
+    "digital radio", "dab", "dab+", "aac", "aac+", "mp3", "ogg", "24/7", "no ads", "estación", "gachibass", "gachimuchi",
+    "cdmx", "nyc")}
 GENRE_NAMES = {"indie"}   # genres that are also a country's name somewhere (India in Polish)
 _places = None
 
@@ -2596,6 +2597,7 @@ def not_genre(tag):
         _places = {norm_name(x) for code, row in names.items() for x in [code, *row.values(), *country_slugs(code, names).values()]}
     n = norm_name(tag)
     return (not n or n in NOT_GENRES or (n in _places and n not in GENRE_NAMES)
+            or re.match(r"grupo\s", str(tag).strip().lower()) is not None   # a media group ("Grupo Radio Centro"), not a genre
             or re.fullmatch(r"(fm|am)?\d+(fm|am|mhz|khz|kbps|kbit)?", n) is not None)   # "102.5 FM", "974", "192kbps"
 
 
@@ -3104,14 +3106,20 @@ def place_of(st, c, lang):
     return T[lang].get("place", "{city}{comma}{country}").format(city=city, comma=comma, country=country)  # ja: 日本・Tokyo
 
 
+TAG_PLACES = {}   # code -> the cities and regions the directory gives its stations (latin_slug), set by write()
+
+
 def tag_pairs(s, lang):
-    """A station's genres as a page shows them, each with the genre page it belongs to (HUB_RULES key) or None."""
+    """A station's genres as a page shows them, each with the genre page it belongs to (HUB_RULES key) or None. A
+    tag that is a city or region of the station's country ("ciudad de mexico", "guerrero") isn't a genre."""
     st = s["st"]
     if s["pick"]:
         pairs = [(GENRE[lang].get(g, g), g) for g in st.get("genres", [])]
     else:
         city = norm_name(st.get("city") or "")
-        raw = [t for t in (nice_tag(t) for t in st.get("tags", [])) if t and norm_name(t) != city]
+        places = TAG_PLACES.get(st.get("country"), ())
+        raw = [t for t in (nice_tag(t) for t in st.get("tags", []))
+               if t and norm_name(t) != city and latin_slug(t) not in places]
         # the directory's English tags in the page's language: "news" is "Nachrichten" on /de/
         pairs = [(GENRE[lang].get(TAG_GENRE.get(t.lower()))
                   or TAG_WORDS.get(TAG_OTHER.get(t.lower()), {}).get(lang) or t if lang != "en" else t, hub_of(t)) for t in raw]
@@ -3686,6 +3694,8 @@ def write(out, site, handpicked, limit=None):
     codes = [c["code"] for c in countries if c["code"] in names][: (limit or None)]
     rows = fetch_directory(codes)
     write_directory(out, countries, rows)
+    for code, rs in rows.items():   # (tag_pairs)
+        TAG_PLACES[code] = {latin_slug(city_name(r.get("state"))) for r in rs if r.get("state")} - {""}
     # the iOS app's station data (/app/v1/): every working station of every country, with its shelf (tools/app_data.py)
     import app_data
     app_codes = list(dict.fromkeys([c["code"] for c in countries] + sorted({s["country"] for s in handpicked if s.get("country")})))
