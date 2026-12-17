@@ -4160,7 +4160,9 @@ def write(out, site, handpicked, limit=None):
                 # its frequency after its name where the name doesn't say it ("Kral FM 92.0 Dinle — İstanbul"): what
                 # people type with it. The same titles without it follow, for when that doesn't fit
                 # (only where its frequency is for the place the title names: not İstanbul's next to "Ankara")
-                same_place = known and (not known.get("city") or norm_name(known["city"]) == norm_name(st_place.get("city") or ""))
+                # ("Bogotá" is "Distrito Capital de Bogotá", "Kuala Lumpur" "Wilayah Persekutuan Kuala Lumpur")
+                kc, sc = norm_name(known.get("city") or "") if known else "", norm_name(st_place.get("city") or "")
+                same_place = known and (not kc or (sc and (kc in sc or sc in kc)))
                 freq = known["frequency"] if same_place and not freq_in_name(known["frequency"], name) else ""
                 if freq and re.search(rf"(?<![\w]){freq.split()[1]}(?![\w])", name, re.I):   # "Kral FM 92.0", not "Kral FM 92.0 FM"
                     freq = freq.split()[0]
