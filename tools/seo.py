@@ -287,6 +287,7 @@ T = {
         "f_stream": "Stream", "f_site": "Website", "official_site": "Official website",
         "more_from": "More radio from {country}",
         "f_rank": "Popularity in {country}", "f_votes": "Listener votes", "f_checked": "Stream checked", "similar": "Similar stations",
+        "own_h3": 'Is this your station?', "own_p": 'Put this badge on your website. It links listeners to this page.',
         "radio_by_genre": 'Radio by genre', "genres_title": (f'Radio by Genre — Live Stations by Style | {BRAND}', f'Radio by Genre | {BRAND}'),
         "genres_desc": 'Live radio by genre, from jazz and rock to news and classical, from around the world. Free in your browser.',
         "genres_p": 'Pick a genre to see its most listened stations from around the world.',
@@ -357,6 +358,7 @@ T = {
         "f_stream": "Yayın", "f_site": "Web sitesi", "official_site": "Resmî site",
         "more_from": "Diğer {country} radyoları",
         "f_rank": "{country} sıralaması", "f_votes": "Dinleyici oyu", "f_checked": "Yayın kontrolü", "similar": "Benzer radyolar",
+        "own_h3": 'Bu radyo senin mi?', "own_p": 'Bu rozeti sitene ekle; dinleyicilerini bu sayfaya getirir.',
         "radio_by_genre": 'Türlere göre radyolar', "genres_title": (f'Türlere Göre Radyolar — Canlı Radyo Dinle | {BRAND}', f'Türlere Göre Radyolar | {BRAND}'),
         "genres_desc": 'Cazdan rocka, haberden klasiğe türlere göre canlı radyo, dünyanın her yerinden. Tarayıcında ücretsiz.',
         "genres_p": 'Bir tür seç, dünyanın her yerinden en çok dinlenen istasyonlarını gör.',
@@ -437,6 +439,7 @@ T = {
         "f_stream": "Formato", "f_site": "Sitio web", "official_site": "Sitio oficial",
         "more_from": "Más radios de {country}",
         "f_rank": "Popularidad en {country}", "f_votes": "Votos de oyentes", "f_checked": "Señal comprobada", "similar": "Emisoras similares",
+        "own_h3": '¿Es tu emisora?', "own_p": 'Pon este botón en tu web: lleva a tus oyentes a esta página.',
         "radio_by_genre": 'Radio por género', "genres_title": (f'Radio por género — Emisoras en vivo por estilo | {BRAND}', f'Radio por género | {BRAND}'),
         "genres_desc": 'Radio en vivo por género, del jazz y el rock a las noticias y la música clásica, de todo el mundo. Gratis en tu navegador.',
         "genres_p": 'Elige un género para ver sus emisoras más escuchadas de todo el mundo.',
@@ -521,6 +524,7 @@ T = {
         "f_stream": "Formato", "f_site": "Site", "official_site": "Site oficial",
         "more_from": "Mais rádios deste país",
         "f_rank": "Popularidade no país", "f_votes": "Votos dos ouvintes", "f_checked": "Transmissão verificada", "similar": "Rádios parecidas",
+        "own_h3": 'Esta rádio é sua?', "own_p": 'Coloque este selo no seu site: ele leva os ouvintes para esta página.',
         "radio_by_genre": 'Rádio por gênero', "genres_title": (f'Rádio por gênero — Rádios ao vivo por estilo | {BRAND}', f'Rádio por gênero | {BRAND}'),
         "genres_desc": 'Rádio ao vivo por gênero, do jazz e do rock às notícias e à música clássica, do mundo todo. Grátis no navegador.',
         "genres_p": 'Escolha um gênero para ver as rádios mais ouvidas do mundo todo.',
@@ -590,6 +594,7 @@ T = {
         "f_stream": "Format", "f_site": "Webbplats", "official_site": "Officiell webbplats",
         "more_from": "Mer radio från {country}",
         "f_rank": "Popularitet i {country}", "f_votes": "Lyssnarröster", "f_checked": "Strömmen kontrollerad", "similar": "Liknande kanaler",
+        "own_h3": 'Är det här din kanal?', "own_p": 'Sätt den här knappen på din webbplats: den leder lyssnare hit.',
         "radio_by_genre": 'Radio efter genre', "genres_title": (f'Radio efter genre — Livekanaler efter stil | {BRAND}', f'Radio efter genre | {BRAND}'),
         "genres_desc": 'Liveradio efter genre, från jazz och rock till nyheter och klassisk musik, från hela världen. Gratis i webbläsaren.',
         "genres_p": 'Välj en genre för att se de mest lyssnade kanalerna från hela världen.',
@@ -660,6 +665,7 @@ T = {
         "f_stream": "الصيغة", "f_site": "الموقع", "official_site": "الموقع الرسمي",
         "more_from": "المزيد من إذاعات {country}",
         "f_rank": "الشعبية في {country}", "f_votes": "أصوات المستمعين", "f_checked": "آخر فحص للبث", "similar": "إذاعات مشابهة",
+        "own_h3": 'هل هذه إذاعتك؟', "own_p": 'ضع هذه الشارة على موقعك: تقود مستمعيك إلى هذه الصفحة.',
         "radio_by_genre": 'الراديو حسب النوع', "genres_title": (f'الراديو حسب النوع — إذاعات بث مباشر | {BRAND}', f'الراديو حسب النوع | {BRAND}'),
         "genres_desc": 'راديو بث مباشر حسب النوع، من الجاز والروك إلى الأخبار والموسيقى الكلاسيكية، من أنحاء العالم. مجاناً في متصفحك.',
         "genres_p": 'اختر نوعاً لترى أكثر إذاعاته استماعاً من أنحاء العالم.',
@@ -747,6 +753,7 @@ T = {
         "f_stream": "Format", "f_site": "Site web", "official_site": "Site officiel",
         "more_from": "Autres stations de ce pays",
         "f_rank": "Popularité dans le pays", "f_votes": "Votes des auditeurs", "f_checked": "Flux vérifié le", "similar": "Stations similaires",
+        "own_h3": 'C’est votre station ?', "own_p": 'Ajoutez ce badge à votre site : il mène vos auditeurs vers cette page.',
         "radio_by_genre": 'Radio par genre', "genres_title": (f'Radio par genre — Stations en direct par style | {BRAND}', f'Radio par genre | {BRAND}'),
         "genres_desc": 'La radio en direct par genre, du jazz et du rock à l’info et au classique, du monde entier. Gratuit dans votre navigateur.',
         "genres_p": 'Choisissez un genre pour voir ses stations les plus écoutées dans le monde.',
@@ -846,6 +853,7 @@ T = {
         "f_stream": "Format", "f_site": "Website", "official_site": "Offizielle Website",
         "more_from": "Mehr Sender aus {country}",
         "f_rank": "Beliebtheit im Land", "f_votes": "Hörerstimmen", "f_checked": "Stream geprüft am", "similar": "Ähnliche Sender",
+        "own_h3": 'Ist das dein Sender?', "own_p": 'Setz dieses Abzeichen auf deine Website: Es führt Hörer zu dieser Seite.',
         "radio_by_genre": 'Radio nach Genre', "genres_title": (f'Radio nach Genre — Sender live nach Stil | {BRAND}', f'Radio nach Genre | {BRAND}'),
         "genres_desc": 'Radio live nach Genre, von Jazz und Rock bis Nachrichten und Klassik, aus aller Welt. Kostenlos im Browser.',
         "genres_p": 'Wähle ein Genre und sieh seine meistgehörten Sender aus aller Welt.',
@@ -938,6 +946,7 @@ T = {
         "f_stream": "Formato", "f_site": "Sito web", "official_site": "Sito ufficiale",
         "more_from": "Altre radio di questo paese",
         "f_rank": "Popolarità nel paese", "f_votes": "Voti degli ascoltatori", "f_checked": "Stream verificato il", "similar": "Radio simili",
+        "own_h3": 'È la tua radio?', "own_p": 'Metti questo badge sul tuo sito: porta i tuoi ascoltatori a questa pagina.',
         "radio_by_genre": 'Radio per genere', "genres_title": (f'Radio per genere — Stazioni in diretta per stile | {BRAND}', f'Radio per genere | {BRAND}'),
         "genres_desc": 'Radio in diretta per genere, dal jazz e dal rock alle notizie e alla classica, da tutto il mondo. Gratis nel browser.',
         "genres_p": 'Scegli un genere per vedere le sue stazioni più ascoltate da tutto il mondo.',
@@ -1027,6 +1036,7 @@ T = {
         "f_stream": "Formaat", "f_site": "Website", "official_site": "Officiële website",
         "more_from": "Meer zenders uit {country}",
         "f_rank": "Populariteit in {country}", "f_votes": "Stemmen van luisteraars", "f_checked": "Stream gecontroleerd op", "similar": "Vergelijkbare zenders",
+        "own_h3": 'Is dit jouw zender?', "own_p": 'Zet deze badge op je website: hij brengt luisteraars naar deze pagina.',
         "radio_by_genre": 'Radio per genre', "genres_title": (f'Radio per genre — Zenders live per stijl | {BRAND}', f'Radio per genre | {BRAND}'),
         "genres_desc": 'Live radio per genre, van jazz en rock tot nieuws en klassiek, van over de hele wereld. Gratis in je browser.',
         "genres_p": 'Kies een genre om de best beluisterde zenders van over de hele wereld te zien.',
@@ -1100,6 +1110,7 @@ T = {
         "f_stream": "形式", "f_site": "ウェブサイト", "official_site": "公式サイト",
         "more_from": "{country}のほかの放送局",
         "f_rank": "{country}での人気順位", "f_votes": "リスナーの投票", "f_checked": "配信の確認日", "similar": "似ている放送局",
+        "own_h3": 'あなたの放送局ですか？', "own_p": 'このバッジをサイトに貼ると、リスナーをこのページへ案内できます。',
         "radio_by_genre": 'ジャンル別ラジオ', "genres_title": (f'ジャンル別ラジオ — ライブで聴ける放送局 | {BRAND}', f'ジャンル別ラジオ | {BRAND}'),
         "genres_desc": 'ジャズやロックからニュース、クラシックまで、世界中のライブラジオをジャンル別に。ブラウザで無料で聴けます。',
         "genres_p": 'ジャンルを選ぶと、世界中で人気の放送局が表示されます。',
@@ -1169,6 +1180,7 @@ T = {
         "f_stream": "형식", "f_site": "웹사이트", "official_site": "공식 웹사이트",
         "more_from": "{country}의 다른 방송국",
         "f_rank": "{country} 인기 순위", "f_votes": "청취자 투표", "f_checked": "스트림 확인일", "similar": "비슷한 방송국",
+        "own_h3": '당신의 방송국인가요?', "own_p": '이 배지를 웹사이트에 넣으면 청취자를 이 페이지로 안내합니다.',
         "radio_by_genre": '장르별 라디오', "genres_title": (f'장르별 라디오 — 실시간 방송국 | {BRAND}', f'장르별 라디오 | {BRAND}'),
         "genres_desc": '재즈와 록부터 뉴스와 클래식까지, 전 세계 실시간 라디오를 장르별로. 브라우저에서 무료로 들어 보세요.',
         "genres_p": '장르를 고르면 전 세계에서 인기 있는 방송국을 볼 수 있습니다.',
@@ -1238,6 +1250,7 @@ T = {
         "f_stream": "格式", "f_site": "网站", "official_site": "官方网站",
         "more_from": "更多{country}电台",
         "f_rank": "{country}人气排名", "f_votes": "听众投票", "f_checked": "直播流检查日期", "similar": "相似电台",
+        "own_h3": '这是你的电台吗？', "own_p": '把这个徽章放到你的网站上，它会把听众带到这个页面。',
         "radio_by_genre": '按类型收听', "genres_title": (f'按类型收听电台 — 在线直播电台 | {BRAND}', f'按类型收听电台 | {BRAND}'),
         "genres_desc": '按类型收听世界各地的直播电台，从爵士、摇滚到新闻和古典音乐，在浏览器中免费收听。',
         "genres_p": '选择一种类型，查看世界各地最受欢迎的电台。',
@@ -1373,6 +1386,7 @@ T = {
         "f_stream": "Формат", "f_site": "Сайт", "official_site": "Официальный сайт",
         "more_from": "Другие станции этой страны",
         "f_rank": "Популярность в стране", "f_votes": "Голоса слушателей", "f_checked": "Поток проверен", "similar": "Похожие станции",
+        "own_h3": 'Это ваша станция?', "own_p": 'Разместите этот значок на своём сайте: он приведёт слушателей на эту страницу.',
         "radio_by_genre": 'Радио по жанрам', "genres_title": (f'Радио по жанрам — слушать онлайн | {BRAND}', f'Радио по жанрам | {BRAND}'),
         "genres_desc": 'Радио онлайн по жанрам — от джаза и рока до новостей и классики, со всего мира. Бесплатно в браузере.',
         "genres_p": 'Выберите жанр, чтобы увидеть самые популярные станции со всего мира.',
@@ -1507,6 +1521,7 @@ T = {
         "f_stream": "Формат", "f_site": "Сайт", "official_site": "Офіційний сайт",
         "more_from": "Інші станції цієї країни",
         "f_rank": "Популярність у країні", "f_votes": "Голоси слухачів", "f_checked": "Потік перевірено", "similar": "Схожі станції",
+        "own_h3": 'Це ваша станція?', "own_p": 'Розмістіть цей значок на своєму сайті: він приведе слухачів на цю сторінку.',
         "radio_by_genre": 'Радіо за жанрами', "genres_title": (f'Радіо за жанрами — слухати онлайн | {BRAND}', f'Радіо за жанрами | {BRAND}'),
         "genres_desc": 'Радіо онлайн за жанрами — від джазу й року до новин і класики, з усього світу. Безкоштовно в браузері.',
         "genres_p": 'Оберіть жанр, щоб побачити найпопулярніші станції з усього світу.',
@@ -1636,6 +1651,7 @@ T = {
         "f_stream": "Format", "f_site": "Strona", "official_site": "Oficjalna strona",
         "more_from": "Więcej stacji z tego kraju",
         "f_rank": "Popularność w kraju", "f_votes": "Głosy słuchaczy", "f_checked": "Strumień sprawdzony", "similar": "Podobne stacje",
+        "own_h3": 'To Twoja stacja?', "own_p": 'Umieść tę odznakę na swojej stronie: zaprowadzi słuchaczy na tę stronę.',
         "radio_by_genre": 'Radio według gatunków', "genres_title": (f'Radio według gatunków — słuchaj online | {BRAND}', f'Radio według gatunków | {BRAND}'),
         "genres_desc": 'Radio online według gatunków — od jazzu i rocka po wiadomości i muzykę klasyczną, z całego świata. Za darmo w przeglądarce.',
         "genres_p": 'Wybierz gatunek, aby zobaczyć najchętniej słuchane stacje z całego świata.',
@@ -1763,6 +1779,7 @@ T = {
         "f_stream": "Μορφή", "f_site": "Ιστότοπος", "official_site": "Επίσημος ιστότοπος",
         "more_from": "Περισσότεροι σταθμοί αυτής της χώρας",
         "f_rank": "Δημοτικότητα στη χώρα", "f_votes": "Ψήφοι ακροατών", "f_checked": "Έλεγχος ροής", "similar": "Παρόμοιοι σταθμοί",
+        "own_h3": 'Είναι ο σταθμός σου;', "own_p": 'Βάλε αυτό το σήμα στον ιστότοπό σου: οδηγεί τους ακροατές σε αυτή τη σελίδα.',
         "radio_by_genre": 'Ραδιόφωνο ανά είδος', "genres_title": (f'Ραδιόφωνο ανά είδος — σταθμοί online | {BRAND}', f'Ραδιόφωνο ανά είδος | {BRAND}'),
         "genres_desc": 'Ραδιόφωνο online ανά είδος, από τζαζ και ροκ μέχρι ειδήσεις και κλασική μουσική, από όλο τον κόσμο. Δωρεάν στον browser.',
         "genres_p": 'Διάλεξε ένα είδος για να δεις τους πιο δημοφιλείς σταθμούς από όλο τον κόσμο.',
@@ -1835,6 +1852,7 @@ T = {
         "f_stream": "Format", "f_site": "Situs", "official_site": "Situs resmi",
         "more_from": "Stasiun lain dari {country}",
         "f_rank": "Popularitas di {country}", "f_votes": "Suara pendengar", "f_checked": "Siaran dicek", "similar": "Stasiun serupa",
+        "own_h3": 'Ini stasiunmu?', "own_p": 'Pasang lencana ini di situsmu: ia membawa pendengar ke halaman ini.',
         "radio_by_genre": 'Radio per genre', "genres_title": (f'Radio per Genre — Stasiun Live per Gaya | {BRAND}', f'Radio per Genre | {BRAND}'),
         "genres_desc": 'Radio live per genre, dari jazz dan rock sampai berita dan klasik, dari seluruh dunia. Gratis di browser.',
         "genres_p": 'Pilih genre untuk melihat stasiun yang paling banyak didengar dari seluruh dunia.',
@@ -1906,6 +1924,7 @@ T = {
         "f_stream": "Định dạng", "f_site": "Trang web", "official_site": "Trang web chính thức",
         "more_from": "Thêm đài của {country}",
         "f_rank": "Độ phổ biến tại {country}", "f_votes": "Lượt bình chọn", "f_checked": "Ngày kiểm tra luồng", "similar": "Đài tương tự",
+        "own_h3": 'Đây là đài của bạn?', "own_p": 'Gắn huy hiệu này lên trang web của bạn: nó đưa thính giả đến trang này.',
         "radio_by_genre": 'Radio theo thể loại', "genres_title": (f'Radio theo thể loại — Đài trực tuyến | {BRAND}', f'Radio theo thể loại | {BRAND}'),
         "genres_desc": 'Radio trực tuyến theo thể loại, từ jazz, rock đến tin tức và nhạc cổ điển, từ khắp thế giới. Miễn phí trên trình duyệt.',
         "genres_p": 'Chọn một thể loại để xem các đài được nghe nhiều nhất trên thế giới.',
@@ -1977,6 +1996,7 @@ T = {
         "f_stream": "फ़ॉर्मेट", "f_site": "वेबसाइट", "official_site": "आधिकारिक वेबसाइट",
         "more_from": "{country} के और स्टेशन",
         "f_rank": "{country} में लोकप्रियता", "f_votes": "श्रोताओं के वोट", "f_checked": "स्ट्रीम जाँच की तारीख़", "similar": "मिलते-जुलते स्टेशन",
+        "own_h3": 'क्या यह आपका स्टेशन है?', "own_p": 'यह बैज अपनी वेबसाइट पर लगाएँ: यह श्रोताओं को इस पेज पर लाता है।',
         "radio_by_genre": 'शैली के अनुसार रेडियो', "genres_title": (f'शैली के अनुसार रेडियो — ऑनलाइन स्टेशन | {BRAND}', f'शैली के अनुसार रेडियो | {BRAND}'),
         "genres_desc": 'जैज़ और रॉक से लेकर समाचार और शास्त्रीय संगीत तक, शैली के अनुसार लाइव रेडियो, दुनिया भर से। ब्राउज़र में मुफ़्त।',
         "genres_p": 'कोई शैली चुनें और दुनिया भर के सबसे ज़्यादा सुने जाने वाले स्टेशन देखें।',
@@ -2048,6 +2068,7 @@ T = {
         "f_stream": "فرمت", "f_site": "وب‌سایت", "official_site": "وب‌سایت رسمی",
         "more_from": "ایستگاه‌های دیگر {country}",
         "f_rank": "محبوبیت در {country}", "f_votes": "رأی شنوندگان", "f_checked": "تاریخ بررسی پخش", "similar": "ایستگاه‌های مشابه",
+        "own_h3": 'این ایستگاه مال توست؟', "own_p": 'این نشان را روی سایتت بگذار: شنونده\u200cها را به این صفحه می\u200cآورد.',
         "radio_by_genre": 'رادیو بر اساس سبک', "genres_title": (f'رادیو بر اساس سبک — ایستگاه\u200cهای آنلاین | {BRAND}', f'رادیو بر اساس سبک | {BRAND}'),
         "genres_desc": 'رادیوی زنده بر اساس سبک، از جاز و راک تا خبر و موسیقی کلاسیک، از سراسر جهان. رایگان در مرورگر.',
         "genres_p": 'یک سبک انتخاب کن تا پرشنونده\u200cترین ایستگاه\u200cهای آن را از سراسر جهان ببینی.',
@@ -2119,6 +2140,7 @@ T = {
         "f_stream": "Format", "f_site": "Sayt", "official_site": "Rəsmi sayt",
         "more_from": "Bu ölkədən daha çox stansiya",
         "f_rank": "Ölkədə populyarlıq", "f_votes": "Dinləyici səsləri", "f_checked": "Yayım yoxlanılıb", "similar": "Oxşar stansiyalar",
+        "own_h3": 'Bu sənin stansiyandır?', "own_p": 'Bu nişanı saytına qoy: dinləyiciləri bu səhifəyə gətirir.',
         "radio_by_genre": 'Janrlar üzrə radio', "genres_title": (f'Janrlar üzrə radio — onlayn stansiyalar | {BRAND}', f'Janrlar üzrə radio | {BRAND}'),
         "genres_desc": 'Cazdan və rokdan xəbərlərə və klassik musiqiyə qədər janrlar üzrə canlı radio, bütün dünyadan. Brauzerdə pulsuz.',
         "genres_p": 'Bir janr seç və bütün dünyadan ən çox dinlənən stansiyalarını gör.',
@@ -3244,6 +3266,23 @@ MONTHS = {"en": "January February March April May June July August September Oct
           "tr": "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()}
 
 
+BADGE = {"en": ("listen-on-dalga", "Listen to {name} on Dalga"), "tr": ("dalgada-dinle", "{name}: Dalga'da dinle")}
+
+
+def badge_box(site, page_url, name, lang):
+    """"Is this your station?": the "Listen on Dalga" badge (tools/make_badges.py; Turkish on Turkish pages) and the
+    code that puts it on the station's own website, linked to this page. The owner places it by choice, which is what
+    makes it an honest link (Google's link spam rules are about links pushed into widgets and templates)."""
+    L = T[lang]
+    file, alt = BADGE.get(lang, BADGE["en"])
+    src = f"{site}/badge/{file}.png"
+    code = (f'<a href="{page_url}"><img src="{src}" srcset="{site}/badge/{file}@2x.png 2x" width="88" height="31" '
+            f'alt="{alt.format(name=name).replace("&", "&amp;").replace(chr(34), "&quot;").replace("<", "&lt;")}"></a>')   # (an apostrophe stays one)
+    return (f'<h3>{esc(L["own_h3"])}</h3>\n<div class="own"><img src="/badge/{file}.png" srcset="/badge/{file}@2x.png 2x" '
+            f'width="88" height="31" alt="">\n<p>{esc(L["own_p"])}</p>\n'
+            f'<textarea class="own-code" readonly rows="4" dir="ltr" onfocus="this.select()" aria-label="HTML">{esc(code)}</textarea></div>\n')
+
+
 def guide_today(out, st, code, lang):
     """The schedule part of a station's page for today in its time zone (an <h3> and a list), or "" when there's no
     saved guide, no words for this language, or too little of a day in it."""
@@ -3906,6 +3945,7 @@ def write(out, site, handpicked, limit=None):
                 rest = (f'<p>{esc(L["station_p_play"].format(extra=L["station_play_guide"] if guide else "", vivo=live_word.strip()))}</p>\n'
                         + (f'<h3>{esc(L["similar"])}</h3>\n' + link_list([link(o) for o in alike], "links links-cols") if alike else "")
                         + (f'<h3>{esc(L["more_from"].format(country=country, of=of))}</h3>\n' + link_list(more, "links links-cols") if more else "")
+                        + badge_box(w.site, w.site + alts[lang], name, lang)
                         + lang_links(lang, alts))
                 head = crumbs(trail) + f'\n<h2 id="aboutTitle">{esc(L["station_h2"].format(name=name))}</h2>\n<p>{esc(p)}</p>\n'
                 sched = guide_today(out, st, c["code"], lang) if s["pick"] and guide else ""

@@ -417,6 +417,13 @@
 [data-skin="pixel"] .about .sched li { break-inside: avoid; padding: 2px 0; }
 [data-skin="pixel"] .about .sched b { display: inline-block; min-width: 3.2em; font: 600 13px/1.4 var(--f-tag); color: var(--ink-2); }
 [data-skin="pixel"] .about .sched-note { color: var(--ink-2); font-size: 13px; }
+/* "Is this your station?": the badge (tools/make_badges.py), a line, and the code to copy */
+[data-skin="pixel"] .about .own { display: grid; grid-template-columns: 88px 1fr; gap: 6px 16px; align-items: center; max-width: 74ch; }
+[data-skin="pixel"] .about .own img { image-rendering: pixelated; }
+[data-skin="pixel"] .about .own p { margin: 0; }
+[data-skin="pixel"] .about .own-code { grid-column: 1 / -1; width: 100%; box-sizing: border-box; resize: none; padding: 8px 10px;
+  font: 400 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); background: var(--card-2);
+  border: 2px solid var(--line); border-radius: 0; }
 
 /* the plain text pages (privacy policy, about): the header, one card of text, the footer */
 [data-skin="pixel"] .doc h1 { margin: 6px 0 10px; font: 400 44px/1 var(--f-display); }
