@@ -1216,9 +1216,10 @@ function snapToShelf() {
   if (!ROUTE.cat && !ROUTE.q) return;
   let tries = 0, typed = false;
   (function wait() {
-    if (window.scrollY > 40 || (ROUTE.cat && state.cat !== ROUTE.cat) || (typed && state.search.q !== ROUTE.q)) return;
+    if ((ROUTE.cat && state.cat !== ROUTE.cat) || (typed && state.search.q !== ROUTE.q)) return;   // they picked something else
     if (!document.querySelector('#list .rec')) { if (++tries < 60) setTimeout(wait, 150); return; }
     if (ROUTE.q && !typed) {   // typed once the country's list is in, so the search finds its stations
+      if (state.search.q.trim()) return;   // (they're searching for something themselves)
       const input = $('#searchInput');
       input.value = ROUTE.q;
       input.dispatchEvent(new Event('input'));
@@ -1226,6 +1227,8 @@ function snapToShelf() {
       setTimeout(wait, 300);
       return;
     }
+    // the glide only from the top: not over a place they scrolled to, or the browser brought them back to (a reload)
+    if (window.scrollY > 40) return;
     const to = ROUTE.q ? $('#searchInput') : $('#cats').hidden ? $('#list') : $('#cats');
     window.scrollTo({ top: to.getBoundingClientRect().top + window.scrollY - 12, behavior: glide() });
   })();
