@@ -185,6 +185,7 @@ export function startTour({ player, now, linked = false, askForPlay = null }) {
     wrap.classList.toggle('touring', !step.dock);   // the radio's own captions wait while a card sits on the scene
     document.documentElement.classList.add('tour-on');   // the header's Aa and language buttons stay usable (pixel.css)
     if (!card.isConnected) {
+      card.setAttribute('data-nosnippet', '');   // the tour's words aren't the page's (index.html)
       document.body.append(hole, ...blocks, card);
       requestAnimationFrame(() => requestAnimationFrame(() => dim(!cur?.free)));   // the first dimming fades in
     } else dim(!step.free);

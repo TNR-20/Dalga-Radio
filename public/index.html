@@ -80,9 +80,12 @@
 
   <!-- the page's main landmark; laid out as if it weren't there (css: .main) -->
   <main class="main">
+  <!-- data-nosnippet: the player and the shelves are buttons and lists, not something to quote. Google took a
+       station page's snippet from the category buttons ("Pop · News & talk · Jazz & classical…"); this leaves it
+       the page's description and its about section -->
 
   <!-- ============ the player: a scene that listens, then the record and controls ============ -->
-  <section class="player" id="player" data-state="idle" aria-label="Player">
+  <section class="player" id="player" data-state="idle" aria-label="Player" data-nosnippet>
     <div class="scene-wrap" id="sceneWrap">
       <canvas class="scene" id="scene" role="img" aria-label=""></canvas>
       <button type="button" class="scene-notes" id="notesBtn" aria-haspopup="dialog" data-i18n-aria="notesBtn"><span id="notesIcon"></span><span id="notesCount">0</span></button>
@@ -136,7 +139,7 @@
   </section>
 
   <!-- ============ browse ============ -->
-  <div class="browse-head">
+  <div class="browse-head" data-nosnippet>
     <div class="tabs" role="tablist" id="tabs">
       <button type="button" role="tab" class="tab" data-tab="home"><span class="tab-home" id="homeName"></span></button>
       <button type="button" role="tab" class="tab" data-tab="world" data-i18n="tabWorld">World</button>
@@ -153,11 +156,11 @@
     </div>
   </div>
 
-  <div class="places" id="places" role="group" aria-label="Countries" hidden></div>
+  <div class="places" id="places" role="group" aria-label="Countries" data-nosnippet hidden></div>
 
-  <div class="cats" id="cats" role="group" aria-label="Categories"></div>
+  <div class="cats" id="cats" role="group" aria-label="Categories" data-nosnippet></div>
 
-  <div class="content" data-view="list">
+  <div class="content" data-view="list" data-nosnippet>
     <section class="list" id="list" aria-live="polite"></section>
 
     <aside class="guide" id="guide" aria-labelledby="guideTitle">

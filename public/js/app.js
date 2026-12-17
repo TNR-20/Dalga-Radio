@@ -465,6 +465,10 @@ function choosePlace(place, { pin = false } = {}) {
   loadPlace(place);
 }
 
+/** A genre page's own stations (route.shelf): directory stations come whole, hand-picked ones by id. */
+const routeShelf = () => (Array.isArray(ROUTE.shelf) ? ROUTE.shelf : [])
+  .map(s => state.byId.get(s?.id) || (s?.stream && String(s.id).startsWith('rb-') ? s : null)).filter(Boolean);
+
 /** Fetch a country's (or the world's) most listened stations; `more` fetches the next page. */
 async function loadPlace(place, more = false) {
   if (place === 'picks') return;
@@ -481,8 +485,12 @@ async function loadPlace(place, more = false) {
     const params = { offset: String(atlas.next || 0), limit: '200' };
     if (isCountry(place)) params.country = place;
     const data = await backend.browse(params);
-    const seen = new Set((atlas.stations || []).map(s => s.id));
-    atlas.stations = [...(atlas.stations || []), ...data.stations.filter(s => !seen.has(s.id))];
+    // a genre's page: its own stations (route.shelf, the ones its search result names) first on the world's list, so
+    // its shelf opens on them. The world's most listened alone has few of most genres (jazz: three classical stations
+    // and a pop one, what searchers see, 2026-12-17)
+    const first = place === 'top' && !atlas.stations && ROUTE.world ? routeShelf() : [];
+    const seen = new Set([...(atlas.stations || []), ...first].map(s => s.id));
+    atlas.stations = [...(atlas.stations || []), ...first, ...data.stations.filter(s => !seen.has(s.id))];
     atlas.next = data.next;
     // favorites saved before a station had a logo here pick it up
     syncSaved();
@@ -617,7 +625,9 @@ function renderSearch() {
   if (!onlyCountry) {   // hand-picked and saved stations
     const pool = [...state.stations, ...Object.values(state.extra).filter(st => !state.byId.has(st.id))];
     const local = fresh(pool.filter(st => matches(stationText(st), q)));
-    if (local.length) html += shelfHtml({ title: t('searchLocal'), dot: 'eclectic' }, local);
+    // all hand-picked (a first visit, a city's page): "Dalga picks", not "In your lists" (they have none yet)
+    const mine = local.some(st => !state.byId.has(st.id) || state.favs.has(st.id));
+    if (local.length) html += shelfHtml({ title: t(mine ? 'searchLocal' : 'placePicks'), dot: 'eclectic' }, local);
   }
   const world = fresh(s.results || []);
   if (s.loading) html += `<p class="loading-row">${esc(t('searching'))}…</p>`;
@@ -1211,9 +1221,11 @@ async function recoverFavorites() {
 // clicked for and glides down to it (the user, 2026-12-17: "Türkiye türkü radyoları" should open on the türkü records,
 // "İstanbul radyoları" on İstanbul's, not on the player). A genre opens its shelf; a city is typed into the search,
 // which finds stations by city. Not once they've scrolled or picked something else. A record from it starts in the
-// player, which the page glides back up to.
+// player, which the page glides back up to. A country's page (route.country alone) glides to its tabs, its name on
+// the first one: a search result naming TRT FM or KEXP opened on "Pick a record" with the stations below the first
+// screen (what searchers see, 2026-12-17).
 function snapToShelf() {
-  if (!ROUTE.cat && !ROUTE.q) return;
+  if (!ROUTE.cat && !ROUTE.q && !ROUTE.country) return;
   let tries = 0, typed = false;
   (function wait() {
     if ((ROUTE.cat && state.cat !== ROUTE.cat) || (typed && state.search.q !== ROUTE.q)) return;   // they picked something else
@@ -1229,7 +1241,7 @@ function snapToShelf() {
     }
     // the glide only from the top: not over a place they scrolled to, or the browser brought them back to (a reload)
     if (window.scrollY > 40) return;
-    const to = ROUTE.q ? $('#searchInput') : $('#cats').hidden ? $('#list') : $('#cats');
+    const to = ROUTE.q ? $('#searchInput') : !ROUTE.cat ? $('.browse-head') : $('#cats').hidden ? $('#list') : $('#cats');
     window.scrollTo({ top: to.getBoundingClientRect().top + window.scrollY - 12, behavior: glide() });
   })();
 }

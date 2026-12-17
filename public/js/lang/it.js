@@ -205,7 +205,7 @@ export default {
   shortcutsTitle: 'Scorciatoie da tastiera',
 
   tagOnAir: 'IN ONDA ORA',
-  tagConnecting: 'CONNESSIONE',
+  tagConnecting: 'AVVIO',
   tagStandby: 'IN ATTESA',
   tagOffline: 'NON IN ONDA',
   tagWelcome: 'BENVENUTI',

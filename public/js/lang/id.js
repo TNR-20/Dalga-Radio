@@ -203,7 +203,7 @@ export default {
   shortcutsTitle: 'Pintasan keyboard',
 
   tagOnAir: 'SEDANG SIARAN',
-  tagConnecting: 'MENYAMBUNGKAN',
+  tagConnecting: 'MEMUAT',
   tagStandby: 'SIAGA',
   tagOffline: 'TIDAK SIARAN',
   tagWelcome: 'SELAMAT DATANG',

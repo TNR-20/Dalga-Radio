@@ -207,10 +207,10 @@ export default {
   shortcutsTitle: 'Горячие клавиши',
 
   tagOnAir: 'СЕЙЧАС В ЭФИРЕ',
-  tagConnecting: 'ПОДКЛЮЧЕНИЕ',
+  tagConnecting: 'ЗАГРУЗКА',
   tagStandby: 'ОЖИДАНИЕ',
   tagOffline: 'НЕ В ЭФИРЕ',
-  tagWelcome: 'ДОБРО ПОЖАЛОВАТЬ',
+  tagWelcome: 'ПРИВЕТ',
   pickRecord: 'Выбери пластинку',
   pickHint: 'Выбери любую станцию ниже — она сразу заиграет.',
   leftMin: 'Ещё {m} мин',

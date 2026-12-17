@@ -3230,6 +3230,7 @@ HUB_RULES = [   # GENRE key, and the directory tags that belong to it (a tag can
     ("dance", r"\b(dance|disco)\b"), ("oldies", r"\b(oldies|retro|classic hits|nostalgi[ae]|nostalji)\b"),
     ("folk", r"\b(folk|folklore|folclore|volksmusik|türkü)\b"), ("world", r"\bworld music\b|^world$")]
 HUB_MIN, HUB_COUNTRIES, HUB_LIST = 12, 3, 60   # a genre page needs 12 station pages from 3 countries; it lists 60
+SHELF_FIRST = 12   # and the first 12 of them open its shelf in the player (route.shelf)
 # a genre in one country (/radio/turkey/genre/arabesk/, /tr/radyo/turkiye/tur/turku/): the country's stations of that
 # genre among the LIST_LIMIT most listened the build downloads, whether or not they have a page (those that don't open
 # on their country's page, ?station=), in English and the country's own languages. Also genres one country plays.
@@ -3442,7 +3443,7 @@ def crumbs_ld(items, site):
 def org_ld(site):
     """Who runs the site, next to the home page's WebSite. No sameAs: Dalga has no profiles elsewhere yet."""
     return {"@context": "https://schema.org", "@type": "Organization", "@id": f"{site}/#organization", "name": SITE_NAME,
-            "alternateName": "Dalga", "url": f"{site}/", "email": CONTACT,
+            "alternateName": ["Dalga Radio", "Dalga"], "url": f"{site}/", "email": CONTACT,
             "logo": {"@type": "ImageObject", "url": f"{site}/{LOGO[0]}", "width": LOGO[1], "height": LOGO[1]}}
 
 
@@ -3519,6 +3520,13 @@ def with_about_ad(about_html, lang):
         if mark in about_html:
             return about_html.replace(mark, box + mark, 1)
     return about_html
+
+
+def no_snippet_first(text):
+    """The first sentence ("Press play above to listen live.") kept out of search results' snippets: Google quoted it
+    for a French station page ("Appuie sur lecture ci-dessus…"), and in a search result there is no "above"."""
+    found = re.match(r"(.+?[.。।])\s*(.+)$", text, re.S)
+    return f'<span data-nosnippet>{found.group(1)}</span> {found.group(2)}' if found else text
 
 
 def sub_heads(about_html):
@@ -3788,7 +3796,7 @@ def write(out, site, handpicked, limit=None):
     n = len(model)
     by_alpha = {lang: sorted(model, key=lambda c: unicodedata.normalize("NFKD", c["name"][lang]).lower()) for lang in T}
     site_ld = lambda lang: {"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME,  # noqa: E731
-                            "alternateName": ["Dalga", "dalgaradio.com"], "url": w.site + "/", "inLanguage": lang,
+                            "alternateName": ["Dalga Radio", "Dalga", "dalgaradio.com"], "url": w.site + "/", "inLanguage": lang,
                             "publisher": {"@id": f"{w.site}/#organization"}}
     # hand-picked stations for the home page, taking turns between countries so it isn't all one country
     queues = [[(c, s) for s in c["stations"] if s["pick"]] for c in model]
@@ -4063,7 +4071,7 @@ def write(out, site, handpicked, limit=None):
                          (country, country_path(c, lang)), (name, alts[lang])]
                 site_fact = facts.pop() if facts[-1][0] == L["f_site"] else None   # the website stays last
                 shown = facts + daily + ([site_fact] if site_fact else [])
-                rest = (f'<p>{esc(L["station_p_play"].format(extra=L["station_play_guide"] if guide else "", vivo=live_word.strip()))}</p>\n'
+                rest = (f'<p>{no_snippet_first(esc(L["station_p_play"].format(extra=L["station_play_guide"] if guide else "", vivo=live_word.strip())))}</p>\n'
                         + (f'<h3>{esc(L["similar"])}</h3>\n' + link_list([link(o) for o in alike], "links links-cols") if alike else "")
                         + (f'<h3>{esc(L["more_from"].format(country=country, of=of))}</h3>\n' + link_list(more, "links links-cols") if more else "")
                         + badge_box(w.site, w.site + alts[lang], name, lang)
@@ -4127,8 +4135,12 @@ def write(out, site, handpicked, limit=None):
                    desc=longest([L["genre_desc"].format(top=comma.join(top[:n]), genre=word, Genre=cap(word, lang))
                                  for n in (3, 2, 1)], wide=wide),
                    about_html=about(inner), alternates=alts, ld=[crumbs_ld(crumb, w.site), item_list],
-                   # the player's shelves open on the genre, and the page glides down to them (app.js, snapToShelf)
-                   route={"world": True, "cat": app_shelf(k), **({"lang": lang} if lang != "en" else {})},
+                   # the player's shelves open on the genre, and the page glides down to them (app.js, snapToShelf);
+                   # the page's first stations (the ones its search result names) go first on that shelf: the world's
+                   # most listened has few of most genres (jazz: three classical stations and a pop one)
+                   route={"world": True, "cat": app_shelf(k), "shelf": [{"id": s["st"]["id"]} if s["pick"] else s["st"]
+                                                                       for _, s in listed[:SHELF_FIRST]],
+                          **({"lang": lang} if lang != "en" else {})},
                    # its lastmod moves when its stations come or go, not with their daily order
                    stable=[sorted(on_page(c, s) for c, s in hubs[k])], hash_ld=False)
             pages += 1

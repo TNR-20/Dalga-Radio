@@ -207,7 +207,7 @@ export default {
   shortcutsTitle: 'Гарячі клавіші',
 
   tagOnAir: 'ЗАРАЗ В ЕФІРІ',
-  tagConnecting: 'ПІДКЛЮЧЕННЯ',
+  tagConnecting: 'З’ЄДНАННЯ',
   tagStandby: 'ОЧІКУВАННЯ',
   tagOffline: 'НЕ В ЕФІРІ',
   tagWelcome: 'ЛАСКАВО ПРОСИМО',
