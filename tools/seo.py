@@ -282,6 +282,7 @@ T = {
         "station_p_play": ("Press play above to listen live. Dalga Playful Radio plays the station's own stream, "
                            "free and with nothing to install{extra}."),
         "station_play_guide": "; the program guide shows what's on now and next",
+        "sched_h3": "On {name} today, {date}", "sched_note": "Times in {zone} (UTC{off}). Source: {by}.",
         "f_country": "Country", "f_city": "City", "f_genres": "Genres", "f_language": "Language",
         "f_stream": "Stream", "f_site": "Website", "official_site": "Official website",
         "more_from": "More radio from {country}",
@@ -348,6 +349,7 @@ T = {
         "station_p_play": ("Canlı dinlemek için yukarıdaki çal düğmesine bas. Dalga Playful Radio istasyonun kendi "
                            "yayınını çalar; ücretsiz, kurulum yok{extra}."),
         "station_play_guide": ". Yayın akışında şimdi ve sırada ne olduğu görünür",
+        "sched_h3": "{name} yayın akışı, {date}", "sched_note": "Saatler {zone} (UTC{off}). Kaynak: {by}.",
         "f_country": "Ülke", "f_city": "Şehir", "f_genres": "Tür", "f_language": "Dil",
         "f_stream": "Yayın", "f_site": "Web sitesi", "official_site": "Resmî site",
         "more_from": "Diğer {country} radyoları",
@@ -3140,6 +3142,46 @@ def has_guide(st):
 
 STATIC_TRACKS = {"kexp", "somafm", "radiofrance", "dublab"}   # same as STATIC_TRACKS in public/js/backend.js
 
+# the day's schedule written into a station's page, for the guides the build saves (build_static.py, FILE_KINDS):
+# what the station publishes, in its own time zone, dated, with its source. Not what's on "now": the page is rebuilt
+# only now and then, so it says which day it is.
+GUIDE_ZONE = {"TR": ("Europe/Istanbul", {"en": "Türkiye time", "tr": "Türkiye saati"}),
+              "GB": ("Europe/London", {"en": "UK time"}), "US": ("America/New_York", {"en": "New York time"})}
+GUIDE_BY = {"trt": "TRT", "ntv": "NTV Radyo", "bbc": "BBC", "wnyc": "New York Public Radio"}
+MONTHS = {"en": "January February March April May June July August September October November December".split(),
+          "tr": "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()}
+
+
+def guide_today(out, st, code, lang):
+    """The schedule part of a station's page for today in its time zone (an <h3> and a list), or "" when there's no
+    saved guide, no words for this language, or too little of a day in it."""
+    import zoneinfo
+    kind = (st.get("schedule") or "").split(":")[0]
+    zone = GUIDE_ZONE.get(code)
+    L = T[lang]
+    if kind not in GUIDE_BY or not zone or lang not in zone[1] or "sched_h3" not in L or lang not in MONTHS:
+        return ""
+    try:
+        with open(os.path.join(out, "data", "guides", st["id"] + ".json"), encoding="utf-8") as fh:
+            items = json.load(fh)["items"]
+        tz = zoneinfo.ZoneInfo(zone[0])
+    except Exception:   # no guide this build (the station's feed failed), or no time zones here
+        return ""
+    from datetime import datetime
+    today = datetime.now(tz).date()
+    rows = []
+    for it in sorted(items, key=lambda i: i["start"]):
+        at = datetime.fromtimestamp(it["start"], tz)
+        if at.date() == today and (it.get("title") or "").strip():
+            rows.append((at.strftime("%H:%M"), it["title"].strip()))
+    if len(rows) < 3:
+        return ""
+    off = datetime.now(tz).utcoffset().total_seconds() / 3600
+    date = f"{today.day} {MONTHS[lang][today.month - 1]} {today.year}"
+    return (f'<h3>{esc(L["sched_h3"].format(name=st["name"], date=date))}</h3>\n<ul class="sched">'
+            + "".join(f"<li><b>{t}</b> {esc(title)}</li>" for t, title in rows[:40]) + "</ul>\n"
+            + f'<p class="sched-note">{esc(L["sched_note"].format(zone=zone[1][lang], off=f"{off:+g}", by=GUIDE_BY[kind]))}</p>\n')
+
 
 def has_song(st):
     """Does the online site show this station's song titles? (Only these feeds work without server.py.)"""
@@ -3725,7 +3767,8 @@ def write(out, site, handpicked, limit=None):
                         + (f'<h3>{esc(L["more_from"].format(country=country, of=of))}</h3>\n' + link_list(more, "links links-cols") if more else "")
                         + lang_links(lang, alts))
                 head = crumbs(trail) + f'\n<h2 id="aboutTitle">{esc(L["station_h2"].format(name=name))}</h2>\n<p>{esc(p)}</p>\n'
-                inner = head + dl(shown) + rest
+                sched = guide_today(out, st, c["code"], lang) if s["pick"] and guide else ""
+                inner = head + dl(shown) + sched + rest
                 route_st = {"id": st["id"]} if s["pick"] else st
                 # the city in the title where there is one ("Kral Pop Canlı Dinle — İstanbul, Türkiye"): what local
                 # searches add to a station's name. Not a Latin-letter city in a title of another script.

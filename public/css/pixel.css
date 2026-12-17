@@ -412,6 +412,11 @@
 [data-skin="pixel"] .facts dt { font: 600 12px/1.3 var(--f-tag); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-2); }
 [data-skin="pixel"] .facts dd { margin: 2px 0 0; }
 [data-skin="pixel"] .about .about-lang { max-width: none; margin: 18px 0 0; text-align: right; font-size: 14px; }
+/* a station's schedule for the day (tools/seo.py, guide_today): times and titles in columns, the source under them */
+[data-skin="pixel"] .about .sched { margin: 0 0 6px; padding: 0; list-style: none; columns: 3 220px; column-gap: 24px; }
+[data-skin="pixel"] .about .sched li { break-inside: avoid; padding: 2px 0; }
+[data-skin="pixel"] .about .sched b { display: inline-block; min-width: 3.2em; font: 600 13px/1.4 var(--f-tag); color: var(--ink-2); }
+[data-skin="pixel"] .about .sched-note { color: var(--ink-2); font-size: 13px; }
 
 /* the plain text pages (privacy policy, about): the header, one card of text, the footer */
 [data-skin="pixel"] .doc h1 { margin: 6px 0 10px; font: 400 44px/1 var(--f-display); }
