@@ -895,8 +895,7 @@ class Handler(BaseHTTPRequestHandler):
             ctype, body = cache.get("logo:" + url, 86400, fetch)
         except Exception as exc:
             log("logo failed", url[:120], repr(exc)[:80])
-            self.send_response(404)
-            self.send_header("Content-Length", "0")
+            self.send_response(204)   # no logo: an empty answer, not an error in the console (functions/api/logo.js)
             self.send_header("Cache-Control", "max-age=3600")
             self.end_headers()
             return

@@ -821,7 +821,8 @@ kbd { display: inline-block; min-width: 26px; padding: 2px 7px; border: 2px soli
   #sleepLabel { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); font-size: 11px; }
   .menu { left: 0; right: auto; }
   .tab { padding: 0 14px; }
-  .tab-label { display: none; }
+  /* hidden from sight, not from screen readers: the star alone would leave the tab without a name */
+  .tab-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: -4px -16px 0; padding: 2px 16px 4px; }
   .cats::-webkit-scrollbar { display: none; }
   .browse-head { flex-wrap: wrap; }

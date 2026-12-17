@@ -2509,6 +2509,58 @@ def ui_text(key, lang):
     return found.group(1).replace("\\'", "'")
 
 
+_APP_GENRES = {}
+
+
+def app_genres():
+    """The app's genre rules (js/icons.js: TAG_RULES, LABELS), read from the app itself, so the line a station page is
+    born with is the one the app writes there a moment later."""
+    if not _APP_GENRES:
+        with open(os.path.join(server.PUBLIC, "js", "icons.js"), encoding="utf-8") as fh:
+            src = fh.read()
+        block = src.split("const TAG_RULES = [", 1)[1].split("\n];", 1)[0]
+        # JavaScript's \b and \w (no u flag) know only ASCII letters: so does re.ASCII
+        rules = [(m.group(1), re.compile(m.group(2), re.ASCII))
+                 for m in re.finditer(r"^\s*\['([\w-]+)',\s*/(.*)/\],", block, re.M)]
+        assert len(rules) == block.count("\n  ['"), "a TAG_RULES line this reader doesn't understand"
+        labels = src.split("export const LABELS = {", 1)[1].split("\n};", 1)[0]
+        _APP_GENRES["rules"] = rules
+        _APP_GENRES["labels"] = set(re.findall(r"^\s*'?([\w-]+)'?:", labels, re.M))
+    return _APP_GENRES
+
+
+def app_genre(st):
+    """What js/icons.js genreOf says a station is: its own genre for a hand-picked one, else the genre its tags (or
+    its name) score highest, earlier tags a little more."""
+    g = app_genres()
+    tag_genre = lambda tag: next((key for key, rx in g["rules"] if rx.search(str(tag).lower())), None)  # noqa: E731
+    own = next((x for x in st.get("genres") or [] if x in g["labels"] and x != "other"), None)
+    if own and not str(st.get("id", "")).startswith("rb-"):
+        result = own
+    else:
+        tags = st.get("tags") or st.get("genres") or []
+        score = {}
+        for i, tag in enumerate(tags):
+            key = tag_genre(tag)
+            if key:
+                score[key] = score.get(key, 0) + (1.5 if key == "faith" else 1) + (len(tags) - i) / (len(tags) * 10)
+        result = sorted(score.items(), key=lambda kv: -kv[1])[0][0] if score else tag_genre(st.get("name", ""))
+    return "roots" if result == "folk" and st.get("country") and st["country"] != "TR" else result
+
+
+def player_line(st, lang, country):
+    """The player's line under a station's name, as js/app.js writes it before anything plays: a hand-picked station's
+    tagline, else "genre · region · country". In the page from the start, it is on a phone's first screen at once:
+    written by the app, it came last, and search engines measured the page by it (PageSpeed: 4.2 s, 2026-12-17)."""
+    tagline = st.get(f"tagline_{lang}") or (lang == "en" and st.get("tagline"))
+    if tagline and not str(st.get("id", "")).startswith("rb-"):
+        return tagline
+    words = ui_strings(lang)
+    genre = app_genre(st)
+    label = words.get(f"g_{genre}", genre) if genre else ""
+    return " · ".join(x for x in (label, st.get("city", ""), country) if x)
+
+
 _UI = {}
 UI_ENTRY = re.compile(r"""([A-Za-z_]\w*|'[\w-]+')\s*:\s*'((?:[^'\\\n]|\\.)*)'""")
 
@@ -3595,7 +3647,7 @@ class Writer:
         self.hashes = {}     # address -> hash of what search engines read there (for the sitemap's lastmod)
         self.localized = {}  # lang -> the template in that language (localize_ui)
 
-    def page(self, path, *, lang, title, desc, about_html, alternates=None, route=None, ld=(), h1=None,
+    def page(self, path, *, lang, title, desc, about_html, alternates=None, route=None, ld=(), h1=None, line=None,
              robots=None, file=None, sitemap=True, ads=True, doc=False, flags=(), card=None, stable=None, hash_ld=True):
         if path:   # the page's own text, not the app around it (that changes with every release) nor the route's
             # stream addresses (some carry a token that changes daily). `stable`: what stands for the text where parts
@@ -3650,6 +3702,10 @@ class Writer:
         player_h1 = '<h1 class="station" id="stationName" dir="auto">Dalga</h1>'
         if h1:
             page = page.replace(player_h1, f'<h1 class="station" id="stationName" dir="auto">{esc(h1)}</h1>', 1)
+            if line:
+                empty = '<p class="line" id="line" dir="auto"></p>'
+                assert empty in page
+                page = page.replace(empty, f'<p class="line" id="line" dir="auto" title="{esc(line)}">{esc(line)}</p>', 1)
         elif not doc:
             # No station here (home, countries, 404): the app fills the player's name with "Pick a record", which is
             # what search engines would take for the page's heading. So the about section's heading is the <h1>
@@ -4017,6 +4073,7 @@ def write(out, site, handpicked, limit=None):
                 w.page(alts[lang], lang=lang, title=fit(titles, wide=L.get("wide", False), name=title_name(name), live=live, country=country, place=place),
                        desc=desc, about_html=about(inner), alternates=alts if len(langs) > 1 else None,
                        ld=[crumbs_ld(trail, w.site), {**station_ld(s, c, row, w.site + alts[lang], lang), "image": card["url"]}], h1=name,
+                       line=player_line(st, lang, names.get(c["code"], {}).get(lang) or names.get(c["code"], {}).get("en", "")),
                        flags=["station"] + (["guide", "small"] if guide else ["small"] if song else []),
                        route={"station": route_st, **({"lang": lang} if lang != "en" else {})},
                        card={**card, "own": card_lang == lang},

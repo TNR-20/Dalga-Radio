@@ -32,9 +32,9 @@ export async function onRequestGet({ request, waitUntil }) {
 
   let got = await grab(target.href, SHRINK);
   if (got.retry) got = await grab(target.href, null);
-  if (got.status) return fail(got.status);
+  if (got.status) return none(got.status);
   const type = imageType(got.body);
-  if (!type) return fail(415);
+  if (!type) return none(415);
 
   const out = new Response(got.body, {
     headers: {
@@ -101,6 +101,16 @@ function drop(res) {
 
 function fail(status) {
   return new Response(null, { status, headers: { 'Cache-Control': 'public, max-age=3600' } });
+}
+
+/**
+ * No logo to give (the station's is gone, too big or not an image): an empty answer, not an error. The page
+ * falls back to the genre label all the same, and a 404 here was a red error in every listener's console,
+ * which search engines' page checks count against the site (PageSpeed, 2026-12-17). Why, for anyone looking:
+ * X-Logo.
+ */
+function none(why) {
+  return new Response(null, { status: 204, headers: { 'Cache-Control': 'public, max-age=3600', 'X-Logo': String(why) } });
 }
 
 /** Judge the type by the bytes: favicons are often served with the wrong one. */

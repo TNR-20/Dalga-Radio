@@ -305,7 +305,7 @@ function shelfHtml({ title, dot, catId, place, count }, items, { truncate = fals
   return `<section class="shelf">
     <div class="shelf-head">
       ${place ? `<span class="shelf-flag" aria-hidden="true">${flagHtml(place)}</span>` : shelfDot(dot)}
-      <h3 class="shelf-title" dir="auto">${esc(title)}</h3>
+      <h2 class="shelf-title" dir="auto">${esc(title)}</h2>
       <span class="shelf-count">${esc(t('stationsN', { n: fmtNum(count || items.length) }))}</span>
       ${showAll ? `<button type="button" class="see-all" ${place ? `data-open-place="${place}"` : `data-cat="${catId}"`}>${esc(t('seeAll'))}${icon('arrow', 15)}</button>` : ''}
     </div>
@@ -601,7 +601,7 @@ function renderSearch() {
   // countries half-typed in the search ("germ", "jap"): a way straight to their stations
   if (suggest.length && !country) {
     const codes = [...suggest].sort((a, b) => countryCount(b) - countryCount(a)).slice(0, 6);
-    html += `<section class="shelf"><div class="shelf-head">${shelfDot('world')}<h3 class="shelf-title">${esc(t('searchCountries'))}</h3></div>
+    html += `<section class="shelf"><div class="shelf-head">${shelfDot('world')}<h2 class="shelf-title">${esc(t('searchCountries'))}</h2></div>
       <div class="places search-places">${codes.map(placeChip).join('')}</div></section>`;
   }
   if (onlyCountry) {   // "Japan", "radios in Japan": that country's stations
