@@ -401,6 +401,150 @@
      "city": "Ankara",
      "source": "https://www.alemfm.com/",
      "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.8 FM",
+     "city": "Adana",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.3 FM",
+     "city": "Antalya",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.7 FM",
+     "city": "Balıkesir",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.3 FM",
+     "city": "Bolu",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.2 FM",
+     "city": "Bursa",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.3 FM",
+     "city": "Denizli",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.3 FM",
+     "city": "Diyarbakır",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.3 FM",
+     "city": "Edirne",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.3 FM",
+     "city": "Erzurum",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.3 FM",
+     "city": "Eskişehir",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.5 FM",
+     "city": "Gaziantep",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.7 FM",
+     "city": "Kayseri",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.3 FM",
+     "city": "Kocaeli",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.3 FM",
+     "city": "Konya",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.3 FM",
+     "city": "Kütahya",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.8 FM",
+     "city": "Malatya",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.3 FM",
+     "city": "Mersin",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.3 FM",
+     "city": "Muğla",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.0 FM",
+     "city": "Samsun",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.3 FM",
+     "city": "Tekirdağ",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.3 FM",
+     "city": "Trabzon",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.5 FM",
+     "city": "Van",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.0 FM",
+     "city": "Zonguldak",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.3 FM",
+     "city": "İzmir",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
     }
    ]
   },
@@ -647,6 +791,90 @@
     {
      "frequency": "98.3 FM",
      "city": "Ankara",
+     "source": "https://www.bestfm.com.tr/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "87.8 FM",
+     "city": "Adana",
+     "source": "https://www.bestfm.com.tr/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.4 FM",
+     "city": "Antalya",
+     "source": "https://www.bestfm.com.tr/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.4 FM",
+     "city": "Balıkesir",
+     "source": "https://www.bestfm.com.tr/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.4 FM",
+     "city": "Bursa",
+     "source": "https://www.bestfm.com.tr/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.4 FM",
+     "city": "Erzurum",
+     "source": "https://www.bestfm.com.tr/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.5 FM",
+     "city": "Eskişehir",
+     "source": "https://www.bestfm.com.tr/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "95.6 FM",
+     "city": "Gaziantep",
+     "source": "https://www.bestfm.com.tr/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.5 FM",
+     "city": "Kayseri",
+     "source": "https://www.bestfm.com.tr/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.4 FM",
+     "city": "Kocaeli",
+     "source": "https://www.bestfm.com.tr/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.3 FM",
+     "city": "Konya",
+     "source": "https://www.bestfm.com.tr/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.4 FM",
+     "city": "Mersin",
+     "source": "https://www.bestfm.com.tr/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.4 FM",
+     "city": "Samsun",
+     "source": "https://www.bestfm.com.tr/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.4 FM",
+     "city": "Trabzon",
+     "source": "https://www.bestfm.com.tr/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.4 FM",
+     "city": "İzmir",
      "source": "https://www.bestfm.com.tr/",
      "checked": "2026-12-18"
     }
@@ -1659,6 +1887,12 @@
      "city": "Ankara",
      "source": "https://karnaval.com/frekanslar",
      "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.7 FM",
+     "city": "İzmir",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
     }
    ]
   },
@@ -1679,6 +1913,132 @@
     {
      "frequency": "106.0 FM",
      "city": "Ankara",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.8 FM",
+     "city": "Adana",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.0 FM",
+     "city": "Antalya",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.3 FM",
+     "city": "Balıkesir",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.2 FM",
+     "city": "Bursa",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.5 FM",
+     "city": "Denizli",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.7 FM",
+     "city": "Diyarbakır",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.0 FM",
+     "city": "Erzurum",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.0 FM",
+     "city": "Eskişehir",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.5 FM",
+     "city": "Gaziantep",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.0 FM",
+     "city": "Kayseri",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.2 FM",
+     "city": "Kocaeli",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.0 FM",
+     "city": "Konya",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.0 FM",
+     "city": "Mersin",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.7 FM",
+     "city": "Muğla",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.3 FM",
+     "city": "Sakarya",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.5 FM",
+     "city": "Samsun",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.0 FM",
+     "city": "Tekirdağ",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.0 FM",
+     "city": "Trabzon",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.0 FM",
+     "city": "Van",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.5 FM",
+     "city": "Zonguldak",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.0 FM",
+     "city": "İzmir",
      "source": "https://karnaval.com/frekanslar",
      "checked": "2026-12-18"
     }
@@ -1703,6 +2063,156 @@
      "city": "Ankara",
      "source": "https://kafaradyo.com/frekanslar",
      "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.0 FM",
+     "city": "Adana",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "Antalya",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.3 FM",
+     "city": "Balıkesir",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.8 FM",
+     "city": "Bolu",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.4 FM",
+     "city": "Bursa",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.5 FM",
+     "city": "Denizli",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.2 FM",
+     "city": "Diyarbakır",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.6 FM",
+     "city": "Edirne",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.5 FM",
+     "city": "Erzurum",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.5 FM",
+     "city": "Eskişehir",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.7 FM",
+     "city": "Gaziantep",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "95.6 FM",
+     "city": "Kayseri",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.5 FM",
+     "city": "Kocaeli",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.7 FM",
+     "city": "Konya",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.5 FM",
+     "city": "Kütahya",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.2 FM",
+     "city": "Malatya",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.4 FM",
+     "city": "Mersin",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.8 FM",
+     "city": "Muğla",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.8 FM",
+     "city": "Sakarya",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.4 FM",
+     "city": "Samsun",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.3 FM",
+     "city": "Tekirdağ",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.7 FM",
+     "city": "Trabzon",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.3 FM",
+     "city": "Van",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.5 FM",
+     "city": "Zonguldak",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.0 FM",
+     "city": "İzmir",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
     }
    ]
   },
@@ -1716,6 +2226,156 @@
     {
      "frequency": "91.6 FM",
      "city": "Ankara",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.8 FM",
+     "city": "Adana",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.5 FM",
+     "city": "Antalya",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.0 FM",
+     "city": "Balıkesir",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.3 FM",
+     "city": "Bolu",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.6 FM",
+     "city": "Bursa",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.6 FM",
+     "city": "Denizli",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.3 FM",
+     "city": "Diyarbakır",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.0 FM",
+     "city": "Edirne",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.4 FM",
+     "city": "Erzurum",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.3 FM",
+     "city": "Eskişehir",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.4 FM",
+     "city": "Gaziantep",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "87.6 FM",
+     "city": "Kayseri",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.5 FM",
+     "city": "Kocaeli",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "87.6 FM",
+     "city": "Konya",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "87.6 FM",
+     "city": "Kütahya",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.2 FM",
+     "city": "Malatya",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.2 FM",
+     "city": "Mersin",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.0 FM",
+     "city": "Muğla",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.4 FM",
+     "city": "Sakarya",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.7 FM",
+     "city": "Samsun",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.3 FM",
+     "city": "Tekirdağ",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.0 FM",
+     "city": "Trabzon",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.3 FM",
+     "city": "Van",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.3 FM",
+     "city": "Zonguldak",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.7 FM",
+     "city": "İzmir",
      "source": "https://kalpfm.com/frekanslar",
      "checked": "2026-12-18"
     }
@@ -1822,6 +2482,90 @@
      "city": "Ankara",
      "source": "https://www.kralmuzik.com.tr/frekanslar",
      "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.4 FM",
+     "city": "Adana",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.2 FM",
+     "city": "Antalya",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.7 FM",
+     "city": "Balıkesir",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.0 FM",
+     "city": "Bursa",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.0 FM",
+     "city": "Diyarbakır",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.8 FM",
+     "city": "Erzurum",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.6 FM",
+     "city": "Eskişehir",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.5 FM",
+     "city": "Gaziantep",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.9 FM",
+     "city": "Kayseri",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.0 FM",
+     "city": "Kocaeli",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "95.1 FM",
+     "city": "Konya",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.7 FM",
+     "city": "Samsun",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.5 FM",
+     "city": "Trabzon",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.2 FM",
+     "city": "İzmir",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
     }
    ]
   },
@@ -1835,6 +2579,120 @@
     {
      "frequency": "101.8 FM",
      "city": "Ankara",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.5 FM",
+     "city": "Adana",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.5 FM",
+     "city": "Antalya",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.2 FM",
+     "city": "Balıkesir",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.5 FM",
+     "city": "Bolu",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.9 FM",
+     "city": "Bursa",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.8 FM",
+     "city": "Denizli",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.5 FM",
+     "city": "Diyarbakır",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.5 FM",
+     "city": "Erzurum",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.0 FM",
+     "city": "Eskişehir",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.0 FM",
+     "city": "Gaziantep",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.5 FM",
+     "city": "Kocaeli",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.7 FM",
+     "city": "Kütahya",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.9 FM",
+     "city": "Malatya",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.5 FM",
+     "city": "Mersin",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.3 FM",
+     "city": "Muğla",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.5 FM",
+     "city": "Samsun",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.5 FM",
+     "city": "Trabzon",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.0 FM",
+     "city": "Van",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.3 FM",
+     "city": "İzmir",
      "source": "https://www.kralmuzik.com.tr/frekanslar",
      "checked": "2026-12-18"
     }
@@ -2121,6 +2979,144 @@
     {
      "frequency": "97.2 FM",
      "city": "Ankara",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.0 FM",
+     "city": "Adana",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.6 FM",
+     "city": "Antalya",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.6 FM",
+     "city": "Balıkesir",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.2 FM",
+     "city": "Bursa",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.0 FM",
+     "city": "Denizli",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.2 FM",
+     "city": "Diyarbakır",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.6 FM",
+     "city": "Edirne",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.2 FM",
+     "city": "Erzurum",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.2 FM",
+     "city": "Eskişehir",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.7 FM",
+     "city": "Gaziantep",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.9 FM",
+     "city": "Kayseri",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "95.6 FM",
+     "city": "Kocaeli",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.7 FM",
+     "city": "Konya",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.2 FM",
+     "city": "Kütahya",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.0 FM",
+     "city": "Malatya",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.5 FM",
+     "city": "Mersin",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.9 FM",
+     "city": "Muğla",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.2 FM",
+     "city": "Sakarya",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.1 FM",
+     "city": "Samsun",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.0 FM",
+     "city": "Tekirdağ",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "95.8 FM",
+     "city": "Trabzon",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.1 FM",
+     "city": "Van",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.2 FM",
+     "city": "İzmir",
      "source": "https://metrofm.com.tr/frekanslar",
      "checked": "2026-12-18"
     }
@@ -2498,6 +3494,126 @@
      "city": "Ankara",
      "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
      "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.9 FM",
+     "city": "Adana",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.0 FM",
+     "city": "Antalya",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.0 FM",
+     "city": "Balıkesir",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.0 FM",
+     "city": "Bolu",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.0 FM",
+     "city": "Bursa",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.0 FM",
+     "city": "Denizli",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.3 FM",
+     "city": "Diyarbakır",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.7 FM",
+     "city": "Erzurum",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.5 FM",
+     "city": "Eskişehir",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.6 FM",
+     "city": "Gaziantep",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.0 FM",
+     "city": "Kayseri",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.0 FM",
+     "city": "Kocaeli",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.0 FM",
+     "city": "Konya",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.3 FM",
+     "city": "Malatya",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.3 FM",
+     "city": "Muğla",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.7 FM",
+     "city": "Sakarya",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.0 FM",
+     "city": "Samsun",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.0 FM",
+     "city": "Tekirdağ",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.4 FM",
+     "city": "Trabzon",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.0 FM",
+     "city": "İzmir",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
     }
    ]
   },
@@ -2511,6 +3627,108 @@
     {
      "frequency": "106.9 FM",
      "city": "Ankara",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.8 FM",
+     "city": "Adana",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.7 FM",
+     "city": "Antalya",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.0 FM",
+     "city": "Balıkesir",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.8 FM",
+     "city": "Bursa",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.7 FM",
+     "city": "Diyarbakır",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.0 FM",
+     "city": "Erzurum",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.3 FM",
+     "city": "Eskişehir",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.7 FM",
+     "city": "Gaziantep",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "95.4 FM",
+     "city": "Kayseri",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.8 FM",
+     "city": "Kocaeli",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "95.4 FM",
+     "city": "Konya",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.7 FM",
+     "city": "Malatya",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.0 FM",
+     "city": "Sakarya",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.0 FM",
+     "city": "Samsun",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.9 FM",
+     "city": "Trabzon",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.5 FM",
+     "city": "Zonguldak",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.0 FM",
+     "city": "İzmir",
      "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
      "checked": "2026-12-18"
     }
@@ -3420,6 +4638,150 @@
      "city": "Ankara",
      "source": "https://www.radyo7.com/frekanslar.html",
      "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.3 FM",
+     "city": "Adana",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.2 FM",
+     "city": "Antalya",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.2 FM",
+     "city": "Balıkesir",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.2 FM",
+     "city": "Bolu",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.6 FM",
+     "city": "Bursa",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.7 FM",
+     "city": "Denizli",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.0 FM",
+     "city": "Diyarbakır",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.0 FM",
+     "city": "Edirne",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.5 FM",
+     "city": "Erzurum",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.3 FM",
+     "city": "Eskişehir",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.0 FM",
+     "city": "Gaziantep",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.2 FM",
+     "city": "Kayseri",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.6 FM",
+     "city": "Kocaeli",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.1 FM",
+     "city": "Konya",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.0 FM",
+     "city": "Kütahya",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.6 FM",
+     "city": "Malatya",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.6 FM",
+     "city": "Muğla",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.6 FM",
+     "city": "Sakarya",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.0 FM",
+     "city": "Samsun",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.6 FM",
+     "city": "Tekirdağ",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.0 FM",
+     "city": "Trabzon",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.6 FM",
+     "city": "Van",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.6 FM",
+     "city": "Zonguldak",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.3 FM",
+     "city": "İzmir",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
     }
    ]
   },
@@ -3456,6 +4818,12 @@
      "city": "Ankara",
      "source": "https://radyoseymen.com.tr/index.php/hakkimizda/",
      "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.0 FM",
+     "city": "İzmir",
+     "source": "https://radyoseymen.com.tr/index.php/hakkimizda/",
+     "checked": "2026-12-18"
     }
    ]
   },
@@ -3471,6 +4839,90 @@
      "city": "Ankara",
      "source": "https://anlatilaninotesi.com.tr/docs/rs_fm_radyo_frekans.html",
      "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.4 FM",
+     "city": "Adana",
+     "source": "https://anlatilaninotesi.com.tr/docs/rs_fm_radyo_frekans.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.8 FM",
+     "city": "Antalya",
+     "source": "https://anlatilaninotesi.com.tr/docs/rs_fm_radyo_frekans.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.4 FM",
+     "city": "Bursa",
+     "source": "https://anlatilaninotesi.com.tr/docs/rs_fm_radyo_frekans.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.6 FM",
+     "city": "Diyarbakır",
+     "source": "https://anlatilaninotesi.com.tr/docs/rs_fm_radyo_frekans.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "Gaziantep",
+     "source": "https://anlatilaninotesi.com.tr/docs/rs_fm_radyo_frekans.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.5 FM",
+     "city": "Kayseri",
+     "source": "https://anlatilaninotesi.com.tr/docs/rs_fm_radyo_frekans.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.2 FM",
+     "city": "Kocaeli",
+     "source": "https://anlatilaninotesi.com.tr/docs/rs_fm_radyo_frekans.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.6 FM",
+     "city": "Konya",
+     "source": "https://anlatilaninotesi.com.tr/docs/rs_fm_radyo_frekans.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.0 FM",
+     "city": "Malatya",
+     "source": "https://anlatilaninotesi.com.tr/docs/rs_fm_radyo_frekans.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.2 FM",
+     "city": "Sakarya",
+     "source": "https://anlatilaninotesi.com.tr/docs/rs_fm_radyo_frekans.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.7 FM",
+     "city": "Samsun",
+     "source": "https://anlatilaninotesi.com.tr/docs/rs_fm_radyo_frekans.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.4 FM",
+     "city": "Trabzon",
+     "source": "https://anlatilaninotesi.com.tr/docs/rs_fm_radyo_frekans.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.0 FM",
+     "city": "Van",
+     "source": "https://anlatilaninotesi.com.tr/docs/rs_fm_radyo_frekans.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.0 FM",
+     "city": "İzmir",
+     "source": "https://anlatilaninotesi.com.tr/docs/rs_fm_radyo_frekans.html",
+     "checked": "2026-12-18"
     }
    ]
   },
@@ -3484,6 +4936,126 @@
     {
      "frequency": "90.2 FM",
      "city": "Ankara",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.8 FM",
+     "city": "Adana",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.3 FM",
+     "city": "Antalya",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.0 FM",
+     "city": "Bolu",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.7 FM",
+     "city": "Bursa",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.2 FM",
+     "city": "Denizli",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.0 FM",
+     "city": "Diyarbakır",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.7 FM",
+     "city": "Edirne",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.1 FM",
+     "city": "Erzurum",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.6 FM",
+     "city": "Eskişehir",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.7 FM",
+     "city": "Gaziantep",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.3 FM",
+     "city": "Kayseri",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.2 FM",
+     "city": "Konya",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.4 FM",
+     "city": "Malatya",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.3 FM",
+     "city": "Mersin",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.5 FM",
+     "city": "Muğla",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.8 FM",
+     "city": "Sakarya",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.2 FM",
+     "city": "Samsun",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "95.5 FM",
+     "city": "Trabzon",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.0 FM",
+     "city": "Zonguldak",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.0 FM",
+     "city": "İzmir",
      "source": "https://www.turkuvazradyolar.com/frekanslar",
      "checked": "2026-12-18"
     }
@@ -3886,6 +5458,120 @@
      "city": "Ankara",
      "source": "https://www.showradyo.com.tr/frekanslar",
      "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.6 FM",
+     "city": "Adana",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.7 FM",
+     "city": "Antalya",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.8 FM",
+     "city": "Balıkesir",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.9 FM",
+     "city": "Bolu",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.8 FM",
+     "city": "Bursa",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.0 FM",
+     "city": "Denizli",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.8 FM",
+     "city": "Diyarbakır",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.4 FM",
+     "city": "Erzurum",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.0 FM",
+     "city": "Eskişehir",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.4 FM",
+     "city": "Gaziantep",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.0 FM",
+     "city": "Kayseri",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.8 FM",
+     "city": "Kocaeli",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.9 FM",
+     "city": "Konya",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.9 FM",
+     "city": "Malatya",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.5 FM",
+     "city": "Mersin",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.0 FM",
+     "city": "Sakarya",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.2 FM",
+     "city": "Samsun",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.4 FM",
+     "city": "Trabzon",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.6 FM",
+     "city": "İzmir",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
     }
    ]
   },
@@ -3906,6 +5592,84 @@
     {
      "frequency": "95.3 FM",
      "city": "Ankara",
+     "source": "https://www.slowturk.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.2 FM",
+     "city": "Adana",
+     "source": "https://www.slowturk.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.9 FM",
+     "city": "Antalya",
+     "source": "https://www.slowturk.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.6 FM",
+     "city": "Balıkesir",
+     "source": "https://www.slowturk.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.6 FM",
+     "city": "Bursa",
+     "source": "https://www.slowturk.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "95.0 FM",
+     "city": "Erzurum",
+     "source": "https://www.slowturk.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.0 FM",
+     "city": "Eskişehir",
+     "source": "https://www.slowturk.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.0 FM",
+     "city": "Gaziantep",
+     "source": "https://www.slowturk.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.0 FM",
+     "city": "Kayseri",
+     "source": "https://www.slowturk.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.2 FM",
+     "city": "Kocaeli",
+     "source": "https://www.slowturk.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.2 FM",
+     "city": "Kütahya",
+     "source": "https://www.slowturk.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.0 FM",
+     "city": "Samsun",
+     "source": "https://www.slowturk.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.0 FM",
+     "city": "Trabzon",
+     "source": "https://www.slowturk.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "87.7 FM",
+     "city": "İzmir",
      "source": "https://www.slowturk.com.tr/frekanslar",
      "checked": "2026-12-18"
     }
@@ -4055,6 +5819,150 @@
     {
      "frequency": "90.8 FM",
      "city": "Ankara",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.1 FM",
+     "city": "Adana",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.2 FM",
+     "city": "Antalya",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.8 FM",
+     "city": "Balıkesir",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.8 FM",
+     "city": "Bolu",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.8 FM",
+     "city": "Bursa",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.8 FM",
+     "city": "Denizli",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.5 FM",
+     "city": "Diyarbakır",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.4 FM",
+     "city": "Edirne",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.8 FM",
+     "city": "Erzurum",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.6 FM",
+     "city": "Eskişehir",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.3 FM",
+     "city": "Gaziantep",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.2 FM",
+     "city": "Kayseri",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.8 FM",
+     "city": "Kocaeli",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.4 FM",
+     "city": "Konya",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.8 FM",
+     "city": "Kütahya",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.5 FM",
+     "city": "Malatya",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.6 FM",
+     "city": "Mersin",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.1 FM",
+     "city": "Muğla",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.8 FM",
+     "city": "Sakarya",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.3 FM",
+     "city": "Samsun",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.8 FM",
+     "city": "Tekirdağ",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.3 FM",
+     "city": "Trabzon",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.0 FM",
+     "city": "Zonguldak",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.8 FM",
+     "city": "İzmir",
      "source": "https://karnaval.com/frekanslar",
      "checked": "2026-12-18"
     }
@@ -4507,6 +6415,156 @@
      "city": "Ankara",
      "source": "https://www.vavtv.com.tr/frekanslar",
      "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.9 FM",
+     "city": "Adana",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.6 FM",
+     "city": "Antalya",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.2 FM",
+     "city": "Balıkesir",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.3 FM",
+     "city": "Bolu",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.2 FM",
+     "city": "Bursa",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.2 FM",
+     "city": "Denizli",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.5 FM",
+     "city": "Diyarbakır",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.2 FM",
+     "city": "Edirne",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.5 FM",
+     "city": "Erzurum",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.5 FM",
+     "city": "Eskişehir",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.3 FM",
+     "city": "Gaziantep",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.5 FM",
+     "city": "Kayseri",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.6 FM",
+     "city": "Kocaeli",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.2 FM",
+     "city": "Konya",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.7 FM",
+     "city": "Kütahya",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "87.7 FM",
+     "city": "Malatya",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.1 FM",
+     "city": "Mersin",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.1 FM",
+     "city": "Muğla",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.5 FM",
+     "city": "Sakarya",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "87.7 FM",
+     "city": "Samsun",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.2 FM",
+     "city": "Tekirdağ",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.8 FM",
+     "city": "Trabzon",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.0 FM",
+     "city": "Van",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.5 FM",
+     "city": "Zonguldak",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.7 FM",
+     "city": "İzmir",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
     }
    ]
   },
@@ -4527,6 +6585,72 @@
     {
      "frequency": "94.8 FM",
      "city": "Ankara",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.7 FM",
+     "city": "Adana",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.0 FM",
+     "city": "Antalya",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.1 FM",
+     "city": "Balıkesir",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.5 FM",
+     "city": "Bursa",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.7 FM",
+     "city": "Eskişehir",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.5 FM",
+     "city": "Gaziantep",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.5 FM",
+     "city": "Kayseri",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.5 FM",
+     "city": "Mersin",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.3 FM",
+     "city": "Sakarya",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.0 FM",
+     "city": "Samsun",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.1 FM",
+     "city": "İzmir",
      "source": "https://karnaval.com/frekanslar",
      "checked": "2026-12-18"
     }

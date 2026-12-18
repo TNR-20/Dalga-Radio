@@ -3423,6 +3423,7 @@ CITY_SKIP = {"england", "scotland", "wales", "northernireland"}   # a whole nati
 # of the same name, or the region the directory files the city's stations under (FREQ_REGION: München's frequencies
 # under the Bayern page, as Radio Browser's "city" for München's stations is Bayern).
 FREQ_MIN = 8
+FACT_LINES = 5   # a station page lists at most this many of its cities' frequencies
 FREQ_DIR = {"tr": "frekans", "es": "frecuencias", "pt": "frequencias", "fr": "frequences", "de": "frequenzen",
             "it": "frequenze", "nl": "frequenties", "sv": "frekvenser", "pl": "czestotliwosci", "id": "frekuensi",
             "vi": "tan-so", "az": "tezlikler"}
@@ -4299,8 +4300,11 @@ def write(out, site, handpicked, limit=None):
                                   if (c["code"], cs) in cities and lang in city_langs(c["code"], cities[(c["code"], cs)][0])
                                   else esc(st["city"])))
                 if known:   # "92.0 FM, İstanbul · kralmuzik.com.tr": where it says so, linked; a city with a frequencies
-                    bands = []   # page links to it. TRT FM: Ankara's, then İstanbul's ("also")
-                    for one in [known] + known.get("also", []):
+                    bands = []   # page links to it. TRT FM: Ankara's, then İstanbul's ("also"). A national network's
+                    # first FACT_LINES: its main city's, then the cities with the biggest frequencies pages (Vav Radyo has 27)
+                    page_size = lambda o: len(freqs.get((c["code"], latin_slug(city_name(o.get("city")))), []))  # noqa: E731
+                    others = sorted(known.get("also", []), key=lambda o: -page_size(o))
+                    for one in ([known] + others)[:FACT_LINES]:
                         where = one.get("city") or ""
                         fk = (c["code"], latin_slug(city_name(where)))
                         text = esc(one["frequency"] + (comma + where if where else ""))
