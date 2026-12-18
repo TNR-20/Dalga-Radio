@@ -3434,6 +3434,16 @@ def freq_path(c, slug, lang):
     return f"{country_path(c, lang)}{FREQ_DIR.get(lang, 'frequencies')}/{slug}/"
 
 
+def freq_label(name, freq):
+    """A station's name on a frequencies page without another city's frequency in it: "Radio Moda 97.3 FM" on
+    Trujillo's 89.1 is "Radio Moda", "Studio 92 (92.5 FM Lima)" is "Studio 92"; "Mega FM 92.7" on 92.7 stays."""
+    number = freq.split()[0]
+    keep = lambda m: m.group(0) if m.group(1).replace(",", ".") == number else ""  # noqa: E731
+    out = re.sub(r"\s*\((\d{2,3}[.,]\d{1,2})[^)]*\)", keep, name)
+    out = re.sub(r"\s*(?<![\d.,])(\d{2,3}[.,]\d{1,2})(?:\s*(?:fm|mhz))?(?![\d])", keep, out, flags=re.I)
+    return out.strip(" -–") or name
+
+
 def freq_number(frequency):
     """"92.0 FM" -> its order on a frequencies page: FM up the dial, then AM."""
     number, band = frequency.split()
@@ -4491,7 +4501,7 @@ def write(out, site, handpicked, limit=None):
             crumb = ([(SITE_NAME, homes[lang]), (L["radio_by_country"], indexes[lang]), (country, country_path(c, lang))]
                      + ([(home_name, city_path(c, home[1], lang))] if on_home else []) + [(L["freq_crumb"], alts[lang])])
             dial = lambda fr: fr.removesuffix(" FM")   # noqa: E731   "92.0", "783 AM"
-            lines = "".join(f'<li><b>{esc(dial(fr))}</b> <a href="{esc(station_path(c, s, lang))}">{esc(s["st"]["name"])}</a> '
+            lines = "".join(f'<li><b>{esc(dial(fr))}</b> <a href="{esc(station_path(c, s, lang))}">{esc(freq_label(s["st"]["name"], fr))}</a> '
                             f'<small><a href="{esc(src)}" target="_blank" rel="noopener nofollow">'
                             f'{esc(urlsplit(src).netloc.removeprefix("www."))}</a></small></li>' for fr, s, src in rows)
             inner = (crumbs(crumb) + f'\n<h2 id="aboutTitle">{esc(h1)}</h2>\n'
@@ -4501,10 +4511,11 @@ def write(out, site, handpicked, limit=None):
                         f'{esc(L["city_h2"].format(city=home_name, country=country, vivo=vivo))} ›</a></p>' if on_home else "")
                      + "\n" + lang_links(lang, alts))
             known_first = sorted(rows, key=lambda r: (c["rank"].get(r[1]["row"].get("stationuuid"), 10 ** 6), r[1]["slug"]))   # most listened
-            pairs = [s["st"]["name"] if freq_in_name(fr, s["st"]["name"]) else f'{s["st"]["name"]} {dial(fr)}' for fr, s, _ in known_first]
+            pairs = [label if freq_in_name(fr, label) else f'{label} {dial(fr)}'
+                     for fr, s, _ in known_first for label in [freq_label(s["st"]["name"], fr)]]
             item_list = {"@context": "https://schema.org", "@type": "ItemList", "name": h1,
                          "numberOfItems": len(rows),
-                         "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": f'{s["st"]["name"]} — {fr}',
+                         "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": f'{freq_label(s["st"]["name"], fr)} — {fr}',
                                               "url": w.site + station_path(c, s, lang)} for n, (fr, s, _) in enumerate(rows)]}
             w.page(alts[lang], lang=lang, title=fit(L["freq_title"], wide=wide, **words),
                    desc=longest([L["freq_desc"].format(top=comma.join(pairs[:k]), **words) for k in (4, 3, 2)], wide=wide),

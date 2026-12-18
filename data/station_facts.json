@@ -1145,7 +1145,15 @@
    "frequency": "91.3 FM",
    "city": "Paris",
    "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/cherie-fm--paris-75000",
-   "checked": "2026-12-18"
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "103.8 FM",
+     "city": "Reims",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/cherie-fm--reims-51100",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "d1c00267-9915-4854-8f28-3e486f1c0591": {
    "name": "Cidade FM",
@@ -1489,7 +1497,165 @@
    "frequency": "104.7 FM",
    "city": "Paris",
    "source": "https://www.europe1.fr/frequences",
-   "checked": "2026-12-18"
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "104.7 FM",
+     "city": "Amiens",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--amiens-80090",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.7 FM",
+     "city": "Angers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--angers-49000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.9 FM",
+     "city": "Avignon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--avignon-84140",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.9 FM",
+     "city": "Besançon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--besancon-25000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.7 FM",
+     "city": "Brest",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--brest-29200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.7 FM",
+     "city": "Clermont-Ferrand",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--clermont-ferrand-63100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.7 FM",
+     "city": "La Rochelle",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--la-rochelle-17000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.7 FM",
+     "city": "Le Mans",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--le-mans-72000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.5 FM",
+     "city": "Lille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--lille-59160",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.7 FM",
+     "city": "Limoges",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--limoges-87100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.6 FM",
+     "city": "Lyon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--lyon-69000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.8 FM",
+     "city": "Marseille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--marseille-13000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.3 FM",
+     "city": "Metz",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--metz-57000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.9 FM",
+     "city": "Montpellier",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--montpellier-34080",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.5 FM",
+     "city": "Nancy",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--nancy-54000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.7 FM",
+     "city": "Nantes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--nantes-44200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.4 FM",
+     "city": "Nice",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--nice-06000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.6 FM",
+     "city": "Perpignan",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--perpignan-66100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.7 FM",
+     "city": "Poitiers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--poitiers-86000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.5 FM",
+     "city": "Reims",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--reims-51100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.7 FM",
+     "city": "Rennes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--rennes-35000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.9 FM",
+     "city": "Rouen",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--rouen-76100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.8 FM",
+     "city": "Saint-Étienne",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--saint-etienne-42000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.7 FM",
+     "city": "Toulon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--toulon-83000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.3 FM",
+     "city": "Toulouse",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--toulouse-31000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.5 FM",
+     "city": "Tours",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/europe-1--tours-37200",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "ab7d6817-f9f3-4540-be94-7378cc4cc3f8": {
    "name": "Faro del Caribe 97.1 FM y 1080 AM",
@@ -1510,7 +1676,39 @@
    "frequency": "105.1 FM",
    "city": "Paris",
    "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/fip--paris-75000",
-   "checked": "2026-12-18"
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "90.9 FM",
+     "city": "Marseille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/fip--marseille-13000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.7 FM",
+     "city": "Montpellier",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/fip--montpellier-34080",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "95.7 FM",
+     "city": "Nantes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/fip--nantes-44200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.2 FM",
+     "city": "Rennes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/fip--rennes-35000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.5 FM",
+     "city": "Toulouse",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/fip--toulouse-31000",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "ba71845c-3ceb-4278-9bb7-7b2e3cc6bc41": {
    "name": "Flaix FM",
@@ -1608,28 +1806,594 @@
    "frequency": "93.5 FM",
    "city": "Paris",
    "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--paris-75000",
-   "checked": "2026-12-18"
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "91.4 FM",
+     "city": "Angers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--angers-49000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.5 FM",
+     "city": "Avignon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--avignon-84140",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.3 FM",
+     "city": "Besançon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--besancon-25000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.4 FM",
+     "city": "Brest",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--brest-29200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.6 FM",
+     "city": "La Rochelle",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--la-rochelle-17000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.3 FM",
+     "city": "Le Havre",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--le-havre-76600",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.0 FM",
+     "city": "Lille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--lille-59160",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.1 FM",
+     "city": "Lyon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--lyon-69000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.0 FM",
+     "city": "Marseille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--marseille-13000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.5 FM",
+     "city": "Metz",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--metz-57000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.8 FM",
+     "city": "Montpellier",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--montpellier-34080",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.7 FM",
+     "city": "Nancy",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--nancy-54000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.2 FM",
+     "city": "Nantes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--nantes-44200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.9 FM",
+     "city": "Nice",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--nice-06000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.8 FM",
+     "city": "Reims",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--reims-51100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.3 FM",
+     "city": "Rennes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--rennes-35000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.0 FM",
+     "city": "Rouen",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--rouen-76100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.1 FM",
+     "city": "Saint-Étienne",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--saint-etienne-42000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.1 FM",
+     "city": "Toulon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--toulon-83000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.3 FM",
+     "city": "Toulouse",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--toulouse-31000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.8 FM",
+     "city": "Tours",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--tours-37200",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "ab6a33e5-e8b5-4cf4-bfb7-ec0ae779cb7c": {
    "name": "France Info",
    "frequency": "105.5 FM",
    "city": "Paris",
    "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios/france-info",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "105.5 FM",
+     "city": "Amiens",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--amiens-80090",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.4 FM",
+     "city": "Angers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--angers-49000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.5 FM",
+     "city": "Avignon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--avignon-84140",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "95.0 FM",
+     "city": "Besançon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--besancon-25000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.3 FM",
+     "city": "Brest",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--brest-29200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.4 FM",
+     "city": "La Rochelle",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--la-rochelle-17000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.5 FM",
+     "city": "Le Havre",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--le-havre-76600",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.0 FM",
+     "city": "Le Mans",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--le-mans-72000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.2 FM",
+     "city": "Lille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--lille-59160",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.4 FM",
+     "city": "Lyon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--lyon-69000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.2 FM",
+     "city": "Marseille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--marseille-13000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.8 FM",
+     "city": "Metz",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--metz-57000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.7 FM",
+     "city": "Montpellier",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--montpellier-34080",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.9 FM",
+     "city": "Nancy",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--nancy-54000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.9 FM",
+     "city": "Nantes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--nantes-44200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.7 FM",
+     "city": "Nice",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--nice-06000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "95.5 FM",
+     "city": "Poitiers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--poitiers-86000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.2 FM",
+     "city": "Reims",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--reims-51100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.9 FM",
+     "city": "Rennes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--rennes-35000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.0 FM",
+     "city": "Rouen",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--rouen-76100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.7 FM",
+     "city": "Saint-Étienne",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--saint-etienne-42000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.8 FM",
+     "city": "Toulon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--toulon-83000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.2 FM",
+     "city": "Tours",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-info--tours-37200",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "france-inter": {
    "name": "France Inter",
    "frequency": "87.8 FM",
    "source": "https://www.arcom.fr/assistance/faq/radio",
    "checked": "2026-12-17",
-   "city": "Paris"
+   "city": "Paris",
+   "also": [
+    {
+     "frequency": "93.2 FM",
+     "city": "Angers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--angers-49000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "87.6 FM",
+     "city": "Avignon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--avignon-84140",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.7 FM",
+     "city": "Besançon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--besancon-25000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.3 FM",
+     "city": "Brest",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--brest-29200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.8 FM",
+     "city": "Clermont-Ferrand",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--clermont-ferrand-63100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.3 FM",
+     "city": "La Rochelle",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--la-rochelle-17000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.9 FM",
+     "city": "Le Havre",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--le-havre-76600",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.6 FM",
+     "city": "Le Mans",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--le-mans-72000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.7 FM",
+     "city": "Lille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--lille-59160",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.1 FM",
+     "city": "Lyon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--lyon-69000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.3 FM",
+     "city": "Marseille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--marseille-13000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.8 FM",
+     "city": "Metz",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--metz-57000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.9 FM",
+     "city": "Nancy",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--nancy-54000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.6 FM",
+     "city": "Nantes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--nantes-44200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.2 FM",
+     "city": "Nice",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--nice-06000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.1 FM",
+     "city": "Perpignan",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--perpignan-66100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.7 FM",
+     "city": "Poitiers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--poitiers-86000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.8 FM",
+     "city": "Reims",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--reims-51100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.5 FM",
+     "city": "Rennes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--rennes-35000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.5 FM",
+     "city": "Rouen",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--rouen-76100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.5 FM",
+     "city": "Saint-Étienne",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--saint-etienne-42000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.0 FM",
+     "city": "Toulon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--toulon-83000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.1 FM",
+     "city": "Toulouse",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--toulouse-31000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.9 FM",
+     "city": "Tours",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-inter--tours-37200",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "france-musique": {
    "name": "France Musique",
    "frequency": "91.7 FM",
    "city": "Paris",
    "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--paris-75000",
-   "checked": "2026-12-18"
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "105.5 FM",
+     "city": "Angers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--angers-49000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.2 FM",
+     "city": "Avignon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--avignon-84140",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.4 FM",
+     "city": "Besançon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--besancon-25000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.5 FM",
+     "city": "Clermont-Ferrand",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--clermont-ferrand-63100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.5 FM",
+     "city": "La Rochelle",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--la-rochelle-17000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.5 FM",
+     "city": "Le Havre",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--le-havre-76600",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.5 FM",
+     "city": "Le Mans",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--le-mans-72000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.7 FM",
+     "city": "Lille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--lille-59160",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.5 FM",
+     "city": "Limoges",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--limoges-87100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.0 FM",
+     "city": "Lyon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--lyon-69000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.3 FM",
+     "city": "Marseille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--marseille-13000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.7 FM",
+     "city": "Metz",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--metz-57000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.1 FM",
+     "city": "Montpellier",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--montpellier-34080",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.7 FM",
+     "city": "Nancy",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--nancy-54000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.5 FM",
+     "city": "Nantes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--nantes-44200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.2 FM",
+     "city": "Nice",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--nice-06000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.1 FM",
+     "city": "Perpignan",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--perpignan-66100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.5 FM",
+     "city": "Poitiers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--poitiers-86000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.5 FM",
+     "city": "Reims",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--reims-51100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.5 FM",
+     "city": "Rennes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--rennes-35000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.7 FM",
+     "city": "Rouen",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--rouen-76100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.6 FM",
+     "city": "Saint-Étienne",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--saint-etienne-42000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.9 FM",
+     "city": "Toulon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--toulon-83000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.5 FM",
+     "city": "Toulouse",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--toulouse-31000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.5 FM",
+     "city": "Tours",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--tours-37200",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "927edba2-7db7-40f2-96bd-8a9316de90f4": {
    "name": "FREKVENCE 1",
@@ -1860,6 +2624,39 @@
    "city": "Vilnius",
    "source": "https://jazzfm.lt/",
    "checked": "2026-12-18"
+  },
+  "42dde628-c031-4090-a586-23c32a73496b": {
+   "name": "Jazz Radio",
+   "frequency": "97.3 FM",
+   "city": "Lyon",
+   "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/jazz-radio-0--lyon-69000",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "93.7 FM",
+     "city": "Reims",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/jazz-radio--reims-51100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.4 FM",
+     "city": "Tours",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/jazz-radio--tours-37200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.4 FM",
+     "city": "Besançon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/jazz-radio--besancon-25000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.4 FM",
+     "city": "Clermont-Ferrand",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/jazz-radio-0--clermont-ferrand-63100",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "6001126f-dc0c-44ae-b4d6-d77808f63a87": {
    "name": "Jazzy",
@@ -2738,6 +3535,24 @@
      "city": "Arequipa",
      "source": "https://www.oigo.com/lainolvidable/frecuencias/",
      "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "Chiclayo",
+     "source": "https://www.oigo.com/lainolvidable/frecuencias/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.7 FM",
+     "city": "Ica",
+     "source": "https://www.oigo.com/lainolvidable/frecuencias/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.5 FM",
+     "city": "Trujillo",
+     "source": "https://www.oigo.com/lainolvidable/frecuencias/",
+     "checked": "2026-12-18"
     }
    ]
   },
@@ -3260,7 +4075,93 @@
    "frequency": "90.4 FM",
    "city": "Paris",
    "source": "https://www.nostalgie.fr/frequences",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "92.2 FM",
+     "city": "Amiens",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/nostalgie--amiens-80090",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.1 FM",
+     "city": "Angers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/nostalgie--angers-49000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.6 FM",
+     "city": "Besançon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/nostalgie--besancon-25000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.4 FM",
+     "city": "Brest",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/nostalgie--brest-29200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.7 FM",
+     "city": "Le Havre",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/nostalgie--le-havre-76600",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.4 FM",
+     "city": "Lille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/nostalgie--lille-59160",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.0 FM",
+     "city": "Limoges",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/nostalgie--limoges-87100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.9 FM",
+     "city": "Montpellier",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/nostalgie--montpellier-34080",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.8 FM",
+     "city": "Perpignan",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/nostalgie--perpignan-66100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.5 FM",
+     "city": "Poitiers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/nostalgie--poitiers-86000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.2 FM",
+     "city": "Reims",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/nostalgie--reims-51100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.6 FM",
+     "city": "Rennes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/nostalgie--rennes-35000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.1 FM",
+     "city": "Saint-Étienne",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/nostalgie--saint-etienne-42000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.3 FM",
+     "city": "Tours",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/nostalgie--tours-37200",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "364d5674-440e-4b2b-a2fb-a7688a8738a0": {
    "name": "Nostalgie Belgique",
@@ -3328,6 +4229,30 @@
     {
      "frequency": "94.3 FM",
      "city": "Arequipa",
+     "source": "https://www.radionuevaq.pe/frecuencias/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.1 FM",
+     "city": "Chiclayo",
+     "source": "https://www.radionuevaq.pe/frecuencias/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.9 FM",
+     "city": "Ica",
+     "source": "https://www.radionuevaq.pe/frecuencias/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.9 FM",
+     "city": "Piura",
+     "source": "https://www.radionuevaq.pe/frecuencias/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.5 FM",
+     "city": "Trujillo",
      "source": "https://www.radionuevaq.pe/frecuencias/",
      "checked": "2026-12-18"
     }
@@ -3422,7 +4347,21 @@
    "frequency": "102.3 FM",
    "city": "Paris",
    "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/oui-fm-0--paris-75000",
-   "checked": "2026-12-18"
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "90.5 FM",
+     "city": "Brest",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/oui-fm--brest-29200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "87.6 FM",
+     "city": "Le Mans",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/oui-fm--le-mans-72000",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "abb8a6de-bb44-4a40-8e60-6a21c92dd6b2": {
    "name": "Paper Radio",
@@ -3958,7 +4897,165 @@
    "frequency": "101.1 FM",
    "city": "Paris",
    "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--paris-75000",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "101.4 FM",
+     "city": "Amiens",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--amiens-80090",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.6 FM",
+     "city": "Angers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--angers-49000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.4 FM",
+     "city": "Avignon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--avignon-84140",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.2 FM",
+     "city": "Besançon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--besancon-25000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.6 FM",
+     "city": "Brest",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--brest-29200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.6 FM",
+     "city": "Clermont-Ferrand",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--clermont-ferrand-63100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.6 FM",
+     "city": "La Rochelle",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--la-rochelle-17000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.7 FM",
+     "city": "Le Havre",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--le-havre-76600",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.6 FM",
+     "city": "Le Mans",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--le-mans-72000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.2 FM",
+     "city": "Lille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--lille-59160",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "95.9 FM",
+     "city": "Limoges",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--limoges-87100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.5 FM",
+     "city": "Lyon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--lyon-69000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.9 FM",
+     "city": "Marseille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--marseille-13000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.2 FM",
+     "city": "Metz",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--metz-57000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.3 FM",
+     "city": "Montpellier",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--montpellier-34080",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.2 FM",
+     "city": "Nancy",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--nancy-54000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.7 FM",
+     "city": "Nantes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--nantes-44200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.5 FM",
+     "city": "Perpignan",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--perpignan-66100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.1 FM",
+     "city": "Poitiers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--poitiers-86000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.0 FM",
+     "city": "Reims",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--reims-51100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.3 FM",
+     "city": "Rennes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--rennes-35000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.1 FM",
+     "city": "Rouen",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--rouen-76100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "95.1 FM",
+     "city": "Saint-Étienne",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--saint-etienne-42000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.3 FM",
+     "city": "Toulon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--toulon-83000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.1 FM",
+     "city": "Toulouse",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--toulouse-31000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.3 FM",
+     "city": "Tours",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--tours-37200",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "ae7694a3-d499-11e9-a861-52543be04c81": {
    "name": "Radio Con Vos 89.9",
@@ -4042,6 +5139,30 @@
     {
      "frequency": "103.5 FM",
      "city": "Arequipa",
+     "source": "https://felicidad.com.pe/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "95.7 FM",
+     "city": "Chiclayo",
+     "source": "https://felicidad.com.pe/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.7 FM",
+     "city": "Ica",
+     "source": "https://felicidad.com.pe/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.5 FM",
+     "city": "Piura",
+     "source": "https://felicidad.com.pe/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.3 FM",
+     "city": "Trujillo",
      "source": "https://felicidad.com.pe/",
      "checked": "2026-12-18"
     }
@@ -4227,6 +5348,30 @@
      "city": "Arequipa",
      "source": "https://www.moda.com.pe/frecuencias/",
      "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.1 FM",
+     "city": "Chiclayo",
+     "source": "https://www.moda.com.pe/frecuencias/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.7 FM",
+     "city": "Ica",
+     "source": "https://www.moda.com.pe/frecuencias/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.5 FM",
+     "city": "Piura",
+     "source": "https://www.moda.com.pe/frecuencias/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.1 FM",
+     "city": "Trujillo",
+     "source": "https://www.moda.com.pe/frecuencias/",
+     "checked": "2026-12-18"
     }
    ]
   },
@@ -4311,7 +5456,105 @@
    "frequency": "101.5 FM",
    "city": "Paris",
    "source": "https://www.nova.fr/frequences/",
-   "checked": "2026-12-18"
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "88.4 FM",
+     "city": "Amiens",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-nova--amiens-80090",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.6 FM",
+     "city": "Angers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-nova--angers-49000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.0 FM",
+     "city": "Avignon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-nova--avignon-84140",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.2 FM",
+     "city": "Brest",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-nova--brest-29200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.9 FM",
+     "city": "Clermont-Ferrand",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-nova--clermont-ferrand-63100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.2 FM",
+     "city": "Limoges",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-nova--limoges-87100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.8 FM",
+     "city": "Lyon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-nova--lyon-69000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.7 FM",
+     "city": "Marseille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-nova--marseille-13000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.5 FM",
+     "city": "Metz",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-nova--metz-57000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.4 FM",
+     "city": "Montpellier",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-nova--montpellier-34080",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "87.8 FM",
+     "city": "Nantes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-nova--nantes-44200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.9 FM",
+     "city": "Poitiers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-nova--poitiers-86000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.2 FM",
+     "city": "Reims",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-nova--reims-51100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.7 FM",
+     "city": "Saint-Étienne",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-nova--saint-etienne-42000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.7 FM",
+     "city": "Toulouse",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-nova--toulouse-31000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.2 FM",
+     "city": "Tours",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-nova--tours-37200",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "f3d6ed6f-bdd3-42bf-b4a6-6db8eadd5bc0": {
    "name": "Radio Nova 100",
@@ -4332,6 +5575,30 @@
      "city": "Arequipa",
      "source": "https://www.ondacero.com.pe/",
      "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.7 FM",
+     "city": "Chiclayo",
+     "source": "https://www.ondacero.com.pe/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.1 FM",
+     "city": "Ica",
+     "source": "https://www.ondacero.com.pe/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.7 FM",
+     "city": "Piura",
+     "source": "https://www.ondacero.com.pe/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.5 FM",
+     "city": "Trujillo",
+     "source": "https://www.ondacero.com.pe/",
+     "checked": "2026-12-18"
     }
    ]
   },
@@ -4347,7 +5614,27 @@
    "frequency": "94.3 FM",
    "city": "Paris",
    "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-orient--paris-75000",
-   "checked": "2026-12-18"
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "106.7 FM",
+     "city": "Lyon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-orient--lyon-69000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.4 FM",
+     "city": "Nantes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-orient--nantes-44200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.4 FM",
+     "city": "Toulon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-orient--toulon-83000",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "0c773186-a382-4978-8e01-5650d325132d": {
    "name": "Radio Oxígeno",
@@ -4359,6 +5646,30 @@
     {
      "frequency": "93.5 FM",
      "city": "Arequipa",
+     "source": "https://www.oxigeno.com.pe/frecuencias",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.1 FM",
+     "city": "Chiclayo",
+     "source": "https://www.oxigeno.com.pe/frecuencias",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.3 FM",
+     "city": "Ica",
+     "source": "https://www.oxigeno.com.pe/frecuencias",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.1 FM",
+     "city": "Piura",
+     "source": "https://www.oxigeno.com.pe/frecuencias",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.3 FM",
+     "city": "Trujillo",
      "source": "https://www.oxigeno.com.pe/frecuencias",
      "checked": "2026-12-18"
     }
@@ -4614,6 +5925,24 @@
     {
      "frequency": "95.1 FM",
      "city": "Arequipa",
+     "source": "https://www.radiomar.pe/frecuencias1/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.7 FM",
+     "city": "Chiclayo",
+     "source": "https://www.radiomar.pe/frecuencias1/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.1 FM",
+     "city": "Ica",
+     "source": "https://www.radiomar.pe/frecuencias1/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.9 FM",
+     "city": "Piura",
      "source": "https://www.radiomar.pe/frecuencias1/",
      "checked": "2026-12-18"
     }
@@ -5150,6 +6479,30 @@
      "city": "Arequipa",
      "source": "https://www.ritmoromantica.pe/frecuencias/",
      "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.5 FM",
+     "city": "Chiclayo",
+     "source": "https://www.ritmoromantica.pe/frecuencias/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.1 FM",
+     "city": "Ica",
+     "source": "https://www.ritmoromantica.pe/frecuencias/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.7 FM",
+     "city": "Piura",
+     "source": "https://www.ritmoromantica.pe/frecuencias/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "95.3 FM",
+     "city": "Trujillo",
+     "source": "https://www.ritmoromantica.pe/frecuencias/",
+     "checked": "2026-12-18"
     }
    ]
   },
@@ -5165,7 +6518,153 @@
    "frequency": "103.1 FM",
    "city": "Paris",
    "source": "https://rmc.bfmtv.com/frequences/",
-   "checked": "2026-12-18"
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "107.3 FM",
+     "city": "Amiens",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--amiens-80090",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.0 FM",
+     "city": "Angers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--angers-49000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.5 FM",
+     "city": "Avignon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--avignon-84140",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.4 FM",
+     "city": "Brest",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--brest-29200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.1 FM",
+     "city": "Clermont-Ferrand",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--clermont-ferrand-63100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.3 FM",
+     "city": "La Rochelle",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--la-rochelle-17000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "87.6 FM",
+     "city": "Le Havre",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--le-havre-76600",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.9 FM",
+     "city": "Le Mans",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--le-mans-72000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.3 FM",
+     "city": "Lille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--lille-59160",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.1 FM",
+     "city": "Limoges",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--limoges-87100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.2 FM",
+     "city": "Lyon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--lyon-69000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "Marseille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--marseille-13000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "Montpellier",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--montpellier-34080",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.9 FM",
+     "city": "Nancy",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--nancy-54000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.9 FM",
+     "city": "Nantes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--nantes-44200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.8 FM",
+     "city": "Nice",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--nice-06000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "Perpignan",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--perpignan-66100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.3 FM",
+     "city": "Poitiers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--poitiers-86000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.0 FM",
+     "city": "Reims",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--reims-51100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.0 FM",
+     "city": "Rennes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--rennes-35000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "87.7 FM",
+     "city": "Rouen",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--rouen-76100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.4 FM",
+     "city": "Saint-Étienne",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--saint-etienne-42000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "Toulon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--toulon-83000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "Toulouse",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rmc--toulouse-31000",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "86329383-66ef-4156-ba8d-6ac8d3778cc5": {
    "name": "Rmf Fm Polska",
@@ -5303,7 +6802,165 @@
    "frequency": "104.3 FM",
    "city": "Paris",
    "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios/rtl",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "104.3 FM",
+     "city": "Amiens",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--amiens-80090",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "Angers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--angers-49000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.0 FM",
+     "city": "Besançon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--besancon-25000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "Brest",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--brest-29200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "Clermont-Ferrand",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--clermont-ferrand-63100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "La Rochelle",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--la-rochelle-17000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "Le Havre",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--le-havre-76600",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "Le Mans",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--le-mans-72000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.0 FM",
+     "city": "Lille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--lille-59160",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "Limoges",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--limoges-87100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.0 FM",
+     "city": "Lyon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--lyon-69000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.4 FM",
+     "city": "Marseille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--marseille-13000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.8 FM",
+     "city": "Metz",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--metz-57000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.9 FM",
+     "city": "Montpellier",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--montpellier-34080",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.1 FM",
+     "city": "Nancy",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--nancy-54000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "Nantes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--nantes-44200",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.4 FM",
+     "city": "Nice",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--nice-06000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.3 FM",
+     "city": "Perpignan",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--perpignan-66100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "Poitiers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--poitiers-86000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.4 FM",
+     "city": "Reims",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--reims-51100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "Rennes",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--rennes-35000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.5 FM",
+     "city": "Rouen",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--rouen-76100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.2 FM",
+     "city": "Saint-Étienne",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--saint-etienne-42000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.4 FM",
+     "city": "Toulon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--toulon-83000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.9 FM",
+     "city": "Toulouse",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--toulouse-31000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.0 FM",
+     "city": "Tours",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/rtl--tours-37200",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "c8cfc213-6a39-4b45-b925-3c6acb3f8b68": {
    "name": "Rádio Band FM 96.1 FM",
@@ -5757,6 +7414,18 @@
      "city": "Arequipa",
      "source": "https://www.studio92.com/",
      "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.1 FM",
+     "city": "Piura",
+     "source": "https://www.studio92.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.5 FM",
+     "city": "Trujillo",
+     "source": "https://www.studio92.com/",
+     "checked": "2026-12-18"
     }
    ]
   },
@@ -5772,7 +7441,45 @@
    "frequency": "99.9 FM",
    "city": "Paris",
    "source": "https://www.sudradio.fr/frequences",
-   "checked": "2026-12-18"
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "88.1 FM",
+     "city": "Clermont-Ferrand",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/sud-radio--clermont-ferrand-63100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.5 FM",
+     "city": "Limoges",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/sud-radio--limoges-87100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.8 FM",
+     "city": "Lyon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/sud-radio--lyon-69000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "95.1 FM",
+     "city": "Marseille",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/sud-radio--marseille-13000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.7 FM",
+     "city": "Montpellier",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/sud-radio--montpellier-34080",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.2 FM",
+     "city": "Perpignan",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/sud-radio--perpignan-66100",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "6e6b07e9-8fcf-4ab5-b2cb-562e07e28ce6": {
    "name": "Sunshine 106.8",
@@ -6338,7 +8045,39 @@
    "frequency": "89.9 FM",
    "city": "Paris",
    "source": "https://www.tsfjazz.com/frequences",
-   "checked": "2026-12-18"
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "99.8 FM",
+     "city": "Amiens",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/tsf-jazz--amiens-80090",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.1 FM",
+     "city": "Nice",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/tsf-jazz--nice-06000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.6 FM",
+     "city": "Poitiers",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/tsf-jazz--poitiers-86000",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.8 FM",
+     "city": "Rouen",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/tsf-jazz--rouen-76100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.8 FM",
+     "city": "Toulon",
+     "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/tsf-jazz--toulon-83000",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "cc461784-3150-4a34-81c5-2116fe024740": {
    "name": "TSF Rádio Notícias",
