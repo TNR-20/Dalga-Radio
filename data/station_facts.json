@@ -42,6 +42,13 @@
    "source": "https://www.blm.de/files/pdf2/privater-hoerfunk-in-bayern_frequenzen-und-empfang_web.pdf",
    "checked": "2026-12-17"
   },
+  "best-fm": {
+   "name": "Best FM",
+   "frequency": "98.4 FM",
+   "city": "İstanbul",
+   "source": "https://www.bestfm.com.tr/",
+   "checked": "2026-12-17"
+  },
   "649bf9c2-9a73-45ef-b9a7-7be9bfa256dc": {
    "name": "Best FM Ljubljana",
    "frequency": "101.6 FM",
@@ -508,6 +515,27 @@
    "source": "https://www.radyo7.com/frekanslar.html",
    "checked": "2026-12-17"
   },
+  "radyo-eksen": {
+   "name": "Radyo Eksen",
+   "frequency": "96.2 FM",
+   "city": "İstanbul",
+   "source": "https://radioeksen.com/",
+   "checked": "2026-12-17"
+  },
+  "radyo-fenomen": {
+   "name": "Radyo Fenomen",
+   "frequency": "100.4 FM",
+   "city": "İstanbul",
+   "source": "https://www.radyofenomen.com/",
+   "checked": "2026-12-17"
+  },
+  "238b318c-0d7d-4f3b-98e6-b9f29bac7888": {
+   "name": "Radyo Karadeniz",
+   "frequency": "87.5 FM",
+   "city": "Rize",
+   "source": "https://www.radyokaradeniz.com/frekanslar",
+   "checked": "2026-12-17"
+  },
   "ad4b38ec-ee71-4f15-8196-2cb71cbac328": {
    "name": "Radyo Seymen",
    "frequency": "107.0 FM",
@@ -527,6 +555,13 @@
    "frequency": "93.6 FM",
    "city": "İstanbul",
    "source": "https://www.turkuvazradyolar.com/frekanslar",
+   "checked": "2026-12-17"
+  },
+  "radyo-voyage": {
+   "name": "Radyo Voyage",
+   "frequency": "107.4 FM",
+   "city": "İstanbul",
+   "source": "https://radyovoyage.com/",
    "checked": "2026-12-17"
   },
   "3bbd0c70-fb75-416d-8e80-babeff39904c": {
@@ -575,6 +610,13 @@
    "frequency": "89.8 FM",
    "city": "İstanbul",
    "source": "https://www.showradyo.com.tr/frekanslar",
+   "checked": "2026-12-17"
+  },
+  "e9b3d3dd-1fe9-49e5-943c-407f39ad585c": {
+   "name": "SlowTürk",
+   "frequency": "95.4 FM",
+   "city": "İstanbul",
+   "source": "https://www.slowturk.com.tr/frekanslar",
    "checked": "2026-12-17"
   },
   "studio-brussel": {
@@ -647,6 +689,13 @@
    "source": "https://radyo.trt.net.tr/frekanslar/ankara-cankaya",
    "checked": "2026-12-17"
   },
+  "trt-haber": {
+   "name": "TRT Radyo Haber",
+   "frequency": "95.0 FM",
+   "city": "Ankara",
+   "source": "https://radyo.trt.net.tr/frekanslar/ankara-cankaya",
+   "checked": "2026-12-17"
+  },
   "trt-turku": {
    "name": "TRT Türkü",
    "frequency": "103.6 FM",
@@ -659,6 +708,13 @@
    "frequency": "88.1 FM",
    "city": "Ciudad de México",
    "source": "https://www.universal881.com/",
+   "checked": "2026-12-17"
+  },
+  "62402197-6bcd-4bba-8577-ef025800b453": {
+   "name": "Vav Radyo",
+   "frequency": "105.2 FM",
+   "city": "İstanbul",
+   "source": "https://www.vavtv.com.tr/frekanslar",
    "checked": "2026-12-17"
   },
   "virgin-radio-tr": {

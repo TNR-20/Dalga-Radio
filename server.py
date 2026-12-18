@@ -40,6 +40,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PUBLIC = os.path.join(ROOT, "public")
 STATIONS_FILE = os.path.join(ROOT, "data", "stations.json")
+LAPSED_FILE = os.path.join(ROOT, "data", "lapsed_homepages.txt")
 HOST = os.environ.get("HOST", "127.0.0.1")
 PORT = int(os.environ.get("PORT", "8080"))
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -626,6 +627,26 @@ def station_name(raw):
     return name.strip(" -_|.") or (raw or "").strip()
 
 
+def lapsed_hosts():
+    """The station sites whose domain lapsed and now leads somewhere else, a casino, a betting app or a parked
+    page (data/lapsed_homepages.txt, checked by hand): Dalga doesn't link them. public/js/backend.js keeps the same list."""
+    try:
+        with open(LAPSED_FILE, encoding="utf-8") as fh:
+            return {line.split("#")[0].strip().lower() for line in fh if line.split("#")[0].strip()}
+    except FileNotFoundError:
+        return set()
+
+
+LAPSED_HOSTS = lapsed_hosts()
+
+
+def homepage(url):
+    """A station's own site (or logo) as Radio Browser has it, or "" when its domain is one of LAPSED_HOSTS."""
+    url = (url or "").strip()
+    host = (urlsplit(url).hostname or "").lower()
+    return "" if any(host == h or host.endswith("." + h) for h in LAPSED_HOSTS) else url
+
+
 def rb_stations(rows, region):
     """Radio Browser rows -> station dicts. Drops duplicates (same name in the same
     country, usually one stream per bitrate) and streams a browser can't play."""
@@ -639,12 +660,12 @@ def rb_stations(rows, region):
             continue
         seen.add(dedupe)
         tags = [t.strip() for t in (r.get("tags") or "").split(",") if t.strip()]
-        logo = (r.get("favicon") or "").strip()
+        logo = homepage(r.get("favicon"))   # a logo on a lapsed domain is that domain's new owner's
         out.append({
             "id": "rb-" + r["stationuuid"], "uuid": r["stationuuid"], "name": name[:80],
             "country": (r.get("countrycode") or "").upper()[:2], "city": (r.get("state") or "").strip()[:40],
             "genres": tags[:3], "tags": [t[:40] for t in tags[:10]],
-            "stream": url, "homepage": r.get("homepage") or "", "codec": r.get("codec") or "",
+            "stream": url, "homepage": homepage(r.get("homepage")), "codec": r.get("codec") or "",
             "bitrate": r.get("bitrate") or 0, "hls": bool(r.get("hls")), "region": region,
             "logo": logo if logo.startswith(("http://", "https://")) and len(logo) < 600 else "",
         })

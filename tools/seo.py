@@ -3516,7 +3516,7 @@ def station_ld(s, c, row, page_url, lang):
             "mainEntityOfPage": page_url,
             "address": {"@type": "PostalAddress", "addressCountry": c["code"],
                         **({"addressLocality": st["city"]} if st.get("city") else {})}}
-    if (st.get("homepage") or "").startswith(("http://", "https://")):
+    if server.homepage(st.get("homepage")).startswith(("http://", "https://")):   # not a lapsed domain (server.py)
         item["url"] = item["sameAs"] = st["homepage"]
     tagline = (st.get(f"tagline_{lang}") if lang != "en" else None) or st.get("tagline")
     if tagline:
@@ -3748,6 +3748,9 @@ class Writer:
             assert f'data-href-{lang}="{path.lstrip("/")}"' in template, f"index.html's About link lacks {lang}: {path}"
         for lang, path in PRIVACY_PATH.items():
             assert f'data-href-{lang}="{path.lstrip("/")}"' in template, f"index.html's Privacy link lacks {lang}: {path}"
+        backend_js = open(os.path.join(server.PUBLIC, "js", "backend.js"), encoding="utf-8").read()
+        listed = set(re.findall(r"'([^']+)'", re.search(r"const LAPSED = \[(.*?)\];", backend_js, re.S).group(1)))
+        assert listed == server.LAPSED_HOSTS, f"backend.js LAPSED and data/lapsed_homepages.txt differ: {listed ^ server.LAPSED_HOSTS}"
 
     def page(self, path, *, lang, title, desc, about_html, alternates=None, route=None, ld=(), h1=None, line=None,
              robots=None, file=None, sitemap=True, ads=True, doc=False, flags=(), card=None, stable=None, hash_ld=True):
@@ -4162,7 +4165,7 @@ def write(out, site, handpicked, limit=None):
                 checked = str(row.get("lastcheckoktime_iso") or row.get("lastcheckoktime") or "")[:10]
                 if row.get("lastcheckok") == 1 and not s["pick"] and re.fullmatch(r"\d{4}-\d\d-\d\d", checked):
                     daily.append((L["f_checked"], checked))
-                if (st.get("homepage") or "").startswith(("http://", "https://")):
+                if server.homepage(st.get("homepage")).startswith(("http://", "https://")):
                     facts.append((L["f_site"], f'<a href="{esc(st["homepage"])}" target="_blank" rel="noopener nofollow">{esc(L["official_site"])}</a>'))
                 link = lambda o: (o["st"]["name"], station_path(c, o, lang), o["st"].get("city", ""))  # noqa: E731
                 more = [link(o) for o in ring[:MORE_LINKS - len(alike)]]

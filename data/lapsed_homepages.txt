@@ -1,0 +1,18 @@
+# Station sites Dalga doesn't link: the radio's domain lapsed and now leads to a casino, a betting app, a parked page
+# or someone else's site. Radio Browser still lists them as the station's homepage. One host a line (its subdomains go
+# too), then what it showed when checked. server.py drops them from every station the build writes (station pages, the
+# app's lists), and public/js/backend.js keeps the same list for what the player gets from Radio Browser itself (tools/seo.py checks they match).
+# Found by fetching every station page's homepage on 2026-12-18; Bhutan's bbs.bt has casino spam injected but is still
+# the broadcaster's own domain, so it stays linked.
+angelfmonlinegh.com     # 2026-12-18: "Situs Panduan Tips & Trik Judi Online" (online gambling guide)
+antinearadio.com        # 2026-12-18: "Vavada casino"
+damarturkfm.com         # 2026-12-18: redirects to intoto.earth, "BECEKWIN" (online gambling)
+drdicksdubshack.com     # 2026-12-18: redirects to a crypto app's profile page
+fm101.cn                # 2026-12-18: redirects to tz.tz1007.space, an empty page on an unrelated domain
+p247mix.no              # 2026-12-18: redirects to webhuset.no/parkering (parked)
+peoplesradio.fm         # 2026-12-18: redirects to sumseltotovip.com (online lottery betting)
+plainrock127.xyz        # 2026-12-18: redirects to an affiliate link (parked)
+radiobhumi.fm           # 2026-12-18: redirects to jitaaceapk.com, a betting app's download page
+radiohimalaya.com       # 2026-12-18: redirects to datarefugestories.org (unrelated)
+rockandpopmdp.com.ar    # 2026-12-18: redirects to hotyogakerry.ie (unrelated)
+zefir-fm.by             # 2026-12-18: redirects to expireddomains.com, "spinsamurai.team" (casino name)

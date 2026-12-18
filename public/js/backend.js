@@ -382,6 +382,25 @@ function stationName(raw) {
   return trimJunk(name.replace(QUALITY_TAIL, '')) || String(raw || '').trim();
 }
 
+// Station sites whose domain lapsed and now leads to a casino, a betting app or a parked page: no link to them.
+// The same list as data/lapsed_homepages.txt (server.py drops them from the build; tools/seo.py checks the two match),
+// for what the player gets from Radio Browser itself and keeps (search, favourites).
+const LAPSED = [
+  'angelfmonlinegh.com',
+  'antinearadio.com',
+  'damarturkfm.com',
+  'drdicksdubshack.com',
+  'fm101.cn',
+  'p247mix.no',
+  'peoplesradio.fm',
+  'plainrock127.xyz',
+  'radiobhumi.fm',
+  'radiohimalaya.com',
+  'rockandpopmdp.com.ar',
+  'zefir-fm.by',
+];
+export const siteOk = u => { try { const h = new URL(u).hostname.toLowerCase(); return !LAPSED.some(l => h === l || h.endsWith('.' + l)); } catch { return false; } };
+
 const UNPLAYABLE = new Set(['WMA', 'ASF', 'WMV', 'RTMP']);
 
 /** Same as rb_stations() in server.py: one entry per station, playable streams only. */
@@ -397,12 +416,13 @@ function rbStations(rows, region) {
     seen.add(key);
     const tags = String(r.tags || '').split(',').map(t => t.trim()).filter(Boolean);
     const logo = String(r.favicon || '').trim();
+    const home = String(r.homepage || '').trim();
     out.push({
       id: 'rb-' + r.stationuuid, uuid: r.stationuuid, name: name.slice(0, 80),
       country: String(r.countrycode || '').toUpperCase().slice(0, 2), city: String(r.state || '').trim().slice(0, 40),
       genres: tags.slice(0, 3), tags: tags.slice(0, 10).map(t => t.slice(0, 40)),
-      stream: url, homepage: r.homepage || '', codec: r.codec || '', bitrate: r.bitrate || 0, hls: !!r.hls, region,
-      logo: /^https?:\/\//i.test(logo) && logo.length < 600 ? logo : '',
+      stream: url, homepage: home && siteOk(home) ? home : '', codec: r.codec || '', bitrate: r.bitrate || 0, hls: !!r.hls, region,
+      logo: /^https?:\/\//i.test(logo) && logo.length < 600 && siteOk(logo) ? logo : '',
     });
   }
   return out;

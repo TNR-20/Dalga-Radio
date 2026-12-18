@@ -801,7 +801,7 @@ function renderGuide() {
 
   const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || '').replace(/_/g, ' ');
   $('#guideFoot').innerHTML = esc(t('tzNote', { tz })) +
-    (st.homepage ? ` · <a href="${esc(st.homepage)}" target="_blank" rel="noopener">${esc(t('website'))}</a>` : '');
+    (st.homepage && backend.siteOk(st.homepage) ? ` · <a href="${esc(st.homepage)}" target="_blank" rel="noopener">${esc(t('website'))}</a>` : '');
 }
 
 const rowHtml = (time, title, past = false) =>
