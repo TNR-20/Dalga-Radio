@@ -1,19 +1,380 @@
 {
- "_comment": "Broadcast frequencies from each station's own site, its owner's, or its country's official register, checked by hand (tools/seo.py load_facts). key: Radio Browser uuid, or a hand-picked station's id. city: the city that frequency is for. also: the same station's frequency in other cities, each with its source (a city's frequencies page lists them). A station without a published frequency isn't here: never guess one.",
+ "_comment": "Broadcast frequencies from each station's own site, its owner's, or its country's official register, checked by hand (tools/seo.py load_facts). key: Radio Browser uuid, or a hand-picked station's id. city: the city that frequency is for. also: the same station's frequency in other cities, each with its source (a city's frequencies page lists them). A station without a published frequency isn't here: never guess one. regions: a city whose stations Radio Browser files under a region, by its city page's address (München under Bayern), for its frequencies page to hang under.",
  "stations": {
+  "8c957443-7a60-4fa2-9597-a30dac191a70": {
+   "name": "00-Radio Canada Montreal",
+   "frequency": "95.1 FM",
+   "city": "Montréal",
+   "source": "https://ici.radio-canada.ca/ohdio/premiere",
+   "checked": "2026-12-18"
+  },
+  "2a604c6e-2b92-4379-addb-5a6acbe24b37": {
+   "name": "07.Metropolis 95.5",
+   "frequency": "95.5 FM",
+   "city": "Thessaloniki",
+   "source": "https://repository-esr.ekt.gr/esr/handle/20.500.12039/2585?mode=full",
+   "checked": "2026-12-18"
+  },
+  "82c590d5-f2ad-4b74-85fa-8194f74da278": {
+   "name": "102.5 ABC Perth",
+   "frequency": "102.5 FM",
+   "city": "Perth",
+   "source": "https://help.abc.net.au/hc/en-us/articles/14565492888847-ABC-Radio-in-Perth-is-now-on-FM",
+   "checked": "2026-12-18"
+  },
+  "0a010e69-30ae-4b26-a3a8-b57b105d16ca": {
+   "name": "106.5 Kiss FM",
+   "frequency": "106.5 FM",
+   "city": "Kyiv",
+   "source": "https://www.kissfm.ua/about/",
+   "checked": "2026-12-18"
+  },
+  "00c34d7b-60c2-400c-86b3-dfc83c7651ab": {
+   "name": "107.9 El Observador version 4",
+   "frequency": "107.9 FM",
+   "city": "Buenos Aires",
+   "source": "https://elobservador1079.com.ar/",
+   "checked": "2026-12-18"
+  },
+  "b2cbd1fd-275d-432a-8b20-37dcb3572315": {
+   "name": "1LIVE",
+   "frequency": "87.6 FM",
+   "city": "Köln",
+   "source": "https://www1.wdr.de/radio/wdr4/frequenzen-100.html",
+   "checked": "2026-12-18"
+  },
+  "09eb32c0-5958-4797-92f2-1d8e8537c4e7": {
+   "name": "2GB 873 Sydney",
+   "frequency": "873 AM",
+   "city": "Sydney",
+   "source": "https://www.2gb.com/",
+   "checked": "2026-12-18"
+  },
+  "9989ba6f-0cf0-4c7a-8890-b1fe40f01710": {
+   "name": "2SM Sydney 1269AM",
+   "frequency": "1269 AM",
+   "city": "Sydney",
+   "source": "https://2sm.com.au/",
+   "checked": "2026-12-18"
+  },
+  "2a581de9-1eed-4d54-9108-a7486953e3be": {
+   "name": "3AW 693 Melbourne, VIC, Australia Talk AM 693",
+   "frequency": "693 AM",
+   "city": "Melbourne",
+   "source": "https://www.3aw.com.au/",
+   "checked": "2026-12-18"
+  },
+  "70640095-d3e4-44e8-a90b-a45af8f0944c": {
+   "name": "3FM",
+   "frequency": "92.7 FM",
+   "city": "Accra",
+   "source": "https://nca.org.gh/wp-content/uploads/2026/08/Q2-2026-FM-DATA-1.pdf",
+   "checked": "2026-12-18"
+  },
+  "2793611b-6fbd-4c1b-aaec-fed7b85b6b6c": {
+   "name": "40 Principales Colombia",
+   "frequency": "90.9 FM",
+   "city": "Medellín",
+   "source": "https://los40.com.co/emisoras/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "100.4 FM",
+     "city": "Bogotá",
+     "source": "https://los40.com.co/emisoras/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "fd69151b-93ad-46cd-9169-796732061ffb": {
+   "name": "531pi",
+   "frequency": "102.2 FM",
+   "city": "Auckland",
+   "source": "https://pmn.co.nz/radio-stations/531-pi",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "103.8 FM",
+     "city": "Dunedin",
+     "source": "https://pmn.co.nz/radio-stations/531-pi",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.4 FM",
+     "city": "Waikato",
+     "source": "https://pmn.co.nz/radio-stations/531-pi",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "f0ab0c5c-7125-476c-97a4-2eabc14f5f05": {
+   "name": "538 Radio",
+   "frequency": "102.4 FM",
+   "city": "Amsterdam",
+   "source": "https://www.538.nl/radio/frequenties",
+   "checked": "2026-12-18"
+  },
+  "1a409519-a8f6-426e-919d-12b29d9b6f25": {
+   "name": "612 ABC Brisbane",
+   "frequency": "612 AM",
+   "city": "Brisbane",
+   "source": "https://www.abc.net.au/brisbane",
+   "checked": "2026-12-18"
+  },
   "radio-702": {
    "name": "702",
    "frequency": "92.7 FM",
    "city": "Johannesburg",
    "source": "https://www.gov.za/news/icasa-grants-radio-702-frequencies-27-mar-2006",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "106.0 FM",
+     "city": "Pretoria",
+     "source": "https://www.gov.za/news/icasa-grants-radio-702-frequencies-27-mar-2006",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "a66f3f7e-a44b-4c7b-a840-2e7a41203726": {
+   "name": "702 ABC Sydney",
+   "frequency": "702 AM",
+   "city": "Sydney",
+   "source": "https://www.abc.net.au/sydney",
+   "checked": "2026-12-18"
+  },
+  "cf28b06b-dc39-4846-82cf-8c8f7d62bc24": {
+   "name": "730 CKNW",
+   "frequency": "730 AM",
+   "city": "Vancouver",
+   "source": "https://globalnews.ca/radio/cknw/",
+   "checked": "2026-12-18"
+  },
+  "7f058c26-9b7d-4bba-ace3-bad95ad80f30": {
+   "name": "774 ABC Melbourne",
+   "frequency": "774 AM",
+   "city": "Melbourne",
+   "source": "https://www.abc.net.au/melbourne",
+   "checked": "2026-12-18"
+  },
+  "1e054608-8472-4535-a9b5-f36c6282b958": {
+   "name": "83.4MHz FMSETAGAYA",
+   "frequency": "83.4 FM",
+   "city": "Tokyo",
+   "source": "https://fmsetagaya.com/",
+   "checked": "2026-12-18"
+  },
+  "f919b900-be81-4fd8-a3de-6132b9f2620b": {
+   "name": "90.1 NBC FM - Narwee - 90.1 FM",
+   "frequency": "90.1 FM",
+   "city": "Sydney",
+   "source": "https://www.901nbcfm.com.au/station/about-90.1-nbc-fm",
+   "checked": "2026-12-18"
+  },
+  "d3c1b8ec-44b8-4450-a026-0e68913bd59d": {
+   "name": "92.5 Phoenix FM",
+   "frequency": "92.5 FM",
+   "city": "Dublin",
+   "source": "https://phoenixfm.ie/",
+   "checked": "2026-12-18"
+  },
+  "a065d794-90bd-40ae-bbf7-90e228dec333": {
+   "name": "94.7 Highveld Stereo",
+   "frequency": "94.7 FM",
+   "city": "Gauteng",
+   "source": "https://www.icasa.org.za/uploads/files/2020-2021-947-Highveld-Stereol-Compliance-Report.pdf",
+   "checked": "2026-12-18"
+  },
+  "349828f2-1822-487f-8b40-ec1b860ec687": {
+   "name": "96.3 Easy Rock - DWRK",
+   "frequency": "96.3 FM",
+   "city": "Manila",
+   "source": "https://www.easyrock.com.ph/",
+   "checked": "2026-12-18"
+  },
+  "8b241605-fac7-4e1f-b19b-d85ffa573733": {
+   "name": "970 Universal",
+   "frequency": "970 AM",
+   "city": "Montevideo",
+   "source": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-08/Titularidad%20SEDICA%206_08_2026%20para%20portal_0.xlsx",
+   "checked": "2026-12-18"
+  },
+  "abc-classic": {
+   "name": "ABC Classic",
+   "frequency": "92.9 FM",
+   "city": "Sydney",
+   "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "105.9 FM",
+     "city": "Melbourne",
+     "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.9 FM",
+     "city": "Adelaide",
+     "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "106.1 FM",
+     "city": "Brisbane",
+     "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.3 FM",
+     "city": "Canberra",
+     "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.7 FM",
+     "city": "Perth",
+     "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "108aa26e-5523-4ebd-9ebc-ffa8b411fab7": {
+   "name": "ABC Classic (NSW)",
+   "frequency": "92.9 FM",
+   "city": "Sydney",
+   "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+   "checked": "2026-12-18"
+  },
+  "20a4b05b-aca0-43f9-82ca-32787f0efd8a": {
+   "name": "ABC NewsRadio",
+   "frequency": "630 AM",
+   "city": "Sydney",
+   "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "1026 AM",
+     "city": "Melbourne",
+     "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "972 AM",
+     "city": "Adelaide",
+     "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "936 AM",
+     "city": "Brisbane",
+     "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "103.9 FM",
+     "city": "Canberra",
+     "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "9eec0ef4-c468-470c-b673-47ad75c19029": {
+   "name": "ABC Radio Adelaide",
+   "frequency": "891 AM",
+   "city": "Adelaide",
+   "source": "https://www.abc.net.au/adelaide",
+   "checked": "2026-12-18"
+  },
+  "a91e7dfe-5b4d-4df1-be98-6a73d93f8057": {
+   "name": "ABC Radio Melbourne",
+   "frequency": "774 AM",
+   "city": "Melbourne",
+   "source": "https://www.abc.net.au/melbourne",
+   "checked": "2026-12-18"
+  },
+  "121379c2-2353-456c-8d2d-fd3aa5655c5d": {
+   "name": "ABC Triple J Queensland 20220701",
+   "frequency": "107.7 FM",
+   "city": "Brisbane",
+   "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+   "checked": "2026-12-18"
+  },
+  "c67066ca-dcf8-4f9c-b498-450a91313a93": {
+   "name": "ADN",
+   "frequency": "91.7 FM",
+   "city": "Santiago",
+   "source": "https://www.adnradio.cl/page/frecuencias.html",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "104.1 FM",
+     "city": "Concepción",
+     "source": "https://www.adnradio.cl/page/frecuencias.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.1 FM",
+     "city": "Valparaíso",
+     "source": "https://www.adnradio.cl/page/frecuencias.html",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "2b3e3298-f129-440a-853e-0b3876be1d68": {
    "name": "ADN Radio",
    "frequency": "91.7 FM",
    "city": "Santiago",
    "source": "https://www.adnradio.cl/page/frecuencias.html",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "104.1 FM",
+     "city": "Concepción",
+     "source": "https://www.adnradio.cl/page/frecuencias.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.1 FM",
+     "city": "Valparaíso",
+     "source": "https://www.adnradio.cl/page/frecuencias.html",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "437db9b6-1791-4c3d-8c87-e04bae63ae70": {
+   "name": "Adom Fm",
+   "frequency": "106.3 FM",
+   "city": "Accra",
+   "source": "https://nca.org.gh/wp-content/uploads/2026/08/Q2-2026-FM-DATA-1.pdf",
+   "checked": "2026-12-18"
+  },
+  "b0e6dd00-5909-4b82-aa43-9355f2ab05e0": {
+   "name": "AfriRádio",
+   "frequency": "106.1 FM",
+   "city": "Luanda",
+   "source": "https://afriradio.co.ao/",
+   "checked": "2026-12-18"
+  },
+  "bbe37816-13fa-4348-8bfe-44c7990726db": {
+   "name": "Ahotor Fm",
+   "frequency": "92.3 FM",
+   "city": "Accra",
+   "source": "https://nca.org.gh/wp-content/uploads/2026/08/Q2-2026-FM-DATA-1.pdf",
+   "checked": "2026-12-18"
+  },
+  "802723bb-8cf7-4641-a810-fbcc8d20da75": {
+   "name": "Aire FM 100.3",
+   "frequency": "100.3 FM",
+   "city": "Montevideo",
+   "source": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-08/Titularidad%20SEDICA%206_08_2026%20para%20portal_0.xlsx",
+   "checked": "2026-12-18"
+  },
+  "218b95bb-e82c-49d6-ad7c-c8fdac9f44a4": {
+   "name": "Aito Iskelmä",
+   "frequency": "95.2 FM",
+   "city": "Helsinki",
+   "source": "https://eservices.traficom.fi/LicensesServices/Forms/BCLicenses.aspx?langid=en",
+   "checked": "2026-12-18"
   },
   "al-arabiya-99": {
    "name": "Al Arabiya 99 FM",
@@ -43,12 +404,238 @@
     }
    ]
   },
+  "26ea712c-961b-4208-8f94-53257ddc34c7": {
+   "name": "Alfa Radio 107.9 FM",
+   "frequency": "107.9 FM",
+   "city": "Minsk",
+   "source": "https://alfaradio.by/about/mesta-i-chastoty/",
+   "checked": "2026-12-18"
+  },
+  "f483fc26-d6c7-4d16-8b81-03e4e8683643": {
+   "name": "AlifAlif FM",
+   "frequency": "101.0 FM",
+   "city": "Jeddah",
+   "source": "https://www.alifaliffm.com/app.js",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "102.5 FM",
+     "city": "Makkah",
+     "source": "https://www.alifaliffm.com/app.js",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.0 FM",
+     "city": "Riyadh",
+     "source": "https://www.alifaliffm.com/app.js",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "8267a9f9-e776-4b59-90e5-1179dfe1ad40": {
+   "name": "Antena 1 (Portugal)",
+   "frequency": "95.7 FM",
+   "city": "Lisboa",
+   "source": "https://antena1.rtp.pt/frequencias/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "88.2 FM",
+     "city": "Viseu",
+     "source": "https://antena1.rtp.pt/frequencias/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.6 FM",
+     "city": "Funchal",
+     "source": "https://antena1.rtp.pt/frequencias/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "ba4a59be-3ba1-4461-b9de-f489d605c7ac": {
+   "name": "Antena 3 (Portugal)",
+   "frequency": "100.3 FM",
+   "city": "Lisboa",
+   "source": "https://antena3.rtp.pt/frequencias/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "101.8 FM",
+     "city": "Viseu",
+     "source": "https://antena3.rtp.pt/frequencias/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.8 FM",
+     "city": "Funchal",
+     "source": "https://antena3.rtp.pt/frequencias/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "dece59bb-c6d2-4582-8d28-60b76141ef66": {
+   "name": "Antena Sarajevo",
+   "frequency": "90.9 FM",
+   "city": "Sarajevo",
+   "source": "https://rsgmedia.ba/o-nama/frekvencija/",
+   "checked": "2026-12-18"
+  },
   "d45dff01-bb08-4703-992d-a679a0ba0b05": {
    "name": "Antenne Bayern",
    "frequency": "101.3 FM",
    "city": "München",
    "source": "https://www.blm.de/files/pdf2/privater-hoerfunk-in-bayern_frequenzen-und-empfang_web.pdf",
    "checked": "2026-12-17"
+  },
+  "2e70591f-d42b-4b7b-84f1-62be2871d4a4": {
+   "name": "Antenne Vorarlberg",
+   "frequency": "106.5 FM",
+   "city": "Bregenz",
+   "source": "https://www.antennevorarlberg.at/empfang/frequenzen/",
+   "checked": "2026-12-18"
+  },
+  "6bf03632-07d9-4112-8119-03588ec8f556": {
+   "name": "Anty Radio",
+   "frequency": "101.0 FM",
+   "city": "Kraków",
+   "source": "https://gfx.eurozet.pl/var/g3-eurozet/storage/original/application/cc7b15978945df05649d4586857c5dc5.pdf",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "106.8 FM",
+     "city": "Warszawa",
+     "source": "https://gfx.eurozet.pl/var/g3-eurozet/storage/original/application/cc7b15978945df05649d4586857c5dc5.pdf",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "61866d6c-3fea-41d5-9117-db98c86050b1": {
+   "name": "Arabella wien",
+   "frequency": "92.9 FM",
+   "city": "Wien",
+   "source": "https://www.arabella.at/at/service/radio-arabella-h%C3%B6ren/",
+   "checked": "2026-12-18"
+  },
+  "cb4307c0-92e4-47b4-8982-9cde40638434": {
+   "name": "AradaFm 95.1",
+   "frequency": "95.1 FM",
+   "city": "Addis Ababa",
+   "source": "https://www.aradafm.com/",
+   "checked": "2026-12-18"
+  },
+  "6236e677-7dc7-43ab-bfe7-be202e102498": {
+   "name": "ARDAN RADIO",
+   "frequency": "105.9 FM",
+   "city": "Bandung",
+   "source": "https://ardanradio.com/",
+   "checked": "2026-12-18"
+  },
+  "cc33d94b-7801-4c99-b78a-c8592f0eb0b9": {
+   "name": "Armonica FM",
+   "frequency": "98.9 FM",
+   "city": "Pichincha",
+   "source": "https://web.radioarmonica.com/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "98.9 FM",
+     "city": "Azuay",
+     "source": "https://web.radioarmonica.com/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "68dd5238-3809-4a00-abae-247b0ac08003": {
+   "name": "Asempa Fm",
+   "frequency": "94.7 FM",
+   "city": "Accra",
+   "source": "https://nca.org.gh/wp-content/uploads/2026/08/Q2-2026-FM-DATA-1.pdf",
+   "checked": "2026-12-18"
+  },
+  "df716345-217b-4c1e-9f0a-8f58dce692aa": {
+   "name": "Athens Rock 96.9",
+   "frequency": "96.9 FM",
+   "city": "Athens",
+   "source": "https://repository-esr.ekt.gr/esr/handle/20.500.12039/2472",
+   "checked": "2026-12-18"
+  },
+  "f1b99f20-97cf-410a-8167-2378742a83a7": {
+   "name": "Azul FM 101.9",
+   "frequency": "101.9 FM",
+   "city": "Montevideo",
+   "source": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-08/Titularidad%20SEDICA%206_08_2026%20para%20portal_0.xlsx",
+   "checked": "2026-12-18"
+  },
+  "1c4580fd-2784-46a4-aa76-dc66346d9919": {
+   "name": "Babel FM 97.1",
+   "frequency": "97.1 FM",
+   "city": "Montevideo",
+   "source": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-08/Titularidad%20SEDICA%206_08_2026%20para%20portal_0.xlsx",
+   "checked": "2026-12-18"
+  },
+  "638a34d0-afdf-46ad-93e3-68e24a0fe1cf": {
+   "name": "Baku Hit FM",
+   "frequency": "97.7 FM",
+   "city": "Bakı",
+   "source": "https://bakuhitfm.az/",
+   "checked": "2026-12-18"
+  },
+  "86b18833-79ab-4e9f-bb19-05180b0a2584": {
+   "name": "Baku Retro FM",
+   "frequency": "93.3 FM",
+   "city": "Bakı",
+   "source": "https://bakuretrofm.az/",
+   "checked": "2026-12-18"
+  },
+  "22567e75-4c10-4dde-9c51-5940b128f6cb": {
+   "name": "Bandit ÍRock",
+   "frequency": "101.9 FM",
+   "city": "Stockholm",
+   "source": "https://www.bytfrekvens.nu/bandit-rock/",
+   "checked": "2026-12-18"
+  },
+  "4a17b7fa-42a0-4c32-bdc6-dc1c59066c96": {
+   "name": "bandnews fm sp",
+   "frequency": "96.9 FM",
+   "city": "São Paulo",
+   "source": "https://www.band.com.br/radios/bandnews-fm/sao-paulo",
+   "checked": "2026-12-18"
+  },
+  "15ad7a63-dd62-479c-8608-c53922dbc8b5": {
+   "name": "Base FM",
+   "frequency": "96.4 FM",
+   "city": "Budapest",
+   "source": "https://basefm.hu/impresszum/",
+   "checked": "2026-12-18"
+  },
+  "2c794d05-0cc1-4dfa-be31-52c0ab2cc19d": {
+   "name": "Basso",
+   "frequency": "104.6 FM",
+   "city": "Helsinki",
+   "source": "https://eservices.traficom.fi/LicensesServices/Forms/BCLicenses.aspx?langid=en",
+   "checked": "2026-12-18"
+  },
+  "7a49c017-1391-4e18-a4d8-a9bab58516e6": {
+   "name": "Bayern 1 Oberbayern",
+   "frequency": "91.3 FM",
+   "city": "München",
+   "source": "https://www.br.de/radio/bayern1/radiobayern1/empfang/index.html",
+   "checked": "2026-12-18"
+  },
+  "0fd61826-e1b0-4a76-bc31-23f2ec06ac0d": {
+   "name": "Beat FM Lagos 99.9",
+   "frequency": "99.9 FM",
+   "city": "Lagos",
+   "source": "https://thebeat99.com/",
+   "checked": "2026-12-18"
+  },
+  "2c3589b8-bed1-4d10-8031-8675a8efc930": {
+   "name": "Beethoven - Santiago FM",
+   "frequency": "97.7 FM",
+   "city": "Santiago",
+   "source": "https://www.beethovenfm.cl/",
+   "checked": "2026-12-18"
   },
   "best-fm": {
    "name": "Best FM",
@@ -65,12 +652,117 @@
     }
    ]
   },
+  "ad1ccf58-9748-4f2f-946e-11026b171ab7": {
+   "name": "Best FM - Budapest",
+   "frequency": "99.5 FM",
+   "city": "Budapest",
+   "source": "https://bestfmbudapest.hu/impresszum/",
+   "checked": "2026-12-18"
+  },
   "649bf9c2-9a73-45ef-b9a7-7be9bfa256dc": {
    "name": "Best FM Ljubljana",
    "frequency": "101.6 FM",
    "city": "Ljubljana",
    "source": "https://bestfm.svet24.si/",
    "checked": "2026-12-17"
+  },
+  "f845b385-3414-42fe-8e23-fe7cafe7a61b": {
+   "name": "Big FM 106.2 UAE",
+   "frequency": "106.2 FM",
+   "city": "Dubai",
+   "source": "https://big1062.com/",
+   "checked": "2026-12-18"
+  },
+  "4e948485-984b-4ec3-9983-16e5d83c4b85": {
+   "name": "bigFM Deutschland",
+   "frequency": "89.5 FM",
+   "city": "Stuttgart",
+   "source": "https://www.bigfm.de/service/empfang",
+   "checked": "2026-12-18"
+  },
+  "b2aa99d2-e1f7-4c4a-bd77-74f256463b86": {
+   "name": "BioBio Chile",
+   "frequency": "99.7 FM",
+   "city": "Santiago",
+   "source": "https://www.biobiochile.cl/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "98.1 FM",
+     "city": "Concepción",
+     "source": "https://www.biobiochile.cl/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.5 FM",
+     "city": "Valparaíso",
+     "source": "https://www.biobiochile.cl/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "22dd8fd6-ee1a-445b-af52-18dc574cff2d": {
+   "name": "Bisrat FM 101.1 Addis Ababa · 101.1 FM",
+   "frequency": "101.1 FM",
+   "city": "Addis Ababa",
+   "source": "https://bisratfm.com/",
+   "checked": "2026-12-18"
+  },
+  "d0819774-be5c-4477-8276-c5c80f8572e6": {
+   "name": "Blu Radio (Medellín) 97.9 FM",
+   "frequency": "97.9 FM",
+   "city": "Medellín",
+   "source": "https://www.bluradio.com/nacion/asi-fue-la-primera-transmision-al-aire-de-blu-radio-hace-10-anos-so35",
+   "checked": "2026-12-18"
+  },
+  "4a7dbaeb-13fb-4a1f-86d8-962990a5a874": {
+   "name": "BLU Radio Bogotá",
+   "frequency": "89.9 FM",
+   "city": "Bogotá",
+   "source": "https://www.bluradio.com/nacion/asi-fue-la-primera-transmision-al-aire-de-blu-radio-hace-10-anos-so35",
+   "checked": "2026-12-18"
+  },
+  "da5d71d1-d8cc-4301-9f86-b6abaa1201bd": {
+   "name": "BNR Nieuwsradio",
+   "frequency": "101.8 FM",
+   "city": "Amsterdam",
+   "source": "https://www.bnr.nl/service/frequenties/10303828/frequenties-en-bereik",
+   "checked": "2026-12-18"
+  },
+  "fdfd32c3-7612-4d83-acf1-5f7f0bc887db": {
+   "name": "Bond 92.9 FM",
+   "frequency": "92.9 FM",
+   "city": "Lagos",
+   "source": "https://radionigerialagos.gov.ng/",
+   "checked": "2026-12-18"
+  },
+  "787eda99-1532-4ee0-b14e-fdb88ec71530": {
+   "name": "BR24",
+   "frequency": "90.0 FM",
+   "city": "München",
+   "source": "https://www.br.de/radio/br24/service/sendefrequenzen/index.html",
+   "checked": "2026-12-18"
+  },
+  "f7f48681-9777-47e4-9cb4-9ee86fd09229": {
+   "name": "bTV Radio",
+   "frequency": "101.1 FM",
+   "city": "Sofia",
+   "source": "https://btvradio.bg/za-btv-radio/",
+   "checked": "2026-12-18"
+  },
+  "08bcc582-f87b-43fc-96cd-5be0233566d5": {
+   "name": "Bésame (Medellín) 94.9 FM",
+   "frequency": "94.9 FM",
+   "city": "Medellín",
+   "source": "https://www.besame.fm/",
+   "checked": "2026-12-18"
+  },
+  "e1ae13df-5de5-43d2-a95c-92a18cbb3667": {
+   "name": "Bío-Bío Concepción 98.1",
+   "frequency": "98.1 FM",
+   "city": "Concepción",
+   "source": "https://www.biobiochile.cl/",
+   "checked": "2026-12-18"
   },
   "df4fc0be-f064-41fc-9b3e-d729f0a8fa1c": {
    "name": "Cadena 3 Cordoba",
@@ -79,12 +771,47 @@
    "source": "https://comercial.cadena3.com/emisoras.asp?emisora=cadena-3",
    "checked": "2026-12-17"
   },
+  "04e50d31-07d9-4e6a-927a-b22fb034eb3c": {
+   "name": "Cadena SER - Ràdio Barcelona",
+   "frequency": "96.9 FM",
+   "city": "Barcelona",
+   "source": "https://cadenaser.com/ccaa/emisoras/cataluna/",
+   "checked": "2026-12-18"
+  },
   "01dd57ed-db38-4b33-bd4e-7a5ee8bcfe50": {
    "name": "Cadena SER Sevilla",
    "frequency": "103.2 FM",
    "city": "Sevilla",
    "source": "https://cadenaser.com/radio-sevilla/",
    "checked": "2026-12-17"
+  },
+  "4ad5bdc7-01e5-47c9-a1f9-751671b4707e": {
+   "name": "CAPITAL - The UK's No.1 Hit Music Station",
+   "frequency": "95.8 FM",
+   "city": "London",
+   "source": "https://global.com/radio/capital/",
+   "checked": "2026-12-18"
+  },
+  "5c9715f2-c513-4201-814b-8782eb088838": {
+   "name": "Carve Deportiva",
+   "frequency": "1010 AM",
+   "city": "Montevideo",
+   "source": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-08/Titularidad%20SEDICA%206_08_2026%20para%20portal_0.xlsx",
+   "checked": "2026-12-18"
+  },
+  "281573ae-410a-480c-9963-b9e0e25efc6b": {
+   "name": "CBC Radio 1 Ottawa (CBO-FM)",
+   "frequency": "91.5 FM",
+   "city": "Ottawa",
+   "source": "https://mediacentre.cbc.ca/announcement/5490/rebecca-zandbergen-named-host-of-cbc-radio-s-ottawa-morning/",
+   "checked": "2026-12-18"
+  },
+  "147a830e-fbc3-4260-9504-6dcc62530923": {
+   "name": "CBC Radio 1 Toronto",
+   "frequency": "99.1 FM",
+   "city": "Toronto",
+   "source": "https://www.cbc.ca/lite/story/1.3979995",
+   "checked": "2026-12-18"
   },
   "cbc-radio-one": {
    "name": "CBC Radio One",
@@ -100,12 +827,166 @@
    "source": "https://www.cbc.ca/news/canada/british-columbia/programs/theearlyedition/cbc-vancouver-the-early-edition-1.3351431",
    "checked": "2026-12-17"
   },
+  "3043d560-4358-4583-9e29-9fce6777a09c": {
+   "name": "CBS 음악 FM",
+   "frequency": "93.9 FM",
+   "city": "Seoul",
+   "source": "https://www.cbs.co.kr/radio",
+   "checked": "2026-12-18"
+  },
+  "3058649c-068d-43e8-8c47-4a5a89dbdc4c": {
+   "name": "CBS 표준FM 98.1",
+   "frequency": "98.1 FM",
+   "city": "Seoul",
+   "source": "https://www.cbs.co.kr/radio",
+   "checked": "2026-12-18"
+  },
+  "d62b24a1-0161-4196-92b6-2846f831f58b": {
+   "name": "CFIQ 640 \"Global News Radio\" Toronto, ON",
+   "frequency": "640 AM",
+   "city": "Toronto",
+   "source": "https://globalnews.ca/radio/640toronto/",
+   "checked": "2026-12-18"
+  },
+  "03835a3a-928f-4b69-8974-215c80ad18bb": {
+   "name": "CFTR \"City News 680\" Toronto, ON",
+   "frequency": "680 AM",
+   "city": "Toronto",
+   "source": "https://toronto.citynews.ca/audio/",
+   "checked": "2026-12-18"
+  },
+  "be963cd8-af71-4fa6-b87e-0eedddc667a9": {
+   "name": "Channel X",
+   "frequency": "106.2 FM",
+   "city": "Auckland",
+   "source": "https://www.rova.nz/radio/channelx",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "104.5 FM",
+     "city": "Wellington",
+     "source": "https://www.rova.nz/radio/channelx",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.6 FM",
+     "city": "Dunedin",
+     "source": "https://www.rova.nz/radio/channelx",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "98bb1771-7f29-46ab-a0b9-54a664b10ae0": {
+   "name": "CHFI 98.1-Toronto",
+   "frequency": "98.1 FM",
+   "city": "Toronto",
+   "source": "https://www.seekyoursounds.com/radio/981chfi",
+   "checked": "2026-12-18"
+  },
+  "23cc41c2-3667-474f-a247-2da5092d786b": {
+   "name": "Chillax FM",
+   "frequency": "99.0 FM",
+   "city": "Rīga",
+   "source": "https://www.neplp.lv/lv/programmas-1",
+   "checked": "2026-12-18"
+  },
+  "40114c00-90ca-4c7d-a5b2-2f91616cacae": {
+   "name": "Chilli ZET",
+   "frequency": "93.7 FM",
+   "city": "Kraków",
+   "source": "https://gfx.eurozet.pl/var/g3-eurozet/storage/original/application/780ecaf3662b6fc35085319dea7b687f.pdf",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "101.5 FM",
+     "city": "Warszawa",
+     "source": "https://gfx.eurozet.pl/var/g3-eurozet/storage/original/application/780ecaf3662b6fc35085319dea7b687f.pdf",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "6055a809-eba6-437f-8225-e2ae83ecc848": {
+   "name": "Chula Radio Plus",
+   "frequency": "101.5 FM",
+   "city": "Bangkok",
+   "source": "https://curadio.car.chula.ac.th/",
+   "checked": "2026-12-18"
+  },
+  "f9ed1fa4-63d7-45a4-bdd6-48c5567f0f6b": {
+   "name": "Chérie FM",
+   "frequency": "91.3 FM",
+   "city": "Paris",
+   "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/cherie-fm--paris-75000",
+   "checked": "2026-12-18"
+  },
+  "d1c00267-9915-4854-8f28-3e486f1c0591": {
+   "name": "Cidade FM",
+   "frequency": "102.8 FM",
+   "city": "Viseu",
+   "source": "https://cidade.fm/onde-posso-ouvir",
+   "checked": "2026-12-18"
+  },
+  "1f066f01-284d-41fd-8073-d19449ecf2c5": {
+   "name": "Citi FM",
+   "frequency": "97.3 FM",
+   "city": "Accra",
+   "source": "https://nca.org.gh/wp-content/uploads/2026/08/Q2-2026-FM-DATA-1.pdf",
+   "checked": "2026-12-18"
+  },
   "classic-fm": {
    "name": "Classic FM",
    "frequency": "100.9 FM",
    "city": "London",
    "source": "https://static.ofcom.org.uk/static/radiolicensing/html/radio-stations/analogue/an000001ba4classicfm.htm",
    "checked": "2026-12-17"
+  },
+  "3082ec5e-fa44-47a8-94a8-e89da4cab453": {
+   "name": "Classic Hits",
+   "frequency": "88.6 FM",
+   "city": "Helsinki",
+   "source": "https://eservices.traficom.fi/LicensesServices/Forms/BCLicenses.aspx?langid=en",
+   "checked": "2026-12-18"
+  },
+  "e8db6f2a-b986-407c-af2c-70a756b852c3": {
+   "name": "Clásica 650 AM",
+   "frequency": "650 AM",
+   "city": "Montevideo",
+   "source": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-08/Titularidad%20SEDICA%206_08_2026%20para%20portal_0.xlsx",
+   "checked": "2026-12-18"
+  },
+  "64a74374-c09a-46e6-a4b5-2fbd29e23576": {
+   "name": "Coast FM",
+   "frequency": "98.2 FM",
+   "city": "Auckland",
+   "source": "https://www.thecoast.net.nz/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "95.7 FM",
+     "city": "Wellington",
+     "source": "https://www.thecoast.net.nz/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "104.6 FM",
+     "city": "Dunedin",
+     "source": "https://www.thecoast.net.nz/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "105.0 FM",
+     "city": "Waikato",
+     "source": "https://www.thecoast.net.nz/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "cd7ab04a-64eb-42b8-b5fb-f3e23e0de103": {
+   "name": "Continental 590 AM. Bs. As. Version 3",
+   "frequency": "590 AM",
+   "city": "Buenos Aires",
+   "source": "https://www.continental.com.ar/",
+   "checked": "2026-12-18"
   },
   "00526b4f-47a3-432d-baca-f914c1273f0b": {
    "name": "Cope Madrid FM",
@@ -114,12 +995,166 @@
    "checked": "2026-12-17",
    "city": "Madrid"
   },
+  "8a0475ca-7c48-4a8e-bda2-9cede0ba5ce0": {
+   "name": "Criolla 106.1 FM",
+   "frequency": "106.1 FM",
+   "city": "Santiago",
+   "source": "https://criolla106fm.com/",
+   "checked": "2026-12-18"
+  },
+  "130a1d84-3350-494a-b27c-4d8ac3b8e77c": {
+   "name": "CX 20 Radio Monte Carlo",
+   "frequency": "930 AM",
+   "city": "Montevideo",
+   "source": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-08/Titularidad%20SEDICA%206_08_2026%20para%20portal_0.xlsx",
+   "checked": "2026-12-18"
+  },
+  "ffb6ef8a-0cdb-4e91-8b7b-df7dda93aaf0": {
+   "name": "Dalga fm 92.5",
+   "frequency": "92.5 FM",
+   "city": "Bakı",
+   "source": "https://dalgafm.az/",
+   "checked": "2026-12-18"
+  },
+  "da7c8174-3e94-4fa7-966a-cf9907a4b0d1": {
+   "name": "Dance FM",
+   "frequency": "89.5 FM",
+   "city": "București",
+   "source": "https://www.dancefm.ro/",
+   "checked": "2026-12-18"
+  },
+  "deutschlandfunk": {
+   "name": "Deutschlandfunk",
+   "frequency": "91.3 FM",
+   "city": "Köln",
+   "source": "https://www.deutschlandfunk.de/frequenzsuche",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "101.7 FM",
+     "city": "München",
+     "source": "https://www.deutschlandfunk.de/frequenzsuche",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.0 FM",
+     "city": "Stuttgart",
+     "source": "https://www.deutschlandfunk.de/frequenzsuche",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.7 FM",
+     "city": "Berlin",
+     "source": "https://www.deutschlandfunk.de/frequenzsuche",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "10f16cf6-bc45-4b67-8f17-9758f249a61a": {
+   "name": "Deutschlandfunk Kultur | DLF",
+   "frequency": "89.6 FM",
+   "city": "Berlin",
+   "source": "https://www.deutschlandfunkkultur.de/frequenzsuche",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "96.8 FM",
+     "city": "München",
+     "source": "https://www.deutschlandfunkkultur.de/frequenzsuche",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "87.9 FM",
+     "city": "Stuttgart",
+     "source": "https://www.deutschlandfunkkultur.de/frequenzsuche",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "ba44286f-a0ab-4670-bd17-b1d105643522": {
+   "name": "Digi24 FM",
+   "frequency": "103.8 FM",
+   "city": "București",
+   "source": "https://media.cna.ro/Radio_Licente_audiovizuale_47a6d297fb.pdf",
+   "checked": "2026-12-18"
+  },
+  "f9a7d819-98c5-47b4-ac58-b5d29922c759": {
+   "name": "Digital FM",
+   "frequency": "105.5 FM",
+   "city": "Concepción",
+   "source": "https://digitalfm.cl/frecuencias/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "94.9 FM",
+     "city": "Valparaíso",
+     "source": "https://digitalfm.cl/frecuencias/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
   "935f5161-7201-4e08-8d2a-ddb826e8ba28": {
    "name": "Diwan FM",
    "frequency": "91.2 FM",
    "city": "Sfax",
    "source": "https://diwanfm.net/",
    "checked": "2026-12-17"
+  },
+  "44ad083f-ecca-43cc-90cd-0a125b12fd00": {
+   "name": "DJFM.UA",
+   "frequency": "96.8 FM",
+   "city": "Kyiv",
+   "source": "https://djfm.ua/about/",
+   "checked": "2026-12-18"
+  },
+  "9cd72f5e-5395-4c61-a9a3-923a70cbffcb": {
+   "name": "Dublin's FM104",
+   "frequency": "104.4 FM",
+   "city": "Dublin",
+   "source": "https://www.fm104.ie/on-air/ways-to-listen/",
+   "checked": "2026-12-18"
+  },
+  "721b72d8-4f71-469d-a965-b715a1332c50": {
+   "name": "DWDM Eagle FM 95.5",
+   "frequency": "95.5 FM",
+   "city": "Manila",
+   "source": "https://net25.com/eaglefm955",
+   "checked": "2026-12-18"
+  },
+  "4400df14-35fe-4282-b630-92599414d790": {
+   "name": "Eagle FM 95.5",
+   "frequency": "95.5 FM",
+   "city": "Manila",
+   "source": "https://net25.com/eaglefm955",
+   "checked": "2026-12-18"
+  },
+  "7881d719-bae9-407d-912c-f75174c43403": {
+   "name": "East Coast Radio",
+   "frequency": "94.0 FM",
+   "city": "Durban",
+   "source": "https://www.ecr.co.za/shows/how-to-listen/",
+   "checked": "2026-12-18"
+  },
+  "370b93b5-f279-4b19-9b57-29049adffe00": {
+   "name": "Easy FM 972",
+   "frequency": "97.2 FM",
+   "city": "Athens",
+   "source": "https://repository-esr.ekt.gr/esr/handle/20.500.12039/2449?mode=full",
+   "checked": "2026-12-18"
+  },
+  "e4302975-fc5a-4cf6-9535-2b9a8d966f3b": {
+   "name": "Easy Hits",
+   "frequency": "91.1 FM",
+   "city": "Helsinki",
+   "source": "https://eservices.traficom.fi/LicensesServices/Forms/BCLicenses.aspx?langid=en",
+   "checked": "2026-12-18"
+  },
+  "dbabf997-a292-4112-9cf8-308ba92ff2fa": {
+   "name": "EBC Radio 104.7 Addis Abeba",
+   "frequency": "104.7 FM",
+   "city": "Addis Ababa",
+   "source": "https://www.ebc.et/Home/AboutUs",
+   "checked": "2026-12-18"
   },
   "9618310a-0601-11e8-ae97-52543be04c81": {
    "name": "ECR - East Coast Radio -KwaZulu Natal",
@@ -128,12 +1163,217 @@
    "checked": "2026-12-17",
    "city": "Durban"
   },
+  "c7b1113e-531d-464a-af21-e25d5c6a28c9": {
+   "name": "EHR",
+   "frequency": "104.3 FM",
+   "city": "Rīga",
+   "source": "https://www.neplp.lv/lv/programmas-1",
+   "checked": "2026-12-18"
+  },
+  "10145837-a0f9-4bc0-8aa8-9d305c4e6128": {
+   "name": "EHR Latviešu Hiti",
+   "frequency": "101.0 FM",
+   "city": "Rīga",
+   "source": "https://www.neplp.lv/lv/programmas-1",
+   "checked": "2026-12-18"
+  },
+  "377f5932-431b-4a06-b21a-2c85d9e0d26b": {
+   "name": "EL FONÓGRAFO: Música las 24 Horas",
+   "frequency": "690 AM",
+   "city": "Ciudad de México",
+   "source": "https://elfonografo.mx/contacto/",
+   "checked": "2026-12-18"
+  },
+  "60e35568-feb7-43b8-9d0e-b6c69d2445a2": {
+   "name": "El Sol (Medellín) 107.9 FM",
+   "frequency": "107.9 FM",
+   "city": "Medellín",
+   "source": "https://www.elsol.com.co/",
+   "checked": "2026-12-18"
+  },
+  "489f3786-3ff8-46c1-ad14-2a7c5d9cea99": {
+   "name": "Energy Bern (NRJ)",
+   "frequency": "101.7 FM",
+   "city": "Bern",
+   "source": "https://energy.ch/stations/energy-bern",
+   "checked": "2026-12-18"
+  },
+  "f9e99aae-d4cc-47e3-ac1a-cecc842343a1": {
+   "name": "ENERGY ÖSTERREICH",
+   "frequency": "104.2 FM",
+   "city": "Wien",
+   "source": "https://energy.at/energy-empfangen/",
+   "checked": "2026-12-18"
+  },
+  "b3b7465d-1a40-493d-9624-bede90d03948": {
+   "name": "EnLefko 87.7",
+   "frequency": "87.7 FM",
+   "city": "Athens",
+   "source": "https://www.enlefko.fm/",
+   "checked": "2026-12-18"
+  },
+  "ert-kosmos": {
+   "name": "ERT Kosmos",
+   "frequency": "93.6 FM",
+   "city": "Athens",
+   "source": "https://www.ertecho.gr/wp-content/uploads/2025/11/diktyo-pompon-radiofonias-fm-era-enimerosi-site-ert-noem-2025-cleaned.pdf",
+   "checked": "2026-12-18"
+  },
+  "ab044907-7d8f-43ad-bb09-8431207aaf5a": {
+   "name": "ERT news",
+   "frequency": "105.8 FM",
+   "city": "Athens",
+   "source": "https://www.ertecho.gr/wp-content/uploads/2025/11/diktyo-pompon-radiofonias-fm-era-enimerosi-site-ert-noem-2025-cleaned.pdf",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "88.0 FM",
+     "city": "Thessaloniki",
+     "source": "https://www.ertecho.gr/wp-content/uploads/2025/11/diktyo-pompon-radiofonias-fm-era-enimerosi-site-ert-noem-2025-cleaned.pdf",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "4cc6b1aa-5bf4-4fa6-87d2-9c687a854f8a": {
+   "name": "Ethio FM 107.8",
+   "frequency": "107.8 FM",
+   "city": "Addis Ababa",
+   "source": "https://ethiofm107.com/1296-2/",
+   "checked": "2026-12-18"
+  },
   "1746e2b4-6382-4f8f-aa62-e027813d2516": {
    "name": "Europa FM",
    "frequency": "106.7 FM",
    "city": "Bucharest",
    "source": "https://www.europafm.ro/club-vip/faq/cum-asculti-europa-fm/",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "106.7 FM",
+     "city": "București",
+     "source": "https://www.europafm.ro/club-vip/faq/cum-asculti-europa-fm/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "51775b57-e11a-40ef-8894-38b07d80bb73": {
+   "name": "Europe 1",
+   "frequency": "104.7 FM",
+   "city": "Paris",
+   "source": "https://www.europe1.fr/frequences",
+   "checked": "2026-12-18"
+  },
+  "ab7d6817-f9f3-4540-be94-7378cc4cc3f8": {
+   "name": "Faro del Caribe 97.1 FM y 1080 AM",
+   "frequency": "97.1 FM",
+   "city": "San José",
+   "source": "https://www.farodelcaribe.org/",
+   "checked": "2026-12-18"
+  },
+  "097b746e-cc96-4432-99f2-9d33b0a5137c": {
+   "name": "Federalni Radio",
+   "frequency": "95.7 FM",
+   "city": "Sarajevo",
+   "source": "https://rtvfbih.ba/frekvencije",
+   "checked": "2026-12-18"
+  },
+  "fip": {
+   "name": "FIP",
+   "frequency": "105.1 FM",
+   "city": "Paris",
+   "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/fip--paris-75000",
+   "checked": "2026-12-18"
+  },
+  "d7c8a23e-0489-4b4d-95e1-dd8d15c1db2b": {
+   "name": "FLY 104",
+   "frequency": "104.0 FM",
+   "city": "Thessaloniki",
+   "source": "https://repository-esr.ekt.gr/esr/handle/20.500.12039/2606",
+   "checked": "2026-12-18"
+  },
+  "9727e8fc-c905-43e9-b067-a998de4a23c9": {
+   "name": "FM 100.5 MHz MCOT news network",
+   "frequency": "100.5 FM",
+   "city": "Bangkok",
+   "source": "https://investor.mcot.net/en/corporate-info/business-overview",
+   "checked": "2026-12-18"
+  },
+  "6a8736d6-1bb7-4318-a7f7-38ce7342d10e": {
+   "name": "FM 95 ลูกทุ่งมหานคร",
+   "frequency": "95.0 FM",
+   "city": "Bangkok",
+   "source": "https://investor.mcot.net/en/corporate-info/business-overview",
+   "checked": "2026-12-18"
+  },
+  "ead338ab-3b2b-4835-bad0-dcc270b102f4": {
+   "name": "FM ADDIS 97-1",
+   "frequency": "97.1 FM",
+   "city": "Addis Ababa",
+   "source": "https://www.ebc.et/Home/AboutUs",
+   "checked": "2026-12-18"
+  },
+  "b71893ee-0b4f-4f97-83ad-a2142eb52a75": {
+   "name": "FM Del Plata 95.5",
+   "frequency": "95.5 FM",
+   "city": "Montevideo",
+   "source": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-08/Titularidad%20SEDICA%206_08_2026%20para%20portal_0.xlsx",
+   "checked": "2026-12-18"
+  },
+  "c1fcf486-32a4-483d-b320-b18e8f0a93ce": {
+   "name": "FM HIT 90.3 Uruguay",
+   "frequency": "90.3 FM",
+   "city": "Montevideo",
+   "source": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-08/Titularidad%20SEDICA%206_08_2026%20para%20portal_0.xlsx",
+   "checked": "2026-12-18"
+  },
+  "17f86c6f-a79e-4c5a-aa7b-2b5eefe5b9ea": {
+   "name": "FM MUNDO 98.1 FM",
+   "frequency": "98.1 FM",
+   "city": "Quito",
+   "source": "https://fmmundo.com/",
+   "checked": "2026-12-18"
+  },
+  "fm4": {
+   "name": "FM4",
+   "frequency": "103.8 FM",
+   "city": "Wien",
+   "source": "https://fm4.orf.at/story/frequenzen-streams100",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "104.0 FM",
+     "city": "Linz",
+     "source": "https://fm4.orf.at/story/frequenzen-streams100",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.1 FM",
+     "city": "Bregenz",
+     "source": "https://fm4.orf.at/story/frequenzen-streams100",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "3dddd238-ee9a-4df2-9d5a-efa329440c0e": {
+   "name": "focus fm 103.6 .gr",
+   "frequency": "103.6 FM",
+   "city": "Thessaloniki",
+   "source": "https://repository-esr.ekt.gr/esr/handle/20.500.12039/2589",
+   "checked": "2026-12-18"
+  },
+  "3f048f57-51db-4954-88b2-740c8cbcb3c5": {
+   "name": "Fox 101.9",
+   "frequency": "101.9 FM",
+   "city": "Melbourne",
+   "source": "https://hit.listnr.com/melbourne/",
+   "checked": "2026-12-18"
+  },
+  "france-culture": {
+   "name": "France Culture",
+   "frequency": "93.5 FM",
+   "city": "Paris",
+   "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-culture--paris-75000",
+   "checked": "2026-12-18"
   },
   "ab6a33e5-e8b5-4cf4-bfb7-ec0ae779cb7c": {
    "name": "France Info",
@@ -149,6 +1389,215 @@
    "checked": "2026-12-17",
    "city": "Paris"
   },
+  "france-musique": {
+   "name": "France Musique",
+   "frequency": "91.7 FM",
+   "city": "Paris",
+   "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/france-musique--paris-75000",
+   "checked": "2026-12-18"
+  },
+  "927edba2-7db7-40f2-96bd-8a9316de90f4": {
+   "name": "FREKVENCE 1",
+   "frequency": "102.5 FM",
+   "city": "Praha",
+   "source": "https://www.frekvence1.cz/o-radiu",
+   "checked": "2026-12-18"
+  },
+  "960ee5c9-0601-11e8-ae97-52543be04c81": {
+   "name": "Fun Radio",
+   "frequency": "104.7 FM",
+   "city": "Bruxelles",
+   "source": "https://www.funradio.be/frequences/",
+   "checked": "2026-12-18"
+  },
+  "b75a0314-252b-4c18-b782-39f7ff321cb9": {
+   "name": "Galaxia FM 105.9",
+   "frequency": "105.9 FM",
+   "city": "Montevideo",
+   "source": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-08/Titularidad%20SEDICA%206_08_2026%20para%20portal_0.xlsx",
+   "checked": "2026-12-18"
+  },
+  "f9fae8a0-17a5-4779-8172-6b276dc2ea92": {
+   "name": "GBC Uniiq 95.7 FM",
+   "frequency": "95.7 FM",
+   "city": "Accra",
+   "source": "https://nca.org.gh/wp-content/uploads/2026/08/Q2-2026-FM-DATA-1.pdf",
+   "checked": "2026-12-18"
+  },
+  "0f9588db-66d9-411f-800d-de63753e741c": {
+   "name": "George FM",
+   "frequency": "96.6 FM",
+   "city": "Auckland",
+   "source": "https://www.rova.nz/radio/george-fm",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "106.7 FM",
+     "city": "Wellington",
+     "source": "https://www.rova.nz/radio/george-fm",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.6 FM",
+     "city": "Dunedin",
+     "source": "https://www.rova.nz/radio/george-fm",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "a4c32662-98bc-42bd-b05b-dcf656272369": {
+   "name": "Gold 104.3",
+   "frequency": "104.3 FM",
+   "city": "Melbourne",
+   "source": "https://www.gold1043.com.au/",
+   "checked": "2026-12-18"
+  },
+  "263460df-4482-4802-b4eb-8b5c26bcde4f": {
+   "name": "Gold FM",
+   "frequency": "102.6 FM",
+   "city": "Vilnius",
+   "source": "https://goldfm.lt/dazniai-2/",
+   "checked": "2026-12-18"
+  },
+  "32b921c5-1c57-409d-b04e-413984b87958": {
+   "name": "Green Wave 106.5",
+   "frequency": "106.5 FM",
+   "city": "Bangkok",
+   "source": "https://atime.live/greenwave",
+   "checked": "2026-12-18"
+  },
+  "d0f198e1-e71c-4aef-82e5-03058d00b790": {
+   "name": "Groove FM",
+   "frequency": "102.8 FM",
+   "city": "Helsinki",
+   "source": "https://eservices.traficom.fi/LicensesServices/Forms/BCLicenses.aspx?langid=en",
+   "checked": "2026-12-18"
+  },
+  "f11a1158-1ee0-4772-bcb0-110522be1e18": {
+   "name": "Hayat FM",
+   "frequency": "104.7 FM",
+   "city": "Amman",
+   "source": "https://hayat.fm/",
+   "checked": "2026-12-18"
+  },
+  "87ec7035-0f4e-4334-ad13-7ca9898218a9": {
+   "name": "Heart FM",
+   "frequency": "104.9 FM",
+   "city": "Cape Town",
+   "source": "https://www.icasa.org.za/uploads/files/Heart1049FM-report2013.pdf",
+   "checked": "2026-12-18"
+  },
+  "7ee5f5ca-0bd0-4e53-b09a-aa5fe630ed73": {
+   "name": "HitMix",
+   "frequency": "90.3 FM",
+   "city": "Helsinki",
+   "source": "https://eservices.traficom.fi/LicensesServices/Forms/BCLicenses.aspx?langid=en",
+   "checked": "2026-12-18"
+  },
+  "8723d437-e089-4198-a1ba-422b7e7dc039": {
+   "name": "Hitradio Ö3",
+   "frequency": "99.9 FM",
+   "city": "Wien",
+   "source": "https://www.rtr.at/files/staging/m_ent/7799823FC4C2AC52C1258971004968AF_KOA%201.800-23-005.pdf",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "88.8 FM",
+     "city": "Linz",
+     "source": "https://rtr.at/files/staging/m_ent/9B1D0CFFDDE3C99CC1258C0D0030F791_KOA_1.800-24-040.pdf",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.6 FM",
+     "city": "Bregenz",
+     "source": "https://rtr.at/files/staging/m_ent/4A4910EE23ED5702C1258C0D00372290_KOA_1.800-24-037.pdf",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "4ce69ae9-1089-4bc0-9377-b2a28d4e242f": {
+   "name": "Hitz 103.9 FM",
+   "frequency": "103.9 FM",
+   "city": "Accra",
+   "source": "https://nca.org.gh/wp-content/uploads/2026/08/Q2-2026-FM-DATA-1.pdf",
+   "checked": "2026-12-18"
+  },
+  "radio-horizonte": {
+   "name": "Horizonte 107.9",
+   "frequency": "107.9 FM",
+   "city": "Ciudad de México",
+   "source": "https://www.imer.mx/horizonte/",
+   "checked": "2026-12-18"
+  },
+  "d6647132-efaf-4de4-a76b-7e71383117b8": {
+   "name": "Hot 102.7 FM",
+   "frequency": "102.7 FM",
+   "city": "Johannesburg",
+   "source": "https://www.icasa.org.za/uploads/files/Hot-1027-FM-Broadcasting-Compliance-Annual-Report-2023-2024.pdf",
+   "checked": "2026-12-18"
+  },
+  "ba9ef725-b50c-4258-9ecf-a9b6e6f1d62d": {
+   "name": "Hype FM",
+   "frequency": "107.3 FM",
+   "city": "Kitwe",
+   "source": "https://hypefmzambia.com/",
+   "checked": "2026-12-18"
+  },
+  "26a13ad6-ad3b-45de-a85d-e7dcc6af70e6": {
+   "name": "Hír FM",
+   "frequency": "95.3 FM",
+   "city": "Budapest",
+   "source": "https://hirfm.hu/impresszum/",
+   "checked": "2026-12-18"
+  },
+  "cc527ea6-060f-4fe8-b31a-cad732ff7d3e": {
+   "name": "ICI Radio-Canada Première Montréal",
+   "frequency": "95.1 FM",
+   "city": "Montréal",
+   "source": "https://ici.radio-canada.ca/ohdio/premiere",
+   "checked": "2026-12-18"
+  },
+  "f244451c-2d6c-4f02-aebb-3b985d362aac": {
+   "name": "iHeartCountry New Zealand",
+   "frequency": "105.4 FM",
+   "city": "Auckland",
+   "source": "https://www.iheartcountry.co.nz/listen/iheartcountry-new-zealand-frequencies/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "1503 AM",
+     "city": "Wellington",
+     "source": "https://www.iheartcountry.co.nz/listen/iheartcountry-new-zealand-frequencies/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "693 AM",
+     "city": "Dunedin",
+     "source": "https://www.iheartcountry.co.nz/listen/iheartcountry-new-zealand-frequencies/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "792 AM",
+     "city": "Waikato",
+     "source": "https://www.iheartcountry.co.nz/listen/iheartcountry-new-zealand-frequencies/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "08231184-20f1-4bc2-9ca5-d8fd34202f9d": {
+   "name": "Imagine 897 Thessaloniki,gr",
+   "frequency": "89.7 FM",
+   "city": "Thessaloniki",
+   "source": "https://repository-esr.ekt.gr/esr/handle/20.500.12039/2658",
+   "checked": "2026-12-18"
+  },
+  "ce32fdeb-3e90-49b7-b7da-5904cbd6798e": {
+   "name": "Impuls Ráááádio",
+   "frequency": "96.6 FM",
+   "city": "Praha",
+   "source": "https://www.impuls.cz/jak-naladit/",
+   "checked": "2026-12-18"
+  },
   "36eda7e3-abdb-419e-9c6f-8c69398c88bf": {
    "name": "Inooro FM",
    "frequency": "98.9 FM",
@@ -156,12 +1605,40 @@
    "checked": "2026-12-17",
    "city": "Nairobi"
   },
+  "77e8af14-cb58-4bb2-95f2-d4bdcaf6af4b": {
+   "name": "Jak FM 101",
+   "frequency": "101.0 FM",
+   "city": "Jakarta",
+   "source": "https://jak101fm.com/",
+   "checked": "2026-12-18"
+  },
   "javeriana-estereo": {
    "name": "Javeriana Estéreo",
    "frequency": "91.9 FM",
    "city": "Bogotá",
    "source": "https://javerianaestereo.com/",
    "checked": "2026-12-17"
+  },
+  "5f413f81-6d51-4dfd-841f-9e50eedd248d": {
+   "name": "Jazz FM",
+   "frequency": "99.3 FM",
+   "city": "Vilnius",
+   "source": "https://jazzfm.lt/",
+   "checked": "2026-12-18"
+  },
+  "6001126f-dc0c-44ae-b4d6-d77808f63a87": {
+   "name": "Jazzy",
+   "frequency": "90.9 FM",
+   "city": "Budapest",
+   "source": "https://jazzy.hu/",
+   "checked": "2026-12-18"
+  },
+  "joy-fm-ghana": {
+   "name": "Joy 99.7 FM",
+   "frequency": "99.7 FM",
+   "city": "Accra",
+   "source": "https://nca.org.gh/wp-content/uploads/2026/08/Q2-2026-FM-DATA-1.pdf",
+   "checked": "2026-12-18"
   },
   "joy-fm": {
    "name": "Joy FM",
@@ -178,6 +1655,13 @@
     }
    ]
   },
+  "215dbb51-b2ac-4a32-86dc-6c75a4da07d5": {
+   "name": "Joy Fm",
+   "frequency": "99.7 FM",
+   "city": "Accra",
+   "source": "https://nca.org.gh/wp-content/uploads/2026/08/Q2-2026-FM-DATA-1.pdf",
+   "checked": "2026-12-18"
+  },
   "joy-turk": {
    "name": "Joy Türk",
    "frequency": "89.0 FM",
@@ -192,6 +1676,13 @@
      "checked": "2026-12-18"
     }
    ]
+  },
+  "cc11cce3-f00f-4543-b1c4-d867e0d0cea4": {
+   "name": "Järviradio",
+   "frequency": "103.1 FM",
+   "city": "Helsinki",
+   "source": "https://eservices.traficom.fi/LicensesServices/Forms/BCLicenses.aspx?langid=en",
+   "checked": "2026-12-18"
   },
   "kafa-radyo": {
    "name": "Kafa Radyo",
@@ -229,12 +1720,81 @@
    "source": "https://www.karadenizfm.com.tr/",
    "checked": "2026-12-17"
   },
+  "c038a859-7be1-11e9-aa30-52543be04c81": {
+   "name": "KBS Classic FM",
+   "frequency": "93.1 FM",
+   "city": "Seoul",
+   "source": "https://radio.kbs.co.kr/frequency.html",
+   "checked": "2026-12-18"
+  },
+  "2672e98d-b642-456e-8d77-e331ab4e007c": {
+   "name": "KBS Cool FM",
+   "frequency": "89.1 FM",
+   "city": "Seoul",
+   "source": "https://radio.kbs.co.kr/frequency.html",
+   "checked": "2026-12-18"
+  },
+  "16c1e8aa-1e9e-422b-9611-842b61a70983": {
+   "name": "KBS_kor",
+   "frequency": "97.3 FM",
+   "city": "Seoul",
+   "source": "https://radio.kbs.co.kr/frequency.html",
+   "checked": "2026-12-18"
+  },
+  "8dc941a6-c866-4552-9fea-541c137cfb5d": {
+   "name": "kbs해피fm",
+   "frequency": "106.1 FM",
+   "city": "Seoul",
+   "source": "https://radio.kbs.co.kr/frequency.html",
+   "checked": "2026-12-18"
+  },
+  "3f73e918-41a0-4b54-9d98-2ed949a8353d": {
+   "name": "Kids Radio",
+   "frequency": "88.6 FM",
+   "city": "Athens",
+   "source": "https://www.frontstage.gr/",
+   "checked": "2026-12-18"
+  },
+  "f0d81ba6-285c-4b93-97c9-4398d20c7797": {
+   "name": "Kiss FM - 92.5 - São Paulo",
+   "frequency": "92.5 FM",
+   "city": "São Paulo",
+   "source": "https://kissfm.com.br/aovivo/",
+   "checked": "2026-12-18"
+  },
   "6f865173-8dc8-48e7-bbb8-c30a0261c074": {
    "name": "Kiss FM España",
    "frequency": "102.7 FM",
    "source": "https://www.kissfm.es/emisoras/",
    "checked": "2026-12-17",
-   "city": "Madrid"
+   "city": "Madrid",
+   "also": [
+    {
+     "frequency": "95.5 FM",
+     "city": "Barcelona",
+     "source": "https://www.kissfm.es/emisoras/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.5 FM",
+     "city": "Palma",
+     "source": "https://www.kissfm.es/emisoras/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "100.3 FM",
+     "city": "Sevilla",
+     "source": "https://www.kissfm.es/emisoras/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "99ac4423-0307-11ea-bbf2-52543be04c81": {
+   "name": "Kiss Fm Ro",
+   "frequency": "96.1 FM",
+   "city": "București",
+   "source": "https://media.cna.ro/Radio_Licente_audiovizuale_47a6d297fb.pdf",
+   "checked": "2026-12-18"
   },
   "fac2e54e-c199-46fb-afd9-e47b6f7ee5d4": {
    "name": "Kiss Radio",
@@ -273,12 +1833,83 @@
     }
    ]
   },
+  "226156de-a4e9-430f-b96e-986d699fad31": {
+   "name": "La 961 - Suprema estacion",
+   "frequency": "96.1 FM",
+   "city": "Cuenca",
+   "source": "https://www.la961.com/",
+   "checked": "2026-12-18"
+  },
+  "2c67000f-608a-443f-b59e-c3ca857b279d": {
+   "name": "la chismosa",
+   "frequency": "104.1 FM",
+   "city": "Cuenca",
+   "source": "https://lachismosafm.ec/",
+   "checked": "2026-12-18"
+  },
+  "98578df5-be42-4583-8dfa-124ab0c8710f": {
+   "name": "La FM Bogotá",
+   "frequency": "94.9 FM",
+   "city": "Bogotá",
+   "source": "https://www.lafm.com.co/ciudades/bogota",
+   "checked": "2026-12-18"
+  },
+  "155ac288-14c4-49bc-aa91-d8b930e624fa": {
+   "name": "La FM Plus 96.9 - Medellín",
+   "frequency": "96.9 FM",
+   "city": "Medellín",
+   "source": "https://lafmplus.com/",
+   "checked": "2026-12-18"
+  },
+  "f35944d7-424b-437b-a577-971bb3fccfbd": {
+   "name": "La Inolvidable 93.7 FM",
+   "frequency": "93.7 FM",
+   "city": "Lima",
+   "source": "https://www.oigo.com/lainolvidable/frecuencias/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "107.1 FM",
+     "city": "Arequipa",
+     "source": "https://www.oigo.com/lainolvidable/frecuencias/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "6f022fbe-c202-4c7d-bd6c-b14953f9163a": {
+   "name": "La Mega (Medellín) 92.9 FM",
+   "frequency": "92.9 FM",
+   "city": "Medellín",
+   "source": "https://www.lamega.com.co/medellin",
+   "checked": "2026-12-18"
+  },
   "2d8f8886-b167-44a0-a3e3-39deacad13f5": {
    "name": "La Nueva Unica",
    "frequency": "94.5 FM",
    "city": "Quito",
    "source": "https://radiounica945.com/index.php/cobertura/",
    "checked": "2026-12-17"
+  },
+  "cfa786ac-cd53-4576-9283-574440ffab71": {
+   "name": "La X Medellín 103.9 FM",
+   "frequency": "103.9 FM",
+   "city": "Medellín",
+   "source": "https://mintic.gov.co/portal/maparadio/842/xml-propertyvalue-720509.xml",
+   "checked": "2026-12-18"
+  },
+  "739f485a-e8a2-4fcc-9fad-65ab509125cf": {
+   "name": "Life radio Côte d’Ivoire",
+   "frequency": "107.7 FM",
+   "city": "Abidjan",
+   "source": "https://liferadio.ci/",
+   "checked": "2026-12-18"
+  },
+  "63d55efd-1ccd-4831-a89f-4dfd98fff487": {
+   "name": "Loop",
+   "frequency": "102.4 FM",
+   "city": "Helsinki",
+   "source": "https://eservices.traficom.fi/LicensesServices/Forms/BCLicenses.aspx?langid=en",
+   "checked": "2026-12-18"
   },
   "18ad8ae6-019d-4782-8faa-fb348d9fcae0": {
    "name": "LOS40",
@@ -306,7 +1937,78 @@
    "frequency": "100.4 FM",
    "city": "Bogotá",
    "source": "https://los40.com.co/emisoras/",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "90.9 FM",
+     "city": "Medellín",
+     "source": "https://los40.com.co/emisoras/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "c23e29c7-3f3f-413f-8593-890b0e4ff144": {
+   "name": "LOUNGE FM",
+   "frequency": "99.5 FM",
+   "city": "Rīga",
+   "source": "https://loungefm.lv/en/",
+   "checked": "2026-12-18"
+  },
+  "08c4467d-e6d4-4945-a426-2511f7d5dc90": {
+   "name": "Lux FM",
+   "frequency": "103.1 FM",
+   "city": "Kyiv",
+   "source": "https://lux.fm/radio-cover-map",
+   "checked": "2026-12-18"
+  },
+  "330c6d80-ed43-4210-a0dd-6496e10ee966": {
+   "name": "M-1 Plius",
+   "frequency": "106.2 FM",
+   "city": "Vilnius",
+   "source": "https://www.pliusas.fm/",
+   "checked": "2026-12-18"
+  },
+  "482b510c-3a44-4f6c-a809-6c6a43d3b4dd": {
+   "name": "M-1 Radio",
+   "frequency": "106.8 FM",
+   "city": "Vilnius",
+   "source": "https://www.m-1.fm/",
+   "checked": "2026-12-18"
+  },
+  "484e2020-8858-4509-aa1a-cc156f0c4d2f": {
+   "name": "m2o",
+   "frequency": "91.7 FM",
+   "city": "Milano",
+   "source": "https://www.m2o.it/frequenze/lombardia/",
+   "checked": "2026-12-18"
+  },
+  "162edc5a-2882-4958-9063-44a51b430e06": {
+   "name": "Magic FM",
+   "frequency": "90.8 FM",
+   "city": "București",
+   "source": "https://media.cna.ro/Radio_Licente_audiovizuale_47a6d297fb.pdf",
+   "checked": "2026-12-18"
+  },
+  "172d8c95-fecd-40b7-af6f-9cdf4e8829e4": {
+   "name": "Magic Radio UK",
+   "frequency": "105.4 FM",
+   "city": "London",
+   "source": "https://www.hellorayo.co.uk/magic/station/on-air/log-in-to-listen-with-magic",
+   "checked": "2026-12-18"
+  },
+  "d04217b3-11be-4f7e-b6d7-8e238ca27efa": {
+   "name": "Mazaj FM",
+   "frequency": "95.3 FM",
+   "city": "Amman",
+   "source": "https://mazaj.fm/",
+   "checked": "2026-12-18"
+  },
+  "c02dba45-1182-4185-9bc2-58aef0d799b6": {
+   "name": "MCOT 100.5",
+   "frequency": "100.5 FM",
+   "city": "Bangkok",
+   "source": "https://investor.mcot.net/en/corporate-info/business-overview",
+   "checked": "2026-12-18"
   },
   "bc6840d8-645e-4ba0-ab6c-76f37808d2c7": {
    "name": "Medellin 104.9 - Olimpica Stereo",
@@ -314,6 +2016,63 @@
    "city": "Medellín",
    "source": "https://www.olimpicastereo.com.co/ciudades/medellin",
    "checked": "2026-12-17"
+  },
+  "1ccb237c-a634-402d-b85e-064b1014f62e": {
+   "name": "Mega News 104.6",
+   "frequency": "104.6 FM",
+   "city": "Athens",
+   "source": "https://repository-esr.ekt.gr/esr/handle/20.500.12039/19979",
+   "checked": "2026-12-18"
+  },
+  "6fce0a09-e859-40d1-9cf0-7db0046dc708": {
+   "name": "Melodía",
+   "frequency": "99.1 FM",
+   "city": "La Paz",
+   "source": "https://radiomelodia.fm/",
+   "checked": "2026-12-18"
+  },
+  "a43fe2f5-0c29-436d-bb19-1512f86fcd2b": {
+   "name": "Meloradio FM",
+   "frequency": "94.0 FM",
+   "city": "Warszawa",
+   "source": "https://gfx.eurozet.pl/var/g3-eurozet/storage/original/application/882c16d47a13db68c81b52aead12c7d2.pdf",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "101.3 FM",
+     "city": "Kraków",
+     "source": "https://gfx.eurozet.pl/var/g3-eurozet/storage/original/application/882c16d47a13db68c81b52aead12c7d2.pdf",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "20a3f907-2e82-4255-9f99-7fa11a08c92b": {
+   "name": "MENTA 88",
+   "frequency": "88.0 FM",
+   "city": "Athens",
+   "source": "https://www.skai.gr/tv/omilos-skai",
+   "checked": "2026-12-18"
+  },
+  "4c392cef-227a-4145-bb5f-674d6ba678f0": {
+   "name": "MET 107",
+   "frequency": "107.0 FM",
+   "city": "Bangkok",
+   "source": "https://investor.mcot.net/en/corporate-info/business-overview",
+   "checked": "2026-12-18"
+  },
+  "4ff249e9-131b-4fae-88f0-d93c744240ee": {
+   "name": "Metro 95.1",
+   "frequency": "95.1 FM",
+   "city": "Buenos Aires",
+   "source": "https://www.metropowerhits.com/",
+   "checked": "2026-12-18"
+  },
+  "050bccf6-2ca8-41f9-ad89-66d035c8b779": {
+   "name": "Metro 97.7 FM",
+   "frequency": "97.7 FM",
+   "city": "Lagos",
+   "source": "https://radionigerialagos.gov.ng/metrofm/",
+   "checked": "2026-12-18"
   },
   "metro-fm": {
    "name": "Metro FM",
@@ -326,6 +2085,27 @@
      "frequency": "97.2 FM",
      "city": "Ankara",
      "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "f8b2d07d-95ba-4553-a62b-92fcf0707904": {
+   "name": "Metro FM",
+   "frequency": "96.4 FM",
+   "city": "Johannesburg",
+   "source": "https://www.metrofm.co.za/metro-fm/wp-json/wp/v2/station-frequencies/1446",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "92.4 FM",
+     "city": "Pretoria",
+     "source": "https://www.metrofm.co.za/metro-fm/wp-json/wp/v2/station-frequencies/1456",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.0 FM",
+     "city": "Durban",
+     "source": "https://www.metrofm.co.za/metro-fm/wp-json/wp/v2/station-frequencies/3908",
      "checked": "2026-12-18"
     }
    ]
@@ -344,12 +2124,47 @@
    "source": "https://haica.tn/ar/project-details/%d8%a5%d8%b0%d8%a7%d8%b9%d8%a9-%d8%a3%d9%85-%d8%a3%d9%81-%d8%a3%d9%85/",
    "checked": "2026-12-17"
   },
+  "3131d8f6-5d2d-4bb0-956c-24dda25ae3e0": {
+   "name": "Mirchi FM 102.4",
+   "frequency": "102.4 FM",
+   "city": "Dubai",
+   "source": "https://www.mirchi.ae/",
+   "checked": "2026-12-18"
+  },
+  "0c6bfd10-3912-4ef0-babc-e2ca4dd16881": {
+   "name": "Mix (Medellín) 89.9 FM",
+   "frequency": "89.9 FM",
+   "city": "Medellín",
+   "source": "https://mixradio.co/ciudades/medellin",
+   "checked": "2026-12-18"
+  },
+  "5ee5f635-4e06-4040-b684-bd3287aaeea5": {
+   "name": "Mix Bogota",
+   "frequency": "92.9 FM",
+   "city": "Bogotá",
+   "source": "https://mixradio.co/ciudades/bogota",
+   "checked": "2026-12-18"
+  },
+  "12735a70-367d-4c9c-b222-0870869ba1d6": {
+   "name": "Mix FM 102,7",
+   "frequency": "102.7 FM",
+   "city": "Rīga",
+   "source": "https://www.neplp.lv/lv/programmas-1",
+   "checked": "2026-12-18"
+  },
   "1e4941ec-37db-4741-8dc9-e486537bdaa8": {
    "name": "MIX FM Malaysia",
    "frequency": "94.5 FM",
    "city": "Kuala Lumpur",
    "source": "https://syok.my/en/viral/astro-radio-fresh-morning-line-up-hitz-mix-lite",
    "checked": "2026-12-17"
+  },
+  "f3984b9f-292c-40a8-808b-8183d93d82be": {
+   "name": "Monumental 100.3 FM",
+   "frequency": "100.3 FM",
+   "city": "Santiago",
+   "source": "https://monumentalfm.com/monumental-100-3-fm-celebra-33-anos-de-historia-y-liderazgo-en-la-radio-dominicana/",
+   "checked": "2026-12-18"
   },
   "ac0180a1-25fb-4ea6-a8ae-8f1bc5688b49": {
    "name": "Mosaique FM",
@@ -372,6 +2187,13 @@
    "source": "https://www.medi1.com/fr/frequences",
    "checked": "2026-12-17"
   },
+  "7567690a-2467-482b-8f72-4029c92df4ec": {
+   "name": "Naija FM 102.7 Lagos",
+   "frequency": "102.7 FM",
+   "city": "Lagos",
+   "source": "https://naija102.com/",
+   "checked": "2026-12-18"
+  },
   "9e3b0f8e-95d3-11e9-a605-52543be04c81": {
    "name": "NDR 2",
    "frequency": "87.6 FM",
@@ -379,12 +2201,61 @@
    "source": "https://www.ma-hsh.de/files/Frequenzlisten/Radio-Programme/Hamburg/Hamburg%20und%20Umgebung%20UKW%201-2024.pdf",
    "checked": "2026-12-17"
   },
+  "36d4a771-6a91-454d-a6e4-d55667aa6dd4": {
+   "name": "Nigeria Info",
+   "frequency": "95.1 FM",
+   "city": "Abuja",
+   "source": "https://www.nigeriainfo.fm/abuja/",
+   "checked": "2026-12-18"
+  },
+  "20b25ce0-3d92-43f8-9b99-d2c5b47baf26": {
+   "name": "Noon FM 103.1",
+   "frequency": "103.1 FM",
+   "city": "Amman",
+   "source": "https://noon.jo/",
+   "checked": "2026-12-18"
+  },
+  "dfecd929-2688-4107-90b4-766a0e0cb663": {
+   "name": "Nostalgia",
+   "frequency": "105.5 FM",
+   "city": "Helsinki",
+   "source": "https://eservices.traficom.fi/LicensesServices/Forms/BCLicenses.aspx?langid=en",
+   "checked": "2026-12-18"
+  },
   "d39ab442-6c34-4097-afd0-e298ac21e50c": {
    "name": "Nostalgie",
    "frequency": "90.4 FM",
    "city": "Paris",
    "source": "https://www.nostalgie.fr/frequences",
    "checked": "2026-12-17"
+  },
+  "364d5674-440e-4b2b-a2fb-a7688a8738a0": {
+   "name": "Nostalgie Belgique",
+   "frequency": "100.0 FM",
+   "city": "Bruxelles",
+   "source": "https://www.nostalgie.be/radio/frequences",
+   "checked": "2026-12-18"
+  },
+  "451491bd-624e-41e8-ab4c-71816f10611e": {
+   "name": "Nostalgie Vlaanderen",
+   "frequency": "98.1 FM",
+   "city": "Bruxelles",
+   "source": "https://nl.nostalgie.be/hoe-luisteren",
+   "checked": "2026-12-18"
+  },
+  "0c62b9d7-8de0-4693-9842-6bf9b50229d3": {
+   "name": "NPO 3FM",
+   "frequency": "96.5 FM",
+   "city": "Amsterdam",
+   "source": "https://www.npo3fm.nl/frequenties",
+   "checked": "2026-12-18"
+  },
+  "383f2ed8-96ad-4820-be03-dd2880707831": {
+   "name": "NPO Klassiek",
+   "frequency": "94.5 FM",
+   "city": "Amsterdam",
+   "source": "https://www.npoklassiek.nl/frequenties",
+   "checked": "2026-12-18"
   },
   "41537cc5-896b-4e5c-abf6-82449b6be5bd": {
    "name": "NPO Radio 1",
@@ -400,6 +2271,56 @@
    "source": "https://www.nporadio2.nl/frequenties",
    "checked": "2026-12-17"
   },
+  "1917621f-352f-4589-8e4d-74c0402cd11b": {
+   "name": "NRJ",
+   "frequency": "96.8 FM",
+   "city": "Helsinki",
+   "source": "https://eservices.traficom.fi/LicensesServices/Forms/BCLicenses.aspx?langid=en",
+   "checked": "2026-12-18"
+  },
+  "b32784aa-1df0-488a-aad3-52d10a7e16c8": {
+   "name": "NRJ Belgique",
+   "frequency": "103.7 FM",
+   "city": "Bruxelles",
+   "source": "https://www.nrj.be/frequences",
+   "checked": "2026-12-18"
+  },
+  "bc53e466-22f6-42f9-a336-bff0c9502975": {
+   "name": "Nueva Q",
+   "frequency": "107.1 FM",
+   "city": "Lima",
+   "source": "https://www.radionuevaq.pe/frecuencias/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "94.3 FM",
+     "city": "Arequipa",
+     "source": "https://www.radionuevaq.pe/frecuencias/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "698580f9-d316-43bf-aa65-6cf6760353a3": {
+   "name": "Oceano FM",
+   "frequency": "93.9 FM",
+   "city": "Montevideo",
+   "source": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-08/Titularidad%20SEDICA%206_08_2026%20para%20portal_0.xlsx",
+   "checked": "2026-12-18"
+  },
+  "cd4f771b-04b6-41ed-ba97-74d23d9f6e59": {
+   "name": "Olímpica Stereo (Medellín) 104.9-FM",
+   "frequency": "104.9 FM",
+   "city": "Medellín",
+   "source": "https://olimpicastereo.com.co/ciudades/medellin",
+   "checked": "2026-12-18"
+  },
+  "8569acec-1d3c-4c44-a538-4a9321d48e3f": {
+   "name": "Olímpica Stereo - Barranquilla",
+   "frequency": "92.1 FM",
+   "city": "Barranquilla",
+   "source": "https://olimpicastereo.com.co/ciudades/barranquilla",
+   "checked": "2026-12-18"
+  },
   "c6d59222-e9e0-4c0e-a1b0-1b6372e21131": {
    "name": "Olímpica Stereo(Bogotá)",
    "frequency": "105.9 FM",
@@ -407,12 +2328,126 @@
    "source": "https://olimpicastereo.com.co/ciudades/bogota",
    "checked": "2026-12-17"
   },
+  "e206db3d-b032-4c47-b31b-ad74fd606a73": {
+   "name": "Olímpica Stéreo 104.5 Cali",
+   "frequency": "104.5 FM",
+   "city": "Cali",
+   "source": "https://olimpicastereo.com.co/ciudades/cali",
+   "checked": "2026-12-18"
+  },
+  "2a46f848-30e2-4a46-a75c-9f875a99c9d5": {
+   "name": "Oman Fm",
+   "frequency": "107.1 FM",
+   "city": "Accra",
+   "source": "https://nca.org.gh/wp-content/uploads/2026/08/Q2-2026-FM-DATA-1.pdf",
+   "checked": "2026-12-18"
+  },
+  "e723f7f8-0db1-4bc5-a64c-64d8377f9f9a": {
+   "name": "ORF Hitradio Ö3",
+   "frequency": "99.9 FM",
+   "city": "Wien",
+   "source": "https://www.rtr.at/files/staging/m_ent/7799823FC4C2AC52C1258971004968AF_KOA%201.800-23-005.pdf",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "88.8 FM",
+     "city": "Linz",
+     "source": "https://rtr.at/files/staging/m_ent/9B1D0CFFDDE3C99CC1258C0D0030F791_KOA_1.800-24-040.pdf",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.6 FM",
+     "city": "Bregenz",
+     "source": "https://rtr.at/files/staging/m_ent/4A4910EE23ED5702C1258C0D00372290_KOA_1.800-24-037.pdf",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "fa4463a4-cedf-490a-b941-3dc56b83d5b6": {
+   "name": "ORF Radio Burgenland",
+   "frequency": "94.7 FM",
+   "city": "Wien",
+   "source": "https://www.rtr.at/files/staging/m_ent/CC0B8F81C4A034A1C1258AD30056DDAF_KOA_1.800-23-015.pdf",
+   "checked": "2026-12-18"
+  },
+  "d6baa0a3-feb1-422f-86af-42375f5e7c0a": {
+   "name": "ORF Radio Niederösterreich",
+   "frequency": "90.1 FM",
+   "city": "Linz",
+   "source": "https://rtr.at/files/staging/m_ent/9B1D0CFFDDE3C99CC1258C0D0030F791_KOA_1.800-24-040.pdf",
+   "checked": "2026-12-18"
+  },
+  "ed03bcf5-86d2-45f7-848d-90d67f89e001": {
+   "name": "ORF Radio Oberösterreich",
+   "frequency": "95.2 FM",
+   "city": "Linz",
+   "source": "https://rtr.at/files/staging/m_ent/9B1D0CFFDDE3C99CC1258C0D0030F791_KOA_1.800-24-040.pdf",
+   "checked": "2026-12-18"
+  },
+  "f3882c40-588c-4159-b231-a9d0f8986333": {
+   "name": "OUI FM",
+   "frequency": "102.3 FM",
+   "city": "Paris",
+   "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/oui-fm-0--paris-75000",
+   "checked": "2026-12-18"
+  },
+  "abb8a6de-bb44-4a40-8e60-6a21c92dd6b2": {
+   "name": "Paper Radio",
+   "frequency": "91.1 FM",
+   "city": "Tiranë",
+   "source": "https://paper.fm/",
+   "checked": "2026-12-18"
+  },
+  "ad6251f9-d345-4ecf-8b40-59af404e9cd2": {
+   "name": "Parliament Radio",
+   "frequency": "92.5 FM",
+   "city": "Lusaka",
+   "source": "https://www.parliament.gov.zm/node/167",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "94.1 FM",
+     "city": "Kitwe",
+     "source": "https://www.parliament.gov.zm/node/167",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "f28d16cd-4515-43ed-9cc8-c25e56190e23": {
+   "name": "Pepper 96.6",
+   "frequency": "96.6 FM",
+   "city": "Athens",
+   "source": "https://www.skai.gr/tv/omilos-skai",
+   "checked": "2026-12-18"
+  },
+  "98730d4d-bb7d-4fab-9760-830ea6708d8d": {
+   "name": "Petőfi Rádió",
+   "frequency": "94.8 FM",
+   "city": "Budapest",
+   "source": "https://cdn.cms.mtv.hu/corp/wp-content/uploads/sites/17/2017/02/Pet%C5%91fi-R%C3%A1di%C3%B3_urh_adok_adatai_2016_marc.pdf",
+   "checked": "2026-12-18"
+  },
+  "6b353f38-5b59-4569-8b1e-c2ed52b7d9be": {
+   "name": "PlanetFM 88.7",
+   "frequency": "88.7 FM",
+   "city": "Bakı",
+   "source": "https://planetfm.az/",
+   "checked": "2026-12-18"
+  },
   "polskie-radio-trojka": {
    "name": "Polskie Radio Trójka",
    "frequency": "98.8 FM",
    "city": "Warszawa",
    "source": "https://www2.polskieradio.pl/czestotliwosci/drukuj.aspx?program=3",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "99.4 FM",
+     "city": "Kraków",
+     "source": "https://www2.polskieradio.pl/czestotliwosci/drukuj.aspx?program=3",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "power-fm": {
    "name": "Power FM",
@@ -444,12 +2479,40 @@
     }
    ]
   },
+  "dfceead0-dc99-4c3c-bce5-b53db7658626": {
+   "name": "PR TRÓJKA",
+   "frequency": "99.4 FM",
+   "city": "Kraków",
+   "source": "https://www2.polskieradio.pl/czestotliwosci/drukuj.aspx?program=3",
+   "checked": "2026-12-18"
+  },
+  "c1cb378c-014e-4835-a0e8-a6fc0cb40cb6": {
+   "name": "Pretoria FM",
+   "frequency": "104.2 FM",
+   "city": "Pretoria",
+   "source": "https://www.pretoriafm.co.za/adverteer-by-ons/",
+   "checked": "2026-12-18"
+  },
   "130f37a8-bcba-4d2d-a39d-a1881df1f185": {
    "name": "Qmusic (België)",
    "frequency": "99.2 FM",
    "city": "Antwerpen",
    "source": "https://www.vlaamseregulatormedia.be/nl/radio-tv-en-netwerken/radio/particuliere-radio-omroeporganisaties-landelijke-radio",
    "checked": "2026-12-17"
+  },
+  "1ee96040-bfb6-4209-9ab8-14a26ff73ad0": {
+   "name": "Raadio Elmar",
+   "frequency": "91.5 FM",
+   "city": "Tallinn",
+   "source": "https://elmar.pleier.ee/levi",
+   "checked": "2026-12-18"
+  },
+  "841ec916-508c-4948-9c16-6208f1e5015c": {
+   "name": "Raadio Kuku",
+   "frequency": "100.7 FM",
+   "city": "Tallinn",
+   "source": "https://kuku.pleier.ee/sagedused",
+   "checked": "2026-12-18"
   },
   "c8bc598e-5783-4e43-9aaa-6ae4153b490d": {
    "name": "Radijo stotis M-1",
@@ -458,12 +2521,125 @@
    "checked": "2026-12-17",
    "city": "Vilnius"
   },
+  "f4aea998-df4a-437b-ad2d-d160c821f91b": {
+   "name": "Radio 10",
+   "frequency": "91.6 FM",
+   "city": "Amsterdam",
+   "source": "https://www.radio10.nl/radio/frequenties",
+   "checked": "2026-12-18"
+  },
+  "3a19f974-53ee-4805-8432-4a592be49cd1": {
+   "name": "Radio 24",
+   "frequency": "102.8 FM",
+   "city": "Zürich",
+   "source": "https://www.radio24.ch/about/radio-24-auf-ukw-digital-und-weltweit-131030922",
+   "checked": "2026-12-18"
+  },
+  "4210734f-cb64-411a-b947-972ac97f99f4": {
+   "name": "Radio 3",
+   "frequency": "88.5 FM",
+   "city": "Vilnius",
+   "source": "https://radio3.tv3.lt/",
+   "checked": "2026-12-18"
+  },
+  "b9101f84-db3a-42cb-96dd-6e556a8898c6": {
+   "name": "Radio 710 AM \"Pura musica mexicana\" (XEMP) IMER",
+   "frequency": "710 AM",
+   "city": "Ciudad de México",
+   "source": "https://www.imer.mx/radio710/",
+   "checked": "2026-12-18"
+  },
+  "2e789a5c-c032-4bf1-8da9-04ab7944cb04": {
+   "name": "Radio Agricultura",
+   "frequency": "92.1 FM",
+   "city": "Santiago",
+   "source": "https://www.radioagricultura.cl/page/frecuencias-2/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "88.1 FM",
+     "city": "Concepción",
+     "source": "https://www.radioagricultura.cl/page/frecuencias-2/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "92.5 FM",
+     "city": "Valparaíso",
+     "source": "https://www.radioagricultura.cl/page/frecuencias-2/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "e046653f-0b37-42b8-a52d-e8ae6ed6ab5f": {
+   "name": "Radio América 104.5 FM",
+   "frequency": "104.5 FM",
+   "city": "Quito",
+   "source": "https://www.americaestereo.com/",
+   "checked": "2026-12-18"
+  },
+  "79a03ff6-e304-4426-8496-cf8253084f75": {
+   "name": "Radio Arabella Oberösterreich",
+   "frequency": "96.7 FM",
+   "city": "Linz",
+   "source": "https://www.arabella.at/at/service/radio-arabella-h%C3%B6ren/",
+   "checked": "2026-12-18"
+  },
   "radio-beethoven": {
    "name": "Radio Beethoven",
    "frequency": "97.7 FM",
    "city": "Santiago",
    "source": "https://www.beethovenfm.cl/",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "102.1 FM",
+     "city": "Valparaíso",
+     "source": "https://www.beethovenfm.cl/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "95142051-a845-4523-a11a-2521e9ba0971": {
+   "name": "RADIO BERN1",
+   "frequency": "97.7 FM",
+   "city": "Bern",
+   "source": "https://www.radiobern1.ch/ueber-uns/radio-bern1-auf-ukw-digital-und-weltweit-141186105",
+   "checked": "2026-12-18"
+  },
+  "76d84052-7a7f-4bdb-ac49-cb9dfc5663bd": {
+   "name": "Radio Bio Bio",
+   "frequency": "99.7 FM",
+   "city": "Santiago",
+   "source": "https://www.biobiochile.cl/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "98.1 FM",
+     "city": "Concepción",
+     "source": "https://www.biobiochile.cl/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.5 FM",
+     "city": "Valparaíso",
+     "source": "https://www.biobiochile.cl/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "af9246d1-84fc-4f27-bf65-d805bd1d6a70": {
+   "name": "Radio Boing 97.3 Rosario",
+   "frequency": "97.3 FM",
+   "city": "Rosario",
+   "source": "https://redboing.com/radio-boing-en-vivo-rosario/",
+   "checked": "2026-12-18"
+  },
+  "e7a23f81-f41a-4bee-b58c-3846d1b627a1": {
+   "name": "Radio Bonne Nouvelle",
+   "frequency": "102.5 FM",
+   "city": "Yaoundé",
+   "source": "https://www.radiobonnenouvelle.org/",
+   "checked": "2026-12-18"
   },
   "4402d9dc-6092-418a-8d6f-a837fd2d0cc5": {
    "name": "Radio Canela Pichincha",
@@ -472,12 +2648,113 @@
    "source": "https://canelaradio.com/radioenvivo/",
    "checked": "2026-12-17"
   },
+  "93698491-d49e-4307-8c17-64a031e0efe1": {
+   "name": "Radio Centenario",
+   "frequency": "1250 AM",
+   "city": "Montevideo",
+   "source": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-08/Titularidad%20SEDICA%206_08_2026%20para%20portal_0.xlsx",
+   "checked": "2026-12-18"
+  },
+  "17cc440f-ff0a-45f0-b19d-26d8c874a3d8": {
+   "name": "Radio Christian Voice",
+   "frequency": "106.1 FM",
+   "city": "Lusaka",
+   "source": "https://rcv.co.zm/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "105.3 FM",
+     "city": "Kitwe",
+     "source": "https://rcv.co.zm/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "05e9e778-98c2-42e7-b309-01c47402af8c": {
+   "name": "Radio Cima 100.5",
+   "frequency": "100.5 FM",
+   "city": "Santo Domingo",
+   "source": "https://cima100fm.com/",
+   "checked": "2026-12-18"
+  },
+  "675970e4-ead1-4129-a680-1e7b64c96ecb": {
+   "name": "Radio City",
+   "frequency": "101.4 FM",
+   "city": "Helsinki",
+   "source": "https://eservices.traficom.fi/LicensesServices/Forms/BCLicenses.aspx?langid=en",
+   "checked": "2026-12-18"
+  },
+  "3e10abc4-3128-4e38-b78f-1ef984e19015": {
+   "name": "Radio Clarin",
+   "frequency": "580 AM",
+   "city": "Montevideo",
+   "source": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-08/Titularidad%20SEDICA%206_08_2026%20para%20portal_0.xlsx",
+   "checked": "2026-12-18"
+  },
+  "7bbec1fb-da28-45db-b0c5-72100f09c37a": {
+   "name": "Radio Classic",
+   "frequency": "92.9 FM",
+   "city": "Helsinki",
+   "source": "https://eservices.traficom.fi/LicensesServices/Forms/BCLicenses.aspx?langid=en",
+   "checked": "2026-12-18"
+  },
   "8890f793-36f4-4218-8f53-3d34a75db66a": {
    "name": "Radio Classique",
    "frequency": "101.1 FM",
    "city": "Paris",
    "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-classique--paris-75000",
    "checked": "2026-12-17"
+  },
+  "ae7694a3-d499-11e9-a861-52543be04c81": {
+   "name": "Radio Con Vos 89.9",
+   "frequency": "89.9 FM",
+   "city": "Buenos Aires",
+   "source": "https://radioconvos.com.ar/",
+   "checked": "2026-12-18"
+  },
+  "858aab2b-0717-4deb-b44f-61bd4ec12a6b": {
+   "name": "Radio Concierto Chile",
+   "frequency": "88.5 FM",
+   "city": "Santiago",
+   "source": "https://www.concierto.cl/frecuencias/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "93.1 FM",
+     "city": "Valparaíso",
+     "source": "https://www.concierto.cl/frecuencias/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "05651513-e7a1-4ddc-a50d-4cfc6e06d311": {
+   "name": "Radio Deejay",
+   "frequency": "99.7 FM",
+   "city": "Milano",
+   "source": "https://www.deejay.it/frequenze/lombardia/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "90.3 FM",
+     "city": "Roma",
+     "source": "https://www.deejay.it/frequenze/lazio/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "e52d66f7-9b0d-44b5-ad37-6632e14249bf": {
+   "name": "Radio Disney Uruguay 103.7 (AAC Stream)",
+   "frequency": "103.7 FM",
+   "city": "Montevideo",
+   "source": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-08/Titularidad%20SEDICA%206_08_2026%20para%20portal_0.xlsx",
+   "checked": "2026-12-18"
+  },
+  "64297026-ae46-457b-88e8-70a210421465": {
+   "name": "Radio El Espectador",
+   "frequency": "810 AM",
+   "city": "Montevideo",
+   "source": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-08/Titularidad%20SEDICA%206_08_2026%20para%20portal_0.xlsx",
+   "checked": "2026-12-18"
   },
   "aef24e0c-78ed-4048-bc2b-8e32e351d9fa": {
    "name": "Radio Energy NRJ Bulgaria",
@@ -486,6 +2763,13 @@
    "source": "https://www.radioenergy.bg/page/radionrj-frequency",
    "checked": "2026-12-17"
   },
+  "5aa61ccb-93ef-4955-ada2-bd9764299426": {
+   "name": "Radio Espoir",
+   "frequency": "102.8 FM",
+   "city": "Abidjan",
+   "source": "https://www.radioespoir.ci/",
+   "checked": "2026-12-18"
+  },
   "a29da81b-602e-4d1f-b27a-44823d94e1ed": {
    "name": "Radio Exitosa",
    "frequency": "95.5 FM",
@@ -493,25 +2777,132 @@
    "source": "https://www.exitosanoticias.pe/codigo-de-etica-mtc-2021",
    "checked": "2026-12-17"
   },
+  "6c976221-39eb-4418-b959-c9a9699a6473": {
+   "name": "Radio FELICIDAD 88.9 fm",
+   "frequency": "88.9 FM",
+   "city": "Lima",
+   "source": "https://felicidad.com.pe/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "103.5 FM",
+     "city": "Arequipa",
+     "source": "https://felicidad.com.pe/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "9bb0d97d-5dc8-4181-a1f0-d938f91a4e51": {
+   "name": "Radio Fides Cochabamba",
+   "frequency": "94.9 FM",
+   "city": "Cochabamba",
+   "source": "https://www.radiofides.com/radio-online/cochabamba",
+   "checked": "2026-12-18"
+  },
+  "71ce9bf6-f203-4369-bf82-ec4750ae4f45": {
+   "name": "Radio Futuro FM",
+   "frequency": "88.9 FM",
+   "city": "Santiago",
+   "source": "https://www.futuro.cl/frecuencias/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "106.5 FM",
+     "city": "Concepción",
+     "source": "https://www.futuro.cl/frecuencias/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
   "46e6c158-0a8f-459a-8416-ec97e3c49d02": {
    "name": "Radio Garuda",
    "frequency": "105.7 FM",
    "source": "https://rtv-garudasuriname.com/",
    "checked": "2026-12-17"
   },
+  "331f8e7c-a7ca-4c19-b1f2-1998cca09d4c": {
+   "name": "Radio Guerrilla",
+   "frequency": "94.8 FM",
+   "city": "București",
+   "source": "https://www.guerrillaradio.ro/reteaua-radio-guerrilla/",
+   "checked": "2026-12-18"
+  },
   "91828462-6d40-4ca4-b71a-a0d3246e65a3": {
    "name": "Radio Hauraki",
    "frequency": "99 FM",
    "source": "https://www.hauraki.co.nz/listen/listen-live-frequencies/",
    "checked": "2026-12-17",
-   "city": "Auckland"
+   "city": "Auckland",
+   "also": [
+    {
+     "frequency": "95.8 FM",
+     "city": "Dunedin",
+     "source": "https://www.hauraki.co.nz/listen/listen-live-frequencies/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "96.2 FM",
+     "city": "Waikato",
+     "source": "https://www.hauraki.co.nz/listen/listen-live-frequencies/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.3 FM",
+     "city": "Wellington",
+     "source": "https://www.hauraki.co.nz/listen/listen-live-frequencies/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "529200e4-4945-492a-9f37-b57f65174bcd": {
+   "name": "Radio HIT FM",
+   "frequency": "104.9 FM",
+   "city": "Sarajevo",
+   "source": "https://hitfm.ba/",
+   "checked": "2026-12-18"
+  },
+  "76b0da5b-e0ad-442e-8d6c-2296dbbcd777": {
+   "name": "Radio Impuls -Cluj Napoca 101,5 FM",
+   "frequency": "88.0 FM",
+   "city": "București",
+   "source": "https://www.radioimpuls.ro/",
+   "checked": "2026-12-18"
+  },
+  "5529f18f-c425-452d-901b-0ba5eae89335": {
+   "name": "Radio Jam",
+   "frequency": "99.3 FM",
+   "city": "Abidjan",
+   "source": "https://new.radiojam.biz/fr",
+   "checked": "2026-12-18"
   },
   "6972ced7-6ab8-4f15-8a26-d02a758fb15e": {
    "name": "RADIO KISS",
    "frequency": "98.1 FM",
    "city": "Prague",
    "source": "https://www.kiss.cz/frekvence/",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "98.1 FM",
+     "city": "Praha",
+     "source": "https://www.kiss.cz/frekvence/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "eec68cdb-9fde-4a44-81d1-4e752f05fdf5": {
+   "name": "Radio Liban",
+   "frequency": "96.2 FM",
+   "city": "Beirut",
+   "source": "https://www.radioliban.gov.lb/",
+   "checked": "2026-12-18"
+  },
+  "51c0ab24-9bb6-4e9b-a4a6-418c06a2897a": {
+   "name": "Radio Lietus",
+   "frequency": "103.1 FM",
+   "city": "Vilnius",
+   "source": "https://lietus.15min.lt/",
+   "checked": "2026-12-18"
   },
   "42dad1c8-cbd2-4fea-85da-451f8da17bfd": {
    "name": "Radio M plus",
@@ -520,6 +2911,13 @@
    "checked": "2026-12-17",
    "city": "Sarajevo"
   },
+  "18c00307-97f7-45bc-808b-af300f53c934": {
+   "name": "Radio m2o - On Air",
+   "frequency": "91.7 FM",
+   "city": "Milano",
+   "source": "https://www.m2o.it/frequenze/lombardia/",
+   "checked": "2026-12-18"
+  },
   "03c2c0cb-0f42-411c-bfd3-51d74da92609": {
    "name": "Radio Marca",
    "frequency": "103.5 FM",
@@ -527,11 +2925,55 @@
    "source": "https://www.marca.com/radio/2026/03/11/deporte-suena-fuerte-sur-madrid-nace-radio-marca-madrid-sur-92-7-fm.html",
    "checked": "2026-12-17"
   },
+  "1d229119-d55e-444c-894e-b78a8e082508": {
+   "name": "Radio Melodija",
+   "frequency": "93.9 FM",
+   "city": "Rīga",
+   "source": "https://www.neplp.lv/lv/programmas-1",
+   "checked": "2026-12-18"
+  },
   "94074efd-84b4-44b5-bc77-d09c1e4d73b1": {
    "name": "Radio Miljacka",
    "frequency": "95.2 FM",
    "source": "https://radiomiljacka.ba/",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "95.2 FM",
+     "city": "Sarajevo",
+     "source": "https://www.radiomiljacka.ba/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "619478a1-fb89-4864-bf88-80e9ba7382ce": {
+   "name": "Radio Mirchi Dubai",
+   "frequency": "102.4 FM",
+   "city": "Dubai",
+   "source": "https://www.mirchi.ae/",
+   "checked": "2026-12-18"
+  },
+  "a86541e6-a985-44fb-9b7c-e2996908a12b": {
+   "name": "RADIO MIX",
+   "frequency": "90.5 FM",
+   "city": "Sarajevo",
+   "source": "https://rsgmedia.ba/o-nama/frekvencija/",
+   "checked": "2026-12-18"
+  },
+  "cd917b43-a65d-4f09-a08f-699284125550": {
+   "name": "Radio Moda 97.3 FM",
+   "frequency": "97.3 FM",
+   "city": "Lima",
+   "source": "https://www.moda.com.pe/frecuencias/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "89.5 FM",
+     "city": "Arequipa",
+     "source": "https://www.moda.com.pe/frecuencias/",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "bd4c6426-6d27-42a9-a1d1-d0084cba5138": {
    "name": "Radio Monastir",
@@ -545,7 +2987,48 @@
    "frequency": "95.9 FM",
    "city": "Bogotá",
    "source": "https://www.rtvc.gov.co/noticia/dia-mundial-de-la-radio-2023-radio-nacional-de-colombia-radionica",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "98.1 FM",
+     "city": "Barranquilla",
+     "source": "https://mintic.gov.co/portal/maparadio/842/xml-propertyvalue-720509.xml",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "94.5 FM",
+     "city": "Cali",
+     "source": "https://radionacional.co/actualidad/donde-escuchar-radio-nacional-cali-y-medellin",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.9 FM",
+     "city": "Medellín",
+     "source": "https://radionacional.co/actualidad/donde-escuchar-radio-nacional-cali-y-medellin",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "5d6b5573-d661-477a-82fc-1d0d03799679": {
+   "name": "Radio Nacional de España - Radio 5 Todo noticias",
+   "frequency": "90.3 FM",
+   "city": "Madrid",
+   "source": "https://www.rtve.es/frecuencias-rne/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "99.0 FM",
+     "city": "Barcelona",
+     "source": "https://www.rtve.es/frecuencias-rne/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.0 FM",
+     "city": "Sevilla",
+     "source": "https://www.rtve.es/frecuencias-rne/",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "nacional-folklorica": {
    "name": "Radio Nacional Folklórica",
@@ -554,12 +3037,77 @@
    "source": "https://www.radionacional.com.ar/visitamos-fm-98-7-nacional-folklorica/",
    "checked": "2026-12-17"
   },
+  "88496158-90c1-411f-9a3b-719397a8dcca": {
+   "name": "Radio Nostalgie France",
+   "frequency": "90.4 FM",
+   "city": "Paris",
+   "source": "https://www.nostalgie.fr/frequences",
+   "checked": "2026-12-18"
+  },
+  "8035abbd-9c9a-4a00-a789-cd76449687c4": {
+   "name": "Radio Nova",
+   "frequency": "101.7 FM",
+   "city": "Sofia",
+   "source": "https://www.radionova.bg/page/about-nova",
+   "checked": "2026-12-18"
+  },
+  "radio-nova": {
+   "name": "Radio Nova",
+   "frequency": "101.5 FM",
+   "city": "Paris",
+   "source": "https://www.nova.fr/frequences/",
+   "checked": "2026-12-18"
+  },
+  "f3d6ed6f-bdd3-42bf-b4a6-6db8eadd5bc0": {
+   "name": "Radio Nova 100",
+   "frequency": "100.3 FM",
+   "city": "Dublin",
+   "source": "https://www.nova.ie/tune-in/",
+   "checked": "2026-12-18"
+  },
+  "8d0aec80-3705-4068-b982-866e5a3a3a3b": {
+   "name": "Radio Onda Cero",
+   "frequency": "98.1 FM",
+   "city": "Lima",
+   "source": "https://www.ondacero.com.pe/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "100.5 FM",
+     "city": "Arequipa",
+     "source": "https://www.ondacero.com.pe/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "bb7869b2-89f9-4b53-abe8-13530e1f67a5": {
+   "name": "Radio One - Tirana 95.2 FM",
+   "frequency": "95.2 FM",
+   "city": "Tiranë",
+   "source": "https://www.radioone.al/",
+   "checked": "2026-12-18"
+  },
+  "e3ecb332-be77-4641-9b52-39cb4e79e042": {
+   "name": "Radio Orient",
+   "frequency": "94.3 FM",
+   "city": "Paris",
+   "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/radio-orient--paris-75000",
+   "checked": "2026-12-18"
+  },
   "0c773186-a382-4978-8e01-5650d325132d": {
    "name": "Radio Oxígeno",
    "frequency": "102.1 FM",
    "city": "Lima",
    "source": "https://www.oxigeno.com.pe/frecuencias",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "93.5 FM",
+     "city": "Arequipa",
+     "source": "https://www.oxigeno.com.pe/frecuencias",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "ecff50d1-ed5d-4845-b1ff-3ec2e8c1ef43": {
    "name": "Radio Panamericana",
@@ -567,6 +3115,20 @@
    "city": "Lima",
    "source": "https://www.gpr.com.pe/",
    "checked": "2026-12-17"
+  },
+  "d6a5c066-62c8-4f88-bd72-2b9b03330f2a": {
+   "name": "Radio Plus",
+   "frequency": "96.5 FM",
+   "city": "Warszawa",
+   "source": "https://www.radioplus.pl/info/czestotliwosci-aa-Ni2y-XDJh-XLqy.html",
+   "checked": "2026-12-18"
+  },
+  "1cb35e86-bd77-40cf-9d46-9095422ed7a5": {
+   "name": "Radio Quito 760 AM",
+   "frequency": "760 AM",
+   "city": "Quito",
+   "source": "https://www.ecuadoradio.ec/horarios-radio-quito",
+   "checked": "2026-12-18"
   },
   "1d047835-06d4-4fc4-93a7-b6511f02a7a6": {
    "name": "Radio R",
@@ -582,6 +3144,41 @@
    "source": "https://www.radiorelax.ua/about/",
    "checked": "2026-12-17"
   },
+  "31691688-2a1a-4fea-b67c-ac94980c4c74": {
+   "name": "Radio Renascença",
+   "frequency": "88.0 FM",
+   "city": "Madeira",
+   "source": "https://rr.pt/frequencias",
+   "checked": "2026-12-18"
+  },
+  "3eeaaae7-3a58-44ad-8fe5-fe3c120965fd": {
+   "name": "Radio Ritmo 97.3 FM",
+   "frequency": "97.3 FM",
+   "city": "Cochabamba",
+   "source": "https://radioritmobolivia.com/",
+   "checked": "2026-12-18"
+  },
+  "e085b71b-aa0f-43f1-b24a-2bead9a8238c": {
+   "name": "Radio Rivadavia",
+   "frequency": "630 AM",
+   "city": "Buenos Aires",
+   "source": "https://rivadavia.com.ar/",
+   "checked": "2026-12-18"
+  },
+  "78b84693-1439-45a1-99ca-2d505ebaf7a6": {
+   "name": "Radio Rock",
+   "frequency": "92.5 FM",
+   "city": "Helsinki",
+   "source": "https://eservices.traficom.fi/LicensesServices/Forms/BCLicenses.aspx?langid=en",
+   "checked": "2026-12-18"
+  },
+  "51774bc8-b731-4981-98f4-3d35013bac83": {
+   "name": "Radio Roks",
+   "frequency": "88.6 FM",
+   "city": "Rīga",
+   "source": "https://www.neplp.lv/lv/programmas-1",
+   "checked": "2026-12-18"
+  },
   "320f8ba3-2d7b-422c-af88-09b0b526eca5": {
    "name": "Radio RPP Noticias",
    "frequency": "89.7 FM",
@@ -589,12 +3186,190 @@
    "source": "https://rpp.pe/audio/estaciones",
    "checked": "2026-12-17"
   },
+  "cbbc409c-bff4-4f59-a07a-5b690cb8ebc8": {
+   "name": "Radio San Rafael 92.5 FM",
+   "frequency": "92.5 FM",
+   "city": "Cochabamba",
+   "source": "https://radiosanrafael.com.bo/",
+   "checked": "2026-12-18"
+  },
+  "862898ae-b5fd-4bfb-b123-455a9fb221fe": {
+   "name": "Radio Sarajevo 90.2",
+   "frequency": "90.2 FM",
+   "city": "Sarajevo",
+   "source": "https://radiosarajevo.ba/stranica/kontakt/2",
+   "checked": "2026-12-18"
+  },
+  "c2a284d3-1c1f-4eb8-b49c-4f5dff952d5a": {
+   "name": "Radio Shqip - Tirana 92.0 MHz",
+   "frequency": "92.0 FM",
+   "city": "Tiranë",
+   "source": "https://shqipfm.al/faqe/rreth-nesh/",
+   "checked": "2026-12-18"
+  },
+  "bc410d06-5b4d-4f6a-b29e-d8e7ea4bd873": {
+   "name": "Radio Skonto Plus",
+   "frequency": "102.3 FM",
+   "city": "Rīga",
+   "source": "https://www.neplp.lv/lv/programmas-1",
+   "checked": "2026-12-18"
+  },
   "dd641269-eb06-4b43-8c6e-e4f8882e8cbb": {
    "name": "Radio Sportiva",
    "frequency": "94.2 FM",
    "city": "Pisa",
    "source": "https://www.radiosportiva.com/frequenze/",
    "checked": "2026-12-17"
+  },
+  "f4806857-965f-45d4-b247-7c9833d37e76": {
+   "name": "Radio Sucesos 101.7 FM",
+   "frequency": "101.7 FM",
+   "city": "Quito",
+   "source": "https://www.radiosucesos.fm/contacto/",
+   "checked": "2026-12-18"
+  },
+  "a0897d83-35e9-42d8-9dd9-91e7ed988e9f": {
+   "name": "Radio SWH LV",
+   "frequency": "100.0 FM",
+   "city": "Rīga",
+   "source": "https://www.neplp.lv/lv/programmas-1",
+   "checked": "2026-12-18"
+  },
+  "bd685f16-8589-41e4-92ab-7dddc9cd9804": {
+   "name": "Radio Tiempo Cali 89.5 FM",
+   "frequency": "89.5 FM",
+   "city": "Cali",
+   "source": "https://radiotiempo.co/ciudades/cali",
+   "checked": "2026-12-18"
+  },
+  "77de9942-838a-41cc-af8b-af981fb84cb4": {
+   "name": "RADIO UNAM (FM): Experiencia Sonora",
+   "frequency": "96.1 FM",
+   "city": "Ciudad de México",
+   "source": "https://www.radio.unam.mx/",
+   "checked": "2026-12-18"
+  },
+  "41363e63-9606-40cd-a52a-3689527ead6b": {
+   "name": "Radio Unistar",
+   "frequency": "99.5 FM",
+   "city": "Minsk",
+   "source": "https://unistar.by/",
+   "checked": "2026-12-18"
+  },
+  "51a267e2-7fe4-480c-8500-50795f7d86a3": {
+   "name": "Radio Uruguay 1050",
+   "frequency": "1050 AM",
+   "city": "Montevideo",
+   "source": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-08/Titularidad%20SEDICA%206_08_2026%20para%20portal_0.xlsx",
+   "checked": "2026-12-18"
+  },
+  "a572d912-2d3a-4cc4-afcd-d3f49155ee83": {
+   "name": "Radio Verdad 95.7 FM",
+   "frequency": "95.7 FM",
+   "city": "San Salvador",
+   "source": "https://www.radioverdad.com/",
+   "checked": "2026-12-18"
+  },
+  "01a9ba90-6601-490f-bc74-64b611b032d4": {
+   "name": "Radio Veronica",
+   "frequency": "95.3 FM",
+   "city": "Amsterdam",
+   "source": "https://www.radioveronica.nl/over/frequenties",
+   "checked": "2026-12-18"
+  },
+  "6b681eda-9c8f-4a3d-82db-6d6c8ac7cb08": {
+   "name": "RADIO VERONIKA",
+   "frequency": "96.7 FM",
+   "city": "Sofia",
+   "source": "https://radioveronika.bg/page/radioveronika-frequency",
+   "checked": "2026-12-18"
+  },
+  "e6bc7ab4-f8da-405f-9b61-c8dbddfe9961": {
+   "name": "Radio Veselina Bulgaria",
+   "frequency": "99.1 FM",
+   "city": "Sofia",
+   "source": "https://www.radioveselina.bg/cover",
+   "checked": "2026-12-18"
+  },
+  "dacd257b-5478-4ed6-a588-c18f1bd7c27c": {
+   "name": "Radio Vitosha",
+   "frequency": "97.6 FM",
+   "city": "Sofia",
+   "source": "https://www.radiovitosha.com/cover",
+   "checked": "2026-12-18"
+  },
+  "0d37b24b-204c-47f9-84df-4dcbfa97ba33": {
+   "name": "Radio Vorarlberg",
+   "frequency": "98.2 FM",
+   "city": "Bregenz",
+   "source": "https://rtr.at/files/staging/m_ent/4A4910EE23ED5702C1258C0D00372290_KOA_1.800-24-037.pdf",
+   "checked": "2026-12-18"
+  },
+  "14b795df-4210-49e2-b491-189523b49f4d": {
+   "name": "Radio ZET Chilli",
+   "frequency": "93.7 FM",
+   "city": "Kraków",
+   "source": "https://gfx.eurozet.pl/var/g3-eurozet/storage/original/application/780ecaf3662b6fc35085319dea7b687f.pdf",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "101.5 FM",
+     "city": "Warszawa",
+     "source": "https://gfx.eurozet.pl/var/g3-eurozet/storage/original/application/780ecaf3662b6fc35085319dea7b687f.pdf",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "a7789334-2f1d-4f95-9a64-b169a963e99c": {
+   "name": "Radio1",
+   "frequency": "89.5 FM",
+   "city": "Budapest",
+   "source": "https://radio1.hu/frekvenciak/",
+   "checked": "2026-12-18"
+  },
+  "5cb4b85d-2719-418d-91d8-6dfa2be02329": {
+   "name": "Radio886",
+   "frequency": "88.6 FM",
+   "city": "Wien",
+   "source": "https://www.radio886.at/Backstage/Empfang/UKW_Frequenzen",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "102.0 FM",
+     "city": "Linz",
+     "source": "https://www.radio886.at/Backstage/Empfang/UKW_Frequenzen",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "b56671bc-2a27-40a2-84ac-5c474217ca8c": {
+   "name": "Radiocentras",
+   "frequency": "89.6 FM",
+   "city": "Vilnius",
+   "source": "https://rc.lt/",
+   "checked": "2026-12-18"
+  },
+  "8dc3453d-aec7-4e9c-98d8-825543130b41": {
+   "name": "Radiomar",
+   "frequency": "106.3 FM",
+   "city": "Lima",
+   "source": "https://www.radiomar.pe/frecuencias1/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "95.1 FM",
+     "city": "Arequipa",
+     "source": "https://www.radiomar.pe/frecuencias1/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "59f0d41a-0583-4fe4-ad48-249af3ea1789": {
+   "name": "Radiomundo",
+   "frequency": "1170 AM",
+   "city": "Montevideo",
+   "source": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-08/Titularidad%20SEDICA%206_08_2026%20para%20portal_0.xlsx",
+   "checked": "2026-12-18"
   },
   "51f50a6c-228d-4142-ad9d-79e22f439d5e": {
    "name": "Radyo 7",
@@ -684,6 +3459,20 @@
    "source": "https://radyovoyage.com/",
    "checked": "2026-12-17"
   },
+  "23606a1e-a4a2-472f-90dc-775d4b2dbbe3": {
+   "name": "Rainbow FM",
+   "frequency": "90.7 FM",
+   "city": "Johannesburg",
+   "source": "https://rainbowfm.co.za/about/",
+   "checked": "2026-12-18"
+  },
+  "264afd2f-8aa2-40c1-a5c5-b4ef1627e7be": {
+   "name": "RDP Africa (Portugal)",
+   "frequency": "101.5 FM",
+   "city": "Lisboa",
+   "source": "https://africa.rtp.pt/frequencias/",
+   "checked": "2026-12-18"
+  },
   "3bbd0c70-fb75-416d-8e80-babeff39904c": {
    "name": "RDS - Radio Dimensione Suono",
    "frequency": "103.0 FM",
@@ -691,12 +3480,201 @@
    "source": "https://www.rds.it/frequenze/lazio",
    "checked": "2026-12-17"
   },
+  "1bfb11ef-ff8d-4059-a604-21b3d47703d2": {
+   "name": "Relax FM",
+   "frequency": "96.4 FM",
+   "city": "Vilnius",
+   "source": "https://relaxfm.lt/dazniai/",
+   "checked": "2026-12-18"
+  },
+  "2d23cef3-afc5-411c-8689-c6e7fb230dda": {
+   "name": "Relax FM Latvija",
+   "frequency": "94.9 FM",
+   "city": "Rīga",
+   "source": "https://www.neplp.lv/lv/programmas-1",
+   "checked": "2026-12-18"
+  },
+  "311716b6-a375-4342-81da-3ae2c6fca8ad": {
+   "name": "RELAX FM Lietuva",
+   "frequency": "96.4 FM",
+   "city": "Vilnius",
+   "source": "https://relaxfm.lt/dazniai/",
+   "checked": "2026-12-18"
+  },
+  "4e2439db-4312-4331-b89e-1b000dc7bd4d": {
+   "name": "Retro FM",
+   "frequency": "94.5 FM",
+   "city": "Rīga",
+   "source": "https://www.neplp.lv/lv/programmas-1",
+   "checked": "2026-12-18"
+  },
+  "8cb977c6-433f-482d-a8e1-32ae2f830d46": {
+   "name": "Retro FM Latvija",
+   "frequency": "94.5 FM",
+   "city": "Rīga",
+   "source": "https://www.neplp.lv/lv/programmas-1",
+   "checked": "2026-12-18"
+  },
+  "856155ee-f434-4a45-9225-391c0e618b8b": {
+   "name": "RFM",
+   "frequency": "93.6 FM",
+   "city": "Madeira",
+   "source": "https://rfm.pt/frequencias",
+   "checked": "2026-12-18"
+  },
+  "bb4c2226-6ccd-4470-b8b3-d6ba0f9ac353": {
+   "name": "Ritmo 96.5 FM",
+   "frequency": "96.5 FM",
+   "city": "Santo Domingo",
+   "source": "https://grupomedrano.com.do/medio/ritmo-96/",
+   "checked": "2026-12-18"
+  },
+  "c52826d6-f6e8-4821-aba3-b10d6b5f2970": {
+   "name": "Ritmo Romántica",
+   "frequency": "93.1 FM",
+   "city": "Lima",
+   "source": "https://www.ritmoromantica.pe/frecuencias/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "98.3 FM",
+     "city": "Arequipa",
+     "source": "https://www.ritmoromantica.pe/frecuencias/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "0d3a2fd0-4c71-46ee-8700-2686fb699307": {
+   "name": "RIX FM 106,7",
+   "frequency": "106.7 FM",
+   "city": "Stockholm",
+   "source": "https://www.bytfrekvens.nu/rix-fm/",
+   "checked": "2026-12-18"
+  },
+  "12e68964-5928-4623-b82e-4bf9a4963780": {
+   "name": "RMC Info Talk Sport",
+   "frequency": "103.1 FM",
+   "city": "Paris",
+   "source": "https://rmc.bfmtv.com/frequences/",
+   "checked": "2026-12-18"
+  },
+  "86329383-66ef-4156-ba8d-6ac8d3778cc5": {
+   "name": "Rmf Fm Polska",
+   "frequency": "96.0 FM",
+   "city": "Kraków",
+   "source": "https://www.rmf.fm/radio/",
+   "checked": "2026-12-18"
+  },
+  "db656299-a63e-4b7b-ac5a-ac2444459ae4": {
+   "name": "RNE - R1 --> Madrid",
+   "frequency": "88.2 FM",
+   "city": "Madrid",
+   "source": "https://www.rtve.es/frecuencias-rne/",
+   "checked": "2026-12-18"
+  },
+  "rne-radio-3": {
+   "name": "RNE Radio 3",
+   "frequency": "93.2 FM",
+   "city": "Madrid",
+   "source": "https://www.rtve.es/frecuencias-rne/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "98.6 FM",
+     "city": "Barcelona",
+     "source": "https://www.rtve.es/frecuencias-rne/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.8 FM",
+     "city": "Sevilla",
+     "source": "https://www.rtve.es/frecuencias-rne/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "4a629927-b026-4cea-a093-4cf44ec69af5": {
+   "name": "RNE Radio Nacional",
+   "frequency": "88.2 FM",
+   "city": "Madrid",
+   "source": "https://www.rtve.es/frecuencias-rne/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "88.3 FM",
+     "city": "Barcelona",
+     "source": "https://www.rtve.es/frecuencias-rne/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.2 FM",
+     "city": "Sevilla",
+     "source": "https://www.rtve.es/frecuencias-rne/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
   "e46649e5-adff-42fb-b991-74d3de402576": {
    "name": "ROCK FM",
    "frequency": "101.7 FM",
    "source": "https://www.rockfm.fm/emisoras",
    "checked": "2026-12-17",
-   "city": "Madrid"
+   "city": "Madrid",
+   "also": [
+    {
+     "frequency": "89.8 FM",
+     "city": "Barcelona",
+     "source": "https://www.rockfm.fm/emisoras",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "102.8 FM",
+     "city": "Mallorca",
+     "source": "https://www.rockfm.fm/emisoras",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.0 FM",
+     "city": "Sevilla",
+     "source": "https://www.rockfm.fm/emisoras",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "b7e57990-b3ad-44a9-9458-2f8f58dcbde2": {
+   "name": "Rock FM 96.9",
+   "frequency": "96.9 FM",
+   "city": "Athens",
+   "source": "https://repository-esr.ekt.gr/esr/handle/20.500.12039/2472",
+   "checked": "2026-12-18"
+  },
+  "0924da3a-c8ae-4dfb-a24d-7f48b9f0b7ba": {
+   "name": "ROCK FM: 103.9",
+   "frequency": "103.9 FM",
+   "city": "Budapest",
+   "source": "https://rockradio.hu/impresszum/",
+   "checked": "2026-12-18"
+  },
+  "c15295f4-561f-47a5-8c4f-9bdb40210582": {
+   "name": "Rock Radio",
+   "frequency": "103.7 FM",
+   "city": "Praha",
+   "source": "https://rockovyradio.cz/jak-poslouchat-radio",
+   "checked": "2026-12-18"
+  },
+  "6d58066b-6825-4a18-8727-2a45d07d4138": {
+   "name": "RockFM",
+   "frequency": "100.6 FM",
+   "city": "București",
+   "source": "https://media.cna.ro/Radio_Licente_audiovizuale_47a6d297fb.pdf",
+   "checked": "2026-12-18"
+  },
+  "12e7ad0f-e9a3-45d1-9056-7d5af606d401": {
+   "name": "RockZone",
+   "frequency": "105.9 FM",
+   "city": "Praha",
+   "source": "https://www.rockzone.cz/kontakty/t600",
+   "checked": "2026-12-18"
   },
   "2da259ce-c76a-4996-8a89-23f200f6ac1c": {
    "name": "RTHK radio 2",
@@ -718,12 +3696,146 @@
    "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios/rtl",
    "checked": "2026-12-17"
   },
+  "c8cfc213-6a39-4b45-b925-3c6acb3f8b68": {
+   "name": "Rádio Band FM 96.1 FM",
+   "frequency": "96.1 FM",
+   "city": "São Paulo",
+   "source": "https://www.band.com.br/radios/band-fm/sao-paulo",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "102.9 FM",
+     "city": "Rio de Janeiro",
+     "source": "https://www.band.com.br/radios/band-fm/rio-de-janeiro",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "ad039169-2969-4a7a-be83-86f079f4a55e": {
+   "name": "Rádio Bandeirantes - São Paulo",
+   "frequency": "107.3 FM",
+   "city": "São Paulo",
+   "source": "https://www.band.com.br/radios/radio-bandeirantes/sao-paulo",
+   "checked": "2026-12-18"
+  },
+  "c80ec3dc-15ca-4b52-8dcd-c03efa77c95c": {
+   "name": "Rádio Beat (128 AAC)",
+   "frequency": "95.3 FM",
+   "city": "Praha",
+   "source": "https://www.radiobeat.cz/cs/82/jak-spravne-naladit/",
+   "checked": "2026-12-18"
+  },
   "eac6a047-c06e-42bf-a504-09ace8f810a3": {
    "name": "Rádio BLANÍK",
    "frequency": "87.8 FM",
    "source": "https://radioblanik.cz/jak-poslouchat-radio",
    "checked": "2026-12-17",
    "city": "Praha"
+  },
+  "bf97c7e7-a960-4ddc-8832-0def9e6d603f": {
+   "name": "Rádio JB FM 99.9",
+   "frequency": "99.9 FM",
+   "city": "Rio de Janeiro",
+   "source": "https://jb.fm/",
+   "checked": "2026-12-18"
+  },
+  "8e9b5ba4-dcc1-4dad-8ddf-e7cc04c33a00": {
+   "name": "Rádio Jovem Pan 100.9 FM",
+   "frequency": "106.3 FM",
+   "city": "Brasília",
+   "source": "https://jovempan.com.br/atlas/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "99.1 FM",
+     "city": "Belo Horizonte",
+     "source": "https://jovempan.com.br/atlas/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.7 FM",
+     "city": "Porto Alegre",
+     "source": "https://jovempan.com.br/atlas/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "76ed8f8a-25b0-4429-95b2-358e2cdef5e6": {
+   "name": "Rádio Kairós Angola",
+   "frequency": "98.3 FM",
+   "city": "Luanda",
+   "source": "https://www.radiokairosangola.ao/kairosapp/about.html",
+   "checked": "2026-12-18"
+  },
+  "0a808a43-8a6b-4342-8cae-662714f7bcab": {
+   "name": "Rádio Marginal",
+   "frequency": "104.1 FM",
+   "city": "Luanda",
+   "source": "https://marginal.co.ao/institucional/ficha-tecnica",
+   "checked": "2026-12-18"
+  },
+  "05f8eeee-3ecc-4959-bc13-9bb5499756ba": {
+   "name": "Rádio MFM",
+   "frequency": "91.7 FM",
+   "city": "Luanda",
+   "source": "https://radiomfmangola.com/contacto/",
+   "checked": "2026-12-18"
+  },
+  "3453d39d-ddc7-4995-a1a3-a0668d6da794": {
+   "name": "Rádio Mix 106.3 FM",
+   "frequency": "106.3 FM",
+   "city": "São Paulo",
+   "source": "https://radiomixfm.com.br/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "102.1 FM",
+     "city": "Rio de Janeiro",
+     "source": "https://radiomixfm.com.br/rede-mix/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "88.3 FM",
+     "city": "Brasília",
+     "source": "https://radiomixfm.com.br/rede-mix/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.3 FM",
+     "city": "Belo Horizonte",
+     "source": "https://radiomixfm.com.br/rede-mix/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "17e7e4db-ccf1-430d-80c8-7ec5b2d7ca54": {
+   "name": "Rádio Rock - 89,1 FM",
+   "frequency": "89.1 FM",
+   "city": "São Paulo",
+   "source": "https://www.radiorock.com.br/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "100.5 FM",
+     "city": "Brasília",
+     "source": "https://www.radiorock.com.br/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "4dc3cedb-ff17-46ce-86d6-65f874532d5c": {
+   "name": "Sarandi 690",
+   "frequency": "690 AM",
+   "city": "Montevideo",
+   "source": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-08/Titularidad%20SEDICA%206_08_2026%20para%20portal_0.xlsx",
+   "checked": "2026-12-18"
+  },
+  "1e9d4d45-2239-4052-ab6f-e428845329e0": {
+   "name": "Shakthi Fm",
+   "frequency": "103.9 FM",
+   "city": "Colombo",
+   "source": "https://shakthifm.com/",
+   "checked": "2026-12-18"
   },
   "show-radyo": {
    "name": "Show Radyo",
@@ -740,6 +3852,13 @@
     }
    ]
   },
+  "843ab309-e1fa-4542-af6d-36b8c14494d5": {
+   "name": "Skonto",
+   "frequency": "107.2 FM",
+   "city": "Rīga",
+   "source": "https://www.neplp.lv/lv/programmas-1",
+   "checked": "2026-12-18"
+  },
   "e9b3d3dd-1fe9-49e5-943c-407f39ad585c": {
    "name": "SlowTürk",
    "frequency": "95.4 FM",
@@ -755,6 +3874,91 @@
     }
    ]
   },
+  "bf94b075-7a8b-4849-8f9e-d7e94add043b": {
+   "name": "Smile 90.4 FM",
+   "frequency": "90.4 FM",
+   "city": "Cape Town",
+   "source": "https://www.icasa.org.za/uploads/files/Smile-FM-Broadcasting-Compliance-Annual-Report-2023-2024.pdf",
+   "checked": "2026-12-18"
+  },
+  "4058de5d-22f5-47e6-8dd7-3e4447e3c61a": {
+   "name": "Sport 890",
+   "frequency": "890 AM",
+   "city": "Montevideo",
+   "source": "https://www.gub.uy/unidad-reguladora-servicios-comunicaciones/sites/unidad-reguladora-servicios-comunicaciones/files/2026-08/Titularidad%20SEDICA%206_08_2026%20para%20portal_0.xlsx",
+   "checked": "2026-12-18"
+  },
+  "b61e2d85-286e-4510-b6af-a7549cfeb13d": {
+   "name": "Sport Nation",
+   "frequency": "1233 AM",
+   "city": "Wellington",
+   "source": "https://sportnation.nz/article/find-your-local-radio-frequency-for-the-kiwi-voice-of-sport",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "1206 AM",
+     "city": "Dunedin",
+     "source": "https://sportnation.nz/article/find-your-local-radio-frequency-for-the-kiwi-voice-of-sport",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "954 AM",
+     "city": "Hamilton",
+     "source": "https://sportnation.nz/article/find-your-local-radio-frequency-for-the-kiwi-voice-of-sport",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "df89e10f-97af-4a04-b1eb-c42e2511188f": {
+   "name": "SSS-Radio",
+   "frequency": "93.7 FM",
+   "city": "Tallinn",
+   "source": "https://sss-radio.ee/",
+   "checked": "2026-12-18"
+  },
+  "91ff5c64-9080-4976-b506-aee6c755a94a": {
+   "name": "Star FM Eesti",
+   "frequency": "96.6 FM",
+   "city": "Tallinn",
+   "source": "https://starfm.tv3.ee/",
+   "checked": "2026-12-18"
+  },
+  "0268a606-217c-4d80-89ac-3b94c71b7784": {
+   "name": "Star FM Latvia",
+   "frequency": "106.2 FM",
+   "city": "Rīga",
+   "source": "https://www.neplp.lv/lv/programmas-1",
+   "checked": "2026-12-18"
+  },
+  "08c28678-83d8-4363-8c09-ca8ce8cfbbcf": {
+   "name": "StarFM",
+   "frequency": "106.2 FM",
+   "city": "Rīga",
+   "source": "https://www.neplp.lv/lv/programmas-1",
+   "checked": "2026-12-18"
+  },
+  "2567fbb2-5ae5-469b-95cb-dcabb90f2fef": {
+   "name": "Stereo97",
+   "frequency": "97.3 FM",
+   "city": "La Paz",
+   "source": "https://stereo97.fm/",
+   "checked": "2026-12-18"
+  },
+  "8e04a928-6d52-41ea-9b23-8f21d3c0449c": {
+   "name": "Studio 92 (92.5 FM Lima)",
+   "frequency": "92.5 FM",
+   "city": "Lima",
+   "source": "https://www.studio92.com/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "107.7 FM",
+     "city": "Arequipa",
+     "source": "https://www.studio92.com/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
   "studio-brussel": {
    "name": "Studio Brussel",
    "frequency": "100.6 FM",
@@ -762,12 +3966,47 @@
    "source": "https://www.vrt.be/nl/ons-aanbod/fm-antenne",
    "checked": "2026-12-17"
   },
+  "12300aac-86c0-41ea-9a72-eba52a2c114d": {
+   "name": "Sud Radio",
+   "frequency": "99.9 FM",
+   "city": "Paris",
+   "source": "https://www.sudradio.fr/frequences",
+   "checked": "2026-12-18"
+  },
+  "6e6b07e9-8fcf-4ab5-b2cb-562e07e28ce6": {
+   "name": "Sunshine 106.8",
+   "frequency": "106.8 FM",
+   "city": "Dublin",
+   "source": "https://www.sunshineradio.ie/",
+   "checked": "2026-12-18"
+  },
+  "84a51775-4137-48c8-b72b-85f4b5edc7e5": {
+   "name": "Super Radio Tupi 96.5",
+   "frequency": "96.5 FM",
+   "city": "Rio de Janeiro",
+   "source": "https://www.tupi.fm/ao-vivo/",
+   "checked": "2026-12-18"
+  },
+  "5734cc64-61d7-4525-82f1-7c104ae10c19": {
+   "name": "Superfly Radio",
+   "frequency": "98.3 FM",
+   "city": "Wien",
+   "source": "https://superfly.fm/",
+   "checked": "2026-12-18"
+  },
   "ac551e97-29fe-4eb2-979f-7438ad647d15": {
    "name": "Sveriges Radio P4 Stockholm",
    "frequency": "103.3 FM",
    "city": "Stockholm",
    "source": "https://www.sverigesradio.se/artikel/1591506",
    "checked": "2026-12-17"
+  },
+  "240d28b9-7858-48d2-a816-9cf8e1875fe8": {
+   "name": "SWR3",
+   "frequency": "92.2 FM",
+   "city": "Stuttgart",
+   "source": "https://www.swr3.de/empfang/index.html",
+   "checked": "2026-12-18"
   },
   "super-fm": {
    "name": "Süper FM",
@@ -789,21 +4028,268 @@
    "frequency": "92.7 FM",
    "city": "Johannesburg",
    "source": "https://www.gov.za/news/icasa-grants-radio-702-frequencies-27-mar-2006",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "106.0 FM",
+     "city": "Pretoria",
+     "source": "https://www.gov.za/news/icasa-grants-radio-702-frequencies-27-mar-2006",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "9f5d0645-ae1e-4e9f-9b2f-91fa63d5b1fa": {
+   "name": "talkSPORT",
+   "frequency": "1089 AM",
+   "city": "London",
+   "source": "https://static.ofcom.org.uk/static/radiolicensing/html/radio-stations/analogue/an000003ba3talksport.htm",
+   "checked": "2026-12-18"
+  },
+  "e89958f1-bc76-44fe-b681-841b5ec4ceae": {
+   "name": "TBS eFM 101.3",
+   "frequency": "101.3 FM",
+   "city": "Seoul",
+   "source": "https://tbs.seoul.kr/eFm/index.do",
+   "checked": "2026-12-18"
+  },
+  "6ad5927a-7ef7-456c-ad54-059873ff9f28": {
+   "name": "TBS FM 95.1",
+   "frequency": "95.1 FM",
+   "city": "Seoul",
+   "source": "https://tbs.seoul.kr/fm/index.do",
+   "checked": "2026-12-18"
+  },
+  "b52fe37c-7991-4453-9838-aa9cd9db0700": {
+   "name": "ThaiRadio 96.5 thinking",
+   "frequency": "96.5 FM",
+   "city": "Bangkok",
+   "source": "https://investor.mcot.net/en/corporate-info/business-overview",
+   "checked": "2026-12-18"
+  },
+  "74ee4b8c-1c55-4a2f-8fa6-2d6136e6fb8f": {
+   "name": "The Breeze 93.4",
+   "frequency": "93.4 FM",
+   "city": "Auckland",
+   "source": "https://www.rova.nz/radio/the-breeze",
+   "checked": "2026-12-18"
+  },
+  "2e1c8d8a-605a-4b18-bfe2-751a3648713d": {
+   "name": "The Edge",
+   "frequency": "94.2 FM",
+   "city": "Auckland",
+   "source": "https://www.rova.nz/radio/the-edge",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "91.7 FM",
+     "city": "Wellington",
+     "source": "https://www.rova.nz/radio/the-edge",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.8 FM",
+     "city": "Waikato",
+     "source": "https://www.rova.nz/radio/the-edge",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "91.8 FM",
+     "city": "Otago",
+     "source": "https://www.rova.nz/radio/the-edge",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "2fa6da4e-e494-4a5f-a29a-bf94bd77c864": {
+   "name": "The Hits",
+   "frequency": "97.4 FM",
+   "city": "Auckland",
+   "source": "https://www.thehits.co.nz/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "90.1 FM",
+     "city": "Wellington",
+     "source": "https://www.thehits.co.nz/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "89.4 FM",
+     "city": "Dunedin",
+     "source": "https://www.thehits.co.nz/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "98.6 FM",
+     "city": "Waikato",
+     "source": "https://www.thehits.co.nz/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "f17c2043-dff0-4a74-8be1-099064ae2b81": {
+   "name": "The Rock",
+   "frequency": "90.2 FM",
+   "city": "Auckland",
+   "source": "https://www.rova.nz/radio/the-rock",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "96.5 FM",
+     "city": "Wellington",
+     "source": "https://www.rova.nz/radio/the-rock",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.4 FM",
+     "city": "Dunedin",
+     "source": "https://www.rova.nz/radio/the-rock",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.0 FM",
+     "city": "Waikato",
+     "source": "https://www.rova.nz/radio/the-rock",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "55274882-6130-4c33-bb2b-72012215dca1": {
    "name": "The Sound",
    "frequency": "93.8 FM",
    "source": "https://www.rova.nz/radio/the-sound",
    "checked": "2026-12-17",
-   "city": "Auckland"
+   "city": "Auckland",
+   "also": [
+    {
+     "frequency": "90.2 FM",
+     "city": "Otago",
+     "source": "https://www.rova.nz/radio/the-sound",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "93.8 FM",
+     "city": "Waikato",
+     "source": "https://www.rova.nz/radio/the-sound",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "97.3 FM",
+     "city": "Wellington",
+     "source": "https://www.rova.nz/radio/the-sound",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "5c0d053a-f28f-45dd-97cc-06d85209cdda": {
+   "name": "TIRITA 97.6 FM",
+   "frequency": "97.6 FM",
+   "city": "Addis Ababa",
+   "source": "https://tiritafm.com/",
+   "checked": "2026-12-18"
+  },
+  "00dc9649-868b-43a8-9119-28a9b4d962e2": {
+   "name": "Tok FM",
+   "frequency": "102.9 FM",
+   "city": "Kraków",
+   "source": "https://gfx.eurozet.pl/var/g3-eurozet/storage/original/application/724ec7fb13b7d9952f37db21950462b9.pdf",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "97.7 FM",
+     "city": "Warszawa",
+     "source": "https://gfx.eurozet.pl/var/g3-eurozet/storage/original/application/724ec7fb13b7d9952f37db21950462b9.pdf",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "1d12e920-2e7c-42f2-ac14-809d9192a99b": {
+   "name": "Top Albanian Radio",
+   "frequency": "100.0 FM",
+   "city": "Tiranë",
+   "source": "https://www.topalbaniaradio.com/frekuencat/",
+   "checked": "2026-12-18"
+  },
+  "18b8f6c5-60c9-4944-9469-0ea7a3e2b858": {
+   "name": "TOP radio",
+   "frequency": "98.3 FM",
+   "city": "Rīga",
+   "source": "https://www.neplp.lv/lv/programmas-1",
+   "checked": "2026-12-18"
+  },
+  "82214351-bd2f-4826-9b4c-c8bc5459c789": {
+   "name": "Top Radio",
+   "frequency": "101.0 FM",
+   "city": "Zagreb",
+   "source": "https://topradio.hr/pet-godina-top-radija-pet-godina-ljudi-glazbe-i-prica-na-101-mhz/",
+   "checked": "2026-12-18"
+  },
+  "ada2c0a7-08b9-48dc-a6b7-d85d701a159e": {
+   "name": "TOP radio lv",
+   "frequency": "98.3 FM",
+   "city": "Rīga",
+   "source": "https://www.neplp.lv/lv/programmas-1",
+   "checked": "2026-12-18"
   },
   "triple-j": {
    "name": "triple j",
    "frequency": "105.7 FM",
    "city": "Sydney",
    "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "105.5 FM",
+     "city": "Adelaide",
+     "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.7 FM",
+     "city": "Brisbane",
+     "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "101.5 FM",
+     "city": "Canberra",
+     "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "107.5 FM",
+     "city": "Melbourne",
+     "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "99.3 FM",
+     "city": "Perth",
+     "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "f3046015-246d-4175-ad7f-718a0cc8a393": {
+   "name": "triple j (NSW)",
+   "frequency": "105.7 FM",
+   "city": "Sydney",
+   "source": "https://www.abc.net.au/corp/annual-report/2017/appendices.html",
+   "checked": "2026-12-18"
+  },
+  "8b23672d-9ac5-438f-bf1a-8e853ab69e29": {
+   "name": "Triple M Adelaide",
+   "frequency": "104.7 FM",
+   "city": "Adelaide",
+   "source": "https://triplem.listnr.com/adelaide/",
+   "checked": "2026-12-18"
+  },
+  "940b0a24-b79f-41b1-915f-d05ed49b8e82": {
+   "name": "Tropicana (Medellín) 98.9 FM",
+   "frequency": "98.9 FM",
+   "city": "Medellín",
+   "source": "https://www.tropicanafm.com/emisoras",
+   "checked": "2026-12-18"
   },
   "trt-fm": {
    "name": "TRT FM",
@@ -895,12 +4381,82 @@
     }
    ]
   },
+  "982543ea-3208-44b7-9a3e-680c0bbf74b0": {
+   "name": "TSF",
+   "frequency": "89.5 FM",
+   "city": "Lisboa",
+   "source": "https://www.tsf.pt/frequencias",
+   "checked": "2026-12-18"
+  },
+  "tsf-jazz": {
+   "name": "TSF Jazz",
+   "frequency": "89.9 FM",
+   "city": "Paris",
+   "source": "https://www.tsfjazz.com/frequences",
+   "checked": "2026-12-18"
+  },
+  "cc461784-3150-4a34-81c5-2116fe024740": {
+   "name": "TSF Rádio Notícias",
+   "frequency": "89.5 FM",
+   "city": "Lisboa",
+   "source": "https://www.tsf.pt/frequencias",
+   "checked": "2026-12-18"
+  },
+  "95395105-135b-4c48-8d68-bddd45cae507": {
+   "name": "Turbo 98.3 FM",
+   "frequency": "98.3 FM",
+   "city": "Santiago",
+   "source": "https://grupomedrano.com.do/medio/turbo-98/",
+   "checked": "2026-12-18"
+  },
+  "5e881d76-5b7c-4060-b1f6-f8411e6954d9": {
+   "name": "UFM 95.5",
+   "frequency": "97.0 FM",
+   "city": "Jeddah",
+   "source": "https://ufmradio.com/",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "95.8 FM",
+     "city": "Makkah",
+     "source": "https://ufmradio.com/",
+     "checked": "2026-12-18"
+    },
+    {
+     "frequency": "90.0 FM",
+     "city": "Riyadh",
+     "source": "https://ufmradio.com/",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "dee635b4-96ff-4295-919c-cb42685c1b09": {
+   "name": "Ukhozi FM S.A",
+   "frequency": "102.4 FM",
+   "city": "Pretoria",
+   "source": "https://www.ukhozifm.co.za/ukhozifm/frequency-finder/",
+   "checked": "2026-12-18"
+  },
   "e94d2675-8292-4093-9a2e-443864cdd224": {
    "name": "UNIVERSAL: La estación de los clásicos",
    "frequency": "88.1 FM",
    "city": "Ciudad de México",
    "source": "https://www.universal881.com/",
    "checked": "2026-12-17"
+  },
+  "d2f327b0-471d-4465-95ba-6ebc372a3beb": {
+   "name": "Urbana Play 104.3",
+   "frequency": "104.3 FM",
+   "city": "Buenos Aires",
+   "source": "https://urbanaplayfm.com/contacto/",
+   "checked": "2026-12-18"
+  },
+  "a38f0812-5dd0-48d2-84c9-e09157581549": {
+   "name": "Urbana Play 104.3 (10-2026)",
+   "frequency": "104.3 FM",
+   "city": "Buenos Aires",
+   "source": "https://urbanaplayfm.com/contacto/",
+   "checked": "2026-12-18"
   },
   "62402197-6bcd-4bba-8577-ef025800b453": {
    "name": "Vav Radyo",
@@ -917,6 +4473,13 @@
     }
    ]
   },
+  "8ca48dbc-fd29-4bf0-95f4-21c2bd50471d": {
+   "name": "Vilnius fm",
+   "frequency": "104.3 FM",
+   "city": "Vilnius",
+   "source": "https://vilniusfm.lt/",
+   "checked": "2026-12-18"
+  },
   "virgin-radio-tr": {
    "name": "Virgin Radio",
    "frequency": "106.2 FM",
@@ -932,6 +4495,20 @@
     }
    ]
   },
+  "1d6d9870-b554-4919-a0a9-93457d3de6da": {
+   "name": "Virgin Radio Romania",
+   "frequency": "100.2 FM",
+   "city": "București",
+   "source": "https://virginradio.ro/frecvente-virgin-radio-romania/",
+   "checked": "2026-12-18"
+  },
+  "a7675c0e-e477-473a-a6c5-d1447dac982e": {
+   "name": "Vorterix",
+   "frequency": "97.1 FM",
+   "city": "Buenos Aires",
+   "source": "https://www.vorterix.com/",
+   "checked": "2026-12-18"
+  },
   "7ce50274-160a-43b6-a023-782897576f9e": {
    "name": "VOV Giao thông Hà Nội",
    "frequency": "91 FM",
@@ -939,12 +4516,342 @@
    "source": "https://vovgiaothong.vn/newsaudio/lo-trinh-nao-de-dien-hoa-he-thong-xe-buyt-d46944.html",
    "checked": "2026-12-17"
   },
+  "7a2f5726-23ff-4cce-a3ab-14e64bbce8ce": {
+   "name": "VOX FM Polska",
+   "frequency": "107.0 FM",
+   "city": "Kraków",
+   "source": "https://www.voxfm.pl/info/czestotliwosci-aa-h6VA-mZxy-BxYe.html",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "104.4 FM",
+     "city": "Warszawa",
+     "source": "https://www.voxfm.pl/info/czestotliwosci-aa-h6VA-mZxy-BxYe.html",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "wfmu": {
+   "name": "WFMU",
+   "frequency": "91.1 FM",
+   "city": "New York",
+   "source": "https://wfmu.org/",
+   "checked": "2026-12-18"
+  },
+  "wnyc": {
+   "name": "WNYC 93.9 FM",
+   "frequency": "93.9 FM",
+   "city": "New York",
+   "source": "https://www.wnyc.org/",
+   "checked": "2026-12-18"
+  },
+  "d2e26c04-b23b-4615-b790-83962e0d5f02": {
+   "name": "YAR FM 89.7",
+   "frequency": "89.7 FM",
+   "city": "Kitwe",
+   "source": "https://yarfm.com/",
+   "checked": "2026-12-18"
+  },
+  "b1a564ae-5f48-48f9-ac09-666756caaf17": {
+   "name": "Yfm Fm",
+   "frequency": "107.9 FM",
+   "city": "Accra",
+   "source": "https://nca.org.gh/wp-content/uploads/2026/08/Q2-2026-FM-DATA-1.pdf",
+   "checked": "2026-12-18"
+  },
+  "a19e42a1-1ac3-40ff-b3db-115febf93d73": {
+   "name": "ZAMCOM 100.1 FM",
+   "frequency": "100.1 FM",
+   "city": "Lusaka",
+   "source": "https://zamcom.co.zm/zamcom-radio/",
+   "checked": "2026-12-18"
+  },
+  "1d7a2ef5-4cf7-475a-a24e-79c3af605486": {
+   "name": "Zeppelin",
+   "frequency": "106.7 FM",
+   "city": "Athens",
+   "source": "https://www.ertecho.gr/wp-content/uploads/2025/11/diktyo-pompon-radiofonias-fm-era-enimerosi-site-ert-noem-2025-cleaned.pdf",
+   "checked": "2026-12-18"
+  },
+  "ee662a9d-fa14-4d70-8d1d-b101ed6da89f": {
+   "name": "ZipFM",
+   "frequency": "100.1 FM",
+   "city": "Vilnius",
+   "source": "https://zipfm.lt/",
+   "checked": "2026-12-18"
+  },
+  "86632585-f76d-4cac-b771-d2c6902366c3": {
+   "name": "Zloteprzeboje",
+   "frequency": "92.5 FM",
+   "city": "Kraków",
+   "source": "https://zloteprzeboje.pl/radio/czestotliwosci",
+   "checked": "2026-12-18",
+   "also": [
+    {
+     "frequency": "100.1 FM",
+     "city": "Warszawa",
+     "source": "https://zloteprzeboje.pl/radio/czestotliwosci",
+     "checked": "2026-12-18"
+    }
+   ]
+  },
+  "446a3e3d-a2fb-453d-abbd-3369bde1c214": {
+   "name": "ΕΡΑσπορ",
+   "frequency": "93.9 FM",
+   "city": "Thessaloniki",
+   "source": "https://www.ertecho.gr/wp-content/uploads/2025/11/diktyo-pompon-radiofonias-fm-era-enimerosi-site-ert-noem-2025-cleaned.pdf",
+   "checked": "2026-12-18"
+  },
+  "158d78c7-c1fc-4de1-b1c8-cd8365e7e4b8": {
+   "name": "ΕΡΤ Kosmos",
+   "frequency": "93.6 FM",
+   "city": "Athens",
+   "source": "https://www.ertecho.gr/wp-content/uploads/2025/11/diktyo-pompon-radiofonias-fm-era-enimerosi-site-ert-noem-2025-cleaned.pdf",
+   "checked": "2026-12-18"
+  },
+  "7ffc5fad-14f0-4a02-8610-daac4ef3c212": {
+   "name": "Μάχη FM",
+   "frequency": "99.8 FM",
+   "city": "Athens",
+   "source": "https://maxhfm.gr/ekpompes/",
+   "checked": "2026-12-18"
+  },
+  "05b53b3a-5538-47e7-ba8c-6e8f25a4fa42": {
+   "name": "Μελωδία 99.2",
+   "frequency": "99.2 FM",
+   "city": "Athens",
+   "source": "https://www.frontstage.gr/",
+   "checked": "2026-12-18"
+  },
+  "900dfa3e-f5d5-4dca-a1d0-c9b49b794dca": {
+   "name": "Πειραϊκή Εκκλησία",
+   "frequency": "91.2 FM",
+   "city": "Athens",
+   "source": "https://repository-esr.ekt.gr/esr/handle/20.500.12039/2536",
+   "checked": "2026-12-18"
+  },
+  "2097a4c7-9886-4557-be56-e1c344341689": {
+   "name": "ΣΚΑΪ 100.3",
+   "frequency": "100.3 FM",
+   "city": "Athens",
+   "source": "https://repository-esr.ekt.gr/esr/handle/20.500.12039/2482?mode=full",
+   "checked": "2026-12-18"
+  },
+  "4746a29f-2beb-499a-af1d-ec5391d31632": {
+   "name": "Авторадио Латвия",
+   "frequency": "103.2 FM",
+   "city": "Rīga",
+   "source": "https://www.neplp.lv/lv/programmas-1",
+   "checked": "2026-12-18"
+  },
+  "39094c88-fc5d-4628-b5e7-5884b58ba8a5": {
+   "name": "Звезда",
+   "frequency": "95.6 FM",
+   "city": "Moscow",
+   "source": "https://radiozvezda.ru/goroda",
+   "checked": "2026-12-18"
+  },
+  "673104f3-2e52-40f1-91df-d17306d63023": {
+   "name": "Мелодія FM",
+   "frequency": "95.2 FM",
+   "city": "Kyiv",
+   "source": "https://www.melodiafm.ua/about/",
+   "checked": "2026-12-18"
+  },
+  "7375b2fc-ecf1-4104-a048-c3e970996fde": {
+   "name": "Радио Минская Волна 97.4 FM",
+   "frequency": "97.4 FM",
+   "city": "Minsk",
+   "source": "https://mvradio.by/radiou",
+   "checked": "2026-12-18"
+  },
+  "9a1deed5-46f9-11e9-aa55-52543be04c81": {
+   "name": "Радио Монте-Карло",
+   "frequency": "102.1 FM",
+   "city": "Moscow",
+   "source": "https://montecarlo.ru/",
+   "checked": "2026-12-18"
+  },
+  "962cea00-0601-11e8-ae97-52543be04c81": {
+   "name": "Ретро FM Рига (Retro FM)",
+   "frequency": "94.5 FM",
+   "city": "Rīga",
+   "source": "https://www.neplp.lv/lv/programmas-1",
+   "checked": "2026-12-18"
+  },
+  "033fe547-b71c-4ea0-8274-e6522444629c": {
+   "name": "Русское Радио",
+   "frequency": "105.7 FM",
+   "city": "Moscow",
+   "source": "https://rusradio.ru/",
+   "checked": "2026-12-18"
+  },
+  "b0e78cac-b568-43a8-9315-3d8e32eefa83": {
+   "name": "สถานีวิทยุกระจายเสียงแห่งประเทศไทย (AM 891 KHz)",
+   "frequency": "891 AM",
+   "city": "Bangkok",
+   "source": "https://nbtplus.prd.go.th/radio",
+   "checked": "2026-12-18"
+  },
+  "00635b1c-49b1-4b38-88f6-f924e8f45af8": {
+   "name": "สถานีวิทยุกระจายเสียงแห่งประเทศไทย (FM 92.5 MHz)",
+   "frequency": "92.5 FM",
+   "city": "Bangkok",
+   "source": "https://nbtplus.prd.go.th/radio",
+   "checked": "2026-12-18"
+  },
   "561665cf-3adf-41b5-b94b-1e9d8d534bdf": {
    "name": "რადიო სივრცე (Radio Sivrce)",
    "frequency": "98.5 FM",
    "source": "https://spnews.io/ka/about",
    "checked": "2026-12-17",
    "city": "Tbilisi"
+  },
+  "b92804d1-0bf1-4580-bb7a-26206adbf90e": {
+   "name": "რადიო ჩევნებური (Radio Chveneburi)",
+   "frequency": "88.1 FM",
+   "city": "Tbilisi",
+   "source": "https://radiochveneburi.ge/?post=108&lang=geo",
+   "checked": "2026-12-18"
+  },
+  "5428daee-981a-49cc-867f-f8dc17091050": {
+   "name": "რადიო ჩვენებური",
+   "frequency": "88.1 FM",
+   "city": "Tbilisi",
+   "source": "https://radiochveneburi.ge/?post=108&lang=geo",
+   "checked": "2026-12-18"
+  }
+ },
+ "regions": {
+  "AE": {
+   "dubai": "dubayy"
+  },
+  "AR": {
+   "rosario": "santa-fe"
+  },
+  "AT": {
+   "bregenz": "vorarlberg",
+   "linz": "oberosterreich"
+  },
+  "AU": {
+   "adelaide": "south-australia",
+   "brisbane": "queensland",
+   "melbourne": "victoria",
+   "perth": "western-australia",
+   "sydney": "new-south-wales"
+  },
+  "BA": {
+   "sarajevo": "federacija-bosne-i-hercegovine"
+  },
+  "BR": {
+   "belo-horizonte": "minas-gerais",
+   "porto-alegre": "rio-grande-do-sul"
+  },
+  "BY": {
+   "minsk": "gorod-minsk"
+  },
+  "CA": {
+   "montreal": "quebec",
+   "toronto": "ontario",
+   "vancouver": "british-columbia"
+  },
+  "CL": {
+   "concepcion": "biobio",
+   "santiago": "region-metropolitana-de-santiago"
+  },
+  "CM": {
+   "yaounde": "centre"
+  },
+  "CO": {
+   "barranquilla": "atlantico",
+   "bogota": "distrito-capital-de-bogota",
+   "cali": "valle-del-cauca",
+   "medellin": "antioquia"
+  },
+  "DE": {
+   "koln": "nordrhein-westfalen",
+   "munchen": "bayern",
+   "stuttgart": "baden-wurttemberg"
+  },
+  "EC": {
+   "cuenca": "azuay",
+   "quito": "pichincha"
+  },
+  "ES": {
+   "barcelona": "catalunya",
+   "mallorca": "illes-balears",
+   "palma": "illes-balears",
+   "sevilla": "andalucia"
+  },
+  "FI": {
+   "helsinki": "uusimaa"
+  },
+  "GH": {
+   "accra": "greater-accra"
+  },
+  "GR": {
+   "athens": "attiki",
+   "thessaloniki": "kentriki-makedonia"
+  },
+  "HR": {
+   "zagreb": "grad-zagreb"
+  },
+  "ID": {
+   "bandung": "jawa-barat",
+   "jakarta": "jakarta-raya"
+  },
+  "IT": {
+   "milano": "lombardia",
+   "roma": "lazio"
+  },
+  "JO": {
+   "amman": "al-asimah"
+  },
+  "KR": {
+   "seoul": "seoul-teukbyeolsi"
+  },
+  "LB": {
+   "beirut": "bayrut"
+  },
+  "NL": {
+   "amsterdam": "noord-holland"
+  },
+  "NZ": {
+   "dunedin": "otago",
+   "hamilton": "waikato"
+  },
+  "PH": {
+   "manila": "national-capital-region"
+  },
+  "PL": {
+   "krakow": "malopolskie",
+   "warszawa": "mazowieckie"
+  },
+  "PT": {
+   "funchal": "regiao-autonoma-da-madeira",
+   "madeira": "regiao-autonoma-da-madeira"
+  },
+  "RU": {
+   "moscow": "moskva"
+  },
+  "SA": {
+   "jeddah": "makkah-al-mukarramah",
+   "makkah": "makkah-al-mukarramah",
+   "riyadh": "ar-riyad"
+  },
+  "SE": {
+   "stockholm": "stockholms-lan"
+  },
+  "TH": {
+   "bangkok": "krung-thep-maha-nakhon"
+  },
+  "ZA": {
+   "cape-town": "western-cape",
+   "durban": "kwazulu-natal",
+   "johannesburg": "gauteng"
+  },
+  "ZM": {
+   "kitwe": "copperbelt"
   }
  }
 }

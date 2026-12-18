@@ -466,6 +466,10 @@ T = {
         "city_title": (f'Radios de {{city}} {{vivo}} — Escuchar online | {BRAND}', f'Radios de {{city}} | {BRAND}'),
         "city_desc": 'Escucha {top} y más radios de {city}, {country}, {vivo}. Gratis en tu navegador, sin instalar nada.',
         "city_h2": 'Radios de {city}', "city_p": 'Radios de {city}, {country}, {vivo}: las más escuchadas primero. Elige una emisora para escuchar.', "radio_by_city": 'Por ciudad',
+        "freq_title": (f'Frecuencias de radio en {{city}}, {{country}} — Escuchar {{vivo}} | {BRAND}', f'Frecuencias de radio en {{city}} — Escuchar {{vivo}} | {BRAND}', f'Frecuencias de radio en {{city}} | {BRAND}'),
+        "freq_desc": 'Frecuencias de radio en {city}, {country}: {top} y más, cada una con su fuente. Escucha {vivo}, gratis en tu navegador.',
+        "freq_h2": 'Frecuencias de radio en {city}', "freq_p": 'Radios de {city}, {country}, por frecuencia ({n} emisoras). Elige una emisora para escuchar.',
+        "freq_note": 'Cada frecuencia viene de la web de la propia emisora o de una lista oficial, enlazada al lado.', "freq_crumb": 'Frecuencias',
         "home": "Inicio",
         "ad_label": "Anuncios",
     },
@@ -552,6 +556,10 @@ T = {
         "city_title": (f'Rádios de {{city}} {{vivo}} — Ouvir online | {BRAND}', f'Rádios de {{city}} | {BRAND}'),
         "city_desc": 'Ouça {top} e mais rádios de {city} {vivo} — {country}. Grátis no navegador, sem instalar nada.',
         "city_h2": 'Rádios de {city}', "city_p": 'Rádios de {city} {vivo} — {country}: as mais ouvidas primeiro. Escolha uma rádio para ouvir.', "radio_by_city": 'Por cidade',
+        "freq_title": (f'Frequências de rádio em {{city}} — Ouvir {{vivo}} | {BRAND}', f'Frequências de rádio em {{city}} | {BRAND}'),
+        "freq_desc": 'Frequências de rádio em {city} — {country}: {top} e mais, cada uma com a sua fonte. Ouça {vivo}, grátis no navegador.',
+        "freq_h2": 'Frequências de rádio em {city}', "freq_p": 'Rádios de {city} — {country}, por frequência ({n} rádios). Escolha uma rádio para ouvir.',
+        "freq_note": 'Cada frequência vem do site da própria rádio ou de uma lista oficial, com o link ao lado.', "freq_crumb": 'Frequências',
         "more_from_of": "Mais rádios {of}",
         "home": "Início",
         "ad_label": "Anúncios",
@@ -622,6 +630,10 @@ T = {
         "city_title": (f'Radio i {{city}} — Lyssna live online | {BRAND}', f'Radio i {{city}} | {BRAND}'),
         "city_desc": 'Lyssna på {top} och mer radio från {city}, {country}, live. Gratis i webbläsaren, inget att installera.',
         "city_h2": 'Radio i {city}', "city_p": 'Liveradio från {city}, {country}, de mest lyssnade först. Välj en kanal för att lyssna.', "radio_by_city": 'Efter stad',
+        "freq_title": (f'Radiofrekvenser i {{city}}, {{country}} — Lyssna live | {BRAND}', f'Radiofrekvenser i {{city}} | {BRAND}'),
+        "freq_desc": 'Radiofrekvenser i {city}, {country}: {top} med flera, var och en med sin källa. Lyssna live, gratis i webbläsaren.',
+        "freq_h2": 'Radiofrekvenser i {city}', "freq_p": 'Radio i {city}, {country}, efter frekvens ({n} kanaler). Välj en kanal för att lyssna.',
+        "freq_note": 'Varje frekvens kommer från kanalens egen webbplats eller en officiell lista, länkad bredvid.', "freq_crumb": 'Frekvenser',
         "home": "Start",
         "ad_label": "Annonser",
     },
@@ -693,6 +705,10 @@ T = {
         "city_title": (f'إذاعات {{city}} بث مباشر | {BRAND}', f'إذاعات {{city}} | {BRAND}'),
         "city_desc": 'استمع إلى {top} والمزيد من إذاعات {city}، {country}، بث مباشر. مجاناً في متصفحك، دون تثبيت.',
         "city_h2": 'إذاعات {city}', "city_p": 'إذاعات {city}، {country}، بث مباشر، الأكثر استماعاً أولاً. اختر إذاعة للاستماع.', "radio_by_city": 'حسب المدينة',
+        "freq_title": (f'ترددات الراديو في {{city}}، {{country}} — بث مباشر | {BRAND}', f'ترددات الراديو في {{city}} | {BRAND}'),
+        "freq_desc": 'ترددات الراديو في {city}، {country}: {top} وغيرها، كل تردد مع مصدره. استمع مباشرة ومجاناً في متصفحك.',
+        "freq_h2": 'ترددات الراديو في {city}', "freq_p": 'إذاعات {city}، {country}، حسب التردد ({n} إذاعة). اختر إذاعة للاستماع.',
+        "freq_note": 'كل تردد من موقع الإذاعة نفسها أو من قائمة رسمية، والرابط بجانبه.', "freq_crumb": 'الترددات',
         "home": "الرئيسية",
         "ad_label": "إعلانات",
     },
@@ -782,6 +798,10 @@ T = {
         "city_title": (f'Radios en direct : {{city}} — Écouter en ligne | {BRAND}', f'Radios : {{city}} | {BRAND}'),
         "city_desc": 'Écoute {top} et d’autres radios en direct — {city}, {country}. Gratuit dans ton navigateur, rien à installer.',
         "city_h2": 'Radios en direct : {city}', "city_p": 'Radios en direct — {city}, {country} : les plus écoutées d’abord. Choisis une station pour écouter.', "radio_by_city": 'Par ville',
+        "freq_title": (f'Fréquences radio : {{city}}, {{country}} — Écouter en direct | {BRAND}', f'Fréquences radio : {{city}} | {BRAND}'),
+        "freq_desc": 'Fréquences radio — {city}, {country} : {top} et d’autres, chacune avec sa source. Écoute en direct, gratuit dans ton navigateur.',
+        "freq_h2": 'Fréquences radio : {city}', "freq_p": 'Radios — {city}, {country}, par fréquence ({n} stations). Choisis une station pour écouter.',
+        "freq_note": 'Chaque fréquence vient du site de la station elle-même ou d’une liste officielle, en lien à côté.', "freq_crumb": 'Fréquences',
         "more_from_of": "Autres stations {of}",
         "home": "Accueil",
         "ad_label": "Publicités",
@@ -883,6 +903,10 @@ T = {
         "city_title": (f'Radio {{city}} live — Sender online hören | {BRAND}', f'Radio {{city}} live | {BRAND}'),
         "city_desc": 'Höre {top} und weitere Sender aus {city} live. Kostenlos im Browser, ohne Installation.',
         "city_h2": 'Radiosender aus {city}', "city_p": 'Radiosender live aus {city}, die meistgehörten zuerst. Wähle einen Sender zum Hören.', "radio_by_city": 'Nach Stadt',
+        "freq_title": (f'Radiofrequenzen in {{city}} — Sender live hören | {BRAND}', f'Radiofrequenzen in {{city}} | {BRAND}'),
+        "freq_desc": 'Radiofrequenzen in {city}: {top} und weitere, jede mit ihrer Quelle. Live hören, kostenlos im Browser.',
+        "freq_h2": 'Radiofrequenzen in {city}', "freq_p": 'Radiosender in {city}, nach Frequenz ({n} Sender). Wähle einen Sender zum Hören.',
+        "freq_note": 'Jede Frequenz stammt von der Website des Senders selbst oder aus einer offiziellen Liste, daneben verlinkt.', "freq_crumb": 'Frequenzen',
         "more_from_of": "Mehr Sender {of}",
         "home": "Start",
         "ad_label": "Anzeigen",
@@ -976,6 +1000,10 @@ T = {
         "city_title": (f'Radio in diretta: {{city}} — Ascolta online | {BRAND}', f'Radio: {{city}} | {BRAND}'),
         "city_desc": 'Ascolta {top} e altre radio in diretta — {city}, {country}. Gratis nel browser, senza installare nulla.',
         "city_h2": 'Radio in diretta: {city}', "city_p": 'Radio in diretta — {city}, {country}: le più ascoltate per prime. Scegli una stazione per ascoltarla.', "radio_by_city": 'Per città',
+        "freq_title": (f'Frequenze radio: {{city}}, {{country}} — Ascolta in diretta | {BRAND}', f'Frequenze radio: {{city}} | {BRAND}'),
+        "freq_desc": 'Frequenze radio — {city}, {country}: {top} e altre, ognuna con la sua fonte. Ascolta in diretta, gratis nel browser.',
+        "freq_h2": 'Frequenze radio: {city}', "freq_p": 'Radio — {city}, {country}, per frequenza ({n} stazioni). Scegli una stazione per ascoltarla.',
+        "freq_note": 'Ogni frequenza viene dal sito della stazione stessa o da un elenco ufficiale, con il link accanto.', "freq_crumb": 'Frequenze',
         "more_from_of": "Altre radio {of}",
         "home": "Home",
         "ad_label": "Annunci",
@@ -1066,6 +1094,10 @@ T = {
         "city_title": (f'Radio {{city}} live — Zenders online luisteren | {BRAND}', f'Radio {{city}} live | {BRAND}'),
         "city_desc": 'Luister naar {top} en meer zenders uit {city} live. Gratis in je browser, niets te installeren.',
         "city_h2": 'Radiozenders uit {city}', "city_p": 'Live radio uit {city}, de best beluisterde eerst. Kies een zender om te luisteren.', "radio_by_city": 'Per stad',
+        "freq_title": (f'Radiofrequenties in {{city}} — Zenders live luisteren | {BRAND}', f'Radiofrequenties in {{city}} | {BRAND}'),
+        "freq_desc": 'Radiofrequenties in {city}: {top} en meer, elk met de bron erbij. Luister live, gratis in je browser.',
+        "freq_h2": 'Radiofrequenties in {city}', "freq_p": 'Radiozenders in {city}, op frequentie ({n} zenders). Kies een zender om te luisteren.',
+        "freq_note": 'Elke frequentie komt van de site van de zender zelf of uit een officiële lijst, ernaast gelinkt.', "freq_crumb": 'Frequenties',
         "more_from_of": "Meer zenders {of}",
         "home": "Home",
         "ad_label": "Advertenties",
@@ -1140,6 +1172,10 @@ T = {
         "city_title": (f'{{city}}のラジオをライブで聴く | {BRAND}', f'{{city}}のラジオ | {BRAND}'),
         "city_desc": '{top}など、{city}のラジオをライブで。ブラウザで無料、インストール不要。',
         "city_h2": '{city}のラジオ', "city_p": '{city}のライブラジオ。人気の高い順に並んでいます。放送局を選んで聴いてください。', "radio_by_city": '都市別',
+        "freq_title": (f'{{city}}のラジオ周波数 — ライブで聴く | {BRAND}', f'{{city}}のラジオ周波数 | {BRAND}'),
+        "freq_desc": '{city}のラジオ周波数：{top}など。どれも出典つき。ブラウザで無料、ライブで聴けます。',
+        "freq_h2": '{city}のラジオ周波数', "freq_p": '{city}のラジオを周波数順に（{n}局）。放送局を選んで聴いてください。',
+        "freq_note": 'どの周波数も、放送局自身のサイトか公式の一覧から。出典は横のリンクです。', "freq_crumb": '周波数',
         "home": "ホーム",
         "ad_label": "広告",
     },
@@ -1210,6 +1246,10 @@ T = {
         "city_title": (f'{{city}} 라디오 실시간 듣기 | {BRAND}', f'{{city}} 라디오 | {BRAND}'),
         "city_desc": '{top} 등 {city}의 라디오를 실시간으로. 브라우저에서 무료, 설치 필요 없음.',
         "city_h2": '{city} 라디오', "city_p": '{city}의 실시간 라디오, 인기순입니다. 방송국을 골라 들어 보세요.', "radio_by_city": '도시별',
+        "freq_title": (f'{{city}} 라디오 주파수 — 실시간 듣기 | {BRAND}', f'{{city}} 라디오 주파수 | {BRAND}'),
+        "freq_desc": '{city} 라디오 주파수: {top} 등, 모두 출처와 함께. 브라우저에서 무료로 실시간 청취.',
+        "freq_h2": '{city} 라디오 주파수', "freq_p": '{city}의 라디오, 주파수순 ({n}개 방송국). 방송국을 골라 들어 보세요.',
+        "freq_note": '모든 주파수는 방송국 자체 사이트나 공식 목록에서 가져왔고, 옆에 링크가 있습니다.', "freq_crumb": '주파수',
         "home": "홈",
         "ad_label": "광고",
     },
@@ -1280,6 +1320,10 @@ T = {
         "city_title": (f'{{city}}电台在线收听 | {BRAND}', f'{{city}}电台 | {BRAND}'),
         "city_desc": '在线收听{top}等{city}的电台。在浏览器中免费收听，无需安装。',
         "city_h2": '{city}电台', "city_p": '{city}的直播电台，按收听人数排列。选择一个电台即可收听。', "radio_by_city": '按城市',
+        "freq_title": (f'{{city}}电台频率 — 在线收听 | {BRAND}', f'{{city}}电台频率 | {BRAND}'),
+        "freq_desc": '{city}电台频率：{top}等，每个都附来源。在浏览器中免费在线收听。',
+        "freq_h2": '{city}电台频率', "freq_p": '{city}的电台，按频率排列（{n}个电台）。选择一个电台即可收听。',
+        "freq_note": '每个频率都来自电台自己的网站或官方列表，来源链接在旁边。', "freq_crumb": '频率',
         "home": "首页",
         "ad_label": "广告",
     },
@@ -1416,6 +1460,10 @@ T = {
         "city_title": (f'{{city}}: радио онлайн — слушать бесплатно | {BRAND}', f'{{city}}: радио онлайн | {BRAND}'),
         "city_desc": 'Слушай {top} и другие станции онлайн — {city}, {country}. Бесплатно в браузере, без установки.',
         "city_h2": '{city}: радио онлайн', "city_p": 'Радио онлайн — {city}, {country}, самые популярные — первыми. Выбери станцию, чтобы слушать.', "radio_by_city": 'По городам',
+        "freq_title": (f'{{city}}: частоты радиостанций — слушать онлайн | {BRAND}', f'{{city}}: частоты радиостанций | {BRAND}'),
+        "freq_desc": 'Частоты радиостанций — {city}, {country}: {top} и другие, у каждой указан источник. Слушай онлайн, бесплатно в браузере.',
+        "freq_h2": '{city}: частоты радиостанций', "freq_p": 'Радио — {city}, {country}, по частоте (станций: {n}). Выбери станцию, чтобы слушать.',
+        "freq_note": 'Каждая частота — с сайта самой станции или из официального списка, ссылка рядом.', "freq_crumb": 'Частоты',
         "more_from_of": "Другие станции {of}",
         "home": "Главная",
         "ad_label": "Реклама",
@@ -1551,6 +1599,10 @@ T = {
         "city_title": (f'{{city}}: радіо онлайн — слухати безкоштовно | {BRAND}', f'{{city}}: радіо онлайн | {BRAND}'),
         "city_desc": 'Слухай {top} та інші станції онлайн — {city}, {country}. Безкоштовно в браузері, без встановлення.',
         "city_h2": '{city}: радіо онлайн', "city_p": 'Радіо онлайн — {city}, {country}, найпопулярніші — першими. Обери станцію, щоб слухати.', "radio_by_city": 'За містами',
+        "freq_title": (f'{{city}}: частоти радіостанцій — слухати онлайн | {BRAND}', f'{{city}}: частоти радіостанцій | {BRAND}'),
+        "freq_desc": 'Частоти радіостанцій — {city}, {country}: {top} та інші, у кожної вказано джерело. Слухай онлайн, безкоштовно в браузері.',
+        "freq_h2": '{city}: частоти радіостанцій', "freq_p": 'Радіо — {city}, {country}, за частотою (станцій: {n}). Обери станцію, щоб слухати.',
+        "freq_note": 'Кожна частота — із сайту самої станції або з офіційного списку, посилання поруч.', "freq_crumb": 'Частоти',
         "more_from_of": "Інші станції {of}",
         "home": "Головна",
         "ad_label": "Реклама",
@@ -1681,6 +1733,10 @@ T = {
         "city_title": (f'{{city}}: radio online — słuchaj za darmo | {BRAND}', f'{{city}}: radio online | {BRAND}'),
         "city_desc": 'Słuchaj {top} i innych stacji online — {city}, {country}. Za darmo w przeglądarce, bez instalacji.',
         "city_h2": '{city}: radio online', "city_p": 'Radio online — {city}, {country}, najchętniej słuchane najpierw. Wybierz stację, aby słuchać.', "radio_by_city": 'Według miast',
+        "freq_title": (f'{{city}}: częstotliwości radiowe — słuchaj online | {BRAND}', f'{{city}}: częstotliwości radiowe | {BRAND}'),
+        "freq_desc": 'Częstotliwości radiowe — {city}, {country}: {top} i inne, każda ze źródłem. Słuchaj online, za darmo w przeglądarce.',
+        "freq_h2": '{city}: częstotliwości radiowe', "freq_p": 'Radio — {city}, {country}, według częstotliwości (stacji: {n}). Wybierz stację, aby słuchać.',
+        "freq_note": 'Każda częstotliwość pochodzi ze strony samej stacji albo z oficjalnej listy, link obok.', "freq_crumb": 'Częstotliwości',
         "more_from_of": "Więcej stacji {of}",
         "home": "Start",
         "ad_label": "Reklamy",
@@ -1809,6 +1865,10 @@ T = {
         "city_title": (f'{{city}}: ραδιόφωνο online — άκου δωρεάν | {BRAND}', f'{{city}}: ραδιόφωνο online | {BRAND}'),
         "city_desc": 'Άκου {top} και άλλους σταθμούς online — {city}, {country}. Δωρεάν στον browser, χωρίς εγκατάσταση.',
         "city_h2": '{city}: ραδιόφωνο online', "city_p": 'Ραδιόφωνο online — {city}, {country}, οι πιο δημοφιλείς πρώτα. Διάλεξε σταθμό για να ακούσεις.', "radio_by_city": 'Ανά πόλη',
+        "freq_title": (f'{{city}}: συχνότητες ραδιοφώνου — άκου online | {BRAND}', f'{{city}}: συχνότητες ραδιοφώνου | {BRAND}'),
+        "freq_desc": 'Συχνότητες ραδιοφώνου — {city}, {country}: {top} και άλλοι, ο καθένας με την πηγή του. Άκου online, δωρεάν στον browser.',
+        "freq_h2": '{city}: συχνότητες ραδιοφώνου', "freq_p": 'Ραδιόφωνο — {city}, {country}, κατά συχνότητα ({n} σταθμοί). Διάλεξε σταθμό για να ακούσεις.',
+        "freq_note": 'Κάθε συχνότητα προέρχεται από τον ιστότοπο του ίδιου του σταθμού ή από επίσημη λίστα, με σύνδεσμο δίπλα.', "freq_crumb": 'Συχνότητες',
         "more_from_of": "Περισσότεροι σταθμοί {of}",
         "home": "Αρχική",
         "ad_label": "Διαφημίσεις",
@@ -1882,6 +1942,10 @@ T = {
         "city_title": (f'Radio {{city}} Online — Dengarkan Gratis | {BRAND}', f'Radio {{city}} Online | {BRAND}'),
         "city_desc": 'Dengarkan {top} dan radio lain dari {city}, {country}, secara live. Gratis di browser, tanpa instalasi.',
         "city_h2": 'Radio {city}', "city_p": 'Radio live dari {city}, {country}, yang paling banyak didengar lebih dulu. Pilih stasiun untuk mendengarkan.', "radio_by_city": 'Per kota',
+        "freq_title": (f'Frekuensi Radio {{city}}, {{country}} — Dengarkan Live | {BRAND}', f'Frekuensi Radio {{city}} | {BRAND}'),
+        "freq_desc": 'Frekuensi radio {city}, {country}: {top} dan lainnya, masing-masing dengan sumbernya. Dengarkan live, gratis di browser.',
+        "freq_h2": 'Frekuensi radio {city}', "freq_p": 'Radio {city}, {country}, menurut frekuensi ({n} stasiun). Pilih stasiun untuk mendengarkan.',
+        "freq_note": 'Setiap frekuensi berasal dari situs stasiun itu sendiri atau dari daftar resmi, tautannya di sebelahnya.', "freq_crumb": 'Frekuensi',
         "home": "Beranda",
         "ad_label": "Iklan",
     },
@@ -1954,6 +2018,10 @@ T = {
         "city_title": (f'Radio {{city}} trực tuyến | {BRAND}', f'Radio {{city}} | {BRAND}'),
         "city_desc": 'Nghe {top} và các đài khác của {city}, {country} trực tuyến. Miễn phí trên trình duyệt, không cần cài đặt.',
         "city_h2": 'Radio {city}', "city_p": 'Radio trực tuyến của {city}, {country}, đài được nghe nhiều nhất trước. Chọn một đài để nghe.', "radio_by_city": 'Theo thành phố',
+        "freq_title": (f'Tần số radio {{city}}, {{country}} — Nghe trực tuyến | {BRAND}', f'Tần số radio {{city}} | {BRAND}'),
+        "freq_desc": 'Tần số radio {city}, {country}: {top} và các đài khác, mỗi tần số kèm nguồn. Nghe trực tuyến miễn phí trên trình duyệt.',
+        "freq_h2": 'Tần số radio {city}', "freq_p": 'Radio {city}, {country}, theo tần số ({n} đài). Chọn một đài để nghe.',
+        "freq_note": 'Mỗi tần số lấy từ trang web của chính đài hoặc từ danh sách chính thức, có liên kết bên cạnh.', "freq_crumb": 'Tần số',
         "home": "Trang chủ",
         "ad_label": "Quảng cáo",
     },
@@ -2026,6 +2094,10 @@ T = {
         "city_title": (f'{{city}} रेडियो स्टेशन — ऑनलाइन सुनें | {BRAND}', f'{{city}} रेडियो स्टेशन | {BRAND}'),
         "city_desc": '{top} और {city} के दूसरे रेडियो स्टेशन लाइव सुनें। ब्राउज़र में मुफ़्त, कुछ इंस्टॉल नहीं करना।',
         "city_h2": '{city} के रेडियो स्टेशन', "city_p": '{city} के लाइव रेडियो, सबसे ज़्यादा सुने जाने वाले पहले। सुनने के लिए कोई स्टेशन चुनें।', "radio_by_city": 'शहर के अनुसार',
+        "freq_title": (f'{{city}} की रेडियो फ़्रीक्वेंसी — लाइव सुनें | {BRAND}', f'{{city}} की रेडियो फ़्रीक्वेंसी | {BRAND}'),
+        "freq_desc": '{city} की रेडियो फ़्रीक्वेंसी: {top} और दूसरे स्टेशन, हर एक अपने स्रोत के साथ। ब्राउज़र में मुफ़्त, लाइव सुनें।',
+        "freq_h2": '{city} की रेडियो फ़्रीक्वेंसी', "freq_p": '{city} के रेडियो स्टेशन, फ़्रीक्वेंसी के क्रम में ({n} स्टेशन)। सुनने के लिए कोई स्टेशन चुनें।',
+        "freq_note": 'हर फ़्रीक्वेंसी स्टेशन की अपनी वेबसाइट या किसी आधिकारिक सूची से है, लिंक साथ में है।', "freq_crumb": 'फ़्रीक्वेंसी',
         "home": "होम",
         "ad_label": "विज्ञापन",
     },
@@ -2098,6 +2170,10 @@ T = {
         "city_title": (f'رادیو {{city}} آنلاین | {BRAND}', f'رادیو {{city}} | {BRAND}'),
         "city_desc": '{top} و ایستگاه\u200cهای دیگر {city} را زنده گوش بده. رایگان در مرورگر، بدون نصب.',
         "city_h2": 'رادیو {city}', "city_p": 'رادیوی زنده {city}، پرشنونده\u200cترین\u200cها اول. برای گوش دادن یک ایستگاه انتخاب کن.', "radio_by_city": 'بر اساس شهر',
+        "freq_title": (f'فرکانس رادیوهای {{city}} — پخش زنده | {BRAND}', f'فرکانس رادیوهای {{city}} | {BRAND}'),
+        "freq_desc": 'فرکانس رادیوهای {city}، {country}: {top} و دیگران، هر کدام با منبعش. زنده و رایگان در مرورگر گوش بده.',
+        "freq_h2": 'فرکانس رادیوهای {city}', "freq_p": 'رادیوهای {city}، به ترتیب فرکانس ({n} ایستگاه). برای گوش دادن یک ایستگاه انتخاب کن.',
+        "freq_note": 'هر فرکانس از وب\u200cسایت خود ایستگاه یا از یک فهرست رسمی است و پیوندش کنارش آمده.', "freq_crumb": 'فرکانس\u200cها',
         "home": "خانه",
         "ad_label": "تبلیغات",
     },
@@ -2170,6 +2246,10 @@ T = {
         "city_title": (f'{{city}}: onlayn radio — pulsuz dinlə | {BRAND}', f'{{city}}: onlayn radio | {BRAND}'),
         "city_desc": '{top} və digər {city} stansiyalarını canlı dinlə — {country}. Brauzerdə pulsuz, quraşdırmadan.',
         "city_h2": '{city}: onlayn radio', "city_p": 'Canlı radio — {city}, {country}, ən çox dinlənənlər əvvəldə. Dinləmək üçün bir stansiya seç.', "radio_by_city": 'Şəhərlər üzrə',
+        "freq_title": (f'{{city}}: radio tezlikləri — canlı dinlə | {BRAND}', f'{{city}}: radio tezlikləri | {BRAND}'),
+        "freq_desc": 'Radio tezlikləri — {city}, {country}: {top} və digərləri, hər biri mənbəyi ilə. Brauzerdə pulsuz, canlı dinlə.',
+        "freq_h2": '{city}: radio tezlikləri', "freq_p": 'Radio — {city}, {country}, tezliyə görə ({n} stansiya). Dinləmək üçün bir stansiya seç.',
+        "freq_note": 'Hər tezlik stansiyanın öz saytından və ya rəsmi siyahıdan götürülüb, linki yanındadır.', "freq_crumb": 'Tezliklər',
         "home": "Ana səhifə",
         "ad_label": "Reklamlar",
     },
@@ -2624,14 +2704,18 @@ def load_facts():
                 assert re.fullmatch(r"\d{2,4}(\.\d{1,2})? (FM|AM)", one["frequency"]), f"station_facts.json: {key} {one['frequency']}"
             assert all(one.get("city") for one in f.get("also", [])), f"station_facts.json: {key} also needs a city"
         _FACTS.update(data["stations"])
+        FREQ_REGION.update(data.get("regions", {}))
     return _FACTS
 
 
 def freq_in_name(freq, name):
-    """Whether a station's name already says its frequency ("Mega FM 92.7", "Blue FM 100,7", "CAPITAL 958")."""
+    """Whether a station's name already says its frequency ("Mega FM 92.7", "Blue FM 100,7", "CAPITAL 958"), or its
+    whole megahertz as a brand ("Radio Nova 100" on 100.3: not "Radio Nova 100 100.3 FM")."""
     number = freq.split()[0]
-    return any(re.search(rf"(?<![\d.,]){re.escape(v)}(?![\d])", name)
-               for v in {number, number.replace(".", ","), number.replace(".", "")})
+    whole = {number.split(".")[0]} if freq.endswith("FM") and "." in number else set()
+    return (any(re.search(rf"(?<![\d.,]){re.escape(v)}(?![\d])", name)
+                for v in {number, number.replace(".", ","), number.replace(".", "")})
+            or any(re.search(rf"(?<![\d.,]){v}(?![\d.,])", name) for v in whole))
 
 
 def foot_links(page, lang):
@@ -3334,10 +3418,15 @@ CITY_SKIP = {"england", "scotland", "wales", "northernireland"}   # a whole nati
 
 
 # a city's frequencies (/radio/turkey/frequencies/istanbul/, /tr/radyo/turkiye/frekans/istanbul/): the stations whose
-# own site, owner's or country's register gives their frequency in a city with a page (data/station_facts.json, "city"
-# or "also"), by frequency, each with its source. Only for FREQ_MIN of them, and in the languages that have its words.
+# own site, owner's or country's register gives their frequency in that city (data/station_facts.json, "city" or
+# "also"), by frequency, each with its source, for a city with FREQ_MIN of them. It hangs under its city page: the one
+# of the same name, or the region the directory files the city's stations under (FREQ_REGION: München's frequencies
+# under the Bayern page, as Radio Browser's "city" for München's stations is Bayern).
 FREQ_MIN = 8
-FREQ_DIR = {"tr": "frekans"}
+FREQ_DIR = {"tr": "frekans", "es": "frecuencias", "pt": "frequencias", "fr": "frequences", "de": "frequenzen",
+            "it": "frequenze", "nl": "frequenties", "sv": "frekvenser", "pl": "czestotliwosci", "id": "frekuensi",
+            "vi": "tan-so", "az": "tezlikler"}
+FREQ_REGION = {}   # country code -> {city slug: its region's city page slug}: data/station_facts.json "regions"
 
 
 def freq_path(c, slug, lang):
@@ -4018,20 +4107,42 @@ def write(out, site, handpicked, limit=None):
                 city_of.setdefault(c["code"], []).append(slug)
     for code in city_of:
         city_of[code].sort(key=lambda slug: (-len(cities[(code, slug)][1]), slug))
-    # a city's frequencies: {(code, slug): [(frequency, station, source)]}, up the dial; one line a station
-    freqs = {}
+    # a city's frequencies: {(code, slug): [(frequency, station, source)]}, up the dial; one line a station. Its name
+    # (the facts' most usual spelling), and the city page it hangs under, if any (freq_home)
+    freqs, spelled = {}, {}
+    load_facts()
     for c in model:
         if any(s["slug"] == FREQ_DIR.get(lang, "frequencies") for s in c["stations"] for lang in station_langs(c["code"])):
             continue
         for s in c["stations"]:
             known = load_facts().get(s["st"]["id"] if s["pick"] else s["row"].get("stationuuid"))
             for one in ([known] + known.get("also", [])) if known else []:
-                key = (c["code"], latin_slug(city_name(one.get("city"))))
-                if key in cities and all(o[1] is not s for o in freqs.get(key, [])):
+                name = city_name(one.get("city"))
+                key = (c["code"], latin_slug(name))
+                if key[1] and all(o[1] is not s for o in freqs.get(key, [])):
                     freqs.setdefault(key, []).append((one["frequency"], s, one["source"]))
+                    spelled.setdefault(key, {}).setdefault(name, 0)
+                    spelled[key][name] += 1
+    # one line a frequency: a station with two pages (Ö3 and Hitradio Ö3) is listed once, under its most listened one
+    by_code = {c["code"]: c for c in model}
+    for key, rows in freqs.items():
+        rank = lambda r: (by_code[key[0]]["rank"].get(r[1]["row"].get("stationuuid"), 10 ** 6), r[1]["slug"])  # noqa: E731
+        once = {}
+        for r in sorted(rows, key=rank):
+            once.setdefault(r[0], r)
+        rows[:] = list(once.values())
     freqs = {key: sorted(rows, key=lambda r: (freq_number(r[0]), r[1]["st"]["name"]))
              for key, rows in freqs.items() if len(rows) >= FREQ_MIN}
-    freq_langs = lambda code, slug: [lang for lang in city_langs(code, cities[(code, slug)][0]) if "freq_h2" in T[lang]]  # noqa: E731
+    freq_name = {key: max(spelled[key].items(), key=lambda kv: (kv[1], kv[0]))[0] for key in freqs}
+    freq_home = {}
+    for code, slug in freqs:
+        home = (code, FREQ_REGION.get(code, {}).get(slug, slug))
+        if home in cities:
+            freq_home[(code, slug)] = home
+    freq_of = {}   # a city page -> the frequencies pages under it
+    for key, home in sorted(freq_home.items()):
+        freq_of.setdefault(home, []).append(key)
+    freq_langs = lambda code, slug: [lang for lang in city_langs(code, freq_name[(code, slug)]) if "freq_h2" in T[lang]]  # noqa: E731
 
     # ---- homes
     homes = {lang: home_path(lang) for lang in T}
@@ -4075,6 +4186,9 @@ def write(out, site, handpicked, limit=None):
         alt_country = {lang: country_path(c, lang) for lang in c["langs"]}
         for lang in c["langs"]:
             L, of = country_lines(lang, c)
+            # its cities' frequencies pages, the most stations first
+            country_freqs = [(freq_name[k], freq_path(c, k[1], lang), "") for k in sorted(freqs, key=lambda k: (-len(freqs[k]), k[1]))
+                             if k[0] == c["code"] and lang in freq_langs(*k)]
             country, comma = c["name"][lang], L.get("comma", ", ")   # Arabic "،"
             st_lang = lambda s: lang if lang in station_langs(c["code"]) else "en"  # noqa: E731
             vivo = L.get(f"live_{c['code']}", L["live"]).strip()   # Spanish: "en directo" in Spain, else "en vivo"
@@ -4107,6 +4221,7 @@ def write(out, site, handpicked, limit=None):
                         + link_list([(cities[(c["code"], sl)][0], city_path(c, sl, lang), "") for sl in city_of[c["code"]]
                                      if lang in city_langs(c["code"], cities[(c["code"], sl)][0])], "links links-cols")
                         if any(lang in city_langs(c["code"], cities[(c["code"], sl)][0]) for sl in city_of.get(c["code"], [])) else "")
+                     + (f'\n<h3>{esc(L["freq_crumb"])}</h3>\n' + link_list(country_freqs, "links links-cols") if country_freqs else "")
                      + f'\n<h3>{esc(L["more_countries"])}</h3>\n'
                      + link_list([(o["name"][lang], country_link(o, lang), "") for o in others], "links links-cols")
                      + f'\n<p><a class="about-more" href="{indexes[lang]}">{esc(L["all_countries"].format(n=n))} ›</a></p>\n'
@@ -4130,7 +4245,8 @@ def write(out, site, handpicked, limit=None):
                            sorted(s["st"]["name"] for s in heard), sorted(top), sorted(top_genres) if lang == "en" else [],
                            sorted(country_link(o, lang) for o in others),
                            cg_of.get(c["code"], []) if lang in station_langs(c["code"]) else [],
-                           [sl for sl in city_of.get(c["code"], []) if lang in city_langs(c["code"], cities[(c["code"], sl)][0])]])
+                           [sl for sl in city_of.get(c["code"], []) if lang in city_langs(c["code"], cities[(c["code"], sl)][0])],
+                           [link for _, link, _ in country_freqs]])
             pages += 1
 
         # "more radio from": the next stations by address, not by today's ranking, so the links (and with them the
@@ -4328,12 +4444,12 @@ def write(out, site, handpicked, limit=None):
                      (name, alts[lang])]
             more = [(cities[(code, sl)][0], city_path(c, sl, lang), "") for sl in city_of[code]
                     if sl != slug and lang in city_langs(code, cities[(code, sl)][0])]
-            has_freq = (code, slug) in freqs and lang in freq_langs(code, slug)
+            its_freqs = [k for k in freq_of.get((code, slug), []) if lang in freq_langs(*k)]
             inner = (crumbs(crumb) + f'\n<h2 id="aboutTitle">{esc(h1)}</h2>\n'
                      f'<p>{esc(L["city_p"].format(city=name, country=country, vivo=vivo))}</p>\n'
                      + link_list([(i["name"], href(i), "") for i in items], "links links-cols")
-                     + (f'\n<p><a class="about-more" href="{esc(freq_path(c, slug, lang))}">{esc(L["freq_h2"].format(city=name))} ›</a></p>'
-                        if has_freq else "")
+                     + "".join(f'\n<p><a class="about-more" href="{esc(freq_path(c, k[1], lang))}">'
+                               f'{esc(L["freq_h2"].format(city=freq_name[k], country=country, vivo=vivo))} ›</a></p>' for k in its_freqs)
                      + (f'\n<h3>{esc(L["radio_by_city"])}</h3>\n' + link_list(more, "links links-cols") if more else "")
                      + "\n" + lang_links(lang, alts))
             item_list = {"@context": "https://schema.org", "@type": "ItemList", "name": h1,
@@ -4351,29 +4467,34 @@ def write(out, site, handpicked, limit=None):
                           "shelf": [shelf_item(i) for i in items[:CITY_SHELF]],
                           **({"lang": lang} if lang != "en" else {})},
                    stable=[sorted(i["name"] for i in items), sorted(alts.values()), [m[1] for m in more]]
-                   + ([freq_path(c, slug, lang)] if has_freq else []), hash_ld=False)
+                   + [freq_path(c, k[1], lang) for k in its_freqs], hash_ld=False)
             pages += 1
 
-    # ---- a city's frequencies, in English and the country's own languages that have its words
+    # ---- a city's frequencies, in English and the country's own languages (as its city page)
     for (code, slug), rows in freqs.items():
-        c, name = by_code[code], cities[(code, slug)][0]
+        c, name, home = by_code[code], freq_name[(code, slug)], freq_home.get((code, slug))
+        home_name = cities[home][0] if home else None
         langs = freq_langs(code, slug)
         alts = {lang: freq_path(c, slug, lang) for lang in langs}
         for lang in langs:
             L, of = country_lines(lang, c)
             wide, comma = L.get("wide", False), L.get("comma", ", ")
             country = c["name"][lang]
-            h1 = L["freq_h2"].format(city=name, country=country)
-            crumb = [(SITE_NAME, homes[lang]), (L["radio_by_country"], indexes[lang]), (country, country_path(c, lang)),
-                     (name, city_path(c, slug, lang)), (L["freq_crumb"], alts[lang])]
+            vivo = L.get(f"live_{code}", L["live"]).strip()
+            words = dict(city=name, country=country, vivo=vivo)
+            h1 = L["freq_h2"].format(**words)
+            on_home = home and lang in city_langs(code, home_name)
+            crumb = ([(SITE_NAME, homes[lang]), (L["radio_by_country"], indexes[lang]), (country, country_path(c, lang))]
+                     + ([(home_name, city_path(c, home[1], lang))] if on_home else []) + [(L["freq_crumb"], alts[lang])])
             dial = lambda fr: fr.removesuffix(" FM")   # noqa: E731   "92.0", "783 AM"
             lines = "".join(f'<li><b>{esc(dial(fr))}</b> <a href="{esc(station_path(c, s, lang))}">{esc(s["st"]["name"])}</a> '
                             f'<small><a href="{esc(src)}" target="_blank" rel="noopener nofollow">'
                             f'{esc(urlsplit(src).netloc.removeprefix("www."))}</a></small></li>' for fr, s, src in rows)
             inner = (crumbs(crumb) + f'\n<h2 id="aboutTitle">{esc(h1)}</h2>\n'
-                     f'<p>{esc(L["freq_p"].format(city=name, country=country, n=len(rows)))}</p>\n'
+                     f'<p>{esc(L["freq_p"].format(**words, n=len(rows)))}</p>\n'
                      f'<ul class="sched">{lines}</ul>\n<p class="sched-note">{esc(L["freq_note"])}</p>\n'
-                     f'<p><a class="about-more" href="{esc(city_path(c, slug, lang))}">{esc(L["city_h2"].format(city=name, country=country, vivo=""))} ›</a></p>'
+                     + (f'<p><a class="about-more" href="{esc(city_path(c, home[1], lang))}">'
+                        f'{esc(L["city_h2"].format(city=home_name, country=country, vivo=vivo))} ›</a></p>' if on_home else "")
                      + "\n" + lang_links(lang, alts))
             known_first = sorted(rows, key=lambda r: (c["rank"].get(r[1]["row"].get("stationuuid"), 10 ** 6), r[1]["slug"]))   # most listened
             pairs = [s["st"]["name"] if freq_in_name(fr, s["st"]["name"]) else f'{s["st"]["name"]} {dial(fr)}' for fr, s, _ in known_first]
@@ -4381,12 +4502,12 @@ def write(out, site, handpicked, limit=None):
                          "numberOfItems": len(rows),
                          "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": f'{s["st"]["name"]} — {fr}',
                                               "url": w.site + station_path(c, s, lang)} for n, (fr, s, _) in enumerate(rows)]}
-            w.page(alts[lang], lang=lang, title=fit(L["freq_title"], wide=wide, city=name, country=country),
-                   desc=longest([L["freq_desc"].format(top=comma.join(pairs[:k]), city=name, country=country)
-                                 for k in (4, 3, 2)], wide=wide),
+            w.page(alts[lang], lang=lang, title=fit(L["freq_title"], wide=wide, **words),
+                   desc=longest([L["freq_desc"].format(top=comma.join(pairs[:k]), **words) for k in (4, 3, 2)], wide=wide),
                    about_html=about(inner), alternates=alts if len(alts) > 1 else None, ld=[crumbs_ld(crumb, w.site), item_list],
                    # the player opens on the city's stations, as its page does (app.js, snapToShelf), these first
-                   route={"country": code, "q": name, "shelf": [{"id": s["st"]["id"]} if s["pick"] else s["st"] for _, s, _ in rows][:CITY_SHELF],
+                   route={"country": code, "q": home_name or name,
+                          "shelf": [{"id": s["st"]["id"]} if s["pick"] else s["st"] for _, s, _ in rows][:CITY_SHELF],
                           **({"lang": lang} if lang != "en" else {})},
                    stable=[[(fr, s["slug"], src) for fr, s, src in rows], sorted(alts.values())], hash_ld=False)
             pages += 1
