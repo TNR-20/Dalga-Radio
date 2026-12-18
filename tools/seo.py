@@ -304,6 +304,10 @@ T = {
         "city_title": (f'Radio Stations in {{city}}, {{country}} — Listen Live | {BRAND}', f'Radio Stations in {{city}} — Listen Live | {BRAND}', f'Radio in {{city}} | {BRAND}'),
         "city_desc": 'Listen to {top} and more radio from {city}, {country} live. Free in your browser, nothing to install.',
         "city_h2": 'Radio in {city}', "city_p": 'Live radio from {city}, {country}, the most listened first. Pick a station to listen.', "radio_by_city": 'By city',
+        "freq_title": (f'{{city}} Radio Frequencies, {{country}} — Listen Live | {BRAND}', f'{{city}} Radio Frequencies — Listen Live | {BRAND}', f'{{city}} Radio Frequencies | {BRAND}'),
+        "freq_desc": 'Radio frequencies in {city}, {country}: {top} and more, each from its source. Listen live, free in your browser.',
+        "freq_h2": 'Radio frequencies in {city}', "freq_p": 'Radio in {city}, {country}, up the dial ({n} stations). Pick a station to listen.',
+        "freq_note": "Each frequency is from the station's own site or an official list, linked beside it.", "freq_crumb": 'Frequencies',
         "home": "Home",
         "nf_title": f"Page not found | {SITE_NAME}",
         "nf_h2": "This page isn't here",
@@ -376,6 +380,10 @@ T = {
         "city_title": (f'{{city}} Radyoları — Canlı Radyo Dinle | {BRAND}', f'{{city}} Radyoları | {BRAND}'),
         "city_desc": '{top} ve diğer {city} radyoları canlı. Tarayıcında ücretsiz dinle, kurulum yok.',
         "city_h2": '{city} radyoları', "city_p": 'Canlı {city} radyoları, en çok dinlenenler başta. Dinlemek için bir istasyon seç.', "radio_by_city": 'Şehirlere göre',
+        "freq_title": (f'{{city}} Radyo Frekansları — Canlı Radyo Dinle | {BRAND}', f'{{city}} Radyo Frekansları | {BRAND}'),
+        "freq_desc": '{city} radyo frekansları: {top} ve diğerleri, her biri kaynağıyla. Tarayıcında ücretsiz canlı dinle.',
+        "freq_h2": '{city} radyo frekansları', "freq_p": '{city} radyoları, frekansa göre ({n} istasyon). Dinlemek için bir istasyon seç.',
+        "freq_note": 'Her frekans istasyonun kendi sitesinden ya da resmî bir listeden, kaynağı yanında.', "freq_crumb": 'Frekanslar',
         "home": "Ana sayfa",
         "nf_title": f"Sayfa bulunamadı | {SITE_NAME}",
         "nf_h2": "Bu sayfa burada değil",
@@ -2603,15 +2611,18 @@ _FACTS = {}
 
 
 def load_facts():
-    """{station key: {"frequency", "city", "source", "checked"}}: what a station's own site (or its country's frequency
-    register) says, checked by hand (data/station_facts.json). The key is a Radio Browser uuid, or a hand-picked
-    station's id. Nothing here is guessed: a station without a published frequency isn't in the file."""
+    """{station key: {"frequency", "city", "source", "checked", "also"?}}: what a station's own site (or its country's
+    frequency register) says, checked by hand (data/station_facts.json). The key is a Radio Browser uuid, or a
+    hand-picked station's id; "also" is the same station in other cities (TRT in İstanbul), each with its own city and
+    source. Nothing here is guessed: a station without a published frequency isn't in the file."""
     if not _FACTS and os.path.exists(FACTS_FILE):
         with open(FACTS_FILE, encoding="utf-8") as fh:
             data = json.load(fh)
         for key, f in data["stations"].items():
-            assert f.get("frequency") and f.get("source", "").startswith("https://"), f"station_facts.json: {key}"
-            assert re.fullmatch(r"\d{2,4}(\.\d{1,2})? (FM|AM)", f["frequency"]), f"station_facts.json: {key} {f['frequency']}"
+            for one in [f] + f.get("also", []):
+                assert one.get("frequency") and one.get("source", "").startswith("https://"), f"station_facts.json: {key}"
+                assert re.fullmatch(r"\d{2,4}(\.\d{1,2})? (FM|AM)", one["frequency"]), f"station_facts.json: {key} {one['frequency']}"
+            assert all(one.get("city") for one in f.get("also", [])), f"station_facts.json: {key} also needs a city"
         _FACTS.update(data["stations"])
     return _FACTS
 
@@ -3322,6 +3333,23 @@ CITY_DIR = {"tr": "sehir", "es": "ciudad", "pt": "cidade", "fr": "ville", "de": 
 CITY_SKIP = {"england", "scotland", "wales", "northernireland"}   # a whole nation, not a city
 
 
+# a city's frequencies (/radio/turkey/frequencies/istanbul/, /tr/radyo/turkiye/frekans/istanbul/): the stations whose
+# own site, owner's or country's register gives their frequency in a city with a page (data/station_facts.json, "city"
+# or "also"), by frequency, each with its source. Only for FREQ_MIN of them, and in the languages that have its words.
+FREQ_MIN = 8
+FREQ_DIR = {"tr": "frekans"}
+
+
+def freq_path(c, slug, lang):
+    return f"{country_path(c, lang)}{FREQ_DIR.get(lang, 'frequencies')}/{slug}/"
+
+
+def freq_number(frequency):
+    """"92.0 FM" -> its order on a frequencies page: FM up the dial, then AM."""
+    number, band = frequency.split()
+    return (band != "FM", float(number))
+
+
 def city_name(raw):
     """A directory city as a page names it: "Madrid, Comunidad de" and "Madrid" are Madrid, "Illes Balears [Islas
     Baleares]" is Illes Balears."""
@@ -3990,6 +4018,20 @@ def write(out, site, handpicked, limit=None):
                 city_of.setdefault(c["code"], []).append(slug)
     for code in city_of:
         city_of[code].sort(key=lambda slug: (-len(cities[(code, slug)][1]), slug))
+    # a city's frequencies: {(code, slug): [(frequency, station, source)]}, up the dial; one line a station
+    freqs = {}
+    for c in model:
+        if any(s["slug"] == FREQ_DIR.get(lang, "frequencies") for s in c["stations"] for lang in station_langs(c["code"])):
+            continue
+        for s in c["stations"]:
+            known = load_facts().get(s["st"]["id"] if s["pick"] else s["row"].get("stationuuid"))
+            for one in ([known] + known.get("also", [])) if known else []:
+                key = (c["code"], latin_slug(city_name(one.get("city"))))
+                if key in cities and all(o[1] is not s for o in freqs.get(key, [])):
+                    freqs.setdefault(key, []).append((one["frequency"], s, one["source"]))
+    freqs = {key: sorted(rows, key=lambda r: (freq_number(r[0]), r[1]["st"]["name"]))
+             for key, rows in freqs.items() if len(rows) >= FREQ_MIN}
+    freq_langs = lambda code, slug: [lang for lang in city_langs(code, cities[(code, slug)][0]) if "freq_h2" in T[lang]]  # noqa: E731
 
     # ---- homes
     homes = {lang: home_path(lang) for lang in T}
@@ -4140,11 +4182,17 @@ def write(out, site, handpicked, limit=None):
                     facts.append((L["f_city"], f'<a href="{esc(city_path(c, cs, lang))}">{esc(st["city"])}</a>'
                                   if (c["code"], cs) in cities and lang in city_langs(c["code"], cities[(c["code"], cs)][0])
                                   else esc(st["city"])))
-                if known:   # "92.0 FM, İstanbul · kralmuzik.com.tr": where it says so, linked
-                    where = known["city"] if known.get("city") else ""
-                    facts.append((L["f_freq"], esc(known["frequency"] + (L.get("comma", ", ") + where if where else ""))
-                                  + f' · <a href="{esc(known["source"])}" target="_blank" rel="noopener nofollow">'
-                                  f'{esc(urlsplit(known["source"]).netloc.removeprefix("www."))}</a>'))
+                if known:   # "92.0 FM, İstanbul · kralmuzik.com.tr": where it says so, linked; a city with a frequencies
+                    bands = []   # page links to it. TRT FM: Ankara's, then İstanbul's ("also")
+                    for one in [known] + known.get("also", []):
+                        where = one.get("city") or ""
+                        fk = (c["code"], latin_slug(city_name(where)))
+                        text = esc(one["frequency"] + (comma + where if where else ""))
+                        if where and fk in freqs and lang in freq_langs(*fk):
+                            text = f'<a href="{esc(freq_path(c, fk[1], lang))}">{text}</a>'
+                        bands.append(text + f' · <a href="{esc(one["source"])}" target="_blank" rel="noopener nofollow">'
+                                     f'{esc(urlsplit(one["source"]).netloc.removeprefix("www."))}</a>')
+                    facts.append((L["f_freq"], "<br>".join(bands)))
                 if tags:
                     href = lambda k: (cg_path(c, k, lang) if (c["code"], k) in cgs else genre_path(k, lang) if k in hubs  # noqa: E731
                                       else None)
@@ -4280,9 +4328,12 @@ def write(out, site, handpicked, limit=None):
                      (name, alts[lang])]
             more = [(cities[(code, sl)][0], city_path(c, sl, lang), "") for sl in city_of[code]
                     if sl != slug and lang in city_langs(code, cities[(code, sl)][0])]
+            has_freq = (code, slug) in freqs and lang in freq_langs(code, slug)
             inner = (crumbs(crumb) + f'\n<h2 id="aboutTitle">{esc(h1)}</h2>\n'
                      f'<p>{esc(L["city_p"].format(city=name, country=country, vivo=vivo))}</p>\n'
                      + link_list([(i["name"], href(i), "") for i in items], "links links-cols")
+                     + (f'\n<p><a class="about-more" href="{esc(freq_path(c, slug, lang))}">{esc(L["freq_h2"].format(city=name))} ›</a></p>'
+                        if has_freq else "")
                      + (f'\n<h3>{esc(L["radio_by_city"])}</h3>\n' + link_list(more, "links links-cols") if more else "")
                      + "\n" + lang_links(lang, alts))
             item_list = {"@context": "https://schema.org", "@type": "ItemList", "name": h1,
@@ -4299,7 +4350,45 @@ def write(out, site, handpicked, limit=None):
                    route={"country": code, "q": name,
                           "shelf": [shelf_item(i) for i in items[:CITY_SHELF]],
                           **({"lang": lang} if lang != "en" else {})},
-                   stable=[sorted(i["name"] for i in items), sorted(alts.values()), [m[1] for m in more]], hash_ld=False)
+                   stable=[sorted(i["name"] for i in items), sorted(alts.values()), [m[1] for m in more]]
+                   + ([freq_path(c, slug, lang)] if has_freq else []), hash_ld=False)
+            pages += 1
+
+    # ---- a city's frequencies, in English and the country's own languages that have its words
+    for (code, slug), rows in freqs.items():
+        c, name = by_code[code], cities[(code, slug)][0]
+        langs = freq_langs(code, slug)
+        alts = {lang: freq_path(c, slug, lang) for lang in langs}
+        for lang in langs:
+            L, of = country_lines(lang, c)
+            wide, comma = L.get("wide", False), L.get("comma", ", ")
+            country = c["name"][lang]
+            h1 = L["freq_h2"].format(city=name, country=country)
+            crumb = [(SITE_NAME, homes[lang]), (L["radio_by_country"], indexes[lang]), (country, country_path(c, lang)),
+                     (name, city_path(c, slug, lang)), (L["freq_crumb"], alts[lang])]
+            dial = lambda fr: fr.removesuffix(" FM")   # noqa: E731   "92.0", "783 AM"
+            lines = "".join(f'<li><b>{esc(dial(fr))}</b> <a href="{esc(station_path(c, s, lang))}">{esc(s["st"]["name"])}</a> '
+                            f'<small><a href="{esc(src)}" target="_blank" rel="noopener nofollow">'
+                            f'{esc(urlsplit(src).netloc.removeprefix("www."))}</a></small></li>' for fr, s, src in rows)
+            inner = (crumbs(crumb) + f'\n<h2 id="aboutTitle">{esc(h1)}</h2>\n'
+                     f'<p>{esc(L["freq_p"].format(city=name, country=country, n=len(rows)))}</p>\n'
+                     f'<ul class="sched">{lines}</ul>\n<p class="sched-note">{esc(L["freq_note"])}</p>\n'
+                     f'<p><a class="about-more" href="{esc(city_path(c, slug, lang))}">{esc(L["city_h2"].format(city=name, country=country, vivo=""))} ›</a></p>'
+                     + "\n" + lang_links(lang, alts))
+            known_first = sorted(rows, key=lambda r: (c["rank"].get(r[1]["row"].get("stationuuid"), 10 ** 6), r[1]["slug"]))   # most listened
+            pairs = [s["st"]["name"] if freq_in_name(fr, s["st"]["name"]) else f'{s["st"]["name"]} {dial(fr)}' for fr, s, _ in known_first]
+            item_list = {"@context": "https://schema.org", "@type": "ItemList", "name": h1,
+                         "numberOfItems": len(rows),
+                         "itemListElement": [{"@type": "ListItem", "position": n + 1, "name": f'{s["st"]["name"]} — {fr}',
+                                              "url": w.site + station_path(c, s, lang)} for n, (fr, s, _) in enumerate(rows)]}
+            w.page(alts[lang], lang=lang, title=fit(L["freq_title"], wide=wide, city=name, country=country),
+                   desc=longest([L["freq_desc"].format(top=comma.join(pairs[:k]), city=name, country=country)
+                                 for k in (4, 3, 2)], wide=wide),
+                   about_html=about(inner), alternates=alts if len(alts) > 1 else None, ld=[crumbs_ld(crumb, w.site), item_list],
+                   # the player opens on the city's stations, as its page does (app.js, snapToShelf), these first
+                   route={"country": code, "q": name, "shelf": [{"id": s["st"]["id"]} if s["pick"] else s["st"] for _, s, _ in rows][:CITY_SHELF],
+                          **({"lang": lang} if lang != "en" else {})},
+                   stable=[[(fr, s["slug"], src) for fr, s, src in rows], sorted(alts.values())], hash_ld=False)
             pages += 1
 
     # ---- a genre in one country, in English and the country's own languages

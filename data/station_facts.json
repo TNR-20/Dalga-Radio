@@ -1,5 +1,5 @@
 {
- "_comment": "Broadcast frequencies from each station's own site, its owner's, or its country's official register, checked by hand (tools/seo.py load_facts). key: Radio Browser uuid, or a hand-picked station's id. city: the city that frequency is for. A station without a published frequency isn't here: never guess one.",
+ "_comment": "Broadcast frequencies from each station's own site, its owner's, or its country's official register, checked by hand (tools/seo.py load_facts). key: Radio Browser uuid, or a hand-picked station's id. city: the city that frequency is for. also: the same station's frequency in other cities, each with its source (a city's frequencies page lists them). A station without a published frequency isn't here: never guess one.",
  "stations": {
   "radio-702": {
    "name": "702",
@@ -666,42 +666,90 @@
    "frequency": "100.3 FM",
    "city": "Ankara",
    "source": "https://radyo.trt.net.tr/frekanslar/ankara-cankaya",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "91.4 FM",
+     "city": "İstanbul",
+     "source": "https://radyo.trt.net.tr/frekanslar/istanbul-uskudar",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "trt-nagme": {
    "name": "TRT Nağme",
    "frequency": "102.8 FM",
    "city": "Ankara",
    "source": "https://radyo.trt.net.tr/frekanslar/ankara-cankaya",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "101.6 FM",
+     "city": "İstanbul",
+     "source": "https://radyo.trt.net.tr/frekanslar/istanbul-uskudar",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "trt-radyo-1": {
    "name": "TRT Radyo 1",
    "frequency": "93.3 FM",
    "city": "Ankara",
    "source": "https://radyo.trt.net.tr/frekanslar/ankara-cankaya",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "95.6 FM",
+     "city": "İstanbul",
+     "source": "https://radyo.trt.net.tr/frekanslar/istanbul-uskudar",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "trt-radyo-3": {
    "name": "TRT Radyo 3",
    "frequency": "91.2 FM",
    "city": "Ankara",
    "source": "https://radyo.trt.net.tr/frekanslar/ankara-cankaya",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "88.2 FM",
+     "city": "İstanbul",
+     "source": "https://radyo.trt.net.tr/frekanslar/istanbul-uskudar",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "trt-haber": {
    "name": "TRT Radyo Haber",
    "frequency": "95.0 FM",
    "city": "Ankara",
    "source": "https://radyo.trt.net.tr/frekanslar/ankara-cankaya",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "99.6 FM",
+     "city": "İstanbul",
+     "source": "https://radyo.trt.net.tr/frekanslar/istanbul-uskudar",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "trt-turku": {
    "name": "TRT Türkü",
    "frequency": "103.6 FM",
    "city": "Ankara",
    "source": "https://radyo.trt.net.tr/frekanslar/ankara-cankaya",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "103.4 FM",
+     "city": "İstanbul",
+     "source": "https://radyo.trt.net.tr/frekanslar/istanbul-uskudar",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "e94d2675-8292-4093-9a2e-443864cdd224": {
    "name": "UNIVERSAL: La estación de los clásicos",

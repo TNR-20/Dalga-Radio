@@ -418,6 +418,8 @@
 [data-skin="pixel"] .about .sched li { break-inside: avoid; padding: 2px 0; }
 [data-skin="pixel"] .about .sched b { display: inline-block; min-width: 3.2em; font: 600 13px/1.4 var(--f-tag); color: var(--ink-2); }
 [data-skin="pixel"] .about .sched-note { color: var(--ink-2); font-size: 13px; }
+[data-skin="pixel"] .about .sched small,
+[data-skin="pixel"] .about .sched small a { color: var(--ink-2); font-size: 12.5px; }   /* a frequency's source */
 /* "Is this your station?": the badge (tools/make_badges.py), a line, and the code to copy */
 [data-skin="pixel"] .about .own { display: grid; grid-template-columns: 88px 1fr; gap: 6px 16px; align-items: center; max-width: 74ch; }
 [data-skin="pixel"] .about .own img { image-rendering: pixelated; }
