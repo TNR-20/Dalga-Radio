@@ -1284,6 +1284,13 @@
    "source": "https://www.arcom.fr/radio-et-audio-numerique/radio-fm-dab/radios-detail/fip--paris-75000",
    "checked": "2026-12-18"
   },
+  "ba71845c-3ceb-4278-9bb7-7b2e3cc6bc41": {
+   "name": "Flaix FM",
+   "frequency": "105.7 FM",
+   "city": "Barcelona",
+   "source": "https://flaixfm.cat/frequencies",
+   "checked": "2026-12-18"
+  },
   "d7c8a23e-0489-4b4d-95e1-dd8d15c1db2b": {
    "name": "FLY 104",
    "frequency": "104.0 FM",
@@ -1911,12 +1918,27 @@
    "source": "https://eservices.traficom.fi/LicensesServices/Forms/BCLicenses.aspx?langid=en",
    "checked": "2026-12-18"
   },
+  "7fb5bc91-f718-456e-9c65-529440f1ffc8": {
+   "name": "LOS 40 URBAN",
+   "frequency": "94.7 FM",
+   "city": "Madrid",
+   "source": "https://los40.com/emisoras/",
+   "checked": "2026-12-18"
+  },
   "18ad8ae6-019d-4782-8faa-fb348d9fcae0": {
    "name": "LOS40",
    "frequency": "93.9 FM",
    "city": "Madrid",
    "source": "https://los40.com/emisoras/",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "97.1 FM",
+     "city": "Sevilla",
+     "source": "https://los40.com/emisoras/",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "83255f04-4467-4120-b951-65dc3bc942d7": {
    "name": "LOS40",
@@ -1925,12 +1947,27 @@
    "source": "https://los40.com.mx/emisoras/",
    "checked": "2026-12-17"
   },
+  "95adc04f-2a0d-4ae4-b3ce-572c8ace6513": {
+   "name": "LOS40 Chile",
+   "frequency": "101.7 FM",
+   "city": "Santiago",
+   "source": "https://los40.cl/frecuencias/",
+   "checked": "2026-12-18"
+  },
   "de39fc19-0636-4d05-acbb-2aba2c0d1f7a": {
    "name": "LOS40 Classic",
    "frequency": "88.9 FM",
    "city": "Madrid",
    "source": "https://los40.com/emisoras/",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "94.8 FM",
+     "city": "Sevilla",
+     "source": "https://los40.com/emisoras/",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "bb03737b-2116-42c3-ae23-81de72bbf729": {
    "name": "LOS40 Colombia",
@@ -4594,6 +4631,13 @@
      "checked": "2026-12-18"
     }
    ]
+  },
+  "50c08114-84d3-41ac-9f40-02b09e4913fe": {
+   "name": "ČRo Plus",
+   "frequency": "92.6 FM",
+   "city": "Praha",
+   "source": "https://portal.rozhlas.cz/vysilace",
+   "checked": "2026-12-18"
   },
   "446a3e3d-a2fb-453d-abbd-3369bde1c214": {
    "name": "ΕΡΑσπορ",
