@@ -33,7 +33,15 @@
    "frequency": "89.2 FM",
    "city": "İstanbul",
    "source": "https://www.alemfm.com/",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "105.3 FM",
+     "city": "Ankara",
+     "source": "https://www.alemfm.com/",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "d45dff01-bb08-4703-992d-a679a0ba0b05": {
    "name": "Antenne Bayern",
@@ -47,7 +55,15 @@
    "frequency": "98.4 FM",
    "city": "İstanbul",
    "source": "https://www.bestfm.com.tr/",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "98.3 FM",
+     "city": "Ankara",
+     "source": "https://www.bestfm.com.tr/",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "649bf9c2-9a73-45ef-b9a7-7be9bfa256dc": {
    "name": "Best FM Ljubljana",
@@ -152,28 +168,60 @@
    "frequency": "100.6 FM",
    "city": "İstanbul",
    "source": "https://karnaval.com/frekanslar",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "106.5 FM",
+     "city": "Ankara",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "joy-turk": {
    "name": "Joy Türk",
    "frequency": "89.0 FM",
    "city": "İstanbul",
    "source": "https://karnaval.com/frekanslar",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "106.0 FM",
+     "city": "Ankara",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "kafa-radyo": {
    "name": "Kafa Radyo",
    "frequency": "89.6 FM",
    "city": "İstanbul",
    "source": "https://kafaradyo.com/",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "87.5 FM",
+     "city": "Ankara",
+     "source": "https://kafaradyo.com/frekanslar",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "fc04c24b-1a01-4ec6-b7d3-64eba89e075f": {
    "name": "Kalp FM",
    "frequency": "89.4 FM",
    "city": "İstanbul",
    "source": "https://kalpfm.com/",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "91.6 FM",
+     "city": "Ankara",
+     "source": "https://kalpfm.com/frekanslar",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "0352d949-cfe9-4c89-8540-00069791b5d6": {
    "name": "Karadeniz FM",
@@ -200,14 +248,30 @@
    "frequency": "92.0 FM",
    "city": "İstanbul",
    "source": "https://www.kralmuzik.com.tr/frekanslar",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "102.4 FM",
+     "city": "Ankara",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "kral-pop": {
    "name": "Kral Pop",
    "frequency": "94.8 FM",
    "city": "İstanbul",
    "source": "https://www.kralmuzik.com.tr/frekanslar",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "101.8 FM",
+     "city": "Ankara",
+     "source": "https://www.kralmuzik.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "2d8f8886-b167-44a0-a3e3-39deacad13f5": {
    "name": "La Nueva Unica",
@@ -256,7 +320,15 @@
    "frequency": "97.2 FM",
    "city": "İstanbul",
    "source": "https://metrofm.com.tr/frekanslar",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "97.2 FM",
+     "city": "Ankara",
+     "source": "https://metrofm.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "948f53ca-9253-4383-8339-83aea217ec17": {
    "name": "MFM RADIO",
@@ -347,14 +419,30 @@
    "frequency": "100.0 FM",
    "city": "İstanbul",
    "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "100.0 FM",
+     "city": "Ankara",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerfm/",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "power-turk": {
    "name": "PowerTürk",
    "frequency": "99.8 FM",
    "city": "İstanbul",
    "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "106.9 FM",
+     "city": "Ankara",
+     "source": "https://www.powerapp.com.tr/frekanslar/powerturk/",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "130f37a8-bcba-4d2d-a39d-a1881df1f185": {
    "name": "Qmusic (België)",
@@ -513,7 +601,15 @@
    "frequency": "104.6 FM",
    "city": "İstanbul",
    "source": "https://www.radyo7.com/frekanslar.html",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "89.8 FM",
+     "city": "Ankara",
+     "source": "https://www.radyo7.com/frekanslar.html",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "radyo-eksen": {
    "name": "Radyo Eksen",
@@ -541,21 +637,45 @@
    "frequency": "107.0 FM",
    "city": "İstanbul",
    "source": "https://radyoseymen.com.tr/index.php/hakkimizda/",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "103.8 FM",
+     "city": "Ankara",
+     "source": "https://radyoseymen.com.tr/index.php/hakkimizda/",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "0e545fd4-cbd9-4836-81d2-e183bb02da79": {
    "name": "Radyo Sputnik",
    "frequency": "97.8 FM",
    "city": "İstanbul",
    "source": "https://anlatilaninotesi.com.tr/docs/rs_fm_radyo_frekans.html",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "96.2 FM",
+     "city": "Ankara",
+     "source": "https://anlatilaninotesi.com.tr/docs/rs_fm_radyo_frekans.html",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "7046d480-674a-415f-8736-395600b5c7fd": {
    "name": "Radyo Turkuvaz",
    "frequency": "93.6 FM",
    "city": "İstanbul",
    "source": "https://www.turkuvazradyolar.com/frekanslar",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "90.2 FM",
+     "city": "Ankara",
+     "source": "https://www.turkuvazradyolar.com/frekanslar",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "radyo-voyage": {
    "name": "Radyo Voyage",
@@ -610,14 +730,30 @@
    "frequency": "89.8 FM",
    "city": "İstanbul",
    "source": "https://www.showradyo.com.tr/frekanslar",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "88.8 FM",
+     "city": "Ankara",
+     "source": "https://www.showradyo.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "e9b3d3dd-1fe9-49e5-943c-407f39ad585c": {
    "name": "SlowTürk",
    "frequency": "95.4 FM",
    "city": "İstanbul",
    "source": "https://www.slowturk.com.tr/frekanslar",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "95.3 FM",
+     "city": "Ankara",
+     "source": "https://www.slowturk.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "studio-brussel": {
    "name": "Studio Brussel",
@@ -638,7 +774,15 @@
    "frequency": "90.8 FM",
    "city": "İstanbul",
    "source": "https://karnaval.com/frekanslar",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "90.8 FM",
+     "city": "Ankara",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "0c5a3d4f-ecd6-430e-bcf4-f51ff1b13d1c": {
    "name": "Talk Radio 702",
@@ -763,14 +907,30 @@
    "frequency": "105.2 FM",
    "city": "İstanbul",
    "source": "https://www.vavtv.com.tr/frekanslar",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "101.3 FM",
+     "city": "Ankara",
+     "source": "https://www.vavtv.com.tr/frekanslar",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "virgin-radio-tr": {
    "name": "Virgin Radio",
    "frequency": "106.2 FM",
    "city": "İstanbul",
    "source": "https://karnaval.com/frekanslar",
-   "checked": "2026-12-17"
+   "checked": "2026-12-17",
+   "also": [
+    {
+     "frequency": "94.8 FM",
+     "city": "Ankara",
+     "source": "https://karnaval.com/frekanslar",
+     "checked": "2026-12-18"
+    }
+   ]
   },
   "7ce50274-160a-43b6-a023-782897576f9e": {
    "name": "VOV Giao thông Hà Nội",
