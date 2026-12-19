@@ -3304,8 +3304,9 @@ def place_of(st, c, lang):
         city = re.sub(r"\s*\(([^)]*)\)", r", \1", city).strip(" ,")   # "São Paulo (SP)": "São Paulo, SP"
     country = c["name"][lang]
     comma = T[lang].get("comma", ", ")
-    for name in c["name"].values():   # "Nairobi, Kenya": the country comes after it anyway
-        city = re.sub(rf"\s*[,/(–-]\s*{re.escape(name)}\)?$", "", city, flags=re.I)
+    for name in c["name"].values():   # "Nairobi, Kenya", "Lima - Peru": the country comes after it anyway
+        # (a hyphen only with a space before it: "Île-de-France" is a region, not "Île-de" in France)
+        city = re.sub(rf"(?:\s*[,/(–]|\s+-)\s*{re.escape(name)}\)?$", "", city, flags=re.I)
     if not city or norm_name(city) in {norm_name(name) for name in c["name"].values()}:   # "Hong Kong" on /zh/: 香港
         return country
     return T[lang].get("place", "{city}{comma}{country}").format(city=city, comma=comma, country=country)  # ja: 日本・Tokyo

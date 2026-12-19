@@ -1,6 +1,7 @@
 # Search pages lost before builds kept them: the addresses Google Search Console listed as "Not found (404)" or
 # "Excluded by 'noindex' tag" on 2026-12-10, and those it listed on 2026-12-12, 2026-12-16 and 2026-12-17 that weren't here yet (station pages
-# that had dropped out of their country's top 20). tools/seo.py reads this on every build (previous_pages): an
+# that had dropped out of their country's top 20), plus the ones its Performance report still showed in results on 2026-12-19
+# while they answered 404. tools/seo.py reads this on every build (previous_pages): an
 # address no build has made or redirected yet gets its station's page back at the same address if the station is
 # still on air, else a redirect to its country. Add any address Search Console reports as lost later.
 /radio/romania/tequila-romania-radio-manele-romania/
@@ -200,3 +201,53 @@
 /radio/zambia/smooth-90-1fm/
 /radio/turkey/radyo-ilahi/
 /tr/radyo/turkiye/radyo-ilahi/
+/radio/albania/radio-klina/
+/radio/albania/radio-tradita/
+/radio/angola/radio-new-band/
+/radio/angola/zango-fm-98-1/
+/radio/austria/nostalgie-at/
+/radio/austria/oe24/
+/radio/austria/welle-1-salzburg/
+/radio/belgium/afrikana-radio-live-african/
+/radio/bosnia-and-herzegovina/radio-kameleon/
+/radio/bosnia-and-herzegovina/radio-rujnica-zavidovici/
+/radio/bulgaria/viva-rock/
+/radio/canada/630-ched/
+/radio/chile/radiomix/
+/radio/colombia/la-mega-bogota-90-9-fm/
+/radio/costa-rica/estereo-vision-98-3-fm/
+/radio/cyprus/cybc-1/
+/radio/ecuador/radio-canela-guayas-90-5-fm/
+/radio/estonia/elmari-tantsuohtu/
+/radio/honduras/otoro-radio/
+/radio/honduras/super-clasica-2/
+/radio/hong-kong/station-53e9eab3/
+/radio/india/radio-retro-bollywood/
+/radio/jamaica/sleek-radio-93fm/
+/radio/jamaica/zinc-fm/
+/radio/lithuania/radio-znad-wilii/
+/radio/malaysia/radio-klasik-klasik-nasional/
+/radio/nigeria/agidigbo-88-7-fm/
+/radio/paraguay/fm-rio-105-1/
+/radio/portugal/rds-romantica/
+/radio/reunion/radio-freedom-fm/
+/radio/south-africa/ukhozi-fm/
+/radio/south-africa/umhlobo-wenene-fm/
+/radio/south-korea/mbc-fm-for-you/
+/radio/sweden/dansbandskanalen-se/
+/radio/sweden/sveriges-radio-p4-halland/
+/radio/syria/damascus-radio/
+/radio/u-s-outlying-islands/iheart-70s-radio/
+/radio/u-s-outlying-islands/iheart-80s-radio/
+/radio/united-arab-emirates/tinder-radio-bollywood/
+/radio/uruguay/causes-fm-89-1/
+/radio/uruguay/radio-activa-florida-101-1/
+/radio/venezuela/cdr-98-7-fm/
+/radio/venezuela/dj-shaggy-venezuela/
+/radio/venezuela/esplendida-91-9-fm/
+/radio/venezuela/exitos-90-5-fm-puerto-ordaz/
+/radio/venezuela/nuclear-radio-venezuela/
+/radio/venezuela/oasis-104-3fm/
+/radio/venezuela/pentagrama-107-3fm/
+/radio/venezuela/salinas-91-3fm-la-voz-de-araya/
+/tr/radyo/turkiye/halkin-sesi-radyo/

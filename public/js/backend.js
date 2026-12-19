@@ -422,6 +422,7 @@ const LAPSED = [
   'radiobizi.com',
   'radioboursiquotfm.com',
   'radiodialoguecitoyens.com',
+  'radiogauchafm.com',
   'radiogigantebolivia.com.bo',
   'radiohimalaya.com',
   'radiojehona.al',
@@ -437,7 +438,7 @@ const LAPSED = [
   'tinder.radio',
   'trn.lk',
   'vibras.com.py',
-  'zefir-fm.by',
+  'zefir-fm.by'
 ];
 export const siteOk = u => { try { const h = new URL(u).hostname.toLowerCase(); return /^[a-z0-9-]+(\.[a-z0-9-]+)*\.(xn--[a-z0-9-]+|[a-z]{2,})$/.test(h)
   && !LAPSED.some(l => h === l || h.endsWith('.' + l)); } catch { return false; } };

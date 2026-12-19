@@ -2,8 +2,8 @@
 # or someone else's site. Radio Browser still lists them as the station's homepage. One host a line (its subdomains go
 # too), then what it showed when checked. server.py drops them from every station the build writes (station pages, the
 # app's lists), and public/js/backend.js keeps the same list for what the player gets from Radio Browser itself (tools/seo.py checks they match).
-# Found by fetching every station page's homepage on 2026-12-18, and again for the ones that didn't answer on
-# 2026-12-19. Sites still the broadcaster's own but with casino spam injected (bbs.bt, timveni.org.mw,
+# Found by fetching every station page's homepage on 2026-12-18, and again on 2026-12-19 for the ones that didn't
+# answer and the ones with a few gambling words. Sites still the broadcaster's own but with casino spam injected (bbs.bt, timveni.org.mw,
 # radiosargam.com.fj, radioalfayda.net) stay linked.
 angelfmonlinegh.com     # 2026-12-18: "Situs Panduan Tips & Trik Judi Online" (online gambling guide)
 antinearadio.com        # 2026-12-18: "Vavada casino"
@@ -18,6 +18,7 @@ radiohimalaya.com       # 2026-12-18: redirects to datarefugestories.org (unrela
 rockandpopmdp.com.ar    # 2026-12-18: redirects to hotyogakerry.ie (unrelated)
 zefir-fm.by             # 2026-12-18: redirects to expireddomains.com, "spinsamurai.team" (casino name)
 rtl.re                  # 2026-12-19: RTL Réunion's; redirects to a web developer's portfolio (ethsam.fr)
+radiogauchafm.com       # 2026-12-19: Rádio Gaúcha's old address; now a betting site ("166 bet")
 # 2026-12-19: the domain no longer exists (NXDOMAIN at Cloudflare's and Google's DNS), free for anyone to buy
 360africahitz.com
 9paradio.com
