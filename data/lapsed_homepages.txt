@@ -2,8 +2,9 @@
 # or someone else's site. Radio Browser still lists them as the station's homepage. One host a line (its subdomains go
 # too), then what it showed when checked. server.py drops them from every station the build writes (station pages, the
 # app's lists), and public/js/backend.js keeps the same list for what the player gets from Radio Browser itself (tools/seo.py checks they match).
-# Found by fetching every station page's homepage on 2026-12-18; Bhutan's bbs.bt has casino spam injected but is still
-# the broadcaster's own domain, so it stays linked.
+# Found by fetching every station page's homepage on 2026-12-18, and again for the ones that didn't answer on
+# 2026-12-19. Sites still the broadcaster's own but with casino spam injected (bbs.bt, timveni.org.mw,
+# radiosargam.com.fj, radioalfayda.net) stay linked.
 angelfmonlinegh.com     # 2026-12-18: "Situs Panduan Tips & Trik Judi Online" (online gambling guide)
 antinearadio.com        # 2026-12-18: "Vavada casino"
 damarturkfm.com         # 2026-12-18: redirects to intoto.earth, "BECEKWIN" (online gambling)
@@ -16,3 +17,43 @@ radiobhumi.fm           # 2026-12-18: redirects to jitaaceapk.com, a betting app
 radiohimalaya.com       # 2026-12-18: redirects to datarefugestories.org (unrelated)
 rockandpopmdp.com.ar    # 2026-12-18: redirects to hotyogakerry.ie (unrelated)
 zefir-fm.by             # 2026-12-18: redirects to expireddomains.com, "spinsamurai.team" (casino name)
+rtl.re                  # 2026-12-19: RTL Réunion's; redirects to a web developer's portfolio (ethsam.fr)
+# 2026-12-19: the domain no longer exists (NXDOMAIN at Cloudflare's and Google's DNS), free for anyone to buy
+360africahitz.com
+9paradio.com
+aloula.sa
+bamtaarefm.com
+bitrecord.one
+chinaghana.com
+deephouseradio.co
+dramaradio.hr
+emisora.info
+escuelagraciayverdad.com
+fresh1059fm.com
+infinityradiohn.com
+kalaifm.in
+kuula-raadiojaama.online
+llanerosporvenezuela.com
+mysoulfmlive.com
+newstalk93fm.net
+originalradio.org
+paradise.cw
+play.jo
+radio-rapar.sr
+radioadorationmatinale.ci
+radiobienetre.com
+radiobizi.com
+radioboursiquotfm.com
+radiodialoguecitoyens.com
+radiogigantebolivia.com.bo
+radiojehona.al
+radionouraleman.com
+radiopikan.fr
+radioretrobollywood.com
+radiorosak.com
+rce.cv
+rsa.cv
+smsradio.co.za
+tinder.radio
+trn.lk
+vibras.com.py

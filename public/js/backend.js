@@ -382,24 +382,65 @@ function stationName(raw) {
   return trimJunk(name.replace(QUALITY_TAIL, '')) || String(raw || '').trim();
 }
 
-// Station sites whose domain lapsed and now leads to a casino, a betting app or a parked page: no link to them.
+// Station sites whose domain lapsed (now a casino, a betting app, a parked page, someone else's site, or gone):
+// no link to them, nor to an address whose host isn't a domain name ("https://https//…", "vintageradio,ch").
 // The same list as data/lapsed_homepages.txt (server.py drops them from the build; tools/seo.py checks the two match),
 // for what the player gets from Radio Browser itself and keeps (search, favourites).
 const LAPSED = [
+  '360africahitz.com',
+  '9paradio.com',
+  'aloula.sa',
   'angelfmonlinegh.com',
   'antinearadio.com',
+  'bamtaarefm.com',
+  'bitrecord.one',
+  'chinaghana.com',
   'damarturkfm.com',
+  'deephouseradio.co',
+  'dramaradio.hr',
   'drdicksdubshack.com',
+  'emisora.info',
+  'escuelagraciayverdad.com',
   'fm101.cn',
+  'fresh1059fm.com',
+  'infinityradiohn.com',
+  'kalaifm.in',
+  'kuula-raadiojaama.online',
+  'llanerosporvenezuela.com',
+  'mysoulfmlive.com',
+  'newstalk93fm.net',
+  'originalradio.org',
   'p247mix.no',
+  'paradise.cw',
   'peoplesradio.fm',
   'plainrock127.xyz',
+  'play.jo',
+  'radio-rapar.sr',
+  'radioadorationmatinale.ci',
   'radiobhumi.fm',
+  'radiobienetre.com',
+  'radiobizi.com',
+  'radioboursiquotfm.com',
+  'radiodialoguecitoyens.com',
+  'radiogigantebolivia.com.bo',
   'radiohimalaya.com',
+  'radiojehona.al',
+  'radionouraleman.com',
+  'radiopikan.fr',
+  'radioretrobollywood.com',
+  'radiorosak.com',
+  'rce.cv',
   'rockandpopmdp.com.ar',
+  'rsa.cv',
+  'rtl.re',
+  'smsradio.co.za',
+  'tinder.radio',
+  'trn.lk',
+  'vibras.com.py',
   'zefir-fm.by',
 ];
-export const siteOk = u => { try { const h = new URL(u).hostname.toLowerCase(); return !LAPSED.some(l => h === l || h.endsWith('.' + l)); } catch { return false; } };
+export const siteOk = u => { try { const h = new URL(u).hostname.toLowerCase(); return /^[a-z0-9-]+(\.[a-z0-9-]+)*\.(xn--[a-z0-9-]+|[a-z]{2,})$/.test(h)
+  && !LAPSED.some(l => h === l || h.endsWith('.' + l)); } catch { return false; } };
 
 const UNPLAYABLE = new Set(['WMA', 'ASF', 'WMV', 'RTMP']);
 

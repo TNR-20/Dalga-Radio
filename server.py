@@ -641,9 +641,15 @@ LAPSED_HOSTS = lapsed_hosts()
 
 
 def homepage(url):
-    """A station's own site (or logo) as Radio Browser has it, or "" when its domain is one of LAPSED_HOSTS."""
+    """A station's own site (or logo) as Radio Browser has it, or "" when its domain is one of LAPSED_HOSTS or its host
+    isn't a domain name ("https://https//…", "http://vintageradio,ch/"). public/js/backend.js siteOk is the same."""
     url = (url or "").strip()
-    host = (urlsplit(url).hostname or "").lower()
+    try:
+        host = (urlsplit(url).hostname or "").lower()
+    except ValueError:
+        return ""
+    if not re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)*\.(xn--[a-z0-9-]+|[a-z]{2,})", host):
+        return ""
     return "" if any(host == h or host.endswith("." + h) for h in LAPSED_HOSTS) else url
 
 
