@@ -1096,6 +1096,13 @@
    "source": "https://www.cbc.ca/news/canada/british-columbia/programs/theearlyedition/cbc-vancouver-the-early-edition-1.3351431",
    "checked": "2026-12-17"
   },
+  "52994d67-31ea-448f-b6bc-7eaeb6a3504b": {
+   "name": "CBN São Paulo",
+   "frequency": "90.5 FM",
+   "city": "São Paulo",
+   "source": "https://cbn.globo.com/grade-de-programacao/",
+   "checked": "2026-12-20"
+  },
   "3043d560-4358-4583-9e29-9fce6777a09c": {
    "name": "CBS 음악 FM",
    "frequency": "93.9 FM",
@@ -3625,6 +3632,13 @@
    "source": "https://www.lamega.com.co/medellin",
    "checked": "2026-12-18"
   },
+  "843c3854-95be-43f3-a7a0-9c3d99d99326": {
+   "name": "la mega Bogotá 90.9 fm",
+   "frequency": "90.9 FM",
+   "city": "Bogotá",
+   "source": "https://www.lamega.com.co/",
+   "checked": "2026-12-20"
+  },
   "2d8f8886-b167-44a0-a3e3-39deacad13f5": {
    "name": "La Nueva Unica",
    "frequency": "94.5 FM",
@@ -4109,6 +4123,45 @@
    "city": "Tanger",
    "source": "https://www.medi1.com/fr/frequences",
    "checked": "2026-12-17"
+  },
+  "5fbd494e-5350-4c9f-b6c9-4fbfc18dfc2d": {
+   "name": "N-Joy BG",
+   "frequency": "106.9 FM",
+   "city": "Sofia",
+   "source": "https://www.cem.bg/linear_reg.php?lang=bg&cat=2&filter=1&filterName=N-JOY",
+   "checked": "2026-12-20",
+   "also": [
+    {
+     "frequency": "102.0 FM",
+     "city": "Plovdiv",
+     "source": "https://www.cem.bg/linear_reg.php?lang=bg&cat=2&filter=1&filterName=N-JOY",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "90.6 FM",
+     "city": "Varna",
+     "source": "https://www.cem.bg/linear_reg.php?lang=bg&cat=2&filter=1&filterName=N-JOY",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "101.8 FM",
+     "city": "Burgas",
+     "source": "https://www.cem.bg/linear_reg.php?lang=bg&cat=2&filter=1&filterName=N-JOY",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "101.6 FM",
+     "city": "Ruse",
+     "source": "https://www.cem.bg/linear_reg.php?lang=bg&cat=2&filter=1&filterName=N-JOY",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "106.2 FM",
+     "city": "Stara Zagora",
+     "source": "https://www.cem.bg/linear_reg.php?lang=bg&cat=2&filter=1&filterName=N-JOY",
+     "checked": "2026-12-20"
+    }
+   ]
   },
   "7567690a-2467-482b-8f72-4029c92df4ec": {
    "name": "Naija FM 102.7 Lagos",
@@ -4867,6 +4920,27 @@
    "source": "https://www.arabella.at/at/service/radio-arabella-h%C3%B6ren/",
    "checked": "2026-12-18"
   },
+  "ba2c3174-2c85-45c4-8c67-bbe22720f496": {
+   "name": "Radio BBN",
+   "frequency": "1000 AM",
+   "city": "Santiago",
+   "source": "https://bbn1.bbnradio.org/spanish/santiago-chile-1000-am/",
+   "checked": "2026-12-20",
+   "also": [
+    {
+     "frequency": "107.1 FM",
+     "city": "Rancagua",
+     "source": "https://bbn1.bbnradio.org/spanish/santiago-chile-1000-am/",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "1100 AM",
+     "city": "Valparaíso",
+     "source": "https://bbn1.bbnradio.org/spanish/vina-del-mar-chile-1100-am/",
+     "checked": "2026-12-20"
+    }
+   ]
+  },
   "radio-beethoven": {
    "name": "Radio Beethoven",
    "frequency": "97.7 FM",
@@ -5168,6 +5242,123 @@
     }
    ]
   },
+  "8bc8f710-0d16-4df5-8878-cfaedee7d4c5": {
+   "name": "RADIO COOPERATIVA",
+   "frequency": "93.3 FM",
+   "city": "Santiago",
+   "source": "https://www.cooperativa.cl/radiocooperativa/red-nacional/2012-07-20/162649.html",
+   "checked": "2026-12-20",
+   "also": [
+    {
+     "frequency": "88.1 FM",
+     "city": "Valparaíso",
+     "source": "https://www.cooperativa.cl/radiocooperativa/red-nacional/2012-07-20/162649.html",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "680 AM",
+     "city": "Concepción",
+     "source": "https://www.cooperativa.cl/radiocooperativa/red-nacional/2012-07-20/162649.html",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "103.1 FM",
+     "city": "Arica",
+     "source": "https://www.cooperativa.cl/radiocooperativa/red-nacional/2012-07-20/162649.html",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "Iquique",
+     "source": "https://www.cooperativa.cl/radiocooperativa/red-nacional/2012-07-20/162649.html",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "102.5 FM",
+     "city": "Calama",
+     "source": "https://www.cooperativa.cl/radiocooperativa/red-nacional/2012-07-20/162649.html",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "91.1 FM",
+     "city": "Antofagasta",
+     "source": "https://www.cooperativa.cl/radiocooperativa/red-nacional/2012-07-20/162649.html",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "93.3 FM",
+     "city": "Copiapó",
+     "source": "https://www.cooperativa.cl/radiocooperativa/red-nacional/2012-07-20/162649.html",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "106.7 FM",
+     "city": "La Serena",
+     "source": "https://www.cooperativa.cl/radiocooperativa/red-nacional/2012-07-20/162649.html",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "90.5 FM",
+     "city": "Rancagua",
+     "source": "https://www.cooperativa.cl/radiocooperativa/red-nacional/2012-07-20/162649.html",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "101.1 FM",
+     "city": "Curicó",
+     "source": "https://www.cooperativa.cl/radiocooperativa/red-nacional/2012-07-20/162649.html",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "94.9 FM",
+     "city": "Talca",
+     "source": "https://www.cooperativa.cl/radiocooperativa/red-nacional/2012-07-20/162649.html",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "98.1 FM",
+     "city": "Chillán",
+     "source": "https://www.cooperativa.cl/radiocooperativa/red-nacional/2012-07-20/162649.html",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "103.1 FM",
+     "city": "Temuco",
+     "source": "https://www.cooperativa.cl/radiocooperativa/red-nacional/2012-07-20/162649.html",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "102.9 FM",
+     "city": "Osorno",
+     "source": "https://www.cooperativa.cl/radiocooperativa/red-nacional/2012-07-20/162649.html",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "90.9 FM",
+     "city": "Valdivia",
+     "source": "https://www.cooperativa.cl/radiocooperativa/red-nacional/2012-07-20/162649.html",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "105.3 FM",
+     "city": "Puerto Montt",
+     "source": "https://www.cooperativa.cl/radiocooperativa/red-nacional/2012-07-20/162649.html",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "105.5 FM",
+     "city": "Coyhaique",
+     "source": "https://www.cooperativa.cl/radiocooperativa/red-nacional/2012-07-20/162649.html",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "104.3 FM",
+     "city": "Punta Arenas",
+     "source": "https://www.cooperativa.cl/radiocooperativa/red-nacional/2012-07-20/162649.html",
+     "checked": "2026-12-20"
+    }
+   ]
+  },
   "05651513-e7a1-4ddc-a50d-4cfc6e06d311": {
    "name": "Radio Deejay",
    "frequency": "99.7 FM",
@@ -5256,6 +5447,13 @@
      "checked": "2026-12-18"
     }
    ]
+  },
+  "cf49f127-eaf1-41b4-a56c-8323be81e051": {
+   "name": "Radio Festival",
+   "frequency": "93.7 FM",
+   "city": "Viña del Mar",
+   "source": "https://www.radiofestival.cl/area-comercial/",
+   "checked": "2026-12-20"
   },
   "9bb0d97d-5dc8-4181-a1f0-d938f91a4e51": {
    "name": "Radio Fides Cochabamba",
@@ -5388,6 +5586,13 @@
      "checked": "2026-12-18"
     }
    ]
+  },
+  "133abe4f-85e5-4a3c-9752-d46efd03cad4": {
+   "name": "Radio La Otra - 91.3 FM",
+   "frequency": "91.3 FM",
+   "city": "Quito",
+   "source": "https://web.laotrafm.com/wp-content/uploads/2024/03/CODIGO-DE-ETICA-LA-OTRA-FM-Quito-firmado.pdf",
+   "checked": "2026-12-20"
   },
   "eec68cdb-9fde-4a44-81d1-4e752f05fdf5": {
    "name": "Radio Liban",
@@ -7044,6 +7249,33 @@
    "city": "Praha",
    "source": "https://rockovyradio.cz/jak-poslouchat-radio",
    "checked": "2026-12-18"
+  },
+  "a1a21a7a-edbe-4c8f-bb65-c3f60199835d": {
+   "name": "Rock&Pop Chile",
+   "frequency": "94.1 FM",
+   "city": "Santiago",
+   "source": "https://www.rockandpop.cl/frecuencias/",
+   "checked": "2026-12-20",
+   "also": [
+    {
+     "frequency": "93.1 FM",
+     "city": "Concepción",
+     "source": "https://www.rockandpop.cl/frecuencias/",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "93.9 FM",
+     "city": "Iquique",
+     "source": "https://www.rockandpop.cl/frecuencias/",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "96.3 FM",
+     "city": "La Serena",
+     "source": "https://www.rockandpop.cl/frecuencias/",
+     "checked": "2026-12-20"
+    }
+   ]
   },
   "6d58066b-6825-4a18-8727-2a45d07d4138": {
    "name": "RockFM",
