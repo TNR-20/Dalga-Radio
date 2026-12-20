@@ -2680,6 +2680,51 @@
    "source": "https://jak101fm.com/",
    "checked": "2026-12-18"
   },
+  "20043556-4ff4-45e4-be60-34854ee570a2": {
+   "name": "Jambo FM",
+   "frequency": "92.7 FM",
+   "city": "Shinyanga",
+   "source": "https://www.jambofm.co.tz/",
+   "checked": "2026-12-20",
+   "also": [
+    {
+     "frequency": "106.9 FM",
+     "city": "Mwanza",
+     "source": "https://www.jambofm.co.tz/",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "100.5 FM",
+     "city": "Dodoma",
+     "source": "https://www.jambofm.co.tz/",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "99.7 FM",
+     "city": "Tabora",
+     "source": "https://www.jambofm.co.tz/",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "100.1 FM",
+     "city": "Singida",
+     "source": "https://www.jambofm.co.tz/",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "96.1 FM",
+     "city": "Kigoma",
+     "source": "https://www.jambofm.co.tz/",
+     "checked": "2026-12-20"
+    },
+    {
+     "frequency": "106.9 FM",
+     "city": "Geita",
+     "source": "https://www.jambofm.co.tz/",
+     "checked": "2026-12-20"
+    }
+   ]
+  },
   "javeriana-estereo": {
    "name": "Javeriana Estéreo",
    "frequency": "91.9 FM",
@@ -5565,6 +5610,13 @@
     }
    ]
   },
+  "33f25513-5120-4a20-9f1c-dbaa26e0b9cc": {
+   "name": "Radio Kameleon",
+   "frequency": "102.7 FM",
+   "city": "Tuzla",
+   "source": "https://radiokameleon.ba/",
+   "checked": "2026-12-20"
+  },
   "9da085e5-e818-4f67-a35b-5adcac125ede": {
    "name": "Radio Karolina",
    "frequency": "106.3 FM",
@@ -6024,6 +6076,13 @@
      "checked": "2026-12-19"
     }
    ]
+  },
+  "10d89502-8cb5-4d7e-9dd7-502a2b4b8b93": {
+   "name": "Radio Planeta",
+   "frequency": "107.7 FM",
+   "city": "Lima",
+   "source": "https://crpradios.pe/cobertura/",
+   "checked": "2026-12-20"
   },
   "d6a5c066-62c8-4f88-bd72-2b9b03330f2a": {
    "name": "Radio Plus",
@@ -7546,6 +7605,13 @@
    "source": "https://www.radiokairosangola.ao/kairosapp/about.html",
    "checked": "2026-12-18"
   },
+  "fe2450f5-206d-40ea-8865-23d3af389e2d": {
+   "name": "Rádio Maranata",
+   "frequency": "91.9 FM",
+   "city": "Lubango",
+   "source": "https://radiomaranatahuila.com/",
+   "checked": "2026-12-20"
+  },
   "0a808a43-8a6b-4342-8cae-662714f7bcab": {
    "name": "Rádio Marginal",
    "frequency": "104.1 FM",
@@ -7858,6 +7924,13 @@
    "city": "Cape Town",
    "source": "https://www.icasa.org.za/uploads/files/Smile-FM-Broadcasting-Compliance-Annual-Report-2023-2024.pdf",
    "checked": "2026-12-18"
+  },
+  "b93c0711-31d0-4aae-8580-2620c7813c59": {
+   "name": "Spice FM",
+   "frequency": "96.4 FM",
+   "city": "Dhaka",
+   "source": "https://spicefmbd.com/",
+   "checked": "2026-12-20"
   },
   "4058de5d-22f5-47e6-8dd7-3e4447e3c61a": {
    "name": "Sport 890",
@@ -8978,6 +9051,13 @@
    "city": "Accra",
    "source": "https://nca.org.gh/wp-content/uploads/2026/08/Q2-2026-FM-DATA-1.pdf",
    "checked": "2026-12-18"
+  },
+  "aeb8bc72-b103-46c5-b9dd-4ebbb96af3fb": {
+   "name": "Yurd FM",
+   "frequency": "90.7 FM",
+   "city": "Bakı",
+   "source": "https://www.yurdfm.az/about.html",
+   "checked": "2026-12-20"
   },
   "a19e42a1-1ac3-40ff-b3db-115febf93d73": {
    "name": "ZAMCOM 100.1 FM",
