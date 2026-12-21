@@ -3950,7 +3950,7 @@ def publish_cards(out, site, cards, version):
             uploaded = [line.strip(" ✨") for line in said.splitlines() if "Uploaded" in line]
             print(f"Cards: uploaded to {CARDS_SITE} with {tool}" + (f" ({uploaded[-1][:120]})" if uploaded else ""))
             return
-        if attempt == 1 and re.search(r"Project not found|8000007", said):   # the first build: make the project
+        if attempt == 1 and re.search(r"Project not found|8000007|project \S+ does not exist", said):   # make the project
             made = subprocess.run(wrangler + ["project", "create", CARDS_PROJECT, "--production-branch=main"],
                                   capture_output=True, timeout=300, cwd=folder, env=env)
             print(f"Cards: made the Pages project {CARDS_PROJECT}" if made.returncode == 0 else
