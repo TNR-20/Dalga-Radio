@@ -117,8 +117,15 @@ SMALL_COUNTRY = 3        # a country with this many station pages or fewer has c
                          # other languages' addresses answer 404 by design (gone_pages leaves them out: a redirect
                          # each would take ~1,000 of the 2,000 lines _redirects allows)
 OG_IMAGE = "og-image.png"   # the share picture of the pages without a card of their own (home, all countries, ...)
-CARD_DIR = os.path.join(ROOT, "card")   # the share cards of country and station pages (card/draw.js, drawn on request
-                                        # by functions/og/[[path]].js from the <meta name="dalga:card"> written here)
+CARD_DIR = os.path.join(ROOT, "card")   # the share cards of country and station pages (card/draw.js), drawn by the build
+                                        # (card/batch.js, publish_cards) and served from a site of their own:
+CARDS_SITE = "https://cards.dalgaradio.com"   # the Cloudflare Pages project CARDS_PROJECT, which each build of main
+CARDS_PROJECT = "dalga-cards"                 # uploads them to (drawing them on request took more CPU than the free
+                                              # plan's 10 ms a request: 1,000+ cut off a day, 2026-12-20)
+CARDS_MAX = 19000   # cards one upload takes (a Pages deploy takes 20,000 files)
+CARD_FILE = re.compile(r"[a-z0-9-]+(/[a-z0-9-]+){0,5}\.png")   # a card's file on that site: radio/turkey/kral-fm.png
+WRANGLERS = (((22, 19), "4"), ((22, 12), "4.172.1"), ((22, 0), "4.158.0"), ((20, 3), "4.86.0"), ((20, 0), "4.76.0"),
+             ((18, 0), "4.48.0"))   # Cloudflare's tool that uploads them (npx fetches it): the newest the build's Node runs
 CARD_LANGS = {"en", "tr", "es", "pt", "sv", "fr", "de", "it", "nl", "ru", "uk", "pl", "id", "vi", "az"}   # pages whose
 # words the cards' pixel fonts can write (Latin and Cyrillic); the others show their English page's card
 LOGO = ("apple-touch-icon.png", 180)   # the little radio: the Organization's logo in the home page's structured data
@@ -3835,11 +3842,122 @@ def card_version():
     return digest.hexdigest()[:8]
 
 
-def card_for(site, path, name, sub, place, letters, version):
-    """A page's share card: what it says, and its address (/og/<page>.png?v=<hash of all that>)."""
+def card_for(base, path, name, sub, place, letters, version, general):
+    """A page's share card: what it says, its file on the cards' site (radio/turkey/kral-fm.png for
+    /radio/turkey/kral-fm/) and its address there, <base>/<file>?v=<hash of all that>, so a changed card gets a new
+    one. Without `base` (the cards aren't published: publish_cards) the address is the `general` picture's."""
     card = {"name": card_text(name, letters), "sub": card_text(sub, letters), "place": place}
     v = hashlib.sha256((version + json.dumps(card, ensure_ascii=False, sort_keys=True)).encode()).hexdigest()[:10]
-    return {**card, "url": f"{site}/og{path.rstrip('/')}.png?v={v}", "own": True}
+    file = path.strip("/") + ".png"
+    drawn = bool(base) and bool(CARD_FILE.fullmatch(file))
+    return {**card, "file": file, "url": f"{base}/{file}?v={v}" if drawn else general, "drawn": drawn, "own": True}
+
+
+def cards_base():
+    """Where the cards are, or None when this build doesn't publish them: they need Node to draw them and
+    Cloudflare's token to upload them (CLOUDFLARE_API_TOKEN; the README's "Share cards" says how to set it up)."""
+    if not os.environ.get("CLOUDFLARE_API_TOKEN"):
+        print("Cards: no CLOUDFLARE_API_TOKEN, so the pages show the general picture")
+        return None
+    if not shutil.which("node"):
+        print("Cards: no Node to draw them, so the pages show the general picture")
+        return None
+    return CARDS_SITE
+
+
+def publish_cards(out, site, cards, version):
+    """Draw every page's card (card/batch.js) into the folder next to `out` (site-cards for site) and, in the real
+    site's builds (Cloudflare, branch main), upload them to the cards' own Pages project, before this build's pages
+    go live; not when they're the same as the live ones (cards.json says what each one says). Trouble here never
+    stops a build: the cards uploaded before stay online."""
+    if not cards:
+        return
+    folder = os.path.abspath(out).rstrip("\\/") + "-cards"
+    on_cloudflare = os.environ.get("CF_PAGES") == "1"
+    if on_cloudflare and os.environ.get("CF_PAGES_BRANCH", "main") != "main":
+        print(f"Cards: {len(cards):,}, not drawn on branch {os.environ.get('CF_PAGES_BRANCH')} (only on main)")
+        return
+    listing = {"version": version, "cards": cards}
+    if on_cloudflare:
+        try:
+            with urllib.request.urlopen(f"{CARDS_SITE}/cards.json?t={int(time.time())}", timeout=30) as res:   # (not cached)
+                if json.load(res) == listing:
+                    print(f"Cards: {len(cards):,}, the same as the live ones")
+                    return
+        except Exception:  # none yet, or no answer: draw them all
+            pass
+    marker = os.path.join(folder, ".dalga-cards")
+    if os.path.exists(folder):
+        if os.listdir(folder) and not os.path.isfile(marker):
+            print(f"  seo: cards: {folder} exists and wasn't made by this script, so no cards")
+            return
+        shutil.rmtree(folder)
+    os.makedirs(folder)
+    open(marker, "w").close()
+    with open(os.path.join(folder, "_headers"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("# the share cards (dalgaradio.com's tools/seo.py, publish_cards): a changed card gets a new ?v= address\n"
+                 "/*\n  Cache-Control: public, max-age=604800\n  X-Content-Type-Options: nosniff\n"
+                 "# keep the *.pages.dev copies out of search results\n"
+                 "https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n"
+                 "https://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n")
+    with open(os.path.join(folder, "_redirects"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f"/ {site}/ 301\n")
+    with open(os.path.join(folder, "404.html"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(f'<!doctype html><meta charset="utf-8"><title>Dalga</title><a href="{site}/">{urlsplit(site).hostname}</a>\n')
+    listed = os.path.join(folder, "cards.json")   # drawn from it, and served with them for the next build to compare
+    with open(listed, "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(listing, fh, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    node = shutil.which("node")
+    try:
+        done = subprocess.run([node, os.path.join(CARD_DIR, "batch.js"), listed, folder], capture_output=True, timeout=900, cwd=ROOT)
+    except Exception as exc:
+        print("  seo: cards: drawing them failed:", repr(exc)[:200])
+        return
+    if done.returncode != 0:
+        print("  seo: cards: drawing them failed:", done.stderr.decode("utf-8", "replace")[-600:])
+        return
+    print(done.stdout.decode("utf-8", "replace").strip() + ("" if on_cloudflare else f" into {folder}"))
+    if not on_cloudflare:
+        return
+    if len(cards) > CARDS_MAX:
+        print(f"  seo: cards: {len(cards):,} is more than one upload takes ({CARDS_MAX:,}), so none were uploaded")
+        return
+    npx = shutil.which("npx")
+    if not npx:
+        print("  seo: cards: no npx to upload them with")
+        return
+    try:
+        have = tuple(int(n) for n in re.findall(r"\d+", subprocess.run([node, "--version"], capture_output=True, text=True).stdout)[:2])
+    except Exception:
+        have = (0, 0)
+    tool = next((f"wrangler@{v}" for need, v in WRANGLERS if have >= need), None)
+    if not tool:
+        print(f"  seo: cards: Node {'.'.join(map(str, have))} is too old for wrangler (18 at least)")
+        return
+    sha = os.environ.get("CF_PAGES_COMMIT_SHA", "")
+    env = {**os.environ, "WRANGLER_SEND_METRICS": "false", "FORCE_COLOR": "0", "NO_COLOR": "1"}   # plain build log
+    wrangler = [npx, "--yes", tool, "pages"]
+    deploy = wrangler + ["deploy", folder, f"--project-name={CARDS_PROJECT}", "--branch=main", "--commit-dirty=true"] \
+        + ([f"--commit-hash={sha}", f"--commit-message=cards for {sha[:7]}"] if sha else [])
+    for attempt in (1, 2):
+        try:
+            done = subprocess.run(deploy, capture_output=True, timeout=900, cwd=folder, env=env)
+        except Exception as exc:
+            print("  seo: cards: the upload failed:", repr(exc)[:200])
+            return
+        said = (done.stdout + done.stderr).decode("utf-8", "replace")
+        if done.returncode == 0:
+            uploaded = [line.strip(" ✨") for line in said.splitlines() if "Uploaded" in line]
+            print(f"Cards: uploaded to {CARDS_SITE} with {tool}" + (f" ({uploaded[-1][:120]})" if uploaded else ""))
+            return
+        if attempt == 1 and re.search(r"Project not found|8000007", said):   # the first build: make the project
+            made = subprocess.run(wrangler + ["project", "create", CARDS_PROJECT, "--production-branch=main"],
+                                  capture_output=True, timeout=300, cwd=folder, env=env)
+            print(f"Cards: made the Pages project {CARDS_PROJECT}" if made.returncode == 0 else
+                  "  seo: cards: couldn't make the project: " + (made.stdout + made.stderr).decode("utf-8", "replace")[-400:])
+            continue
+        print("  seo: cards: the upload failed:", said[-800:])
+        return
 
 
 # ------------------------------------------------------------------ what a page's lastmod follows
@@ -3872,6 +3990,7 @@ class Writer:
         self.urls = []
         self.paths = set()   # every address that is a page
         self.hashes = {}     # address -> hash of what search engines read there (for the sitemap's lastmod)
+        self.cards = {}      # file on the cards' site -> what its card says (publish_cards draws them)
         self.localized = {}  # lang -> the template in that language (localize_ui)
         for lang, path in ABOUT_PATH.items():   # the footer's About link knows every language's page (foot_links)
             assert f'data-href-{lang}="{path.lstrip("/")}"' in template, f"index.html's About link lacks {lang}: {path}"
@@ -3924,12 +4043,12 @@ class Writer:
                 '<meta property="og:image:type" content="image/png">',
                 '<meta property="og:image:width" content="1200">',
                 '<meta property="og:image:height" content="630">',
-                f'<meta property="og:image:alt" content="{esc(card["name"] if card else SITE_NAME)}">',
+                f'<meta property="og:image:alt" content="{esc(card["name"] if card and card["drawn"] else SITE_NAME)}">',
                 f'<meta property="og:locale" content="{T[lang]["locale"]}">',
                 '<meta name="twitter:card" content="summary_large_image">',
             ]
-            if card and card.get("own"):   # what functions/og/[[path]].js draws for this page's card
-                head.append(f'<meta name="dalga:card" content="{esc(json.dumps({k: card[k] for k in ("name", "sub", "place")}, ensure_ascii=False))}">')
+            if card and card.get("own") and card["drawn"]:   # its card, for publish_cards to draw
+                self.cards[card["file"]] = {k: card[k] for k in ("name", "sub", "place")}
         for item in ld:
             head.append('<script type="application/ld+json">' + json.dumps(item, ensure_ascii=False).replace("</", "<\\/") + "</script>")
         if route:
@@ -4010,7 +4129,7 @@ def write(out, site, handpicked, limit=None):
                         earlier={code: e.get("stations", {}) for code, e in prev.items()}, extra=extra)
     dropped, files = fit_budget(out, model)
     # share cards: where each one is (the pixel page's first place for it), the letters they can write
-    places, letters, card_v = card_places(model), card_letters(), card_version()
+    places, letters, card_v, card_site = card_places(model), card_letters(), card_version(), cards_base()
     with open(os.path.join(out, "index.html"), encoding="utf-8") as fh:
         template = adsense_head(fh.read())
     w = Writer(out, site, template)
@@ -4239,7 +4358,8 @@ def write(out, site, handpicked, limit=None):
                      + f'\n<p><a class="about-more" href="{indexes[lang]}">{esc(L["all_countries"].format(n=n))} ›</a></p>\n'
                      + lang_links(lang, alt_country))
             card_lang = lang if lang in CARD_LANGS else "en"
-            card = card_for(w.site, alt_country[card_lang], c["name"][card_lang], " · ".join(top), places[c["code"]], letters, card_v)
+            card = card_for(card_site, alt_country[card_lang], c["name"][card_lang], " · ".join(top), places[c["code"]], letters, card_v,
+                            f"{w.site}/{OG_IMAGE}")
             w.page(alt_country[lang], lang=lang, title=fit(L["country_title"], wide=L.get("wide", False), country=named, of=of, vivo=vivo),
                    desc=longest([L["country_desc"].format(top=comma.join(top[:k]), country=country, of=of, vivo=vivo) + more
                                  for k in (3, 2, 1) for more in (L["country_desc2"], "")], wide=L.get("wide", False)),
@@ -4278,7 +4398,8 @@ def write(out, site, handpicked, limit=None):
                 L, of = country_lines(lang, c)
                 country, place, name = c["name"][lang], place_of(st_place, c, lang), st["name"]
                 card_lang = lang if lang in CARD_LANGS else "en"
-                card = card_for(w.site, alts[card_lang], name, place_of(st, c, card_lang), places[f'{c["code"]}/{s["slug"]}'], letters, card_v)
+                card = card_for(card_site, alts[card_lang], name, place_of(st, c, card_lang), places[f'{c["code"]}/{s["slug"]}'], letters,
+                                card_v, f"{w.site}/{OG_IMAGE}")
                 comma = L.get("comma", ", ")
                 tags = tags_of(s, lang)
                 tagline = (st.get(f"tagline_{lang}") if lang != "en" else None) or st.get("tagline") or ""
@@ -4614,6 +4735,9 @@ def write(out, site, handpicked, limit=None):
     with open(os.path.join(out, "_redirects"), "a", encoding="utf-8", newline="\n") as fh:
         fh.write("# search pages that are gone: to their country, or a station of the same name (tools/seo.py, gone_pages)\n")
         fh.writelines(f"{path} {to} 301\n" for path, (to, _) in sorted(gone.items()))
+        # the cards' addresses before 2026-12-21, when a function drew them here (/og/<page>.png?v=…)
+        fh.write(f"/og/* {card_site}/:splat 301\n" if card_site else f"/og/* /{OG_IMAGE} 302\n")
+    publish_cards(out, w.site, w.cards, card_v)
     kept = sum(1 for c in model for s in c["stations"] if s.get("kept"))
     print(f"Earlier pages: {kept} kept beyond today's top {TOP_STATIONS}"
           + (f" ({dropped} least listened left out to stay under {FILE_BUDGET:,} files)" if dropped else "")

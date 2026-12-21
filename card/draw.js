@@ -1,8 +1,11 @@
 // A share card (the picture shown with a dalgaradio.com link): the station's place at dusk, scaled up six times, and
 // under it a dark nameplate with the station's name, where it is, and the "dalga" wordmark over the address.
-// 1200x630, drawn into a palette PNG with no canvas, so it runs in the card function (functions/og/[[path]].js) as it
-// does in a browser. The design was picked from three drawn options (2026-12-12).
+// 1200x630, drawn into a palette PNG with no canvas, so it runs in the build (card/batch.js, in Node) as it does in a
+// browser (card/test.html). The design was picked from three drawn options (2026-12-12).
 import { PLACES, PLACE_W, PLACE_H, JERSEY, PIXELIFY } from './art.js';
+
+// Node's zlib packs a card faster than CompressionStream (6.5 ms a card instead of 8.5; the build draws ~10,000)
+const zlib = globalThis.process?.versions?.node ? await import('node:zlib') : null;
 
 export const W = 1200, H = 630;
 const U = 6;                                   // one place pixel = 6x6
@@ -26,10 +29,12 @@ const rgb = hex => [parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16)
 const mix = (a, b, t) => rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t)).map(v => v.toString(16).padStart(2, '0')).join('');
 
 async function inflate(bytes) {
+  if (zlib) return zlib.inflateSync(bytes);
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 async function deflate(bytes) {
+  if (zlib) return zlib.deflateSync(bytes);
   const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate'));
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }

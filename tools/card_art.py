@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-The share cards' pictures and letters as data: card/art.js, read by the card function (functions/og/[[path]].js).
+The share cards' pictures and letters as data: card/art.js, read by card/draw.js (the build draws the cards with it).
 
     python tools/card_art.py                  -> card/art.js
     python tools/card_art.py --sprites <dir>  -> the same, from sheets tools/export_sprites.py already saved there

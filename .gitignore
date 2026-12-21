@@ -1,5 +1,7 @@
 # built by tools/build_static.py (GitHub Pages builds its own copy)
 site/
+# the share cards it draws for cards.dalgaradio.com (tools/seo.py, publish_cards)
+site-cards/
 # the zip made for uploading
 export/
 __pycache__/
