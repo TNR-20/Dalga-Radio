@@ -3880,12 +3880,12 @@ def publish_cards(out, site, cards, version):
     listing = {"version": version, "cards": cards}
     if on_cloudflare:
         try:
-            with urllib.request.urlopen(f"{CARDS_SITE}/cards.json?t={int(time.time())}", timeout=30) as res:   # (not cached)
-                if json.load(res) == listing:
-                    print(f"Cards: {len(cards):,}, the same as the live ones")
-                    return
-        except Exception:  # none yet, or no answer: draw them all
-            pass
+            # (as a browser asks: Cloudflare turns Python's own requests away with a 403; ?t=: not a cached copy)
+            if json.loads(server.get_bytes(f"{CARDS_SITE}/cards.json?t={int(time.time())}", timeout=30)) == listing:
+                print(f"Cards: {len(cards):,}, the same as the live ones")
+                return
+        except Exception as exc:  # none yet, or no answer: draw them all
+            print(f"  seo: cards: couldn't read the live ones ({exc!r})"[:160])
     marker = os.path.join(folder, ".dalga-cards")
     if os.path.exists(folder):
         if os.listdir(folder) and not os.path.isfile(marker):
