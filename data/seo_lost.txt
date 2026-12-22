@@ -4,6 +4,7 @@
 # while they answered 404. tools/seo.py reads this on every build (previous_pages): an
 # address no build has made or redirected yet gets its station's page back at the same address if the station is
 # still on air, else a redirect to its country. Add any address Search Console reports as lost later.
+# Genre and city pages can be here too (since 2026-12-22): back while they have HUB_KEEP stations, else a redirect.
 /radio/romania/tequila-romania-radio-manele-romania/
 /radio/india/bollywood-classic-songs/
 /radio/australia/612-abc-brisbane/
@@ -251,3 +252,54 @@
 /radio/venezuela/pentagrama-107-3fm/
 /radio/venezuela/salinas-91-3fm-la-voz-de-araya/
 /tr/radyo/turkiye/halkin-sesi-radyo/
+/radio/afghanistan/esradio/
+/radio/australia/abc-radio-national/
+/radio/austria/80er90er-megamix/
+/radio/bolivia/radio-integracion/
+/radio/bosnia-and-herzegovina/esoterica-radio-s1/
+/radio/canada/cjad-800/
+/radio/colombia/olimpica-stereo-90-5-fm-monteria/
+/radio/denmark/dr-p4-bornholm/
+/radio/denmark/retro-millennium/
+/radio/estonia/fm/
+/radio/estonia/raadio-remix/
+/radio/finland/sea-fm/
+/radio/greece/1055-rock-105-5/
+/radio/greece/1st-greek-hits-flac-non-stop-radio/
+/radio/greece/athens-dee-jay-95-2/
+/radio/guatemala/mas-musica-fm-radio/
+/radio/honduras/radio-504-hn/
+/radio/jamaica/jam1rock-radio-jamaica/
+/radio/kenya/gukena-fm/
+/radio/latvia/radio-liepaja/
+/radio/latvia/station-b56c81ef/
+/radio/lithuania/beveik-radijas/
+/radio/moldova/station-4063ddb3/
+/radio/new-zealand/raglan-communtiy-radio/
+/radio/peru/hisparockas/
+/radio/peru/radio-nova-peru/
+/radio/portugal/estacao-diaria-radio-viseu-96-8-fm/
+/radio/puerto-rico/wupr-exitos-1530/
+/radio/serbia/radio-s-trap-and-rap/
+/radio/uganda/sdn-radio/
+/radio/uruguay/la-otra-fm-104-5/
+/radio/zambia/radio-maria-yatsani-voice/
+/de/radio/oesterreich/genre/elektronische-musik/
+/de/radio/oesterreich/stadt/steiermark/
+/es/radio/chile/ciudad/valparaiso/
+/es/radio/espana/ciudad/andalucia/
+/es/radio/espana/ciudad/catalunya/
+/fr/radio/canada/genre/classique/
+/nl/radio/nederland/genre/jazz/
+/pt/radio/portugal/genero/jazz/
+/radio/australia/genre/hip-hop/
+/radio/australia/genre/talk/
+/radio/austria/city/steiermark/
+/radio/austria/genre/electronic/
+/radio/canada/genre/classical/
+/radio/chile/city/valparaiso/
+/radio/netherlands/genre/jazz/
+/radio/portugal/genre/jazz/
+/radio/romania/genre/classical/
+/radio/spain/city/andalucia/
+/radio/spain/city/catalunya/

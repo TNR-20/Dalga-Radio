@@ -140,8 +140,10 @@ const ROUTE = (() => {
 })();
 
 /** A link to any station, on any page: ?station=<its Radio Browser id> (or a hand-picked station's id). Only some
- *  stations have a page of their own, so the iOS app's Share sends the others this way, on their country's page. */
-const LINKED = new URLSearchParams(location.search).get('station')?.trim() || null;
+ *  stations have a page of their own, so the iOS app's Share sends the others this way, on their country's page.
+ *  The search pages' own links (tools/seo.py) say #station= instead: to a search engine that's the country's page
+ *  itself, where every ?station= is one more address to fetch, with the same page on it. */
+const LINKED = (new URLSearchParams(location.search).get('station') || new URLSearchParams(location.hash.slice(1)).get('station'))?.trim() || null;
 const LINKED_UUID = /^(?:rb-)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i.exec(LINKED || '')?.[1]?.toLowerCase();
 
 /** The linked station's details from Radio Browser: `soon` as the page starts (null after 3 seconds without an
@@ -158,8 +160,9 @@ function linkedStation() {
 function letGoOfLink(st) {
   if (!LINKED || st.id === LINKED || st.id === 'rb-' + LINKED_UUID) return;
   const url = new URL(location.href);
-  if (!url.searchParams.has('station')) return;
-  url.searchParams.delete('station');
+  if (url.searchParams.has('station')) url.searchParams.delete('station');
+  else if (new URLSearchParams(url.hash.slice(1)).has('station')) url.hash = '';
+  else return;
   history.replaceState(history.state, '', url.pathname + url.search + url.hash);
 }
 

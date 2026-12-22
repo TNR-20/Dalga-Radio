@@ -3105,9 +3105,31 @@ def indexnow(site, urls):
             print(f"  seo: IndexNow didn't take {len(urls[start:start + INDEXNOW_MAX])} pages ({exc!r})"[:160])
 
 
+def codes_by_slug(names):
+    """{(language, a country's address part in it): the country's code}."""
+    return {(lang, slug): code for code in names for lang, slug in country_slugs(code, names).items()}
+
+
+def hub_paths(paths, names):
+    """{address: its country's code} for the genre, city and frequencies pages among `paths` ("" for a world genre's)."""
+    code_of, out = codes_by_slug(names), {}
+    for path in paths:
+        lang = path_lang(path)
+        parts = [p for p in path.split("/") if p][1 if PREFIX[lang] else 0:]
+        genre = GENRE_DIR.get(lang, "genre")
+        if len(parts) not in (3, 4) or parts[0] != RADIO[lang]:
+            continue
+        if len(parts) == 3 and parts[1] == genre:
+            out[path] = ""
+        elif (len(parts) == 4 and parts[2] in (genre, CITY_DIR.get(lang, "city"), FREQ_DIR.get(lang, "frequencies"))
+              and (lang, parts[1]) in code_of):
+            out[path] = code_of[(lang, parts[1])]
+    return out
+
+
 def pages_from_paths(paths, names):
     """{code: {"slug": …, "stations": {slug: None}}} for the country and station addresses among `paths`."""
-    code_of = {(lang, slug): code for code in names for lang, slug in country_slugs(code, names).items()}
+    code_of = codes_by_slug(names)
     out = {}
     for path in paths:
         parts = [p for p in path.split("/") if p]
@@ -3125,7 +3147,8 @@ def pages_from_paths(paths, names):
 def previous_pages(site, names):
     """What the live site publishes now: ({code: {"slug": {lang: slug}, "stations": {slug: uuid, "pick" or None}}},
     {gone path: [where it points, since]}, {path: [hash of its text, the day that last changed]}, [the addresses whose
-    text that build changed: live now, so this build tells search engines about them (indexnow)])."""
+    text that build changed: live now, so this build tells search engines about them (indexnow)], {a genre, city or
+    frequencies page: its country's code} (hub_paths), the ones in LOST_FILE no build has redirected yet included)."""
     raw = fetch_live(f"{site}/{'/'.join(STATE_PATH)}")
     if raw is not None:
         data = json.loads(raw)
@@ -3144,7 +3167,8 @@ def previous_pages(site, names):
                     added += 1
         if added:
             print(f"  seo: {added} lost addresses from {os.path.basename(LOST_FILE)} join the earlier pages")
-        return prev, gone, data.get("changed", {}), data.get("fresh", [])
+        changed = data.get("changed", {})
+        return prev, gone, changed, data.get("fresh", []), hub_paths([*changed, *new], names)
     # the first build that keeps pages: the addresses in the live sitemap (no uuids: build_model finds the stations
     # by name), and the ones Search Console listed as lost before pages were kept (LOST_FILE)
     paths = []
@@ -3155,7 +3179,7 @@ def previous_pages(site, names):
         paths += [urlsplit(html.unescape(u)).path for u in re.findall(r"<loc>([^<]+)</loc>", raw.decode("utf-8"))]
     paths += lost_paths()
     print(f"  seo: no {'/'.join(STATE_PATH)} online yet; earlier pages from the sitemap ({len(paths)} addresses)")
-    return pages_from_paths(paths, names), {}, {}, []
+    return pages_from_paths(paths, names), {}, {}, [], hub_paths(paths, names)
 
 
 def lost_paths():
@@ -3182,15 +3206,16 @@ def fetch_by_uuid(uuids):
     return found
 
 
-def gone_pages(prev, gone, model, built, unchecked):
+def gone_pages(prev, gone, model, built, unchecked, hubs):
     """Earlier addresses this build has no page for: {path: [to, since]}. A page that moved to an address with words
     (build_model, entry["moved"]) points at its new address; the others at their country, or at every country when
     the country is gone too. Where a redirect's target has gone since, it points one step up (a station's country),
     so there are no chains and no redirects to nothing. A station page that would point at its country points at a
     page of a station with the same name there instead, when the directory replaced the station with a new entry
-    (/radio/belgium/nostalgie-belgique/ to /radio/belgium/nostalgie-belgique-3ca26e/; same_name_pages). A page that
-    comes back stops being one; each stays GONE_DAYS, since search engines keep trying an old address for months, and
-    the newest GONE_MAX fit in _redirects."""
+    (/radio/belgium/nostalgie-belgique/ to /radio/belgium/nostalgie-belgique-3ca26e/; same_name_pages). An earlier
+    genre, city or frequencies page (`hubs`, hub_paths) points at its country, a world genre's at the list of genres.
+    A page that comes back stops being one; each stays GONE_DAYS, since search engines keep trying an old address for
+    months, and the newest GONE_MAX fit in _redirects."""
     today = time.strftime("%Y-%m-%d", time.gmtime())
     by_code = {c["code"]: c for c in model}
     same_name = same_name_pages(model)
@@ -3214,6 +3239,9 @@ def gone_pages(prev, gone, model, built, unchecked):
                         out[f"{old}{slug}/"] = [f"{to}{moved[slug]}/", today]
                     else:
                         out.setdefault(f"{old}{slug}/", [to, today])
+    for path, code in hubs.items():
+        if code not in unchecked:   # /radio/spain/city/madrid/ to /radio/spain/, /radio/genre/jazz/ to /radio/genre/
+            out.setdefault(path, ["/".join(path.split("/")[:-3 if code else -2]) + "/", today])
     oldest = time.strftime("%Y-%m-%d", time.gmtime(time.time() - GONE_DAYS * 86400))
     waiting = {f"{PREFIX[lang]}/{RADIO[lang]}/{prev[code]['slug'][lang]}/" for code in unchecked if code in prev
                for lang in T if lang in prev[code]["slug"]}
@@ -3385,10 +3413,13 @@ HUB_RULES = [   # GENRE key, and the directory tags that belong to it (a tag can
     ("dance", r"\b(dance|disco)\b"), ("oldies", r"\b(oldies|retro|classic hits|nostalgi[ae]|nostalji)\b"),
     ("folk", r"\b(folk|folklore|folclore|volksmusik|türkü)\b"), ("world", r"\bworld music\b|^world$")]
 HUB_MIN, HUB_COUNTRIES, HUB_LIST = 12, 3, 60   # a genre page needs 12 station pages from 3 countries; it lists 60
+HUB_KEEP = 4   # a country's genre, city or frequencies page, once made, stays while it has this many stations: the list
+# they're counted in changes every day, and with one limit both ways (CG_MIN, CITY_MIN, FREQ_MIN: 8) pages near it
+# came and went from build to build, a 404 each time (Search Console, 2026-12-19). Below this it redirects (gone_pages)
 SHELF_FIRST = 12   # and the first 12 of them open its shelf in the player (route.shelf)
 # a genre in one country (/radio/turkey/genre/arabesk/, /tr/radyo/turkiye/tur/turku/): the country's stations of that
 # genre among the LIST_LIMIT most listened the build downloads, whether or not they have a page (those that don't open
-# on their country's page, ?station=), in English and the country's own languages. Also genres one country plays.
+# on their country's page, #station=), in English and the country's own languages. Also genres one country plays.
 COUNTRY_RULES = HUB_RULES + [("arabesk", r"\barabesk\b"),
                              ("turkish-classical", r"(türk sanat|sanat müziği|\btsm\b|turkish classical|fasıl)")]
 CG_MIN, CG_LIST = 8, 40   # stations a genre needs in a country for a page of its own; how many it lists
@@ -4119,7 +4150,9 @@ def write(out, site, handpicked, limit=None):
     app_codes = list(dict.fromkeys([c["code"] for c in countries] + sorted({s["country"] for s in handpicked if s.get("country")})))
     app_data.write(out, handpicked, countries, app_codes[: (limit or None)], fallback_rows=rows)
     # the pages the live site has now: they stay while their station is on air, the others redirect (gone_pages)
-    prev, gone, changed, fresh = previous_pages(site.rstrip("/"), names)
+    prev, gone, was, fresh, had = previous_pages(site.rstrip("/"), names)
+    # the stations a country's genre, city or frequencies page needs: `least` for a new one, HUB_KEEP for one that's there
+    needs = lambda least, paths: HUB_KEEP if any(path in had for path in paths) else least  # noqa: E731
     unchecked = (set(codes) - set(rows)) | ({code for code in prev if code not in codes} if limit else set())
     listed = {code: {r["stationuuid"] for r in rows[code]} for code in rows}
     missing = {uuid for code, e in prev.items() if code in rows for uuid in e.get("stations", {}).values()
@@ -4192,7 +4225,7 @@ def write(out, site, handpicked, limit=None):
                     once.setdefault(base_name(item["name"], c["code"]), item)
                 return list(once.values())
             chosen = closest(distinct([i for i in items if i["close"]]), distinct(items), lambda v: len(v) >= CG_MIN)
-            if len(chosen) >= CG_MIN:
+            if len(chosen) >= needs(CG_MIN, [cg_path(c, key, lang) for lang in station_langs(c["code"])]):
                 cgs[(c["code"], key)] = chosen[:CG_LIST]
     cg_of = {}   # code -> its genres with a page, in COUNTRY_RULES order
     for code, key in sorted(cgs, key=lambda ck: cg_keys.index(ck[1])):
@@ -4232,7 +4265,7 @@ def write(out, site, handpicked, limit=None):
             once = {}
             for item in sorted(items, key=lambda i: (i["rank"], i["s"] is None, i["name"])):   # most listened first
                 once.setdefault(base_name(item["name"], c["code"]), item)
-            if len(once) >= CITY_MIN:
+            if len(once) >= needs(CITY_MIN, [city_path(c, slug, lang) for lang in station_langs(c["code"])]):
                 name = max(spelled[slug].items(), key=lambda kv: (kv[1], kv[0]))[0]   # its most usual spelling
                 cities[(c["code"], slug)] = (name, list(once.values())[:CITY_LIST])
                 city_of.setdefault(c["code"], []).append(slug)
@@ -4263,7 +4296,8 @@ def write(out, site, handpicked, limit=None):
             once.setdefault(r[0], r)
         rows[:] = list(once.values())
     freqs = {key: sorted(rows, key=lambda r: (freq_number(r[0]), r[1]["st"]["name"]))
-             for key, rows in freqs.items() if len(rows) >= FREQ_MIN}
+             for key, rows in freqs.items()
+             if len(rows) >= needs(FREQ_MIN, [freq_path(by_code[key[0]], key[1], lang) for lang in station_langs(key[0])])}
     freq_name = {key: max(spelled[key].items(), key=lambda kv: (kv[1], kv[0]))[0] for key in freqs}
     freq_home = {}
     for code, slug in freqs:
@@ -4573,7 +4607,7 @@ def write(out, site, handpicked, limit=None):
             wide, comma = L.get("wide", False), L.get("comma", ", ")
             country = c["name"][lang]
             vivo = L.get(f"live_{code}", L["live"]).strip()
-            href = lambda i: (station_path(c, i["s"], lang) if i["s"] else f'{country_path(c, lang)}?station={i["uuid"]}')  # noqa: E731
+            href = lambda i: (station_path(c, i["s"], lang) if i["s"] else f'{country_path(c, lang)}#station={i["uuid"]}')  # noqa: E731
             top = [i["name"] for i in items[:3]]
             h1 = L["city_h2"].format(city=name, country=country, vivo=vivo)
             crumb = [(SITE_NAME, homes[lang]), (L["radio_by_country"], indexes[lang]), (country, country_path(c, lang)),
@@ -4662,7 +4696,7 @@ def write(out, site, handpicked, limit=None):
             named = EN_TITLE.get(code, country) if lang == "en" else country
             vivo = L.get(f"live_{code}", L["live"]).strip()
             word = cg_word(code, k, lang)
-            href = lambda i: (station_path(c, i["s"], lang) if i["s"] else f'{country_path(c, lang)}?station={i["uuid"]}')  # noqa: E731
+            href = lambda i: (station_path(c, i["s"], lang) if i["s"] else f'{country_path(c, lang)}#station={i["uuid"]}')  # noqa: E731
             top = [i["name"] for i in items[:3]]
             h1 = L["cg_h2"].format(Genre=cap(word, lang), genre=word, country=named, vivo=vivo)
             crumb = [(SITE_NAME, homes[lang]), (L["radio_by_country"], indexes[lang]), (country, country_path(c, lang)),
@@ -4719,7 +4753,7 @@ def write(out, site, handpicked, limit=None):
         pages += 1
 
     # ---- what this build published, for the next one, and redirects for the addresses that are gone
-    gone = gone_pages(prev, gone, model, w.paths, unchecked)
+    gone = gone_pages(prev, gone, model, w.paths, unchecked, had)
     state = {code: e for code, e in prev.items() if code in unchecked}
     for c in model:
         state[c["code"]] = {"slug": c["slug"], "stations": {s["slug"]: "pick" if s["pick"] else s["st"]["uuid"]
@@ -4727,8 +4761,11 @@ def write(out, site, handpicked, limit=None):
     # the day each page's text last changed (the sitemap's lastmod): kept from the last build while the text is the same
     today = time.strftime("%Y-%m-%d", time.gmtime())
     in_sitemap = {url[len(w.site):] for url in w.urls}
-    now_fresh = sorted(path for path, h in w.hashes.items() if path in in_sitemap and changed.get(path, [None])[0] != h)
-    changed = {path: (changed[path] if changed.get(path, [None])[0] == h else [h, today]) for path, h in w.hashes.items()}
+    now_fresh = sorted(path for path, h in w.hashes.items() if path in in_sitemap and was.get(path, [None])[0] != h)
+    changed = {path: (was[path] if was.get(path, [None])[0] == h else [h, today]) for path, h in w.hashes.items()}
+    # the next build knows the genre, city and frequencies pages from here (previous_pages): also those of a country
+    # this one couldn't check
+    changed.update((path, was[path]) for path, code in had.items() if code in unchecked and path in was)
     with open(os.path.join(out, *STATE_PATH), "w", encoding="utf-8", newline="\n") as fh:
         json.dump({"updated": int(time.time()), "countries": state, "gone": gone, "changed": changed, "fresh": now_fresh},
                   fh, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
