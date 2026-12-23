@@ -17,6 +17,8 @@ station pages for the stations of the countries that speak them (/es/radio/colom
 OTHER_LANGS, its country names (data/country_names.json), and COUNTRY_LANG for the countries whose stations get pages
 in it. A station's address ends the same in every language.
 
+Only some of these pages are for search results (index_set, since 2026-12-23): the rest say noindex.
+
 Station pages: every hand-picked station, plus each country's most listened directory
 stations (TOP_STATIONS) that play in a browser (https), plus the pages earlier builds made whose station is still
 on air: an address, once made, stays, and one that goes redirects to its country (see "pages from one build to the
@@ -81,6 +83,7 @@ MAX_PAGES = 40           # directory station pages a country keeps at most: toda
 STATE_PATH = ("data", "seo-pages.json")   # the pages a build made, read back from the live site by the next build
 FACTS_FILE = os.path.join(ROOT, "data", "station_facts.json")   # frequencies from stations' own sites (load_facts)
 LOST_FILE = os.path.join(ROOT, "data", "seo_lost.txt")   # pages lost before builds kept them (Search Console, 2026-12; read every build)
+EARNED_FILE = os.path.join(ROOT, "data", "seo_earned.txt")   # pages people opened from Google: always in search results (index_set)
 FILE_BUDGET = 18000      # files in the whole site at most: Cloudflare Pages takes 20,000 a deploy (free plan) and fails
                          # past that, so kept pages give way first (fit_budget); tools/build_static.py stops at 19,000
 HUB_RESERVE = 3000       # of those, files kept free for the genre and city pages to come: kept station pages (the least
@@ -3190,6 +3193,45 @@ def lost_paths():
         return [urlsplit(line.strip()).path for line in fh if line.strip() and not line.startswith("#")]
 
 
+def earned_paths():
+    """The addresses in EARNED_FILE (pages people opened from Google)."""
+    if not os.path.exists(EARNED_FILE):
+        return set()
+    with open(EARNED_FILE, encoding="utf-8") as fh:
+        return {line.strip() for line in fh if line.strip() and not line.startswith("#")}
+
+
+def index_set(model, freq_paths):
+    """The addresses search engines may show; every other page is made as before, for visitors and links, but says
+    noindex and stays out of the sitemaps (Writer.page). Since 2026-12-23: until then all 13,126 were in the sitemaps,
+    most of them a few facts and a list of links. These are the ones with something of their own to say:
+    - the homes, the lists of countries, the about and privacy pages
+    - a country in English and its own languages, unless it's a SMALL_COUNTRY
+    - a station that is hand-picked or has a checked frequency (load_facts), in all its languages
+    - the cities' frequencies pages (`freq_paths`)
+    - what people found and opened from Google (EARNED_FILE); a station clicked in one language stays in all of its own.
+    So not: other stations, countries in other languages, genre and city lists. To show a kind again, add it here."""
+    earned, facts = earned_paths(), load_facts()
+    same_name = same_name_pages(model)
+    built = {station_path(c, s, lang) for c in model for s in c["stations"] for lang in station_langs(c["code"])}
+    for path in earned - built:   # a station that has moved since: its new page, where the old one redirects (gone_pages)
+        country = path[:path.rstrip("/").rfind("/") + 1]
+        if country in same_name:
+            earned = earned | {same_station(path, same_name[country])} - {None}
+    keep = earned | set(freq_paths) | set(ABOUT_PATH.values()) | set(PRIVACY_PATH.values())
+    for lang in T:
+        keep |= {home_path(lang), index_path(lang)}
+    for c in model:
+        langs = station_langs(c["code"])
+        if len(c["stations"]) > SMALL_COUNTRY:
+            keep |= {country_path(c, lang) for lang in langs}
+        for s in c["stations"]:
+            paths = {station_path(c, s, lang) for lang in langs}
+            if s["pick"] or s["st"].get("uuid") in facts or paths & earned:
+                keep |= paths
+    return keep
+
+
 def fetch_by_uuid(uuids):
     """Radio Browser rows, by uuid, for stations with an earlier page that have left their country's first rows."""
     found, uuids = {}, sorted(uuids)
@@ -3254,14 +3296,20 @@ def gone_pages(prev, gone, model, built, unchecked, hubs):
         if to not in built and to not in waiting:
             to = index_path(path_lang(path))
         if to in same_name and path.count("/") == to.count("/") + 1:   # a station's page, sent to its country
-            slug = path.rstrip("/").rsplit("/", 1)[1]
-            bare = re.sub(r"-[0-9a-f]{6}$", "", slug)
-            page = (same_name[to].get(slug) or same_name[to].get(bare)   # or the same station under another of its
-                    or same_name[to].get("=" + base_name(bare.replace("-", " "), same_name[to]["\0code"])))   # names
+            page = same_station(path, same_name[to])
             if page and page != path and page in built:
                 to = page
         result[path] = [to, since]
     return result
+
+
+def same_station(path, pages):
+    """The page of the station that replaced the one at `path`, among a country's `pages` (same_name_pages); None if
+    there is none."""
+    slug = path.rstrip("/").rsplit("/", 1)[1]
+    bare = re.sub(r"-[0-9a-f]{6}$", "", slug)
+    return (pages.get(slug) or pages.get(bare)   # or the same station under another of its names
+            or pages.get("=" + base_name(bare.replace("-", " "), pages["\0code"])))
 
 
 def same_name_pages(model):
@@ -4023,6 +4071,7 @@ class Writer:
         self.hashes = {}     # address -> hash of what search engines read there (for the sitemap's lastmod)
         self.cards = {}      # file on the cards' site -> what its card says (publish_cards draws them)
         self.localized = {}  # lang -> the template in that language (localize_ui)
+        self.index = None    # the addresses search engines may show (index_set); None: all of them
         for lang, path in ABOUT_PATH.items():   # the footer's About link knows every language's page (foot_links)
             assert f'data-href-{lang}="{path.lstrip("/")}"' in template, f"index.html's About link lacks {lang}: {path}"
         for lang, path in PRIVACY_PATH.items():
@@ -4041,6 +4090,13 @@ class Writer:
             marks = no_images(ld) if hash_ld else None
             text = [title, h1, marks, alternates, stable] if stable is not None else [title, desc, h1, page_words(about_html), marks, alternates]
             self.hashes[path] = LASTMOD_HASH + text_hash(text)
+            if self.index is not None:   # (after the hash: being shown or not says nothing new on a page)
+                if path not in self.index:
+                    robots = robots or "noindex"
+                # language links only between pages that search engines may show
+                alternates = {k: v for k, v in (alternates or {}).items() if v in self.index}
+                if robots or len(alternates) < 2:
+                    alternates = None
         if lang not in self.localized:
             self.localized[lang] = foot_links(localize_ui(self.template, lang), lang)
         page = self.localized[lang]
@@ -4308,6 +4364,8 @@ def write(out, site, handpicked, limit=None):
     for key, home in sorted(freq_home.items()):
         freq_of.setdefault(home, []).append(key)
     freq_langs = lambda code, slug: [lang for lang in city_langs(code, freq_name[(code, slug)]) if "freq_h2" in T[lang]]  # noqa: E731
+
+    w.index = index_set(model, [freq_path(by_code[code], slug, lang) for code, slug in freqs for lang in freq_langs(code, slug)])
 
     # ---- homes
     homes = {lang: home_path(lang) for lang in T}
@@ -4810,5 +4868,5 @@ def write(out, site, handpicked, limit=None):
                  "https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n"
                  "https://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n")
     station_pages = sum(len(c["stations"]) for c in model)
-    print(f"SEO: {pages} pages ({n} countries, {station_pages} stations), {len(w.urls)} in sitemap.xml, "
+    print(f"SEO: {pages} pages ({n} countries, {station_pages} stations), {len(w.urls)} in sitemap.xml and the rest noindex, "
           f"{time.time() - started:.0f}s")
