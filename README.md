@@ -212,6 +212,10 @@ Dalga's own relay runs at `https://dalga-relay.h-tnr20.workers.dev` (set in `pub
 
 If the relay is ever down, Dalga quietly falls back to the saved guides. With `server.py` running, the relay isn't used.
 
+## Links that open the apps
+
+With the app installed, the country and station pages open it. The build says which addresses, in a file for each system (`tools/seo.py`): `/.well-known/apple-app-site-association` for the iPhone (`app_links`) and `/.well-known/assetlinks.json` for Android (`android_links`). Genre, city and frequency pages, other languages, and countries and stations the apps don't know stay in the browser (`link_rules`). Android follows those exceptions from version 15 on; before that it goes by the app's own manifest alone. `ANDROID_KEYS` holds the fingerprints of the keys Google Play signs the app with: a new key there needs its line here.
+
 ## Putting it on a Python host
 
 Any host that can run a Python process gives you everything, including song titles from the streams: a small VPS, Render, Railway or Fly.io. Run with `HOST=0.0.0.0` and the platform's `PORT`. On a public server, stream relaying uses your server's bandwidth (about 1 MB per minute per listener) for the few stations that need it.
