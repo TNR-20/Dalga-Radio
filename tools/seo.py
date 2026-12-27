@@ -24,7 +24,8 @@ stations (TOP_STATIONS) that play in a browser (https), plus the pages earlier b
 on air: an address, once made, stays, and one that goes redirects to its country (see "pages from one build to the
 next" below). Also writes sitemap.xml, robots.txt,
 404.html (the app, with a "not found" note, so unknown addresses answer 404 instead of the
-home page) and _headers (keeps the *.pages.dev copies out of search results).
+home page), _headers (keeps the *.pages.dev copies out of search results) and
+.well-known/apple-app-site-association (which addresses open the iOS app: app_links).
 
 The station lists it downloads for these pages (each country's 200 most listened https stations) are also saved for
 the app itself as data/directory/<CC>.json, world.json and countries.json (write_directory): the page reads those
@@ -3371,6 +3372,59 @@ def station_path(c, s, lang):
     return f"{country_path(c, lang)}{s['slug']}/"
 
 
+# ------------------------------------------------------------------ the iOS app
+
+IOS_APP = "7W5254N928.com.dalgaradio.app"   # its team and bundle id
+IOS_BANNER = '<meta name="apple-itunes-app" content="app-id=6842385526">'   # in public/index.html's <head>
+IOS_LINKS_PATH = (".well-known", "apple-app-site-association")
+IOS_LINK_LANGS = ("en", "tr")   # the languages whose addresses the app reads (1.0.0); others would open it on nothing
+IOS_LOST_COUNTRIES = {"tr": ("cin", "demokratik-kongo-cumhuriyeti", "filistin", "kongo-cumhuriyeti")}   # it names these differently
+
+
+def app_banner(site, route, app_ids=None):
+    """The iOS app's banner (Safari shows it) with what its Open button opens there: the page's station by its id, or
+    its country by its code (also for a station that isn't among the app's own, `app_ids`). The app reads both whatever
+    the page's language."""
+    station = (route or {}).get("station") or {}
+    country = (route or {}).get("country") or station.get("country")
+    if station and (app_ids is None or station["id"] in app_ids or not country):
+        link = f"{site}/?station={station['id'].removeprefix('rb-')}"
+    elif country:
+        link = f"{site}/{RADIO['en']}/{country.lower()}/"
+    else:
+        return IOS_BANNER
+    return IOS_BANNER.replace('">', f', app-argument={esc(link)}">')
+
+
+def app_slugs(st):
+    """The addresses the iOS app knows a station by. It goes by the name's Latin letters alone (latin_slug), so not by
+    one written over from another script (slugify)."""
+    if not st["id"].startswith("rb-"):
+        return {latin_slug(st["id"])}
+    name, uuid = latin_slug(st["name"]), st["id"][3:]
+    return {name, f"{name}-{uuid[:6]}", f"station-{uuid[:8]}"}
+
+
+def app_links(model, app_stations):
+    """apple-app-site-association: the addresses that open the iOS app when it's installed (Universal Links). Only what
+    the app can open: any page with ?station=<id>, and the country and station pages of IOS_LINK_LANGS. The rest (genres,
+    cities, frequencies, other languages, the home and text pages) stays in the browser. The first rule that fits wins.
+    `app_stations`: the app's own list (app_data.write), or None when this build made none."""
+    known = {code: set().union(*map(app_slugs, sts)) for code, sts in (app_stations or {}).items()}
+    reads = lambda c, s: s["slug"] in (known.get(c["code"], ()) if known else app_slugs(s["st"]))  # noqa: E731
+    rules = [{"/": "*", "?": {"station": "?*"}, "comment": "a link to any station"}]
+    for lang in IOS_LINK_LANGS:
+        top, genre = index_path(lang), GENRE_DIR.get(lang, "genre")
+        rules.append({"/": f"{top}{genre}/*", "exclude": True, "comment": "genres"})
+        rules += [{"/": f"{top}*/{part}/?*", "exclude": True}
+                  for part in (genre, CITY_DIR.get(lang, "city"), FREQ_DIR.get(lang, "frequencies"))]
+        rules += [{"/": f"{top}{slug}/*", "exclude": True} for slug in IOS_LOST_COUNTRIES.get(lang, ())]
+        rules += [{"/": station_path(c, s, lang), "exclude": True}
+                  for c in model if lang in station_langs(c["code"]) for s in c["stations"] if not reads(c, s)]
+        rules.append({"/": f"{top}?*", "comment": "countries and stations"})
+    return {"applinks": {"details": [{"appIDs": [IOS_APP], "components": rules}]}}
+
+
 def index_path(lang):
     return f"{PREFIX[lang]}/{RADIO[lang]}/"
 
@@ -4072,6 +4126,7 @@ class Writer:
         self.cards = {}      # file on the cards' site -> what its card says (publish_cards draws them)
         self.localized = {}  # lang -> the template in that language (localize_ui)
         self.index = None    # the addresses search engines may show (index_set); None: all of them
+        self.app_ids = None  # the iOS app's own stations (app_banner); None: not known this time
         for lang, path in ABOUT_PATH.items():   # the footer's About link knows every language's page (foot_links)
             assert f'data-href-{lang}="{path.lstrip("/")}"' in template, f"index.html's About link lacks {lang}: {path}"
         for lang, path in PRIVACY_PATH.items():
@@ -4109,6 +4164,8 @@ class Writer:
         page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <base href="/">', 1)
         page = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", page, count=1, flags=re.S)
         page = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', page, count=1)
+        assert IOS_BANNER in page
+        page = page.replace(IOS_BANNER, app_banner(self.site, route, self.app_ids), 1)
         head = []
         if robots:
             head.append(f'<meta name="robots" content="{robots}">')
@@ -4204,7 +4261,7 @@ def write(out, site, handpicked, limit=None):
     # the iOS app's station data (/app/v1/): every working station of every country, with its shelf (tools/app_data.py)
     import app_data
     app_codes = list(dict.fromkeys([c["code"] for c in countries] + sorted({s["country"] for s in handpicked if s.get("country")})))
-    app_data.write(out, handpicked, countries, app_codes[: (limit or None)], fallback_rows=rows)
+    app_stations = app_data.write(out, handpicked, countries, app_codes[: (limit or None)], fallback_rows=rows)
     # the pages the live site has now: they stay while their station is on air, the others redirect (gone_pages)
     prev, gone, was, fresh, had = previous_pages(site.rstrip("/"), names)
     # the stations a country's genre, city or frequencies page needs: `least` for a new one, HUB_KEEP for one that's there
@@ -4222,6 +4279,8 @@ def write(out, site, handpicked, limit=None):
     with open(os.path.join(out, "index.html"), encoding="utf-8") as fh:
         template = adsense_head(fh.read())
     w = Writer(out, site, template)
+    if app_stations:
+        w.app_ids = {st["id"] for sts in app_stations.values() for st in sts}
     n = len(model)
     by_alpha = {lang: sorted(model, key=lambda c: unicodedata.normalize("NFKD", c["name"][lang]).lower()) for lang in T}
     site_ld = lambda lang: {"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME,  # noqa: E731
@@ -4863,7 +4922,12 @@ def write(out, site, handpicked, limit=None):
     indexnow(w.site, [w.site + path for path in fresh if path in in_sitemap])
     with open(os.path.join(out, "robots.txt"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {w.site}/sitemap.xml\n")
+    os.makedirs(os.path.join(out, IOS_LINKS_PATH[0]), exist_ok=True)
+    with open(os.path.join(out, *IOS_LINKS_PATH), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(app_links(model, app_stations), fh, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(out, "_headers"), "a", encoding="utf-8", newline="\n") as fh:
+        fh.write(f"# the iOS app's links (app_links); the file has no ending to tell its type by\n"
+                 f"/{'/'.join(IOS_LINKS_PATH)}\n  Content-Type: application/json\n")
         fh.write("# keep the *.pages.dev copies out of search results (dalgaradio.com is the real address)\n"
                  "https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n"
                  "https://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n")
