@@ -92,6 +92,54 @@
 }
 [data-skin="pixel"] .round:active { transform: translate(3px, 3px); }
 
+/* ---------------------------------------------------------------- the phone app's strip */
+
+/* over the header on phones and tablets (data-app, set in the page's head). It scrolls away with the page and has no ✕.
+   The one thing here that isn't pixels: it looks like the phone's own store, so it's clear what it opens */
+.app-strip { display: none; }
+[data-app="apple"] .app-apple, [data-app="google"] .app-google {
+  --side: clamp(16px, 4vw, 48px);   /* the page's own sides (.app) */
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px max(var(--side), env(safe-area-inset-right), calc(50% - 590px + var(--side))) 10px
+    max(var(--side), env(safe-area-inset-left), calc(50% - 590px + var(--side)));
+  background: var(--bar); border-bottom: 1px solid var(--rule); color: var(--name); text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.app-strip::before {   /* the app's icon: 13 dots a side, 4px a dot. From the site's root: the build moves this file (/v/…) */
+  content: ""; flex: none; width: 52px; height: 52px;
+  background: url(/apple-touch-icon.png) 0 0 / 100% 100%; image-rendering: pixelated;
+}
+.app-strip-words { flex: 1; min-width: 0; }
+.app-strip :is(b, small) { display: block; letter-spacing: 0; }
+.app-strip small { color: var(--sub); }
+.app-strip-get { flex: none; background: var(--key); color: var(--key-ink); text-align: center; }
+.app-strip:active .app-strip-get { opacity: 0.6; }
+[data-skin="pixel"] .app-strip:focus-visible { outline-offset: -4px; }
+
+.app-apple {   /* the App Store's */
+  --bar: #F9F9F9; --rule: rgba(60, 60, 67, 0.29); --name: #000000; --sub: #6C6C70; --key: #0071E3; --key-ink: #FFFFFF;
+  font-family: -apple-system, system-ui, sans-serif;
+}
+[data-theme="dark"] .app-apple { --bar: #1C1C1E; --rule: rgba(84, 84, 88, 0.65); --name: #FFFFFF; --sub: #AEAEB2; }
+.app-apple b { font-size: 17px; line-height: 22px; font-weight: 600; }
+.app-apple small { font-size: 13px; line-height: 18px; }
+.app-apple .app-strip-get { min-width: 68px; box-sizing: border-box; padding: 5px 16px; font-size: 15px; line-height: 20px; font-weight: 600; }
+
+.app-google {   /* Google Play's */
+  --bar: #FFFFFF; --rule: #DADCE0; --name: #1F1F1F; --sub: #5E5E5E; --key: #0B57D0; --key-ink: #FFFFFF;
+  font-family: Roboto, "Google Sans", system-ui, sans-serif;
+}
+[data-theme="dark"] .app-google { --bar: #1F1F1F; --rule: #444746; --name: #E3E3E3; --sub: #C4C7C5; --key: #A8C7FA; --key-ink: #062E6F; }
+.app-google b { font-size: 16px; line-height: 24px; font-weight: 500; }
+.app-google small { font-size: 13px; line-height: 18px; }
+.app-google .app-strip-get { padding: 8px 16px; font-size: 14px; line-height: 20px; font-weight: 500; }
+
+/* their round corners, which the pixel skin takes off everything else */
+[data-skin="pixel"] .app-apple::before { border-radius: 12px !important; }
+[data-skin="pixel"] .app-google::before { border-radius: 10px !important; }
+[data-skin="pixel"] .app-strip .app-strip-get { border-radius: 99px !important; }
+@media (orientation: landscape) and (max-height: 520px) { [data-app] .app-strip { --side: 16px; } }   /* as .app's there */
+
 /* ---------------------------------------------------------------- header */
 
 [data-skin="pixel"] .logo { padding: 0; font: inherit; display: inline-flex; }

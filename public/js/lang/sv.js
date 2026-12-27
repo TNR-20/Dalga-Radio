@@ -272,6 +272,7 @@ export default {
   footDir: 'Kanalkatalog för 200+ länder:',
   footData: 'Tablåer och låttitlar kommer från varje kanals öppna flöden.',
   footAbout: 'Om Dalga', footPrivacy: 'Integritet', adLabel: 'Annonser',
+  appApple: 'Gratis i App Store', appGet: 'Hämta', appGoogle: 'Gratis på Google Play', appInstall: 'Installera',
   errStation: '{name} svarar inte just nu. Prova en annan kanal.',
   offAirTitle: '{name} svarar inte',
   reconnecting: 'Signalen bröts — ansluter igen…',

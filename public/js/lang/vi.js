@@ -270,6 +270,7 @@ export default {
   footDir: 'Danh bạ đài của hơn 200 quốc gia:',
   footData: 'Lịch phát sóng và tên bài hát lấy từ nguồn công khai của từng đài.',
   footAbout: 'Giới thiệu Dalga', footPrivacy: 'Quyền riêng tư', adLabel: 'Quảng cáo',
+  appApple: 'Miễn phí trên App Store', appGet: 'Tải về', appGoogle: 'Miễn phí trên Google Play', appInstall: 'Cài đặt',
   errStation: '{name} hiện không phản hồi. Hãy thử đài khác.',
   offAirTitle: '{name} không phản hồi',
   reconnecting: 'Mất tín hiệu — đang kết nối lại…',

@@ -270,6 +270,7 @@ export default {
   footDir: 'فهرست ایستگاه‌های بیش از ۲۰۰ کشور:',
   footData: 'برنامه‌ها و نام آهنگ‌ها از فیدهای عمومی هر ایستگاه می‌آیند.',
   footAbout: 'درباره Dalga', footPrivacy: 'حریم خصوصی', adLabel: 'تبلیغات',
+  appApple: 'رایگان در App Store', appGet: 'دریافت', appGoogle: 'رایگان در Google Play', appInstall: 'نصب',
   errStation: '{name} الان پاسخ نمی‌دهد. ایستگاه دیگری را امتحان کن.',
   offAirTitle: '{name} پاسخ نمی‌دهد',
   reconnecting: 'سیگنال قطع شد — در حال اتصال دوباره…',

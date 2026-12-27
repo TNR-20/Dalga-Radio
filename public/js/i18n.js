@@ -308,6 +308,8 @@ const EN = {
   footDir: 'Station directory for 200+ countries:',
   footData: "Program guides and song titles come from each station's public feeds.",
   footAbout: 'About Dalga', footPrivacy: 'Privacy policy', adLabel: 'Advertisements',
+  // the strip for the phone app over the header: the App Store's words and key (iPhone, iPad), then Google Play's (Android)
+  appApple: 'Free on the App Store', appGet: 'Get', appGoogle: 'Free on Google Play', appInstall: 'Install',
   errStation: '{name} isn’t responding right now. Try another station.',
   offAirTitle: '{name} isn’t answering',
   reconnecting: 'Signal dropped — reconnecting…',

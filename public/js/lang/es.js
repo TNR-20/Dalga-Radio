@@ -274,6 +274,7 @@ export default {
   footDir: 'Directorio de emisoras de más de 200 países:',
   footData: 'La programación y los títulos de las canciones vienen de las fuentes públicas de cada emisora.',
   footAbout: 'Acerca de Dalga', footPrivacy: 'Privacidad', adLabel: 'Anuncios',
+  appApple: 'Gratis en el App Store', appGet: 'Obtener', appGoogle: 'Gratis en Google Play', appInstall: 'Instalar',
   errStation: '{name} no responde en este momento. Prueba otra emisora.',
   offAirTitle: '{name} no responde',
   reconnecting: 'Se cortó la señal — reconectando…',

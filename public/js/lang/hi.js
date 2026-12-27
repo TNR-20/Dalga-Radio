@@ -270,6 +270,7 @@ export default {
   footDir: '200+ देशों के स्टेशनों की डायरेक्टरी:',
   footData: 'प्रोग्राम गाइड और गानों के नाम हर स्टेशन की सार्वजनिक फ़ीड से आते हैं।',
   footAbout: 'Dalga के बारे में', footPrivacy: 'गोपनीयता नीति', adLabel: 'विज्ञापन',
+  appApple: 'App Store पर मुफ़्त', appGet: 'पाएँ', appGoogle: 'Google Play पर मुफ़्त', appInstall: 'इंस्टॉल करें',
   errStation: '{name} अभी जवाब नहीं दे रहा। कोई और स्टेशन आज़माएँ।',
   offAirTitle: '{name} जवाब नहीं दे रहा',
   reconnecting: 'सिग्नल टूट गया — फिर से जोड़ रहे हैं…',

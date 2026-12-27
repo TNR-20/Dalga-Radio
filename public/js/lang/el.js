@@ -274,6 +274,7 @@ export default {
   footDir: 'Κατάλογος σταθμών από 200+ χώρες:',
   footData: 'Τα προγράμματα και οι τίτλοι τραγουδιών έρχονται από τις δημόσιες ροές κάθε σταθμού.',
   footAbout: 'Σχετικά με το Dalga', footPrivacy: 'Απόρρητο', adLabel: 'Διαφημίσεις',
+  appApple: 'Δωρεάν στο App Store', appGet: 'Λήψη', appGoogle: 'Δωρεάν στο Google Play', appInstall: 'Εγκατάσταση',
   errStation: 'Ο σταθμός {name} δεν αποκρίνεται αυτή τη στιγμή. Δοκίμασε άλλον σταθμό.',
   offAirTitle: 'Ο σταθμός {name} δεν απαντά',
   reconnecting: 'Χάθηκε το σήμα — επανασύνδεση…',

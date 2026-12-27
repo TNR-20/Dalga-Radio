@@ -270,6 +270,7 @@ export default {
   footDir: '200+ ölkənin radio kataloqu:',
   footData: 'Yayım proqramları və mahnı adları hər radionun açıq mənbələrindən gəlir.',
   footAbout: 'Dalga haqqında', footPrivacy: 'Məxfilik siyasəti', adLabel: 'Reklamlar',
+  appApple: 'App Store-da pulsuz', appGet: 'Yüklə', appGoogle: 'Google Play-də pulsuz', appInstall: 'Quraşdır',
   errStation: '{name} hazırda cavab vermir. Başqa radio yoxla.',
   offAirTitle: '{name} cavab vermir',
   reconnecting: 'Siqnal kəsildi — yenidən qoşulur…',

@@ -11,8 +11,6 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="application-name" content="Dalga Playful Radio">
   <meta name="apple-mobile-web-app-title" content="Dalga">
-  <!-- Safari's own banner for the iOS app, on iPhone and iPad; tools/seo.py adds the page's station or country (app_banner) -->
-  <meta name="apple-itunes-app" content="app-id=6842385526">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- DotGothic16 (Japanese) is added by js/i18n.js only when the page is in Japanese: its 120 slices would make this list 30x bigger -->
@@ -20,6 +18,12 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/pixel.css">
   <script>
+    // the strip for the phone app over the header (.app-strip): the App Store's on iPhone and iPad (which calls itself
+    // a Mac), Google Play's on Android, none on a computer
+    (function () {
+      var ua = navigator.userAgent, apple = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (apple || /Android/.test(ua)) document.documentElement.dataset.app = apple ? 'apple' : 'google';
+    })();
     (function () {
       var t = localStorage.getItem('dalga:theme') || 'dark';   // dark unless the listener picked light
       document.documentElement.dataset.theme = t;
@@ -66,6 +70,15 @@
   </script>
 </head>
 <body>
+<!-- the phone app, on phones and tablets only (data-app, above). Ours and not Safari's own banner, which can always be closed -->
+<a class="app-strip app-apple" href="https://apps.apple.com/app/id6842385526">
+  <span class="app-strip-words"><b>Dalga Radio</b> <small data-i18n="appApple">Free on the App Store</small></span>
+  <span class="app-strip-get" data-i18n="appGet">Get</span>
+</a>
+<a class="app-strip app-google" href="https://play.google.com/store/apps/details?id=com.dalgaradio.app">
+  <span class="app-strip-words"><b>Dalga Radio</b> <small data-i18n="appGoogle">Free on Google Play</small></span>
+  <span class="app-strip-get" data-i18n="appInstall">Install</span>
+</a>
 <div class="app">
 
   <header class="top">
