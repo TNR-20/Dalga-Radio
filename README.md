@@ -216,6 +216,10 @@ If the relay is ever down, Dalga quietly falls back to the saved guides. With `s
 
 Any host that can run a Python process gives you everything, including song titles from the streams: a small VPS, Render, Railway or Fly.io. Run with `HOST=0.0.0.0` and the platform's `PORT`. On a public server, stream relaying uses your server's bandwidth (about 1 MB per minute per listener) for the few stations that need it.
 
+## The strip for the phone app
+
+On phones and tablets every page starts with a strip for the app (`.app-strip` in `public/index.html` and `public/css/pixel.css`): the App Store's look on iPhone and iPad, Google Play's on Android. It opens the store and scrolls away with the page. It's ours and not Safari's own banner, because that one can always be closed.
+
 ## For the iOS app
 
 The iOS app shows the same little world. What it takes from here is in `public/app/` (the static build leaves that folder out, so the website doesn't serve it) and in the build:

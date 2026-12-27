@@ -280,6 +280,7 @@ export default {
   footDir: 'Katalog stacji z ponad 200 krajów:',
   footData: 'Ramówki i tytuły piosenek pochodzą z publicznych źródeł każdej stacji.',
   footAbout: 'O Dalga', footPrivacy: 'Prywatność', adLabel: 'Reklamy',
+  appApple: 'Za darmo w App Store', appGet: 'Pobierz', appGoogle: 'Za darmo w Google Play', appInstall: 'Zainstaluj',
   errStation: '{name} teraz nie odpowiada. Spróbuj innej stacji.',
   offAirTitle: '{name} nie odpowiada',
   reconnecting: 'Sygnał zerwany — łączę ponownie…',

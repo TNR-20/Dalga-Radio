@@ -270,6 +270,7 @@ export default {
   footDir: '覆盖 200 多个国家的电台目录：',
   footData: '节目单和歌曲名来自各电台的公开数据源。',
   footAbout: '关于 Dalga', footPrivacy: '隐私政策', adLabel: '广告',
+  appApple: 'App Store 免费下载', appGet: '下载', appGoogle: 'Google Play 免费下载', appInstall: '安装',
   errStation: '{name} 暂时没有响应，换个电台试试吧。',
   offAirTitle: '{name} 没有响应',
   reconnecting: '信号中断，正在重新连接…',

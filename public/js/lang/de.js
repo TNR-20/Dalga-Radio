@@ -273,6 +273,7 @@ export default {
   footDir: 'Senderverzeichnis für über 200 Länder:',
   footData: 'Programme und Songtitel kommen aus den öffentlichen Feeds der Sender.',
   footAbout: 'Über Dalga', footPrivacy: 'Datenschutz', adLabel: 'Anzeigen',
+  appApple: 'Kostenlos im App Store', appGet: 'Laden', appGoogle: 'Kostenlos bei Google Play', appInstall: 'Installieren',
   errStation: '{name} antwortet gerade nicht. Versuch es mit einem anderen Sender.',
   offAirTitle: '{name} antwortet nicht',
   reconnecting: 'Signal unterbrochen – verbinde neu…',

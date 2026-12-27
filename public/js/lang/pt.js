@@ -274,6 +274,7 @@ export default {
   footDir: 'Diretório de rádios de mais de 200 países:',
   footData: 'A programação e os nomes das músicas vêm dos dados públicos de cada rádio.',
   footAbout: 'Sobre o Dalga', footPrivacy: 'Privacidade', adLabel: 'Anúncios',
+  appApple: 'Grátis na App Store', appGet: 'Obter', appGoogle: 'Grátis no Google Play', appInstall: 'Instalar',
   errStation: '{name} não está respondendo agora. Tente outra rádio.',
   offAirTitle: '{name} não está respondendo',
   reconnecting: 'O sinal caiu — reconectando…',
