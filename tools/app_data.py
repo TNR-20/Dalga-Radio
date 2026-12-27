@@ -165,7 +165,7 @@ def write(out, handpicked, countries, codes, fallback_rows=None):
     """Write /app/v1/ into the built site at `out`. `countries` is server.countries(), `codes` the countries to cover
     (all of them on Cloudflare; the biggest few with --seo-limit), `fallback_rows` the website's own first 200 of each
     country, used for a country the full download fails for. Too many failures: no app data this time (the app keeps
-    what it has), but the website build goes on."""
+    what it has), but the website build goes on. Returns the stations it wrote, {country: [station, …]}, or None."""
     started = time.time()
     shelves = Shelves()
     names = {c["code"]: c["name"] for c in countries}   # Radio Browser's ("The Russian Federation"), unless…
@@ -189,7 +189,7 @@ def write(out, handpicked, countries, codes, fallback_rows=None):
     picks_by_country = {}
     for st in handpicked:
         picks_by_country.setdefault(st.get("country") or "", []).append(st)
-    summary, total, partial = [], 0, []
+    summary, total, partial, written = [], 0, [], {}
     for code in codes:
         rows = rows_by_country.get(code)
         if rows is None:
@@ -201,6 +201,7 @@ def write(out, handpicked, countries, codes, fallback_rows=None):
         if not stations:
             continue
         save(f"stations/{code}", {"country": code, "stations": stations})
+        written[code] = stations
         summary.append({"code": code, "name": names.get(code, code), "stations": len(stations), "picks": len(picks),
                         "checked": sum(1 for s in stations if s["checked"])})
         total += len(stations)
@@ -214,3 +215,4 @@ def write(out, handpicked, countries, codes, fallback_rows=None):
     save("config", config)
     print(f"App data: {total:,} stations in {len(summary)} countries in {'/'.join(APP_DIR)}/"
           f"{f' ({len(partial)} only partly: {partial[:5]})' if partial else ''}, {time.time() - started:.0f} s")
+    return written
