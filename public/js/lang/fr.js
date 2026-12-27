@@ -274,6 +274,7 @@ export default {
   footDir: 'Annuaire des stations de plus de 200 pays :',
   footData: 'Les programmes et les titres viennent des flux publics de chaque station.',
   footAbout: 'À propos de Dalga', footPrivacy: 'Confidentialité', adLabel: 'Publicités',
+  appApple: 'Gratuit sur l’App Store', appGet: 'Obtenir', appGoogle: 'Gratuit sur Google Play', appInstall: 'Installer',
   errStation: '{name} ne répond pas pour le moment. Essaie une autre station.',
   offAirTitle: '{name} ne répond pas',
   reconnecting: 'Signal perdu — reconnexion…',

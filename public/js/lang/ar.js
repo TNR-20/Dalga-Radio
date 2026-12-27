@@ -286,6 +286,7 @@ export default {
   footDir: 'دليل محطات لأكثر من 200 دولة:',
   footData: 'تأتي جداول البرامج وأسماء الأغاني من البيانات العامة التي تنشرها كل محطة.',
   footAbout: 'عن Dalga', footPrivacy: 'الخصوصية', adLabel: 'إعلانات',
+  appApple: 'مجانًا على App Store', appGet: 'تنزيل', appGoogle: 'مجانًا على Google Play', appInstall: 'تثبيت',
   errStation: '{name} لا تستجيب الآن. جرّب محطة أخرى.',
   offAirTitle: '{name} لا تستجيب',
   reconnecting: 'انقطعت الإشارة — جارٍ إعادة الاتصال…',

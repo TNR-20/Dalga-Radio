@@ -274,6 +274,7 @@ export default {
   footDir: 'Каталог станцій з 200+ країн:',
   footData: 'Програми й назви пісень беруться з відкритих даних кожної станції.',
   footAbout: 'Про Dalga', footPrivacy: 'Конфіденційність', adLabel: 'Реклама',
+  appApple: 'Безкоштовно в App Store', appGet: 'Отримати', appGoogle: 'Безкоштовно в Google Play', appInstall: 'Встановити',
   errStation: '{name} зараз не відповідає. Спробуй іншу станцію.',
   offAirTitle: '{name} не відповідає',
   reconnecting: 'Сигнал зник — перепідключаємося…',

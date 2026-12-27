@@ -270,6 +270,7 @@ export default {
   footDir: '200+ ülkenin radyo dizini:',
   footData: 'Yayın akışı ve şarkı bilgileri radyoların herkese açık kaynaklarından gelir.',
   footAbout: 'Dalga hakkında', footPrivacy: 'Gizlilik politikası', adLabel: 'Reklamlar',
+  appApple: 'App Store’da ücretsiz', appGet: 'İndir', appGoogle: 'Google Play’de ücretsiz', appInstall: 'Yükle',
   errStation: '{name} şu an yanıt vermiyor. Başka bir radyo dene.',
   offAirTitle: '{name} yanıt vermiyor',
   reconnecting: 'Sinyal koptu — yeniden bağlanıyor…',

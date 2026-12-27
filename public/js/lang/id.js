@@ -270,6 +270,7 @@ export default {
   footDir: 'Direktori stasiun dari 200+ negara:',
   footData: 'Jadwal acara dan judul lagu berasal dari feed publik tiap stasiun.',
   footAbout: 'Tentang Dalga', footPrivacy: 'Kebijakan privasi', adLabel: 'Iklan',
+  appApple: 'Gratis di App Store', appGet: 'Dapatkan', appGoogle: 'Gratis di Google Play', appInstall: 'Instal',
   errStation: '{name} sedang tidak merespons. Coba stasiun lain.',
   offAirTitle: '{name} tidak merespons',
   reconnecting: 'Sinyal terputus — menyambungkan ulang…',

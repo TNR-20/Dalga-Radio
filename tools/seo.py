@@ -3375,25 +3375,9 @@ def station_path(c, s, lang):
 # ------------------------------------------------------------------ the iOS app
 
 IOS_APP = "7W5254N928.com.dalgaradio.app"   # its team and bundle id
-IOS_BANNER = '<meta name="apple-itunes-app" content="app-id=6842385526">'   # in public/index.html's <head>
 IOS_LINKS_PATH = (".well-known", "apple-app-site-association")
 IOS_LINK_LANGS = ("en", "tr")   # the languages whose addresses the app reads (1.0.0); others would open it on nothing
 IOS_LOST_COUNTRIES = {"tr": ("cin", "demokratik-kongo-cumhuriyeti", "filistin", "kongo-cumhuriyeti")}   # it names these differently
-
-
-def app_banner(site, route, app_ids=None):
-    """The iOS app's banner (Safari shows it) with what its Open button opens there: the page's station by its id, or
-    its country by its code (also for a station that isn't among the app's own, `app_ids`). The app reads both whatever
-    the page's language."""
-    station = (route or {}).get("station") or {}
-    country = (route or {}).get("country") or station.get("country")
-    if station and (app_ids is None or station["id"] in app_ids or not country):
-        link = f"{site}/?station={station['id'].removeprefix('rb-')}"
-    elif country:
-        link = f"{site}/{RADIO['en']}/{country.lower()}/"
-    else:
-        return IOS_BANNER
-    return IOS_BANNER.replace('">', f', app-argument={esc(link)}">')
 
 
 def app_slugs(st):
@@ -4126,7 +4110,6 @@ class Writer:
         self.cards = {}      # file on the cards' site -> what its card says (publish_cards draws them)
         self.localized = {}  # lang -> the template in that language (localize_ui)
         self.index = None    # the addresses search engines may show (index_set); None: all of them
-        self.app_ids = None  # the iOS app's own stations (app_banner); None: not known this time
         for lang, path in ABOUT_PATH.items():   # the footer's About link knows every language's page (foot_links)
             assert f'data-href-{lang}="{path.lstrip("/")}"' in template, f"index.html's About link lacks {lang}: {path}"
         for lang, path in PRIVACY_PATH.items():
@@ -4164,8 +4147,6 @@ class Writer:
         page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <base href="/">', 1)
         page = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", page, count=1, flags=re.S)
         page = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{esc(desc)}">', page, count=1)
-        assert IOS_BANNER in page
-        page = page.replace(IOS_BANNER, app_banner(self.site, route, self.app_ids), 1)
         head = []
         if robots:
             head.append(f'<meta name="robots" content="{robots}">')
@@ -4279,8 +4260,6 @@ def write(out, site, handpicked, limit=None):
     with open(os.path.join(out, "index.html"), encoding="utf-8") as fh:
         template = adsense_head(fh.read())
     w = Writer(out, site, template)
-    if app_stations:
-        w.app_ids = {st["id"] for sts in app_stations.values() for st in sts}
     n = len(model)
     by_alpha = {lang: sorted(model, key=lambda c: unicodedata.normalize("NFKD", c["name"][lang]).lower()) for lang in T}
     site_ld = lambda lang: {"@context": "https://schema.org", "@type": "WebSite", "name": SITE_NAME,  # noqa: E731
