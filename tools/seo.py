@@ -3387,7 +3387,7 @@ ANDROID_KEYS = (
     "6A:0E:FF:9F:4D:E0:4E:6E:6E:5E:63:BD:46:30:EA:BD:9E:95:37:AC:B0:40:F4:DC:C5:96:D1:74:D7:11:17:AB",
 )
 ANDROID_LINKS_PATH = (".well-known", "assetlinks.json")
-ANDROID_LOST_COUNTRIES = {"tr": ("demokratik-kongo-cumhuriyeti", "filistin", "kongo-cumhuriyeti", "makao")}   # as IOS_LOST_COUNTRIES
+ANDROID_LOST_COUNTRIES = {"tr": ("demokratik-kongo-cumhuriyeti", "kongo-cumhuriyeti")}   # as IOS_LOST_COUNTRIES (Android 16's names)
 
 
 def app_banner(site, route, app_ids=None):
