@@ -24,8 +24,9 @@ stations (TOP_STATIONS) that play in a browser (https), plus the pages earlier b
 on air: an address, once made, stays, and one that goes redirects to its country (see "pages from one build to the
 next" below). Also writes sitemap.xml, robots.txt,
 404.html (the app, with a "not found" note, so unknown addresses answer 404 instead of the
-home page), _headers (keeps the *.pages.dev copies out of search results) and
-.well-known/apple-app-site-association (which addresses open the iOS app: app_links).
+home page), _headers (keeps the *.pages.dev copies out of search results),
+.well-known/apple-app-site-association (which addresses open the iOS app: app_links) and
+.well-known/assetlinks.json (the same for the Android app: android_links).
 
 The station lists it downloads for these pages (each country's 200 most listened https stations) are also saved for
 the app itself as data/directory/<CC>.json, world.json and countries.json (write_directory): the page reads those
@@ -3372,13 +3373,21 @@ def station_path(c, s, lang):
     return f"{country_path(c, lang)}{s['slug']}/"
 
 
-# ------------------------------------------------------------------ the iOS app
+# ------------------------------------------------------------------ the phone apps
 
 IOS_APP = "7W5254N928.com.dalgaradio.app"   # its team and bundle id
 IOS_BANNER = '<meta name="apple-itunes-app" content="app-id=6842385526">'   # in public/index.html's <head>
 IOS_LINKS_PATH = (".well-known", "apple-app-site-association")
 IOS_LINK_LANGS = ("en", "tr")   # the languages whose addresses the app reads (1.0.0); others would open it on nothing
 IOS_LOST_COUNTRIES = {"tr": ("cin", "demokratik-kongo-cumhuriyeti", "filistin", "kongo-cumhuriyeti")}   # it names these differently
+ANDROID_APP = "com.dalgaradio.app"
+# SHA-256 of the certificates Google Play signs the app with (Play Console, App signing; public by design). Not the
+# upload key's: Google signs the app again with its own.
+ANDROID_KEYS = (
+    "6A:0E:FF:9F:4D:E0:4E:6E:6E:5E:63:BD:46:30:EA:BD:9E:95:37:AC:B0:40:F4:DC:C5:96:D1:74:D7:11:17:AB",
+)
+ANDROID_LINKS_PATH = (".well-known", "assetlinks.json")
+ANDROID_LOST_COUNTRIES = {"tr": ("demokratik-kongo-cumhuriyeti", "filistin", "kongo-cumhuriyeti", "makao")}   # as IOS_LOST_COUNTRIES
 
 
 def app_banner(site, route, app_ids=None):
@@ -3397,7 +3406,7 @@ def app_banner(site, route, app_ids=None):
 
 
 def app_slugs(st):
-    """The addresses the iOS app knows a station by. It goes by the name's Latin letters alone (latin_slug), so not by
+    """The addresses the phone apps know a station by. They go by the name's Latin letters alone (latin_slug), so not by
     one written over from another script (slugify)."""
     if not st["id"].startswith("rb-"):
         return {latin_slug(st["id"])}
@@ -3405,24 +3414,47 @@ def app_slugs(st):
     return {name, f"{name}-{uuid[:6]}", f"station-{uuid[:8]}"}
 
 
-def app_links(model, app_stations):
-    """apple-app-site-association: the addresses that open the iOS app when it's installed (Universal Links). Only what
-    the app can open: any page with ?station=<id>, and the country and station pages of IOS_LINK_LANGS. The rest (genres,
-    cities, frequencies, other languages, the home and text pages) stays in the browser. The first rule that fits wins.
-    `app_stations`: the app's own list (app_data.write), or None when this build made none."""
+def link_rules(model, app_stations, lost):
+    """Which of the site's addresses an app opens when it's installed, as the rules Apple's and Google's files both take:
+    the country and station pages of IOS_LINK_LANGS (both apps read those). The rest (genres, cities, frequencies, other
+    languages, the home and text pages) stays in the browser, and so does what the app doesn't know: `lost` countries and
+    stations it has no name for. The first rule that fits wins. `app_stations`: the apps' own list (app_data.write), or
+    None when this build made none."""
     known = {code: set().union(*map(app_slugs, sts)) for code, sts in (app_stations or {}).items()}
     reads = lambda c, s: s["slug"] in (known.get(c["code"], ()) if known else app_slugs(s["st"]))  # noqa: E731
-    rules = [{"/": "*", "?": {"station": "?*"}, "comment": "a link to any station"}]
+    rules = []
     for lang in IOS_LINK_LANGS:
         top, genre = index_path(lang), GENRE_DIR.get(lang, "genre")
         rules.append({"/": f"{top}{genre}/*", "exclude": True, "comment": "genres"})
         rules += [{"/": f"{top}*/{part}/?*", "exclude": True}
                   for part in (genre, CITY_DIR.get(lang, "city"), FREQ_DIR.get(lang, "frequencies"))]
-        rules += [{"/": f"{top}{slug}/*", "exclude": True} for slug in IOS_LOST_COUNTRIES.get(lang, ())]
+        rules += [{"/": f"{top}{slug}/*", "exclude": True} for slug in lost.get(lang, ())]
         rules += [{"/": station_path(c, s, lang), "exclude": True}
                   for c in model if lang in station_langs(c["code"]) for s in c["stations"] if not reads(c, s)]
         rules.append({"/": f"{top}?*", "comment": "countries and stations"})
+    return rules
+
+
+def app_links(model, app_stations):
+    """apple-app-site-association: the addresses that open the iOS app (Universal Links): link_rules, and any page with
+    ?station=<id>."""
+    rules = [{"/": "*", "?": {"station": "?*"}, "comment": "a link to any station"}]
+    rules += link_rules(model, app_stations, IOS_LOST_COUNTRIES)
     return {"applinks": {"details": [{"appIDs": [IOS_APP], "components": rules}]}}
+
+
+def android_links(model, app_stations):
+    """assetlinks.json: says the Android app is ours, so the addresses its manifest names (0.1.0: all of /radio/ and
+    /tr/radyo/) open it (App Links). Android 15 and up also follows link_rules, which only narrow that; older ones don't
+    read them. A ?station=<id> link stays in the browser: 0.1.0 doesn't read the station from it. No comments in the
+    rules: Google's format names none, and Android drops them all if one field is wrong."""
+    relation = "delegate_permission/common.handle_all_urls"
+    rules = [{"?": {"station": "?*"}, "exclude": True}]
+    rules += [{key: value for key, value in rule.items() if key != "comment"}
+              for rule in link_rules(model, app_stations, ANDROID_LOST_COUNTRIES)]
+    return [{"relation": [relation],
+             "target": {"namespace": "android_app", "package_name": ANDROID_APP, "sha256_cert_fingerprints": list(ANDROID_KEYS)},
+             "relation_extensions": {relation: {"dynamic_app_link_components": rules}}}]
 
 
 def index_path(lang):
@@ -4925,6 +4957,8 @@ def write(out, site, handpicked, limit=None):
     os.makedirs(os.path.join(out, IOS_LINKS_PATH[0]), exist_ok=True)
     with open(os.path.join(out, *IOS_LINKS_PATH), "w", encoding="utf-8", newline="\n") as fh:
         json.dump(app_links(model, app_stations), fh, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(out, *ANDROID_LINKS_PATH), "w", encoding="utf-8", newline="\n") as fh:
+        json.dump(android_links(model, app_stations), fh, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(out, "_headers"), "a", encoding="utf-8", newline="\n") as fh:
         fh.write(f"# the iOS app's links (app_links); the file has no ending to tell its type by\n"
                  f"/{'/'.join(IOS_LINKS_PATH)}\n  Content-Type: application/json\n")
