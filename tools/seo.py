@@ -82,6 +82,8 @@ LIST_LIMIT = 200         # rows asked for per country: the app's first page of a
 LIST_DIR = ("data", "directory")   # where the saved lists go (read by js/backend.js, savedList)
 MORE_LINKS = 12          # "more radio from ..." links on a station page
 MAX_PAGES = 40           # directory station pages a country keeps at most: today's TOP_STATIONS, then earlier ones
+                         # (those for search results stay beyond it: for_search in build_model)
+FAIL_DAYS = 14           # how long a station for search results may fail Radio Browser's check and keep its page
 STATE_PATH = ("data", "seo-pages.json")   # the pages a build made, read back from the live site by the next build
 FACTS_FILE = os.path.join(ROOT, "data", "station_facts.json")   # frequencies from stations' own sites (load_facts)
 LOST_FILE = os.path.join(ROOT, "data", "seo_lost.txt")   # pages lost before builds kept them (Search Console, 2026-12; read every build)
@@ -102,7 +104,8 @@ INDEXNOW_KEY = "6f2d9c41b8e04a7d93c5e1f0a2b7d846"   # served as /<key>.txt: prov
                          # pages a build sends them (indexnow) are ours. Public by design.
 INDEXNOW_MAX = 10000     # addresses a submission takes at most
 GONE_DAYS = 400          # how long an address that is gone keeps its redirect
-GONE_MAX = 1900          # and how many at most (Cloudflare Pages takes 2,000 lines in _redirects)
+GONE_MAX = 1900          # and how many at most (Cloudflare Pages takes 2,000 lines in _redirects): when it's full, the
+                         # ones that matter stay and the others go, oldest first (gone_pages)
 HOME_COUNTRIES = 24      # countries linked from the home page
 # the UN's world regions (M49 subregions, by continent): a country page's "more countries" are its neighbours first
 REGIONS = {
@@ -2944,8 +2947,13 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
     """Countries (most stations first) with the stations that get a page: the hand-picked ones, today's
     TOP_STATIONS most listened, and the pages earlier builds made whose station is still on air (`earlier`:
     {code: {slug: uuid, "pick", or None when only the address is known}}; `extra`: Radio Browser rows, by uuid, of
-    those stations that have left their country's first LIST_LIMIT). An address, once made, keeps its station."""
+    those stations that have left their country's first LIST_LIMIT). An address, once made, keeps its station.
+    The pages for search results (a station with a checked frequency, or one people opened from Google: index_set) stay
+    whatever happens in the list around them. Until 2026-12-31 they went like the others when a country had MAX_PAGES,
+    when another entry of the same name was listened to more, or when a check failed on the day of a build."""
     earlier, extra = earlier or {}, extra or {}
+    facts, earned = load_facts(), earned_paths()
+    recent = time.strftime("%Y-%m-%d", time.gmtime(time.time() - FAIL_DAYS * 86400))
     picks_by_country = {}
     for st in handpicked:
         picks_by_country.setdefault(st.get("country", ""), []).append(st)
@@ -2999,11 +3007,25 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
                 entry["moved"][old] = new
             return new
 
+        def for_search(uuid, slug):
+            return uuid in facts or any(f"{country_path(entry, lang)}{slug}/" in earned for lang in station_langs(code))
+
+        def on_air(row, searched):
+            return row.get("lastcheckok", 1) or (searched and str(row.get("lastcheckoktime") or "")[:10] >= recent)
+
+        # {name: the station for search results that has it}: another entry of that name doesn't take its place
+        named = {}
+        for slug, uuid in before.items():
+            row = info.get(uuid) or extra.get(uuid)
+            if row and row.get("countrycode") == code and for_search(uuid, slug) and on_air(row, True):
+                named.setdefault(base_name(row.get("name", ""), code), uuid)
+
         top = 0
         for st in directory:
             entry["listed"].append(st)
-            if (top >= TOP_STATIONS or base_name(st["name"], code) in taken or not page_worthy(st["name"])
-                    or not in_place(st["name"], code)):
+            name = base_name(st["name"], code)
+            if (top >= TOP_STATIONS or name in taken or named.get(name, st["uuid"]) != st["uuid"]
+                    or not page_worthy(st["name"]) or not in_place(st["name"], code)):
                 continue
             slug = place(st, slug_of.get(st["uuid"]))
             if slug in used_slugs:
@@ -3012,8 +3034,8 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
             top += 1
 
         # earlier pages whose station has dropped out of today's most listened: kept while the station is still in
-        # the directory and plays (most listened first, MAX_PAGES directory pages a country at most). The others
-        # become redirects to their country (gone_pages).
+        # the directory and plays (those for search results, then most listened first, MAX_PAGES directory pages a
+        # country at most). The others become redirects to their country (gone_pages).
         by_slug = {}   # addresses read from the sitemap have no uuid: find their station by its name's slug
         if any(uuid is None for uuid in before.values()):
             for r in every:
@@ -3028,14 +3050,15 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
                 continue
             st = as_station(info.get(uuid) or extra.get(uuid)) if uuid else by_slug.get(slug)
             row = (info.get(st["uuid"]) or extra.get(st["uuid"]) or {}) if st else {}
-            if (st and st["country"] == code and st["stream"].startswith("https://") and row.get("lastcheckok", 1)
+            searched = bool(st) and for_search(st["uuid"], slug)
+            if (st and st["country"] == code and st["stream"].startswith("https://") and on_air(row, searched)
                     and page_worthy(st["name"]) and in_place(st["name"], code)):
-                kept.append((-(row.get("clickcount") or 0), slug, st))
-        for _, slug, st in sorted(kept, key=lambda k: k[:2]):
-            if len(entry["stations"]) - len(picks) >= MAX_PAGES:
+                kept.append((not searched, -(row.get("clickcount") or 0), slug, st))
+        for hidden, _, slug, st in sorted(kept, key=lambda k: k[:3]):
+            if hidden and len(entry["stations"]) - len(picks) >= MAX_PAGES:
                 break
             if slug not in used_slugs and st["uuid"] not in used_uuids and base_name(st["name"], code) not in taken:
-                add(st, place(st, slug), kept=True)
+                add(st, place(st, slug), kept="listed" if hidden else "search")
         entry["langs"] = [lang for lang in T if len(entry["stations"]) > SMALL_COUNTRY or lang in station_langs(code)]
         model.append(entry)
         if limit and len(model) >= limit:
@@ -3045,18 +3068,18 @@ def build_model(handpicked, countries, rows_by_country, names, limit=None, earli
 
 def fit_budget(out, model):
     """Keep the whole site under FILE_BUDGET files, with HUB_RESERVE of them free: with every page in place, drop kept
-    station pages (those beyond today's TOP_STATIONS), least listened first, a station's pages in every language
-    together, until it fits. Their addresses then redirect like any page that's gone (gone_pages), and the next build
+    station pages (those beyond today's TOP_STATIONS), least listened first and those for search results last, a
+    station's pages in every language together, until it fits. Their addresses then redirect like any page that's gone (gone_pages), and the next build
     doesn't bring them back. Today's most listened and the hand-picked stations always stay (they may use the
     reserve, never FILE_BUDGET). Returns the stations dropped and the files counted."""
     have = sum(len(files) for _, _, files in os.walk(out))   # the app, its data, the directory lists, so far
     total = (have + len(T) * (2 + len(HUB_RULES) + 1) + sum(len(c["langs"]) for c in model) + LATER_FILES   # homes,
              # country lists, genre pages and their list (at most), countries
              + sum(len(station_langs(c["code"])) for c in model for s in c["stations"]))
-    kept = sorted(((s["row"].get("clickcount") or 0, c["code"], s["slug"], id(s)) for c in model for s in c["stations"]
-                   if s.get("kept")))
+    kept = sorted(((s["kept"] == "search", s["row"].get("clickcount") or 0, c["code"], s["slug"], id(s))
+                   for c in model for s in c["stations"] if s.get("kept")))
     drop = set()
-    for _, code, _, key in kept:
+    for _, _, code, _, key in kept:
         if total <= FILE_BUDGET - HUB_RESERVE:
             break
         drop.add(key)
@@ -3158,7 +3181,8 @@ def previous_pages(site, names):
     """What the live site publishes now: ({code: {"slug": {lang: slug}, "stations": {slug: uuid, "pick" or None}}},
     {gone path: [where it points, since]}, {path: [hash of its text, the day that last changed]}, [the addresses whose
     text that build changed: live now, so this build tells search engines about them (indexnow)], {a genre, city or
-    frequencies page: its country's code} (hub_paths), the ones in LOST_FILE no build has redirected yet included)."""
+    frequencies page: its country's code} (hub_paths), the ones in LOST_FILE no build has redirected yet included), {the
+    addresses that are or were in search results since most pages say noindex (index_set)}."""
     raw = fetch_live(f"{site}/{'/'.join(STATE_PATH)}")
     if raw is not None:
         data = json.loads(raw)
@@ -3178,18 +3202,23 @@ def previous_pages(site, names):
         if added:
             print(f"  seo: {added} lost addresses from {os.path.basename(LOST_FILE)} join the earlier pages")
         changed = data.get("changed", {})
-        return prev, gone, changed, data.get("fresh", []), hub_paths([*changed, *new], names)
+        # (the state has "shown" since 2026-12-31; before that, the live sitemaps say which pages search engines may show)
+        shown = set(data["shown"] if "shown" in data else sitemap_paths(site, hidden=False))
+        return prev, gone, changed, data.get("fresh", []), hub_paths([*changed, *new], names), shown
     # the first build that keeps pages: the addresses in the live sitemap (no uuids: build_model finds the stations
     # by name), and the ones Search Console listed as lost before pages were kept (LOST_FILE)
-    paths = []
+    paths = sitemap_paths(site) + lost_paths()
+    print(f"  seo: no {'/'.join(STATE_PATH)} online yet; earlier pages from the sitemap ({len(paths)} addresses)")
+    return pages_from_paths(paths, names), {}, {}, [], hub_paths(paths, names), set()
+
+
+def sitemap_paths(site, hidden=True):
+    """The addresses in the live site's sitemaps; hidden=False leaves out the ones that say noindex (RECHECK_SITEMAP)."""
     raw = fetch_live(f"{site}/sitemap.xml")
     if raw and b"<sitemapindex" in raw:   # one sitemap per language and kind (since 2026-12-16)
-        raw = b"".join(fetch_live(html.unescape(u)) or b"" for u in re.findall(r"<loc>([^<]+)</loc>", raw.decode("utf-8")))
-    if raw:
-        paths += [urlsplit(html.unescape(u)).path for u in re.findall(r"<loc>([^<]+)</loc>", raw.decode("utf-8"))]
-    paths += lost_paths()
-    print(f"  seo: no {'/'.join(STATE_PATH)} online yet; earlier pages from the sitemap ({len(paths)} addresses)")
-    return pages_from_paths(paths, names), {}, {}, [], hub_paths(paths, names)
+        raw = b"".join(fetch_live(html.unescape(u)) or b"" for u in re.findall(r"<loc>([^<]+)</loc>", raw.decode("utf-8"))
+                       if hidden or not u.endswith(f"/{RECHECK_SITEMAP}"))
+    return [urlsplit(html.unescape(u)).path for u in re.findall(r"<loc>([^<]+)</loc>", (raw or b"").decode("utf-8"))]
 
 
 def lost_paths():
@@ -3255,7 +3284,7 @@ def fetch_by_uuid(uuids):
     return found
 
 
-def gone_pages(prev, gone, model, built, unchecked, hubs):
+def gone_pages(prev, gone, model, built, unchecked, hubs, shown=()):
     """Earlier addresses this build has no page for: {path: [to, since]}. A page that moved to an address with words
     (build_model, entry["moved"]) points at its new address; the others at their country, or at every country when
     the country is gone too. Where a redirect's target has gone since, it points one step up (a station's country),
@@ -3264,7 +3293,9 @@ def gone_pages(prev, gone, model, built, unchecked, hubs):
     (/radio/belgium/nostalgie-belgique/ to /radio/belgium/nostalgie-belgique-3ca26e/; same_name_pages). An earlier
     genre, city or frequencies page (`hubs`, hub_paths) points at its country, a world genre's at the list of genres.
     A page that comes back stops being one; each stays GONE_DAYS, since search engines keep trying an old address for
-    months, and the newest GONE_MAX fit in _redirects."""
+    months. GONE_MAX fit in _redirects, so they go in by what they're worth, the newest first: the addresses search
+    engines know (`shown` in results, or listed in EARNED_FILE or LOST_FILE), then stations that have a new address,
+    then the rest. Those were hidden from search engines, which want nothing more than their 404 to forget them."""
     today = time.strftime("%Y-%m-%d", time.gmtime())
     by_code = {c["code"]: c for c in model}
     same_name = same_name_pages(model)
@@ -3294,9 +3325,10 @@ def gone_pages(prev, gone, model, built, unchecked, hubs):
     oldest = time.strftime("%Y-%m-%d", time.gmtime(time.time() - GONE_DAYS * 86400))
     waiting = {f"{PREFIX[lang]}/{RADIO[lang]}/{prev[code]['slug'][lang]}/" for code in unchecked if code in prev
                for lang in T if lang in prev[code]["slug"]}
+    matter = {*shown, *earned_paths(), *lost_paths()}
     result = {}
-    for path, (to, since) in sorted(out.items(), key=lambda kv: kv[1][1], reverse=True):
-        if path in built or since < oldest or len(result) >= GONE_MAX:
+    for path, (to, since) in out.items():
+        if path in built or since < oldest:
             continue
         while to not in built and to not in waiting and to.count("/") > 2:   # gone as well: one step up
             to = to[:to.rstrip("/").rfind("/") + 1]
@@ -3307,7 +3339,13 @@ def gone_pages(prev, gone, model, built, unchecked, hubs):
             if page and page != path and page in built:
                 to = page
         result[path] = [to, since]
-    return result
+    # a station's new address is as deep as its old one; its country's isn't
+    worth = lambda path: 2 if path in matter else 1 if result[path][0].count("/") == path.count("/") else 0  # noqa: E731
+    keep = sorted(sorted(result), key=lambda path: (worth(path), result[path][1]), reverse=True)[:GONE_MAX]
+    if len(keep) < len(result):
+        print(f"  seo: {len(result) - len(keep)} redirects left out to stay under {GONE_MAX} "
+              f"({sum(1 for path in keep if path in matter)} of those kept are addresses search engines know)")
+    return {path: result[path] for path in keep}
 
 
 def same_station(path, pages):
@@ -4284,16 +4322,30 @@ def write(out, site, handpicked, limit=None):
     app_codes = list(dict.fromkeys([c["code"] for c in countries] + sorted({s["country"] for s in handpicked if s.get("country")})))
     app_stations = app_data.write(out, handpicked, countries, app_codes[: (limit or None)], fallback_rows=rows)
     # the pages the live site has now: they stay while their station is on air, the others redirect (gone_pages)
-    prev, gone, was, fresh, had = previous_pages(site.rstrip("/"), names)
+    prev, gone, was, fresh, had, searched = previous_pages(site.rstrip("/"), names)
     # the stations a country's genre, city or frequencies page needs: `least` for a new one, HUB_KEEP for one that's there
     needs = lambda least, paths: HUB_KEEP if any(path in had for path in paths) else least  # noqa: E731
     unchecked = (set(codes) - set(rows)) | ({code for code in prev if code not in codes} if limit else set())
     listed = {code: {r["stationuuid"] for r in rows[code]} for code in rows}
     missing = {uuid for code, e in prev.items() if code in rows for uuid in e.get("stations", {}).values()
                if uuid and uuid != "pick" and uuid not in listed[code]}
-    extra = fetch_by_uuid(missing) if missing else {}
+    earlier = {code: dict(e.get("stations", {})) for code, e in prev.items()}
+    # a station with a checked frequency always has a page while it's on air: one that lost it gets it back, at the
+    # address that redirects now if there is one
+    known = {uuid for stations in earlier.values() for uuid in stations.values()}
+    lapsed = {uuid for uuid in load_facts() if re.fullmatch(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}", uuid)} - known
+    extra = fetch_by_uuid(missing | lapsed) if missing | lapsed else {}
+    for uuid in sorted(lapsed & set(extra)):
+        code, name = extra[uuid].get("countrycode"), extra[uuid].get("name", "")
+        if code in rows and code in names:
+            base = f"/{RADIO['en']}/{country_slugs(code, names)['en']}/"
+            slugs = [s for s in (slugify(name, code), latin_slug(name)) if s]
+            slugs = [s for s in [*slugs, *(f"{s}-{uuid[:6]}" for s in slugs)] if s not in earlier.get(code, {})]
+            slug = next((s for s in slugs if f"{base}{s}/" in gone), slugs[0] if slugs else None)
+            if slug:
+                earlier.setdefault(code, {})[slug] = uuid
     model = build_model(handpicked, [c for c in countries if c["code"] in codes], rows, names, limit,
-                        earlier={code: e.get("stations", {}) for code, e in prev.items()}, extra=extra)
+                        earlier=earlier, extra=extra)
     dropped, files = fit_budget(out, model)
     # share cards: where each one is (the pixel page's first place for it), the letters they can write
     places, letters, card_v, card_site = card_places(model), card_letters(), card_version(), cards_base()
@@ -4889,7 +4941,7 @@ def write(out, site, handpicked, limit=None):
         pages += 1
 
     # ---- what this build published, for the next one, and redirects for the addresses that are gone
-    gone = gone_pages(prev, gone, model, w.paths, unchecked, had)
+    gone = gone_pages(prev, gone, model, w.paths, unchecked, had, searched)
     state = {code: e for code, e in prev.items() if code in unchecked}
     for c in model:
         state[c["code"]] = {"slug": c["slug"], "stations": {s["slug"]: "pick" if s["pick"] else s["st"]["uuid"]
@@ -4903,7 +4955,8 @@ def write(out, site, handpicked, limit=None):
     # this one couldn't check
     changed.update((path, was[path]) for path, code in had.items() if code in unchecked and path in was)
     with open(os.path.join(out, *STATE_PATH), "w", encoding="utf-8", newline="\n") as fh:
-        json.dump({"updated": int(time.time()), "countries": state, "gone": gone, "changed": changed, "fresh": now_fresh},
+        json.dump({"updated": int(time.time()), "countries": state, "gone": gone, "changed": changed, "fresh": now_fresh,
+                   "shown": sorted(in_sitemap | (searched - w.paths))},   # (one that's gone stays: its redirect matters)
                   fh, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     with open(os.path.join(out, "_redirects"), "a", encoding="utf-8", newline="\n") as fh:
         fh.write("# search pages that are gone: to their country, or a station of the same name (tools/seo.py, gone_pages)\n")

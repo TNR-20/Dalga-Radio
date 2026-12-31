@@ -5,6 +5,9 @@
 # address no build has made or redirected yet gets its station's page back at the same address if the station is
 # still on air, else a redirect to its country. Add any address Search Console reports as lost later.
 # Genre and city pages can be here too (since 2026-12-22): back while they have HUB_KEEP stations, else a redirect.
+# The last ones are stations with a checked frequency whose page went between 2026-12-23 and 2026-12-31: they were in
+# search results, so their redirects are among the ones that always stay (gone_pages). Since then the build remembers
+# those by itself. A page that says noindex needn't be added here: a 404 is all search engines need to forget it.
 /radio/romania/tequila-romania-radio-manele-romania/
 /radio/india/bollywood-classic-songs/
 /radio/australia/612-abc-brisbane/
@@ -315,3 +318,37 @@
 /radio/united-states/station-70012ddb/
 /radio/zambia/harmony-fm-zambia/
 /radio/spain/cope-granada-sta-fe/
+/ar/radio/tunisia/mfm-tunisie/
+/el/radio/ellada/athens-rock-96-9/
+/es/radio/chile/digital-fm/
+/es/radio/chile/radio-bbn/
+/es/radio/ecuador/fm-mundo-98-1-fm/
+/es/radio/ecuador/radio-quito-760-am/
+/es/radio/espana/rne-r1-madrid/
+/es/radio/republica-dominicana/criolla-106-1-fm/
+/es/radio/uruguay/oceano-fm/
+/es/radio/uruguay/radio-centenario/
+/pt/radio/portugal/tsf/
+/radio/australia/90-1-nbc-fm-narwee-90-1-fm/
+/radio/belarus/radio-unistar/
+/radio/cameroon/radio-bonne-nouvelle/
+/radio/chile/digital-fm/
+/radio/chile/radio-bbn/
+/radio/dominican-republic/criolla-106-1-fm/
+/radio/ecuador/fm-mundo-98-1-fm/
+/radio/ecuador/radio-quito-760-am/
+/radio/finland/radio-rock/
+/radio/ghana/yfm-fm/
+/radio/greece/athens-rock-96-9/
+/radio/latvia/mix-fm-102-7/
+/radio/latvia/relax-fm-latvija/
+/radio/new-zealand/531pi/
+/radio/new-zealand/iheartcountry-new-zealand/
+/radio/portugal/tsf/
+/radio/spain/rne-r1-madrid/
+/radio/tunisia/mfm-tunisie/
+/radio/uruguay/oceano-fm/
+/radio/uruguay/radio-centenario/
+/radio/zambia/hype-fm/
+/ru/radio/belarus/radio-unistar/
+/zh/radio/hong-kong/rthk-radio-5/
