@@ -86,6 +86,11 @@ STATE_PATH = ("data", "seo-pages.json")   # the pages a build made, read back fr
 FACTS_FILE = os.path.join(ROOT, "data", "station_facts.json")   # frequencies from stations' own sites (load_facts)
 LOST_FILE = os.path.join(ROOT, "data", "seo_lost.txt")   # pages lost before builds kept them (Search Console, 2026-12; read every build)
 EARNED_FILE = os.path.join(ROOT, "data", "seo_earned.txt")   # pages people opened from Google: always in search results (index_set)
+# The pages search engines may no longer show are listed in a sitemap of their own for a while, dated the day they got
+# their noindex: Google only drops a page once it has read it again, and had read 445 of 11,300 five days on. The date
+# stays the same, so a page read since isn't asked for again. After RECHECK_UNTIL builds leave the sitemap out; then
+# this, Writer.hidden and the lines in write() can go.
+RECHECK_SITEMAP, HIDDEN_SINCE, RECHECK_UNTIL = "sitemap-recheck.xml", "2026-12-23", "2027-06-30"
 FILE_BUDGET = 18000      # files in the whole site at most: Cloudflare Pages takes 20,000 a deploy (free plan) and fails
                          # past that, so kept pages give way first (fit_budget); tools/build_static.py stops at 19,000
 HUB_RESERVE = 3000       # of those, files kept free for the genre and city pages to come: kept station pages (the least
@@ -3205,7 +3210,7 @@ def earned_paths():
 
 def index_set(model, freq_paths):
     """The addresses search engines may show; every other page is made as before, for visitors and links, but says
-    noindex and stays out of the sitemaps (Writer.page). Since 2026-12-23: until then all 13,126 were in the sitemaps,
+    noindex and stays out of the sitemaps (Writer.page), but for the temporary RECHECK_SITEMAP. Since 2026-12-23: until then all 13,126 were in the sitemaps,
     most of them a few facts and a list of links. These are the ones with something of their own to say:
     - the homes, the lists of countries, the about and privacy pages
     - a country in English and its own languages, unless it's a SMALL_COUNTRY
@@ -4142,6 +4147,7 @@ class Writer:
         self.cards = {}      # file on the cards' site -> what its card says (publish_cards draws them)
         self.localized = {}  # lang -> the template in that language (localize_ui)
         self.index = None    # the addresses search engines may show (index_set); None: all of them
+        self.hidden = []     # the pages that say noindex for not being among them (RECHECK_SITEMAP)
         for lang, path in ABOUT_PATH.items():   # the footer's About link knows every language's page (foot_links)
             assert f'data-href-{lang}="{path.lstrip("/")}"' in template, f"index.html's About link lacks {lang}: {path}"
         for lang, path in PRIVACY_PATH.items():
@@ -4162,6 +4168,8 @@ class Writer:
             self.hashes[path] = LASTMOD_HASH + text_hash(text)
             if self.index is not None:   # (after the hash: being shown or not says nothing new on a page)
                 if path not in self.index:
+                    if sitemap and not robots:
+                        self.hidden.append(self.site + path)
                     robots = robots or "noindex"
                 # language links only between pages that search engines may show
                 alternates = {k: v for k, v in (alternates or {}).items() if v in self.index}
@@ -4917,6 +4925,8 @@ def write(out, site, handpicked, limit=None):
         segs = [p for p in path.split("/") if p][1 if PREFIX[lang] else 0:]
         kind = "stations" if len(segs) == 3 and segs[1] != GENRE_DIR.get(lang, "genre") else "pages"
         parts.setdefault(f"sitemap-{lang}-{kind}.xml", []).append((url, changed[path][1]))
+    if w.hidden and today <= RECHECK_UNTIL:
+        parts[RECHECK_SITEMAP] = [(url, HIDDEN_SINCE) for url in w.hidden]
     xmlns = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
     for name, urls in parts.items():
         with open(os.path.join(out, name), "w", encoding="utf-8", newline="\n") as fh:
@@ -4945,5 +4955,6 @@ def write(out, site, handpicked, limit=None):
                  "https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n"
                  "https://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n")
     station_pages = sum(len(c["stations"]) for c in model)
-    print(f"SEO: {pages} pages ({n} countries, {station_pages} stations), {len(w.urls)} in sitemap.xml and the rest noindex, "
+    print(f"SEO: {pages} pages ({n} countries, {station_pages} stations), {len(w.urls)} for search results and the rest noindex"
+          f"{f' (in {RECHECK_SITEMAP} until {RECHECK_UNTIL})' if RECHECK_SITEMAP in parts else ''}, "
           f"{time.time() - started:.0f}s")

@@ -1,7 +1,7 @@
 # Search pages lost before builds kept them: the addresses Google Search Console listed as "Not found (404)" or
 # "Excluded by 'noindex' tag" on 2026-12-10, and those it listed on 2026-12-12, 2026-12-16 and 2026-12-17 that weren't here yet (station pages
 # that had dropped out of their country's top 20), plus the ones its Performance report still showed in results on 2026-12-19
-# while they answered 404. tools/seo.py reads this on every build (previous_pages): an
+# while they answered 404, and the 12 station and city pages its list still had on 2026-12-31. tools/seo.py reads this on every build (previous_pages): an
 # address no build has made or redirected yet gets its station's page back at the same address if the station is
 # still on air, else a redirect to its country. Add any address Search Console reports as lost later.
 # Genre and city pages can be here too (since 2026-12-22): back while they have HUB_KEEP stations, else a redirect.
@@ -303,3 +303,15 @@
 /radio/romania/genre/classical/
 /radio/spain/city/andalucia/
 /radio/spain/city/catalunya/
+/radio/argentina/city/mendoza/
+/radio/malta/campus-103-7/
+/radio/slovakia/ta3/
+/radio/angola/radio-mais-benguela-96-3-fm/
+/radio/latvia/european-hit-radio-superhits-chillout-hits/
+/radio/norway/radio-sunnmore/
+/radio/saint-lucia/reliable-radio-89-9/
+/radio/honduras/marca-hn/
+/radio/costa-rica/visiticas/
+/radio/united-states/station-70012ddb/
+/radio/zambia/harmony-fm-zambia/
+/radio/spain/cope-granada-sta-fe/
